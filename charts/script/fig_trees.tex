@@ -1,0 +1,35 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[
+  node/.style={draw, rounded corners=2pt, minimum width=1.55cm, minimum height=0.52cm,
+               align=center, font=\footnotesize\sffamily, inner sep=1.5pt},
+  edge/.style={-{Stealth[length=5pt]}, thick, gray!65},
+  lbl/.style={font=\scriptsize\itshape, color=inkgray},
+  lblb/.style={font=\scriptsize\itshape, color=navy}
+]
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{inkgray}{HTML}{4B5563}
+% ---- cây cân bằng ----
+\node[node, fill=blue!8]  (r1) at (0,0)      {$cn$};
+\node[node, fill=blue!8]  (a1) at (-1.35,-0.95) {$cn/2$};
+\node[node, fill=blue!8]  (a2) at (1.35,-0.95)  {$cn/2$};
+\node[node, fill=blue!6]  (b1) at (-1.9,-1.9)   {$cn/4$};
+\node[node, fill=blue!6]  (b2) at (-0.8,-1.9)   {$cn/4$};
+\node[node, fill=blue!6]  (b3) at (0.8,-1.9)    {$cn/4$};
+\node[node, fill=blue!6]  (b4) at (1.9,-1.9)    {$cn/4$};
+\draw[edge] (r1) -- (a1); \draw[edge] (r1) -- (a2);
+\draw[edge] (a1) -- (b1); \draw[edge] (a1) -- (b2);
+\draw[edge] (a2) -- (b3); \draw[edge] (a2) -- (b4);
+\node[lbl] at (0,-2.6) {mỗi tầng tốn $cn$; sâu $\log_2 n$ tầng};
+\node[lblb] at (0,-3.15) {Tổng $=cn(\log_2 n+1)=\Theta(n\log n)$};
+% ---- cây suy biến ----
+\node[node, fill=red!8]  (c1) at (6.4,0)      {$cn$};
+\node[node, fill=red!8]  (c2) at (7.6,-0.95)  {$c(n{-}1)$};
+\node[node, fill=red!8]  (c3) at (8.8,-1.9)   {$c(n{-}2)$};
+\node[lbl] at (9.55,-2.42) {$\ddots$};
+\draw[edge] (c1) -- (c2); \draw[edge] (c2) -- (c3);
+\node[lbl] at (7.6,-2.9) {mỗi tầng tốn $c(n{-}i)$; sâu $n$ tầng};
+\node[lblb] at (7.6,-3.4) {Tổng $=\sum_{i=0}^{n-1}c(n-i)=\Theta(n^2)$};
+\end{tikzpicture}
+\end{document}

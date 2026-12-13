@@ -1,0 +1,26 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{inkgray}{HTML}{4B5563}
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \draw[fill=blue!12]   (0,0)   rectangle (2.7,0.9);
+  \draw[fill=yellow!28] (2.7,0) rectangle (4.5,0.9);
+  \draw[fill=gray!12]   (4.5,0) rectangle (7.3,0.9);
+  \draw[fill=green!14]  (7.3,0) rectangle (10,0.9);
+  \node at (1.35,0.45) {\small$<$ chốt};
+  \node at (3.6,0.45)  {\small$=$ chốt};
+  \node at (5.9,0.45)  {\small\itshape chưa xét};
+  \node at (8.65,0.45) {\small$>$ chốt};
+  \node[font=\scriptsize, color=inkgray] at (1.35,-0.42) {$A[lo..lt{-}1]$};
+  \node[font=\scriptsize, color=inkgray] at (3.6,-0.42)  {$A[lt..i{-}1]$};
+  \node[font=\scriptsize, color=inkgray] at (5.9,-0.42)  {$A[i..gt]$};
+  \node[font=\scriptsize, color=inkgray] at (8.65,-0.42) {$A[gt{+}1..hi]$};
+  \draw[-{Stealth[length=5pt]}, thick, navy] (2.7,-1.15) -- (2.7,-0.05)
+        node[pos=0, below=1pt, font=\footnotesize\bfseries, color=navy] {$lt$};
+  \draw[-{Stealth[length=5pt]}, thick, navy] (4.5,-1.15) -- (4.5,-0.05)
+        node[pos=0, below=1pt, font=\footnotesize\bfseries, color=navy] {$i$};
+  \draw[-{Stealth[length=5pt]}, thick, navy] (7.3,-1.15) -- (7.3,-0.05)
+        node[pos=0, below=1pt, font=\footnotesize\bfseries, color=navy] {$gt$};
+\end{tikzpicture}
+\end{document}

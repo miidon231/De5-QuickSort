@@ -1,0 +1,402 @@
+// ============================================================================
+// run_all.cpp — Chạy TẤT CẢ trường hợp có sẵn, không đọc bàn phím.
+//
+//   run_all                      chạy hết, ghi output/*.txt và web/data/*.js
+//   run_all <thuat_toan> <ca>    in từng bước một trường hợp ra màn hình
+//   run_all --list               liệt kê mã thuật toán và mã trường hợp
+//
+// Phải chạy từ thư mục gốc của dự án (build.bat tự làm việc này).
+// ============================================================================
+#include <cstdio>
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <functional>
+#include <sstream>
+#include <string>
+#include <vector>
+
+#include "cases.hpp"
+#include "leetcode.hpp"
+#include "memo.hpp"
+#include "sorts.hpp"
+
+#ifdef _WIN32
+extern "C" __declspec(dllimport) int __stdcall SetConsoleOutputCP(unsigned int);
+#endif
+
+namespace fs = std::filesystem;
+using std::string;
+using std::vector;
+
+static const int TRACE_LIMIT = 16;   // chỉ ghi từng bước khi mảng <= 16 phần tử
+
+struct Case {
+    string id, name, input, expected;
+    vector<int> data;                                  // mảng mà thuật toán thao tác
+    bool traced;
+    std::function<bool(vector<int>&, string&)> body;   // chạy, trả về ĐÚNG/SAI
+};
+struct Algo {
+    string id, file, title, source;                    // source: sorts, leetcode, memo
+    vector<string> funcs;
+    vector<Case> cases;
+    string arrayName = "a";                            // tên mảng hiện trên giao diện
+    bool noArray = false;                              // thuật toán không dùng mảng
+};
+struct Result {
+    string output;
+    bool pass;
+    long long cmp, wr, calls;
+    int depth;
+    vector<tr::Event> events;
+};
+
+// ------------------------------------------------------------ tiện ích chuỗi
+static string join(const vector<int>& v, size_t maxShow = 20) {
+    if (v.empty()) return "(rỗng)";
+    string s;
+    for (size_t i = 0; i < v.size(); ++i) {
+        if (v.size() > maxShow && i == maxShow / 2) {
+            s += "... ";
+            i = v.size() - maxShow / 2;
+        }
+        s += std::to_string(v[i]) + " ";
+    }
+    s.pop_back();
+    if (v.size() > maxShow) s += "   (n = " + std::to_string(v.size()) + ")";
+    return s;
+}
+
+// Đáp án tham chiếu: sắp xếp chèn — đơn giản, hiển nhiên đúng, độc lập với
+// các thuật toán cần kiểm tra (không dùng hàm sắp xếp có sẵn).
+static vector<int> sapXepChen(vector<int> v) {
+    for (size_t i = 1; i < v.size(); ++i) {
+        int x = v[i];
+        size_t j = i;
+        while (j > 0 && v[j - 1] > x) { v[j] = v[j - 1]; --j; }
+        v[j] = x;
+    }
+    return v;
+}
+
+// ------------------------------------------------------------ dựng danh mục
+static Case makeSortCase(const SortCase& c, std::function<void(vector<int>&)> sorter) {
+    const vector<int> ref = sapXepChen(c.data);
+    return {c.id, c.name, join(c.data), join(ref), c.data, (int)c.data.size() <= TRACE_LIMIT,
+            [ref, sorter](vector<int>& a, string& out) {
+                sorter(a);
+                out = join(a);
+                return a == ref;
+            }};
+}
+
+static vector<Algo> buildAlgos() {
+    vector<Algo> algos;
+    auto addSort = [&](const string& id, const string& file, const string& title,
+                       vector<string> funcs, std::function<void(vector<int>&)> fn) {
+        Algo a{id, file, title, "sorts", std::move(funcs), {}};
+        for (const SortCase& c : sortCases()) a.cases.push_back(makeSortCase(c, fn));
+        algos.push_back(std::move(a));
+    };
+    addSort("co_dinh", "01_QuickSort_chot_co_dinh", "QuickSort — chốt cố định (Lomuto)",
+            {"partitionLomuto", "quickSortFixed"}, sortFixed);
+    addSort("ngau_nhien", "02_QuickSort_chot_ngau_nhien", "QuickSort — chốt ngẫu nhiên (Lomuto)",
+            {"partitionLomuto", "quickSortRandom"}, sortRandom);
+    addSort("median3", "03_QuickSort_median_of_3", "QuickSort — chốt median-of-three (Lomuto)",
+            {"partitionLomuto", "medianOfThree", "quickSortMedian3"}, sortMedian3);
+    addSort("hoare", "04_QuickSort_Hoare", "QuickSort — phân hoạch Hoare",
+            {"partitionHoare", "quickSortHoare"}, sortHoare);
+    addSort("ba_nhanh", "05_QuickSort_3_nhanh", "QuickSort — phân hoạch 3 nhánh",
+            {"quickSort3Way"}, sort3Way);
+    addSort("merge", "06_MergeSort", "MergeSort", {"mergeRuns", "mergeSortRec"}, sortMerge);
+    addSort("heap", "07_HeapSort", "HeapSort", {"siftDown", "heapSort"}, sortHeap);
+    addSort("lc912", "08_LeetCode_912", "LeetCode 912 — Sort an Array", {"Solution912"},
+            [](vector<int>& a) { Solution912 s; s.sortArray(a); });
+
+    Algo k{"lc215", "09_LeetCode_215", "LeetCode 215 — Phần tử lớn thứ k", "leetcode", {"Solution215"}, {}};
+    for (const KthCase& c : kthCases()) {
+        const vector<int> ref = sapXepChen(c.data);               // tăng dần
+        int want = ref[ref.size() - (size_t)c.k], kk = c.k;      // lớn thứ k
+        k.cases.push_back({c.id, c.name, join(c.data) + " ; k = " + std::to_string(c.k),
+                           std::to_string(want), c.data, (int)c.data.size() <= TRACE_LIMIT,
+                           [kk, want](vector<int>& a, string& out) {
+                               Solution215 s;
+                               int got = s.findKthLargest(a, kk);
+                               out = std::to_string(got);
+                               return got == want;
+                           }});
+    }
+    algos[7].source = "leetcode";
+    algos.push_back(std::move(k));
+
+    Algo col{"lc75", "10_LeetCode_75", "LeetCode 75 — Sort Colors", "leetcode", {"Solution75"}, {}};
+    for (const SortCase& c : colorCases())
+        col.cases.push_back(makeSortCase(c, [](vector<int>& a) { Solution75 s; s.sortColors(a); }));
+    algos.push_back(std::move(col));
+
+    Algo pw{"lc50", "11_LeetCode_50", "LeetCode 50 — Pow(x, n)", "leetcode", {"Solution50"}, {}};
+    for (const PowCase& c : powCases()) {
+        double x = c.x, want = c.expected;
+        int n = c.n;
+        pw.cases.push_back({c.id, c.name, "x = " + tr::num(x) + " ; n = " + std::to_string(n),
+                            tr::num(want), {}, true,
+                            [x, n, want](vector<int>&, string& out) {
+                                Solution50 s;
+                                double got = s.myPow(x, n);
+                                out = tr::num(got);
+                                double diff = got - want, scale = want < 0 ? -want : want;
+                                if (diff < 0) diff = -diff;
+                                return got == want || diff <= 1e-9 * scale;
+                            }});
+    }
+    algos.push_back(std::move(pw));
+
+    // ---- Đệ quy có nhớ / quy hoạch động: Fibonacci và lũy thừa -------------
+    auto addFib = [&](const string& id, const string& file, const string& title, const string& fn,
+                      int traceMax, const string& table,
+                      std::function<int(int, vector<int>&)> run) {
+        Algo al{id, file, title, "memo", {fn}, {}};
+        al.arrayName = table.empty() ? "a" : table;
+        al.noArray = table.empty();
+        for (const FibCase& c : fibCases()) {
+            int n = c.n, want = c.expected;
+            vector<int> data = table.empty() ? vector<int>{} : vector<int>(n + 1, -1);
+            al.cases.push_back({c.id, c.name, "n = " + std::to_string(n), std::to_string(want), data,
+                                n <= traceMax, [n, want, run](vector<int>& bang, string& out) {
+                                    int got = run(n, bang);
+                                    out = std::to_string(got);
+                                    return got == want;
+                                }});
+        }
+        algos.push_back(std::move(al));
+    };
+    // F(30) trở lên với đệ quy thuần mất hàng triệu lời gọi: chỉ chạy tới F(30)
+    addFib("fib_de_quy", "12_Fibonacci_de_quy_thuan", "Fibonacci — đệ quy thuần (không nhớ)", "fibDeQuy", 7, "",
+           [](int n, vector<int>&) { return n <= 30 ? fibDeQuy(n) : -2; });
+    addFib("fib_co_nho", "13_Fibonacci_de_quy_co_nho", "Fibonacci — đệ quy có nhớ", "fibCoNho", 12, "nho",
+           [](int n, vector<int>& nho) { return fibCoNho(n, nho); });
+    addFib("fib_quy_hoach", "14_Fibonacci_quy_hoach_dong", "Fibonacci — quy hoạch động", "fibQuyHoach", 12, "bang",
+           [](int n, vector<int>& bang) { return fibQuyHoach(n, bang); });
+    algos[algos.size() - 3].cases.erase(algos[algos.size() - 3].cases.end() - 2,
+                                        algos[algos.size() - 3].cases.end());   // bỏ F(40), F(45)
+
+    auto addPow = [&](const string& id, const string& file, const string& title, const string& fn,
+                      double (*run)(double, int)) {
+        Algo al{id, file, title, "memo", {fn}, {}};
+        al.noArray = true;
+        for (const PowNCase& c : powNCases()) {
+            double x = c.x, want = c.expected;
+            int n = c.n;
+            al.cases.push_back({c.id, c.name, "x = " + tr::num(x) + " ; n = " + std::to_string(n), tr::num(want),
+                                {}, n <= 20, [x, n, want, run](vector<int>&, string& out) {
+                                    double got = run(x, n);
+                                    out = tr::num(got);
+                                    double diff = got - want;
+                                    if (diff < 0) diff = -diff;
+                                    return got == want || diff <= 1e-9 * want;
+                                }});
+        }
+        algos.push_back(std::move(al));
+    };
+    addPow("luy_thua_cham", "15_Luy_thua_goi_lai_2_lan", "Lũy thừa — gọi lại bài con 2 lần (chậm)", "luyThuaCham",
+           luyThuaCham);
+    addPow("luy_thua_nhanh", "16_Luy_thua_nho_bai_con", "Lũy thừa — nhớ bài con (nhanh)", "luyThuaNhanh",
+           luyThuaNhanh);
+    return algos;
+}
+
+static Result execute(const Case& c) {
+    vector<int> a = c.data;
+    tr::resetCounters();
+    tr::start(a.data(), (int)a.size(), c.traced);
+    Result r;
+    r.pass = c.body(a, r.output);
+    tr::emit('E', 0, "Kết thúc. Kết quả: " + r.output);
+    r.cmp = tr::cmp; r.wr = tr::wr; r.calls = tr::calls; r.depth = tr::maxDepth;
+    r.events = tr::events;
+    tr::recording = false;
+    return r;
+}
+
+// ------------------------------------------------------------ xuất file .txt
+static string traceText(const Algo& al, const Result& r) {
+    std::ostringstream o;
+    vector<int> arr;
+    int no = 0;
+    for (const tr::Event& e : r.events) {
+        if (e.hasArr) arr = e.arr;
+        o << "  #" << ++no;
+        if (e.line) o << "  [" << al.source << ".hpp dòng " << e.line << "]";
+        o << "  " << e.text;
+        if (!e.vars.empty()) {
+            o << "   |";
+            for (const auto& v : e.vars) o << " " << v.first << "=" << v.second;
+        }
+        if (e.kind == 'S' || e.kind == 'P') o << "\n        mảng: " << join(arr, 32);
+        o << "\n";
+    }
+    return o.str();
+}
+
+static void printResult(std::ostream& o, const Algo& al, const Case& c, const Result& r, bool steps) {
+    o << "------------------------------------------------------------------------\n";
+    o << "Trường hợp: " << c.name << "  [" << c.id << "]\n";
+    o << "Đầu vào : " << c.input << "\n";
+    o << "Đầu ra  : " << r.output << "\n";
+    o << "Đáp án  : " << c.expected << "\n";
+    o << "Kết luận: " << (r.pass ? "ĐÚNG" : "SAI") << "\n";
+    o << "So sánh = " << r.cmp << " ; Ghi mảng = " << r.wr << " ; Lời gọi đệ quy = " << r.calls
+      << " ; Độ sâu lớn nhất = " << r.depth << "\n";
+    if (!steps) return;
+    if (c.traced) o << "Từng bước:\n" << traceText(al, r);
+    else o << "(Mảng lớn hơn " << TRACE_LIMIT << " phần tử: chỉ kiểm tra kết quả, không in từng bước.)\n";
+}
+
+// ------------------------------------------------------------ xuất dữ liệu web
+static string js(const string& s) {
+    string o = "\"";
+    for (unsigned char c : s) {
+        if (c == '"' || c == '\\') { o += '\\'; o += c; }
+        else if (c == '\n') o += "\\n";
+        else if (c == '\r') continue;
+        else if (c == '\t') o += "    ";
+        else o += c;
+    }
+    return o + "\"";
+}
+template <class T, class F> static string jsList(const vector<T>& v, F f) {
+    string o = "[";
+    for (size_t i = 0; i < v.size(); ++i) o += (i ? "," : "") + f(v[i]);
+    return o + "]";
+}
+static string jsInts(const vector<int>& v) {
+    return jsList(v, [](int x) { return std::to_string(x); });
+}
+
+static string caseJson(const Case& c, const Result& r) {
+    string o = "{\"id\":" + js(c.id) + ",\"name\":" + js(c.name) + ",\"input\":" + js(c.input) +
+               ",\"data\":" + jsInts(c.data) + ",\"output\":" + js(r.output) +
+               ",\"pass\":" + (r.pass ? "true" : "false") + ",\"cmp\":" + std::to_string(r.cmp) +
+               ",\"wr\":" + std::to_string(r.wr) + ",\"calls\":" + std::to_string(r.calls) +
+               ",\"events\":";
+    o += jsList(r.events, [](const tr::Event& e) {
+        string s = string("{\"k\":\"") + e.kind + "\",\"l\":" + std::to_string(e.line) + ",\"t\":" + js(e.text);
+        if (!e.mark.empty()) s += ",\"m\":" + jsInts(e.mark);
+        if (e.hasArr) s += ",\"a\":" + jsInts(e.arr);
+        if (e.hasAux) s += ",\"x\":" + jsInts(e.aux);
+        if (e.hasStack) s += ",\"s\":" + jsList(e.stack, [](const string& f) { return js(f); });
+        if (!e.vars.empty())
+            s += ",\"v\":" + jsList(e.vars, [](const std::pair<string, string>& p) {
+                     return "[" + js(p.first) + "," + js(p.second) + "]";
+                 });
+        s += ",\"c\":" + std::to_string(e.cmp) + ",\"w\":" + std::to_string(e.wr) +
+             ",\"n\":" + std::to_string(e.calls) + "}";
+        return s;
+    });
+    return o + "}";
+}
+
+static string readFile(const fs::path& p) {
+    std::ifstream f(p, std::ios::binary);
+    if (!f) {
+        std::fprintf(stderr, "Không mở được %s — hãy chạy từ thư mục gốc dự án (build.bat).\n",
+                     p.string().c_str());
+        std::exit(2);
+    }
+    std::ostringstream o;
+    o << f.rdbuf();
+    return o.str();
+}
+
+static void writeFile(const fs::path& p, const string& text) {
+    std::ofstream f(p, std::ios::binary);
+    if (!f) { std::fprintf(stderr, "Không ghi được %s\n", p.string().c_str()); std::exit(2); }
+    f << text;
+}
+
+int main(int argc, char** argv) {
+#ifdef _WIN32
+    SetConsoleOutputCP(65001);
+#endif
+    vector<Algo> algos = buildAlgos();
+
+    if (argc == 2 && string(argv[1]) == "--list") {
+        for (const Algo& a : algos) {
+            std::printf("%-12s %s\n   ca:", a.id.c_str(), a.title.c_str());
+            for (const Case& c : a.cases) std::printf(" %s", c.id.c_str());
+            std::printf("\n");
+        }
+        return 0;
+    }
+    if (argc == 3) {                                   // xem một trường hợp
+        for (const Algo& a : algos)
+            if (a.id == argv[1])
+                for (const Case& c : a.cases)
+                    if (c.id == argv[2]) {
+                        Result r = execute(c);
+                        std::ostringstream o;
+                        o << a.title << "\n";
+                        printResult(o, a, c, r, true);
+                        std::fputs(o.str().c_str(), stdout);
+                        return r.pass ? 0 : 1;
+                    }
+        std::printf("Không có thuật toán/trường hợp này. Xem danh sách: run_all --list\n");
+        return 2;
+    }
+
+    fs::create_directories("output");
+    fs::create_directories("web/data");
+    const string BOM = "\xEF\xBB\xBF";
+
+    std::ostringstream sum;
+    sum << BOM << "TỔNG HỢP KẾT QUẢ CHẠY TẤT CẢ TRƯỜNG HỢP — Đề 5 QuickSort\n\n";
+    int total = 0, passed = 0;
+    string index = "window.DE5_INDEX=[";
+
+    for (size_t ai = 0; ai < algos.size(); ++ai) {
+        const Algo& al = algos[ai];
+        std::ostringstream txt;
+        txt << BOM << al.title << "\n" << al.cases.size() << " trường hợp có sẵn\n";
+        sum << "== " << al.title << "\n";
+        sum << "   Kết luận  So sánh      Ghi mảng     Lời gọi   Trường hợp\n";
+        string data = "window.DE5_DATA=window.DE5_DATA||{};\nwindow.DE5_DATA[" + js(al.id) +
+                      "]={\"id\":" + js(al.id) + ",\"title\":" + js(al.title) + ",\"source\":" + js(al.source) +
+                      ",\"funcs\":" + jsList(al.funcs, [](const string& f) { return js(f); }) +
+                      ",\"arrayName\":" + js(al.arrayName) + ",\"noArray\":" + (al.noArray ? "true" : "false") +
+                      ",\"cases\":[";
+        bool first = true;
+        int ok = 0;
+        for (const Case& c : al.cases) {
+            Result r = execute(c);
+            ++total;
+            if (r.pass) { ++passed; ++ok; }
+            printResult(txt, al, c, r, true);
+            char line[160];
+            std::snprintf(line, sizeof line, "   %-4s      %-12lld %-12lld %-9lld ",
+                          r.pass ? "DUNG" : "SAI", r.cmp, r.wr, r.calls);
+            sum << line << c.name << " [" << c.id << "]\n";
+            if (c.traced) {
+                data += (first ? "\n" : ",\n") + caseJson(c, r);
+                first = false;
+            }
+        }
+        data += "\n]};\n";
+        writeFile(fs::path("output") / (al.file + ".txt"), txt.str());
+        writeFile(fs::path("web/data") / (al.id + ".js"), data);
+        sum << "\n";
+        index += (ai ? "," : "") + string("{\"id\":") + js(al.id) + ",\"title\":" + js(al.title) + "}";
+        std::printf("%-44s %3d/%zu đúng  ->  output/%s.txt\n", al.title.c_str(), ok,
+                    al.cases.size(), al.file.c_str());
+    }
+    sum << "TỔNG: " << passed << "/" << total << " trường hợp ĐÚNG\n";
+    writeFile("output/00_TONG_HOP.txt", sum.str());
+    writeFile("web/data/index.js", index + "];\n");
+    writeFile("web/data/source.js",
+              "window.DE5_SOURCE={\"sorts\":" + js(readFile("src/sorts.hpp")) +
+              ",\"leetcode\":" + js(readFile("src/leetcode.hpp")) +
+              ",\"memo\":" + js(readFile("src/memo.hpp")) + "};\n");
+
+    std::printf("\nTỔNG: %d/%d trường hợp ĐÚNG. Xem output/00_TONG_HOP.txt\n", passed, total);
+    return passed == total ? 0 : 1;
+}

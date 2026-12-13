@@ -1,0 +1,2348 @@
+﻿QuickSort — chốt median-of-three (Lomuto)
+26 trường hợp có sẵn
+------------------------------------------------------------------------
+Trường hợp: Bộ mẫu 10 phần tử  [de_bai]
+Đầu vào : 29 10 14 37 14 3 29 18 9 14
+Đầu ra  : 3 9 10 14 14 14 18 29 29 37
+Đáp án  : 3 9 10 14 14 14 18 29 29 37
+Kết luận: ĐÚNG
+So sánh = 39 ; Ghi mảng = 52 ; Lời gọi đệ quy = 13 ; Độ sâu lớn nhất = 5
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 9)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 9  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=4 hi=9
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  14 < 29  →  ĐÚNG   | lo=0 mid=4 hi=9
+  #5  [sorts.hpp dòng 61]  Đổi chỗ a[4] ↔ a[0]  (14 ↔ 29)   | lo=0 mid=4 hi=9
+        mảng: 14 10 14 37 29 3 29 18 9 14
+  #6  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  14 < 14  →  SAI   | lo=0 mid=4 hi=9
+  #7  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  29 < 14  →  SAI   | lo=0 mid=4 hi=9
+  #8  [sorts.hpp dòng 19]  Cập nhật biến   | p=14 i=-1 j=0
+  #9  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  14 <= 14  →  ĐÚNG   | p=14 i=-1 j=0
+  #10  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (14 ↔ 14)   | p=14 i=0 j=0
+        mảng: 14 10 14 37 29 3 29 18 9 14
+  #11  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  10 <= 14  →  ĐÚNG   | p=14 i=0 j=1
+  #12  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (10 ↔ 10)   | p=14 i=1 j=1
+        mảng: 14 10 14 37 29 3 29 18 9 14
+  #13  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  14 <= 14  →  ĐÚNG   | p=14 i=1 j=2
+  #14  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (14 ↔ 14)   | p=14 i=2 j=2
+        mảng: 14 10 14 37 29 3 29 18 9 14
+  #15  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  37 <= 14  →  SAI   | p=14 i=2 j=3
+  #16  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  29 <= 14  →  SAI   | p=14 i=2 j=4
+  #17  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 14  →  ĐÚNG   | p=14 i=2 j=5
+  #18  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[5]  (37 ↔ 3)   | p=14 i=3 j=5
+        mảng: 14 10 14 3 29 37 29 18 9 14
+  #19  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  29 <= 14  →  SAI   | p=14 i=3 j=6
+  #20  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  18 <= 14  →  SAI   | p=14 i=3 j=7
+  #21  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  9 <= 14  →  ĐÚNG   | p=14 i=3 j=8
+  #22  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[8]  (29 ↔ 9)   | p=14 i=4 j=8
+        mảng: 14 10 14 3 9 37 29 18 29 14
+  #23  [sorts.hpp dòng 26]  Đổi chỗ a[5] ↔ a[9]  (37 ↔ 14)   | p=14 i=4 j=9
+        mảng: 14 10 14 3 9 14 29 18 29 37
+  #24  [sorts.hpp dòng 71]  Cập nhật biến   | pos=5
+  #25  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 4)
+  #26  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 4  →  SAI
+  #27  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=2 hi=4
+  #28  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  14 < 14  →  SAI   | lo=0 mid=2 hi=4
+  #29  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  9 < 14  →  ĐÚNG   | lo=0 mid=2 hi=4
+  #30  [sorts.hpp dòng 62]  Đổi chỗ a[4] ↔ a[0]  (9 ↔ 14)   | lo=0 mid=2 hi=4
+        mảng: 9 10 14 3 14 14 29 18 29 37
+  #31  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  14 < 14  →  SAI   | lo=0 mid=2 hi=4
+  #32  [sorts.hpp dòng 19]  Cập nhật biến   | p=14 i=-1 j=0
+  #33  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  9 <= 14  →  ĐÚNG   | p=14 i=-1 j=0
+  #34  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (9 ↔ 9)   | p=14 i=0 j=0
+        mảng: 9 10 14 3 14 14 29 18 29 37
+  #35  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  10 <= 14  →  ĐÚNG   | p=14 i=0 j=1
+  #36  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (10 ↔ 10)   | p=14 i=1 j=1
+        mảng: 9 10 14 3 14 14 29 18 29 37
+  #37  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  14 <= 14  →  ĐÚNG   | p=14 i=1 j=2
+  #38  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (14 ↔ 14)   | p=14 i=2 j=2
+        mảng: 9 10 14 3 14 14 29 18 29 37
+  #39  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 14  →  ĐÚNG   | p=14 i=2 j=3
+  #40  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[3]  (3 ↔ 3)   | p=14 i=3 j=3
+        mảng: 9 10 14 3 14 14 29 18 29 37
+  #41  [sorts.hpp dòng 26]  Đổi chỗ a[4] ↔ a[4]  (14 ↔ 14)   | p=14 i=3 j=4
+        mảng: 9 10 14 3 14 14 29 18 29 37
+  #42  [sorts.hpp dòng 71]  Cập nhật biến   | pos=4
+  #43  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 3)
+  #44  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 3  →  SAI
+  #45  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=1 hi=3
+  #46  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  10 < 9  →  SAI   | lo=0 mid=1 hi=3
+  #47  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  3 < 9  →  ĐÚNG   | lo=0 mid=1 hi=3
+  #48  [sorts.hpp dòng 62]  Đổi chỗ a[3] ↔ a[0]  (3 ↔ 9)   | lo=0 mid=1 hi=3
+        mảng: 3 10 14 9 14 14 29 18 29 37
+  #49  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  10 < 9  →  SAI   | lo=0 mid=1 hi=3
+  #50  [sorts.hpp dòng 19]  Cập nhật biến   | p=9 i=-1 j=0
+  #51  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 9  →  ĐÚNG   | p=9 i=-1 j=0
+  #52  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (3 ↔ 3)   | p=9 i=0 j=0
+        mảng: 3 10 14 9 14 14 29 18 29 37
+  #53  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  10 <= 9  →  SAI   | p=9 i=0 j=1
+  #54  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  14 <= 9  →  SAI   | p=9 i=0 j=2
+  #55  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[3]  (10 ↔ 9)   | p=9 i=0 j=3
+        mảng: 3 9 14 10 14 14 29 18 29 37
+  #56  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #57  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #58  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #59  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #60  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 3)
+  #61  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 3  →  SAI
+  #62  [sorts.hpp dòng 60]  Cập nhật biến   | lo=2 mid=2 hi=3
+  #63  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  14 < 14  →  SAI   | lo=2 mid=2 hi=3
+  #64  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  10 < 14  →  ĐÚNG   | lo=2 mid=2 hi=3
+  #65  [sorts.hpp dòng 62]  Đổi chỗ a[3] ↔ a[2]  (10 ↔ 14)   | lo=2 mid=2 hi=3
+        mảng: 3 9 10 14 14 14 29 18 29 37
+  #66  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  10 < 14  →  ĐÚNG   | lo=2 mid=2 hi=3
+  #67  [sorts.hpp dòng 63]  Đổi chỗ a[2] ↔ a[3]  (10 ↔ 14)   | lo=2 mid=2 hi=3
+        mảng: 3 9 14 10 14 14 29 18 29 37
+  #68  [sorts.hpp dòng 19]  Cập nhật biến   | p=10 i=1 j=2
+  #69  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  14 <= 10  →  SAI   | p=10 i=1 j=2
+  #70  [sorts.hpp dòng 26]  Đổi chỗ a[2] ↔ a[3]  (14 ↔ 10)   | p=10 i=1 j=3
+        mảng: 3 9 10 14 14 14 29 18 29 37
+  #71  [sorts.hpp dòng 71]  Cập nhật biến   | pos=2
+  #72  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 1)
+  #73  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 1  →  ĐÚNG
+  #74  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 1) — quay về nơi gọi
+  #75  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 3)
+  #76  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 3  →  ĐÚNG
+  #77  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 3) — quay về nơi gọi
+  #78  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 3) — quay về nơi gọi
+  #79  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 3) — quay về nơi gọi
+  #80  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 4)
+  #81  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 4  →  ĐÚNG
+  #82  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 4) — quay về nơi gọi
+  #83  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 4) — quay về nơi gọi
+  #84  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 9)
+  #85  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 9  →  SAI
+  #86  [sorts.hpp dòng 60]  Cập nhật biến   | lo=6 mid=7 hi=9
+  #87  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  18 < 29  →  ĐÚNG   | lo=6 mid=7 hi=9
+  #88  [sorts.hpp dòng 61]  Đổi chỗ a[7] ↔ a[6]  (18 ↔ 29)   | lo=6 mid=7 hi=9
+        mảng: 3 9 10 14 14 14 18 29 29 37
+  #89  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  37 < 18  →  SAI   | lo=6 mid=7 hi=9
+  #90  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  29 < 37  →  ĐÚNG   | lo=6 mid=7 hi=9
+  #91  [sorts.hpp dòng 63]  Đổi chỗ a[7] ↔ a[9]  (29 ↔ 37)   | lo=6 mid=7 hi=9
+        mảng: 3 9 10 14 14 14 18 37 29 29
+  #92  [sorts.hpp dòng 19]  Cập nhật biến   | p=29 i=5 j=6
+  #93  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  18 <= 29  →  ĐÚNG   | p=29 i=5 j=6
+  #94  [sorts.hpp dòng 23]  Đổi chỗ a[6] ↔ a[6]  (18 ↔ 18)   | p=29 i=6 j=6
+        mảng: 3 9 10 14 14 14 18 37 29 29
+  #95  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  37 <= 29  →  SAI   | p=29 i=6 j=7
+  #96  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  29 <= 29  →  ĐÚNG   | p=29 i=6 j=8
+  #97  [sorts.hpp dòng 23]  Đổi chỗ a[7] ↔ a[8]  (37 ↔ 29)   | p=29 i=7 j=8
+        mảng: 3 9 10 14 14 14 18 29 37 29
+  #98  [sorts.hpp dòng 26]  Đổi chỗ a[8] ↔ a[9]  (37 ↔ 29)   | p=29 i=7 j=9
+        mảng: 3 9 10 14 14 14 18 29 29 37
+  #99  [sorts.hpp dòng 71]  Cập nhật biến   | pos=8
+  #100  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 7)
+  #101  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 7  →  SAI
+  #102  [sorts.hpp dòng 60]  Cập nhật biến   | lo=6 mid=6 hi=7
+  #103  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  18 < 18  →  SAI   | lo=6 mid=6 hi=7
+  #104  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  29 < 18  →  SAI   | lo=6 mid=6 hi=7
+  #105  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  18 < 29  →  ĐÚNG   | lo=6 mid=6 hi=7
+  #106  [sorts.hpp dòng 63]  Đổi chỗ a[6] ↔ a[7]  (18 ↔ 29)   | lo=6 mid=6 hi=7
+        mảng: 3 9 10 14 14 14 29 18 29 37
+  #107  [sorts.hpp dòng 19]  Cập nhật biến   | p=18 i=5 j=6
+  #108  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  29 <= 18  →  SAI   | p=18 i=5 j=6
+  #109  [sorts.hpp dòng 26]  Đổi chỗ a[6] ↔ a[7]  (29 ↔ 18)   | p=18 i=5 j=7
+        mảng: 3 9 10 14 14 14 18 29 29 37
+  #110  [sorts.hpp dòng 71]  Cập nhật biến   | pos=6
+  #111  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 5)
+  #112  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 5  →  ĐÚNG
+  #113  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 5) — quay về nơi gọi
+  #114  [sorts.hpp dòng 67]  Gọi quickSortMedian3(7, 7)
+  #115  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  7 >= 7  →  ĐÚNG
+  #116  [sorts.hpp dòng 67]  Xong quickSortMedian3(7, 7) — quay về nơi gọi
+  #117  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 7) — quay về nơi gọi
+  #118  [sorts.hpp dòng 67]  Gọi quickSortMedian3(9, 9)
+  #119  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  9 >= 9  →  ĐÚNG
+  #120  [sorts.hpp dòng 67]  Xong quickSortMedian3(9, 9) — quay về nơi gọi
+  #121  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 9) — quay về nơi gọi
+  #122  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 9) — quay về nơi gọi
+  #123  Kết thúc. Kết quả: 3 9 10 14 14 14 18 29 29 37
+------------------------------------------------------------------------
+Trường hợp: Mảng rỗng  [rong]
+Đầu vào : (rỗng)
+Đầu ra  : (rỗng)
+Đáp án  : (rỗng)
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, -1)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= -1  →  ĐÚNG
+  #3  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, -1) — quay về nơi gọi
+  #4  Kết thúc. Kết quả: (rỗng)
+------------------------------------------------------------------------
+Trường hợp: 1 phần tử  [mot]
+Đầu vào : 42
+Đầu ra  : 42
+Đáp án  : 42
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #3  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #4  Kết thúc. Kết quả: 42
+------------------------------------------------------------------------
+Trường hợp: 2 phần tử đã đúng thứ tự  [hai_tang]
+Đầu vào : 1 2
+Đầu ra  : 1 2
+Đáp án  : 1 2
+Kết luận: ĐÚNG
+So sánh = 4 ; Ghi mảng = 4 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 1)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 1  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=0 hi=1
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  1 < 1  →  SAI   | lo=0 mid=0 hi=1
+  #5  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  2 < 1  →  SAI   | lo=0 mid=0 hi=1
+  #6  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  1 < 2  →  ĐÚNG   | lo=0 mid=0 hi=1
+  #7  [sorts.hpp dòng 63]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 2)   | lo=0 mid=0 hi=1
+        mảng: 2 1
+  #8  [sorts.hpp dòng 19]  Cập nhật biến   | p=1 i=-1 j=0
+  #9  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2 <= 1  →  SAI   | p=1 i=-1 j=0
+  #10  [sorts.hpp dòng 26]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)   | p=1 i=-1 j=1
+        mảng: 1 2
+  #11  [sorts.hpp dòng 71]  Cập nhật biến   | pos=0
+  #12  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, -1)
+  #13  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= -1  →  ĐÚNG
+  #14  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, -1) — quay về nơi gọi
+  #15  [sorts.hpp dòng 67]  Gọi quickSortMedian3(1, 1)
+  #16  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  1 >= 1  →  ĐÚNG
+  #17  [sorts.hpp dòng 67]  Xong quickSortMedian3(1, 1) — quay về nơi gọi
+  #18  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 1) — quay về nơi gọi
+  #19  Kết thúc. Kết quả: 1 2
+------------------------------------------------------------------------
+Trường hợp: 2 phần tử sai thứ tự  [hai_giam]
+Đầu vào : 2 1
+Đầu ra  : 1 2
+Đáp án  : 1 2
+Kết luận: ĐÚNG
+So sánh = 4 ; Ghi mảng = 6 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 1)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 1  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=0 hi=1
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  2 < 2  →  SAI   | lo=0 mid=0 hi=1
+  #5  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  1 < 2  →  ĐÚNG   | lo=0 mid=0 hi=1
+  #6  [sorts.hpp dòng 62]  Đổi chỗ a[1] ↔ a[0]  (1 ↔ 2)   | lo=0 mid=0 hi=1
+        mảng: 1 2
+  #7  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  1 < 2  →  ĐÚNG   | lo=0 mid=0 hi=1
+  #8  [sorts.hpp dòng 63]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 2)   | lo=0 mid=0 hi=1
+        mảng: 2 1
+  #9  [sorts.hpp dòng 19]  Cập nhật biến   | p=1 i=-1 j=0
+  #10  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2 <= 1  →  SAI   | p=1 i=-1 j=0
+  #11  [sorts.hpp dòng 26]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)   | p=1 i=-1 j=1
+        mảng: 1 2
+  #12  [sorts.hpp dòng 71]  Cập nhật biến   | pos=0
+  #13  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, -1)
+  #14  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= -1  →  ĐÚNG
+  #15  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, -1) — quay về nơi gọi
+  #16  [sorts.hpp dòng 67]  Gọi quickSortMedian3(1, 1)
+  #17  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  1 >= 1  →  ĐÚNG
+  #18  [sorts.hpp dòng 67]  Xong quickSortMedian3(1, 1) — quay về nơi gọi
+  #19  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 1) — quay về nơi gọi
+  #20  Kết thúc. Kết quả: 1 2
+------------------------------------------------------------------------
+Trường hợp: 3 phần tử  [ba]
+Đầu vào : 3 1 2
+Đầu ra  : 1 2 3
+Đáp án  : 1 2 3
+Kết luận: ĐÚNG
+So sánh = 5 ; Ghi mảng = 6 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 2)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 2  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=1 hi=2
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  1 < 3  →  ĐÚNG   | lo=0 mid=1 hi=2
+  #5  [sorts.hpp dòng 61]  Đổi chỗ a[1] ↔ a[0]  (1 ↔ 3)   | lo=0 mid=1 hi=2
+        mảng: 1 3 2
+  #6  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  2 < 1  →  SAI   | lo=0 mid=1 hi=2
+  #7  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  3 < 2  →  SAI   | lo=0 mid=1 hi=2
+  #8  [sorts.hpp dòng 19]  Cập nhật biến   | p=2 i=-1 j=0
+  #9  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 2  →  ĐÚNG   | p=2 i=-1 j=0
+  #10  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=2 i=0 j=0
+        mảng: 1 3 2
+  #11  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 2  →  SAI   | p=2 i=0 j=1
+  #12  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[2]  (3 ↔ 2)   | p=2 i=0 j=2
+        mảng: 1 2 3
+  #13  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #14  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #15  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #16  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #17  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 2)
+  #18  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 2  →  ĐÚNG
+  #19  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 2) — quay về nơi gọi
+  #20  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 2) — quay về nơi gọi
+  #21  Kết thúc. Kết quả: 1 2 3
+------------------------------------------------------------------------
+Trường hợp: Đã sắp xếp  [da_sap]
+Đầu vào : 1 2 3 4 5 6 7 8 9 10
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 37 ; Ghi mảng = 38 ; Lời gọi đệ quy = 13 ; Độ sâu lớn nhất = 4
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 9)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 9  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=4 hi=9
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  5 < 1  →  SAI   | lo=0 mid=4 hi=9
+  #5  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  10 < 1  →  SAI   | lo=0 mid=4 hi=9
+  #6  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  5 < 10  →  ĐÚNG   | lo=0 mid=4 hi=9
+  #7  [sorts.hpp dòng 63]  Đổi chỗ a[4] ↔ a[9]  (5 ↔ 10)   | lo=0 mid=4 hi=9
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #8  [sorts.hpp dòng 19]  Cập nhật biến   | p=5 i=-1 j=0
+  #9  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 5  →  ĐÚNG   | p=5 i=-1 j=0
+  #10  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=5 i=0 j=0
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #11  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2 <= 5  →  ĐÚNG   | p=5 i=0 j=1
+  #12  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | p=5 i=1 j=1
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #13  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 5  →  ĐÚNG   | p=5 i=1 j=2
+  #14  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | p=5 i=2 j=2
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #15  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 5  →  ĐÚNG   | p=5 i=2 j=3
+  #16  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | p=5 i=3 j=3
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #17  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  10 <= 5  →  SAI   | p=5 i=3 j=4
+  #18  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  6 <= 5  →  SAI   | p=5 i=3 j=5
+  #19  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 5  →  SAI   | p=5 i=3 j=6
+  #20  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  8 <= 5  →  SAI   | p=5 i=3 j=7
+  #21  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  9 <= 5  →  SAI   | p=5 i=3 j=8
+  #22  [sorts.hpp dòng 26]  Đổi chỗ a[4] ↔ a[9]  (10 ↔ 5)   | p=5 i=3 j=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #23  [sorts.hpp dòng 71]  Cập nhật biến   | pos=4
+  #24  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 3)
+  #25  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 3  →  SAI
+  #26  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=1 hi=3
+  #27  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  2 < 1  →  SAI   | lo=0 mid=1 hi=3
+  #28  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  4 < 1  →  SAI   | lo=0 mid=1 hi=3
+  #29  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  2 < 4  →  ĐÚNG   | lo=0 mid=1 hi=3
+  #30  [sorts.hpp dòng 63]  Đổi chỗ a[1] ↔ a[3]  (2 ↔ 4)   | lo=0 mid=1 hi=3
+        mảng: 1 4 3 2 5 6 7 8 9 10
+  #31  [sorts.hpp dòng 19]  Cập nhật biến   | p=2 i=-1 j=0
+  #32  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 2  →  ĐÚNG   | p=2 i=-1 j=0
+  #33  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=2 i=0 j=0
+        mảng: 1 4 3 2 5 6 7 8 9 10
+  #34  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 2  →  SAI   | p=2 i=0 j=1
+  #35  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 2  →  SAI   | p=2 i=0 j=2
+  #36  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[3]  (4 ↔ 2)   | p=2 i=0 j=3
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #37  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #38  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #39  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #40  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #41  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 3)
+  #42  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 3  →  SAI
+  #43  [sorts.hpp dòng 60]  Cập nhật biến   | lo=2 mid=2 hi=3
+  #44  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  3 < 3  →  SAI   | lo=2 mid=2 hi=3
+  #45  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  4 < 3  →  SAI   | lo=2 mid=2 hi=3
+  #46  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  3 < 4  →  ĐÚNG   | lo=2 mid=2 hi=3
+  #47  [sorts.hpp dòng 63]  Đổi chỗ a[2] ↔ a[3]  (3 ↔ 4)   | lo=2 mid=2 hi=3
+        mảng: 1 2 4 3 5 6 7 8 9 10
+  #48  [sorts.hpp dòng 19]  Cập nhật biến   | p=3 i=1 j=2
+  #49  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 3  →  SAI   | p=3 i=1 j=2
+  #50  [sorts.hpp dòng 26]  Đổi chỗ a[2] ↔ a[3]  (4 ↔ 3)   | p=3 i=1 j=3
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #51  [sorts.hpp dòng 71]  Cập nhật biến   | pos=2
+  #52  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 1)
+  #53  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 1  →  ĐÚNG
+  #54  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 1) — quay về nơi gọi
+  #55  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 3)
+  #56  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 3  →  ĐÚNG
+  #57  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 3) — quay về nơi gọi
+  #58  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 3) — quay về nơi gọi
+  #59  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 3) — quay về nơi gọi
+  #60  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 9)
+  #61  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 9  →  SAI
+  #62  [sorts.hpp dòng 60]  Cập nhật biến   | lo=5 mid=7 hi=9
+  #63  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  8 < 6  →  SAI   | lo=5 mid=7 hi=9
+  #64  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  10 < 6  →  SAI   | lo=5 mid=7 hi=9
+  #65  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  8 < 10  →  ĐÚNG   | lo=5 mid=7 hi=9
+  #66  [sorts.hpp dòng 63]  Đổi chỗ a[7] ↔ a[9]  (8 ↔ 10)   | lo=5 mid=7 hi=9
+        mảng: 1 2 3 4 5 6 7 10 9 8
+  #67  [sorts.hpp dòng 19]  Cập nhật biến   | p=8 i=4 j=5
+  #68  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  6 <= 8  →  ĐÚNG   | p=8 i=4 j=5
+  #69  [sorts.hpp dòng 23]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | p=8 i=5 j=5
+        mảng: 1 2 3 4 5 6 7 10 9 8
+  #70  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 8  →  ĐÚNG   | p=8 i=5 j=6
+  #71  [sorts.hpp dòng 23]  Đổi chỗ a[6] ↔ a[6]  (7 ↔ 7)   | p=8 i=6 j=6
+        mảng: 1 2 3 4 5 6 7 10 9 8
+  #72  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  10 <= 8  →  SAI   | p=8 i=6 j=7
+  #73  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  9 <= 8  →  SAI   | p=8 i=6 j=8
+  #74  [sorts.hpp dòng 26]  Đổi chỗ a[7] ↔ a[9]  (10 ↔ 8)   | p=8 i=6 j=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #75  [sorts.hpp dòng 71]  Cập nhật biến   | pos=7
+  #76  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 6)
+  #77  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 6  →  SAI
+  #78  [sorts.hpp dòng 60]  Cập nhật biến   | lo=5 mid=5 hi=6
+  #79  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  6 < 6  →  SAI   | lo=5 mid=5 hi=6
+  #80  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  7 < 6  →  SAI   | lo=5 mid=5 hi=6
+  #81  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  6 < 7  →  ĐÚNG   | lo=5 mid=5 hi=6
+  #82  [sorts.hpp dòng 63]  Đổi chỗ a[5] ↔ a[6]  (6 ↔ 7)   | lo=5 mid=5 hi=6
+        mảng: 1 2 3 4 5 7 6 8 9 10
+  #83  [sorts.hpp dòng 19]  Cập nhật biến   | p=6 i=4 j=5
+  #84  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 6  →  SAI   | p=6 i=4 j=5
+  #85  [sorts.hpp dòng 26]  Đổi chỗ a[5] ↔ a[6]  (7 ↔ 6)   | p=6 i=4 j=6
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #86  [sorts.hpp dòng 71]  Cập nhật biến   | pos=5
+  #87  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 4)
+  #88  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 4  →  ĐÚNG
+  #89  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 4) — quay về nơi gọi
+  #90  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 6)
+  #91  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 6  →  ĐÚNG
+  #92  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 6) — quay về nơi gọi
+  #93  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 6) — quay về nơi gọi
+  #94  [sorts.hpp dòng 67]  Gọi quickSortMedian3(8, 9)
+  #95  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  8 >= 9  →  SAI
+  #96  [sorts.hpp dòng 60]  Cập nhật biến   | lo=8 mid=8 hi=9
+  #97  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  9 < 9  →  SAI   | lo=8 mid=8 hi=9
+  #98  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  10 < 9  →  SAI   | lo=8 mid=8 hi=9
+  #99  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  9 < 10  →  ĐÚNG   | lo=8 mid=8 hi=9
+  #100  [sorts.hpp dòng 63]  Đổi chỗ a[8] ↔ a[9]  (9 ↔ 10)   | lo=8 mid=8 hi=9
+        mảng: 1 2 3 4 5 6 7 8 10 9
+  #101  [sorts.hpp dòng 19]  Cập nhật biến   | p=9 i=7 j=8
+  #102  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  10 <= 9  →  SAI   | p=9 i=7 j=8
+  #103  [sorts.hpp dòng 26]  Đổi chỗ a[8] ↔ a[9]  (10 ↔ 9)   | p=9 i=7 j=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #104  [sorts.hpp dòng 71]  Cập nhật biến   | pos=8
+  #105  [sorts.hpp dòng 67]  Gọi quickSortMedian3(8, 7)
+  #106  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  8 >= 7  →  ĐÚNG
+  #107  [sorts.hpp dòng 67]  Xong quickSortMedian3(8, 7) — quay về nơi gọi
+  #108  [sorts.hpp dòng 67]  Gọi quickSortMedian3(9, 9)
+  #109  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  9 >= 9  →  ĐÚNG
+  #110  [sorts.hpp dòng 67]  Xong quickSortMedian3(9, 9) — quay về nơi gọi
+  #111  [sorts.hpp dòng 67]  Xong quickSortMedian3(8, 9) — quay về nơi gọi
+  #112  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 9) — quay về nơi gọi
+  #113  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 9) — quay về nơi gọi
+  #114  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Sắp xếp ngược  [sap_nguoc]
+Đầu vào : 10 9 8 7 6 5 4 3 2 1
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 34 ; Ghi mảng = 42 ; Lời gọi đệ quy = 11 ; Độ sâu lớn nhất = 4
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 9)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 9  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=4 hi=9
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  6 < 10  →  ĐÚNG   | lo=0 mid=4 hi=9
+  #5  [sorts.hpp dòng 61]  Đổi chỗ a[4] ↔ a[0]  (6 ↔ 10)   | lo=0 mid=4 hi=9
+        mảng: 6 9 8 7 10 5 4 3 2 1
+  #6  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  1 < 6  →  ĐÚNG   | lo=0 mid=4 hi=9
+  #7  [sorts.hpp dòng 62]  Đổi chỗ a[9] ↔ a[0]  (1 ↔ 6)   | lo=0 mid=4 hi=9
+        mảng: 1 9 8 7 10 5 4 3 2 6
+  #8  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  10 < 6  →  SAI   | lo=0 mid=4 hi=9
+  #9  [sorts.hpp dòng 19]  Cập nhật biến   | p=6 i=-1 j=0
+  #10  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 6  →  ĐÚNG   | p=6 i=-1 j=0
+  #11  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=6 i=0 j=0
+        mảng: 1 9 8 7 10 5 4 3 2 6
+  #12  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  9 <= 6  →  SAI   | p=6 i=0 j=1
+  #13  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  8 <= 6  →  SAI   | p=6 i=0 j=2
+  #14  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 6  →  SAI   | p=6 i=0 j=3
+  #15  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  10 <= 6  →  SAI   | p=6 i=0 j=4
+  #16  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  5 <= 6  →  ĐÚNG   | p=6 i=0 j=5
+  #17  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[5]  (9 ↔ 5)   | p=6 i=1 j=5
+        mảng: 1 5 8 7 10 9 4 3 2 6
+  #18  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 6  →  ĐÚNG   | p=6 i=1 j=6
+  #19  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[6]  (8 ↔ 4)   | p=6 i=2 j=6
+        mảng: 1 5 4 7 10 9 8 3 2 6
+  #20  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 6  →  ĐÚNG   | p=6 i=2 j=7
+  #21  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[7]  (7 ↔ 3)   | p=6 i=3 j=7
+        mảng: 1 5 4 3 10 9 8 7 2 6
+  #22  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2 <= 6  →  ĐÚNG   | p=6 i=3 j=8
+  #23  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[8]  (10 ↔ 2)   | p=6 i=4 j=8
+        mảng: 1 5 4 3 2 9 8 7 10 6
+  #24  [sorts.hpp dòng 26]  Đổi chỗ a[5] ↔ a[9]  (9 ↔ 6)   | p=6 i=4 j=9
+        mảng: 1 5 4 3 2 6 8 7 10 9
+  #25  [sorts.hpp dòng 71]  Cập nhật biến   | pos=5
+  #26  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 4)
+  #27  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 4  →  SAI
+  #28  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=2 hi=4
+  #29  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  4 < 1  →  SAI   | lo=0 mid=2 hi=4
+  #30  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  2 < 1  →  SAI   | lo=0 mid=2 hi=4
+  #31  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  4 < 2  →  SAI   | lo=0 mid=2 hi=4
+  #32  [sorts.hpp dòng 19]  Cập nhật biến   | p=2 i=-1 j=0
+  #33  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 2  →  ĐÚNG   | p=2 i=-1 j=0
+  #34  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=2 i=0 j=0
+        mảng: 1 5 4 3 2 6 8 7 10 9
+  #35  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  5 <= 2  →  SAI   | p=2 i=0 j=1
+  #36  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 2  →  SAI   | p=2 i=0 j=2
+  #37  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 2  →  SAI   | p=2 i=0 j=3
+  #38  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[4]  (5 ↔ 2)   | p=2 i=0 j=4
+        mảng: 1 2 4 3 5 6 8 7 10 9
+  #39  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #40  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #41  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #42  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #43  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 4)
+  #44  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 4  →  SAI
+  #45  [sorts.hpp dòng 60]  Cập nhật biến   | lo=2 mid=3 hi=4
+  #46  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  3 < 4  →  ĐÚNG   | lo=2 mid=3 hi=4
+  #47  [sorts.hpp dòng 61]  Đổi chỗ a[3] ↔ a[2]  (3 ↔ 4)   | lo=2 mid=3 hi=4
+        mảng: 1 2 3 4 5 6 8 7 10 9
+  #48  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  5 < 3  →  SAI   | lo=2 mid=3 hi=4
+  #49  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  4 < 5  →  ĐÚNG   | lo=2 mid=3 hi=4
+  #50  [sorts.hpp dòng 63]  Đổi chỗ a[3] ↔ a[4]  (4 ↔ 5)   | lo=2 mid=3 hi=4
+        mảng: 1 2 3 5 4 6 8 7 10 9
+  #51  [sorts.hpp dòng 19]  Cập nhật biến   | p=4 i=1 j=2
+  #52  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 4  →  ĐÚNG   | p=4 i=1 j=2
+  #53  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | p=4 i=2 j=2
+        mảng: 1 2 3 5 4 6 8 7 10 9
+  #54  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  5 <= 4  →  SAI   | p=4 i=2 j=3
+  #55  [sorts.hpp dòng 26]  Đổi chỗ a[3] ↔ a[4]  (5 ↔ 4)   | p=4 i=2 j=4
+        mảng: 1 2 3 4 5 6 8 7 10 9
+  #56  [sorts.hpp dòng 71]  Cập nhật biến   | pos=3
+  #57  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 2)
+  #58  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 2  →  ĐÚNG
+  #59  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 2) — quay về nơi gọi
+  #60  [sorts.hpp dòng 67]  Gọi quickSortMedian3(4, 4)
+  #61  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  4 >= 4  →  ĐÚNG
+  #62  [sorts.hpp dòng 67]  Xong quickSortMedian3(4, 4) — quay về nơi gọi
+  #63  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 4) — quay về nơi gọi
+  #64  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 4) — quay về nơi gọi
+  #65  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 9)
+  #66  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 9  →  SAI
+  #67  [sorts.hpp dòng 60]  Cập nhật biến   | lo=6 mid=7 hi=9
+  #68  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  7 < 8  →  ĐÚNG   | lo=6 mid=7 hi=9
+  #69  [sorts.hpp dòng 61]  Đổi chỗ a[7] ↔ a[6]  (7 ↔ 8)   | lo=6 mid=7 hi=9
+        mảng: 1 2 3 4 5 6 7 8 10 9
+  #70  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  9 < 7  →  SAI   | lo=6 mid=7 hi=9
+  #71  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  8 < 9  →  ĐÚNG   | lo=6 mid=7 hi=9
+  #72  [sorts.hpp dòng 63]  Đổi chỗ a[7] ↔ a[9]  (8 ↔ 9)   | lo=6 mid=7 hi=9
+        mảng: 1 2 3 4 5 6 7 9 10 8
+  #73  [sorts.hpp dòng 19]  Cập nhật biến   | p=8 i=5 j=6
+  #74  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 8  →  ĐÚNG   | p=8 i=5 j=6
+  #75  [sorts.hpp dòng 23]  Đổi chỗ a[6] ↔ a[6]  (7 ↔ 7)   | p=8 i=6 j=6
+        mảng: 1 2 3 4 5 6 7 9 10 8
+  #76  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  9 <= 8  →  SAI   | p=8 i=6 j=7
+  #77  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  10 <= 8  →  SAI   | p=8 i=6 j=8
+  #78  [sorts.hpp dòng 26]  Đổi chỗ a[7] ↔ a[9]  (9 ↔ 8)   | p=8 i=6 j=9
+        mảng: 1 2 3 4 5 6 7 8 10 9
+  #79  [sorts.hpp dòng 71]  Cập nhật biến   | pos=7
+  #80  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 6)
+  #81  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 6  →  ĐÚNG
+  #82  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 6) — quay về nơi gọi
+  #83  [sorts.hpp dòng 67]  Gọi quickSortMedian3(8, 9)
+  #84  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  8 >= 9  →  SAI
+  #85  [sorts.hpp dòng 60]  Cập nhật biến   | lo=8 mid=8 hi=9
+  #86  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  10 < 10  →  SAI   | lo=8 mid=8 hi=9
+  #87  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  9 < 10  →  ĐÚNG   | lo=8 mid=8 hi=9
+  #88  [sorts.hpp dòng 62]  Đổi chỗ a[9] ↔ a[8]  (9 ↔ 10)   | lo=8 mid=8 hi=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #89  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  9 < 10  →  ĐÚNG   | lo=8 mid=8 hi=9
+  #90  [sorts.hpp dòng 63]  Đổi chỗ a[8] ↔ a[9]  (9 ↔ 10)   | lo=8 mid=8 hi=9
+        mảng: 1 2 3 4 5 6 7 8 10 9
+  #91  [sorts.hpp dòng 19]  Cập nhật biến   | p=9 i=7 j=8
+  #92  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  10 <= 9  →  SAI   | p=9 i=7 j=8
+  #93  [sorts.hpp dòng 26]  Đổi chỗ a[8] ↔ a[9]  (10 ↔ 9)   | p=9 i=7 j=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #94  [sorts.hpp dòng 71]  Cập nhật biến   | pos=8
+  #95  [sorts.hpp dòng 67]  Gọi quickSortMedian3(8, 7)
+  #96  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  8 >= 7  →  ĐÚNG
+  #97  [sorts.hpp dòng 67]  Xong quickSortMedian3(8, 7) — quay về nơi gọi
+  #98  [sorts.hpp dòng 67]  Gọi quickSortMedian3(9, 9)
+  #99  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  9 >= 9  →  ĐÚNG
+  #100  [sorts.hpp dòng 67]  Xong quickSortMedian3(9, 9) — quay về nơi gọi
+  #101  [sorts.hpp dòng 67]  Xong quickSortMedian3(8, 9) — quay về nơi gọi
+  #102  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 9) — quay về nơi gọi
+  #103  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 9) — quay về nơi gọi
+  #104  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Toàn bằng nhau  [toan_bang]
+Đầu vào : 7 7 7 7 7 7 7 7
+Đầu ra  : 7 7 7 7 7 7 7 7
+Đáp án  : 7 7 7 7 7 7 7 7
+Kết luận: ĐÚNG
+So sánh = 49 ; Ghi mảng = 70 ; Lời gọi đệ quy = 15 ; Độ sâu lớn nhất = 8
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 7)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 7  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=3 hi=7
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  7 < 7  →  SAI   | lo=0 mid=3 hi=7
+  #5  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  7 < 7  →  SAI   | lo=0 mid=3 hi=7
+  #6  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  7 < 7  →  SAI   | lo=0 mid=3 hi=7
+  #7  [sorts.hpp dòng 19]  Cập nhật biến   | p=7 i=-1 j=0
+  #8  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=-1 j=0
+  #9  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (7 ↔ 7)   | p=7 i=0 j=0
+        mảng: 7 7 7 7 7 7 7 7
+  #10  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=0 j=1
+  #11  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (7 ↔ 7)   | p=7 i=1 j=1
+        mảng: 7 7 7 7 7 7 7 7
+  #12  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=1 j=2
+  #13  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (7 ↔ 7)   | p=7 i=2 j=2
+        mảng: 7 7 7 7 7 7 7 7
+  #14  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=2 j=3
+  #15  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[3]  (7 ↔ 7)   | p=7 i=3 j=3
+        mảng: 7 7 7 7 7 7 7 7
+  #16  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=3 j=4
+  #17  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[4]  (7 ↔ 7)   | p=7 i=4 j=4
+        mảng: 7 7 7 7 7 7 7 7
+  #18  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=4 j=5
+  #19  [sorts.hpp dòng 23]  Đổi chỗ a[5] ↔ a[5]  (7 ↔ 7)   | p=7 i=5 j=5
+        mảng: 7 7 7 7 7 7 7 7
+  #20  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=5 j=6
+  #21  [sorts.hpp dòng 23]  Đổi chỗ a[6] ↔ a[6]  (7 ↔ 7)   | p=7 i=6 j=6
+        mảng: 7 7 7 7 7 7 7 7
+  #22  [sorts.hpp dòng 26]  Đổi chỗ a[7] ↔ a[7]  (7 ↔ 7)   | p=7 i=6 j=7
+        mảng: 7 7 7 7 7 7 7 7
+  #23  [sorts.hpp dòng 71]  Cập nhật biến   | pos=7
+  #24  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 6)
+  #25  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 6  →  SAI
+  #26  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=3 hi=6
+  #27  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  7 < 7  →  SAI   | lo=0 mid=3 hi=6
+  #28  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  7 < 7  →  SAI   | lo=0 mid=3 hi=6
+  #29  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  7 < 7  →  SAI   | lo=0 mid=3 hi=6
+  #30  [sorts.hpp dòng 19]  Cập nhật biến   | p=7 i=-1 j=0
+  #31  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=-1 j=0
+  #32  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (7 ↔ 7)   | p=7 i=0 j=0
+        mảng: 7 7 7 7 7 7 7 7
+  #33  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=0 j=1
+  #34  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (7 ↔ 7)   | p=7 i=1 j=1
+        mảng: 7 7 7 7 7 7 7 7
+  #35  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=1 j=2
+  #36  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (7 ↔ 7)   | p=7 i=2 j=2
+        mảng: 7 7 7 7 7 7 7 7
+  #37  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=2 j=3
+  #38  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[3]  (7 ↔ 7)   | p=7 i=3 j=3
+        mảng: 7 7 7 7 7 7 7 7
+  #39  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=3 j=4
+  #40  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[4]  (7 ↔ 7)   | p=7 i=4 j=4
+        mảng: 7 7 7 7 7 7 7 7
+  #41  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=4 j=5
+  #42  [sorts.hpp dòng 23]  Đổi chỗ a[5] ↔ a[5]  (7 ↔ 7)   | p=7 i=5 j=5
+        mảng: 7 7 7 7 7 7 7 7
+  #43  [sorts.hpp dòng 26]  Đổi chỗ a[6] ↔ a[6]  (7 ↔ 7)   | p=7 i=5 j=6
+        mảng: 7 7 7 7 7 7 7 7
+  #44  [sorts.hpp dòng 71]  Cập nhật biến   | pos=6
+  #45  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 5)
+  #46  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 5  →  SAI
+  #47  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=2 hi=5
+  #48  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  7 < 7  →  SAI   | lo=0 mid=2 hi=5
+  #49  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  7 < 7  →  SAI   | lo=0 mid=2 hi=5
+  #50  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  7 < 7  →  SAI   | lo=0 mid=2 hi=5
+  #51  [sorts.hpp dòng 19]  Cập nhật biến   | p=7 i=-1 j=0
+  #52  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=-1 j=0
+  #53  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (7 ↔ 7)   | p=7 i=0 j=0
+        mảng: 7 7 7 7 7 7 7 7
+  #54  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=0 j=1
+  #55  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (7 ↔ 7)   | p=7 i=1 j=1
+        mảng: 7 7 7 7 7 7 7 7
+  #56  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=1 j=2
+  #57  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (7 ↔ 7)   | p=7 i=2 j=2
+        mảng: 7 7 7 7 7 7 7 7
+  #58  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=2 j=3
+  #59  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[3]  (7 ↔ 7)   | p=7 i=3 j=3
+        mảng: 7 7 7 7 7 7 7 7
+  #60  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=3 j=4
+  #61  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[4]  (7 ↔ 7)   | p=7 i=4 j=4
+        mảng: 7 7 7 7 7 7 7 7
+  #62  [sorts.hpp dòng 26]  Đổi chỗ a[5] ↔ a[5]  (7 ↔ 7)   | p=7 i=4 j=5
+        mảng: 7 7 7 7 7 7 7 7
+  #63  [sorts.hpp dòng 71]  Cập nhật biến   | pos=5
+  #64  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 4)
+  #65  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 4  →  SAI
+  #66  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=2 hi=4
+  #67  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  7 < 7  →  SAI   | lo=0 mid=2 hi=4
+  #68  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  7 < 7  →  SAI   | lo=0 mid=2 hi=4
+  #69  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  7 < 7  →  SAI   | lo=0 mid=2 hi=4
+  #70  [sorts.hpp dòng 19]  Cập nhật biến   | p=7 i=-1 j=0
+  #71  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=-1 j=0
+  #72  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (7 ↔ 7)   | p=7 i=0 j=0
+        mảng: 7 7 7 7 7 7 7 7
+  #73  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=0 j=1
+  #74  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (7 ↔ 7)   | p=7 i=1 j=1
+        mảng: 7 7 7 7 7 7 7 7
+  #75  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=1 j=2
+  #76  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (7 ↔ 7)   | p=7 i=2 j=2
+        mảng: 7 7 7 7 7 7 7 7
+  #77  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=2 j=3
+  #78  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[3]  (7 ↔ 7)   | p=7 i=3 j=3
+        mảng: 7 7 7 7 7 7 7 7
+  #79  [sorts.hpp dòng 26]  Đổi chỗ a[4] ↔ a[4]  (7 ↔ 7)   | p=7 i=3 j=4
+        mảng: 7 7 7 7 7 7 7 7
+  #80  [sorts.hpp dòng 71]  Cập nhật biến   | pos=4
+  #81  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 3)
+  #82  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 3  →  SAI
+  #83  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=1 hi=3
+  #84  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  7 < 7  →  SAI   | lo=0 mid=1 hi=3
+  #85  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  7 < 7  →  SAI   | lo=0 mid=1 hi=3
+  #86  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  7 < 7  →  SAI   | lo=0 mid=1 hi=3
+  #87  [sorts.hpp dòng 19]  Cập nhật biến   | p=7 i=-1 j=0
+  #88  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=-1 j=0
+  #89  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (7 ↔ 7)   | p=7 i=0 j=0
+        mảng: 7 7 7 7 7 7 7 7
+  #90  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=0 j=1
+  #91  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (7 ↔ 7)   | p=7 i=1 j=1
+        mảng: 7 7 7 7 7 7 7 7
+  #92  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=1 j=2
+  #93  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (7 ↔ 7)   | p=7 i=2 j=2
+        mảng: 7 7 7 7 7 7 7 7
+  #94  [sorts.hpp dòng 26]  Đổi chỗ a[3] ↔ a[3]  (7 ↔ 7)   | p=7 i=2 j=3
+        mảng: 7 7 7 7 7 7 7 7
+  #95  [sorts.hpp dòng 71]  Cập nhật biến   | pos=3
+  #96  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 2)
+  #97  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 2  →  SAI
+  #98  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=1 hi=2
+  #99  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  7 < 7  →  SAI   | lo=0 mid=1 hi=2
+  #100  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  7 < 7  →  SAI   | lo=0 mid=1 hi=2
+  #101  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  7 < 7  →  SAI   | lo=0 mid=1 hi=2
+  #102  [sorts.hpp dòng 19]  Cập nhật biến   | p=7 i=-1 j=0
+  #103  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=-1 j=0
+  #104  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (7 ↔ 7)   | p=7 i=0 j=0
+        mảng: 7 7 7 7 7 7 7 7
+  #105  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=0 j=1
+  #106  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (7 ↔ 7)   | p=7 i=1 j=1
+        mảng: 7 7 7 7 7 7 7 7
+  #107  [sorts.hpp dòng 26]  Đổi chỗ a[2] ↔ a[2]  (7 ↔ 7)   | p=7 i=1 j=2
+        mảng: 7 7 7 7 7 7 7 7
+  #108  [sorts.hpp dòng 71]  Cập nhật biến   | pos=2
+  #109  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 1)
+  #110  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 1  →  SAI
+  #111  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=0 hi=1
+  #112  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  7 < 7  →  SAI   | lo=0 mid=0 hi=1
+  #113  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  7 < 7  →  SAI   | lo=0 mid=0 hi=1
+  #114  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  7 < 7  →  SAI   | lo=0 mid=0 hi=1
+  #115  [sorts.hpp dòng 19]  Cập nhật biến   | p=7 i=-1 j=0
+  #116  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 7  →  ĐÚNG   | p=7 i=-1 j=0
+  #117  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (7 ↔ 7)   | p=7 i=0 j=0
+        mảng: 7 7 7 7 7 7 7 7
+  #118  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[1]  (7 ↔ 7)   | p=7 i=0 j=1
+        mảng: 7 7 7 7 7 7 7 7
+  #119  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #120  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #121  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #122  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #123  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 1)
+  #124  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 1  →  ĐÚNG
+  #125  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 1) — quay về nơi gọi
+  #126  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 1) — quay về nơi gọi
+  #127  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 2)
+  #128  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 2  →  ĐÚNG
+  #129  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 2) — quay về nơi gọi
+  #130  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 2) — quay về nơi gọi
+  #131  [sorts.hpp dòng 67]  Gọi quickSortMedian3(4, 3)
+  #132  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  4 >= 3  →  ĐÚNG
+  #133  [sorts.hpp dòng 67]  Xong quickSortMedian3(4, 3) — quay về nơi gọi
+  #134  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 3) — quay về nơi gọi
+  #135  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 4)
+  #136  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 4  →  ĐÚNG
+  #137  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 4) — quay về nơi gọi
+  #138  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 4) — quay về nơi gọi
+  #139  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 5)
+  #140  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 5  →  ĐÚNG
+  #141  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 5) — quay về nơi gọi
+  #142  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 5) — quay về nơi gọi
+  #143  [sorts.hpp dòng 67]  Gọi quickSortMedian3(7, 6)
+  #144  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  7 >= 6  →  ĐÚNG
+  #145  [sorts.hpp dòng 67]  Xong quickSortMedian3(7, 6) — quay về nơi gọi
+  #146  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 6) — quay về nơi gọi
+  #147  [sorts.hpp dòng 67]  Gọi quickSortMedian3(8, 7)
+  #148  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  8 >= 7  →  ĐÚNG
+  #149  [sorts.hpp dòng 67]  Xong quickSortMedian3(8, 7) — quay về nơi gọi
+  #150  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 7) — quay về nơi gọi
+  #151  Kết thúc. Kết quả: 7 7 7 7 7 7 7 7
+------------------------------------------------------------------------
+Trường hợp: Chỉ có 2 giá trị  [hai_gia_tri]
+Đầu vào : 1 0 1 0 1 0 1 0
+Đầu ra  : 0 0 0 0 1 1 1 1
+Đáp án  : 0 0 0 0 1 1 1 1
+Kết luận: ĐÚNG
+So sánh = 34 ; Ghi mảng = 38 ; Lời gọi đệ quy = 13 ; Độ sâu lớn nhất = 5
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 7)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 7  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=3 hi=7
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  0 < 1  →  ĐÚNG   | lo=0 mid=3 hi=7
+  #5  [sorts.hpp dòng 61]  Đổi chỗ a[3] ↔ a[0]  (0 ↔ 1)   | lo=0 mid=3 hi=7
+        mảng: 0 0 1 1 1 0 1 0
+  #6  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  0 < 0  →  SAI   | lo=0 mid=3 hi=7
+  #7  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  1 < 0  →  SAI   | lo=0 mid=3 hi=7
+  #8  [sorts.hpp dòng 19]  Cập nhật biến   | p=0 i=-1 j=0
+  #9  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  0 <= 0  →  ĐÚNG   | p=0 i=-1 j=0
+  #10  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (0 ↔ 0)   | p=0 i=0 j=0
+        mảng: 0 0 1 1 1 0 1 0
+  #11  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  0 <= 0  →  ĐÚNG   | p=0 i=0 j=1
+  #12  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (0 ↔ 0)   | p=0 i=1 j=1
+        mảng: 0 0 1 1 1 0 1 0
+  #13  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 0  →  SAI   | p=0 i=1 j=2
+  #14  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 0  →  SAI   | p=0 i=1 j=3
+  #15  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 0  →  SAI   | p=0 i=1 j=4
+  #16  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  0 <= 0  →  ĐÚNG   | p=0 i=1 j=5
+  #17  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[5]  (1 ↔ 0)   | p=0 i=2 j=5
+        mảng: 0 0 0 1 1 1 1 0
+  #18  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 0  →  SAI   | p=0 i=2 j=6
+  #19  [sorts.hpp dòng 26]  Đổi chỗ a[3] ↔ a[7]  (1 ↔ 0)   | p=0 i=2 j=7
+        mảng: 0 0 0 0 1 1 1 1
+  #20  [sorts.hpp dòng 71]  Cập nhật biến   | pos=3
+  #21  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 2)
+  #22  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 2  →  SAI
+  #23  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=1 hi=2
+  #24  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  0 < 0  →  SAI   | lo=0 mid=1 hi=2
+  #25  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  0 < 0  →  SAI   | lo=0 mid=1 hi=2
+  #26  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  0 < 0  →  SAI   | lo=0 mid=1 hi=2
+  #27  [sorts.hpp dòng 19]  Cập nhật biến   | p=0 i=-1 j=0
+  #28  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  0 <= 0  →  ĐÚNG   | p=0 i=-1 j=0
+  #29  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (0 ↔ 0)   | p=0 i=0 j=0
+        mảng: 0 0 0 0 1 1 1 1
+  #30  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  0 <= 0  →  ĐÚNG   | p=0 i=0 j=1
+  #31  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (0 ↔ 0)   | p=0 i=1 j=1
+        mảng: 0 0 0 0 1 1 1 1
+  #32  [sorts.hpp dòng 26]  Đổi chỗ a[2] ↔ a[2]  (0 ↔ 0)   | p=0 i=1 j=2
+        mảng: 0 0 0 0 1 1 1 1
+  #33  [sorts.hpp dòng 71]  Cập nhật biến   | pos=2
+  #34  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 1)
+  #35  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 1  →  SAI
+  #36  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=0 hi=1
+  #37  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  0 < 0  →  SAI   | lo=0 mid=0 hi=1
+  #38  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  0 < 0  →  SAI   | lo=0 mid=0 hi=1
+  #39  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  0 < 0  →  SAI   | lo=0 mid=0 hi=1
+  #40  [sorts.hpp dòng 19]  Cập nhật biến   | p=0 i=-1 j=0
+  #41  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  0 <= 0  →  ĐÚNG   | p=0 i=-1 j=0
+  #42  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (0 ↔ 0)   | p=0 i=0 j=0
+        mảng: 0 0 0 0 1 1 1 1
+  #43  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[1]  (0 ↔ 0)   | p=0 i=0 j=1
+        mảng: 0 0 0 0 1 1 1 1
+  #44  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #45  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #46  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #47  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #48  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 1)
+  #49  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 1  →  ĐÚNG
+  #50  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 1) — quay về nơi gọi
+  #51  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 1) — quay về nơi gọi
+  #52  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 2)
+  #53  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 2  →  ĐÚNG
+  #54  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 2) — quay về nơi gọi
+  #55  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 2) — quay về nơi gọi
+  #56  [sorts.hpp dòng 67]  Gọi quickSortMedian3(4, 7)
+  #57  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  4 >= 7  →  SAI
+  #58  [sorts.hpp dòng 60]  Cập nhật biến   | lo=4 mid=5 hi=7
+  #59  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  1 < 1  →  SAI   | lo=4 mid=5 hi=7
+  #60  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  1 < 1  →  SAI   | lo=4 mid=5 hi=7
+  #61  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  1 < 1  →  SAI   | lo=4 mid=5 hi=7
+  #62  [sorts.hpp dòng 19]  Cập nhật biến   | p=1 i=3 j=4
+  #63  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 1  →  ĐÚNG   | p=1 i=3 j=4
+  #64  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[4]  (1 ↔ 1)   | p=1 i=4 j=4
+        mảng: 0 0 0 0 1 1 1 1
+  #65  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 1  →  ĐÚNG   | p=1 i=4 j=5
+  #66  [sorts.hpp dòng 23]  Đổi chỗ a[5] ↔ a[5]  (1 ↔ 1)   | p=1 i=5 j=5
+        mảng: 0 0 0 0 1 1 1 1
+  #67  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 1  →  ĐÚNG   | p=1 i=5 j=6
+  #68  [sorts.hpp dòng 23]  Đổi chỗ a[6] ↔ a[6]  (1 ↔ 1)   | p=1 i=6 j=6
+        mảng: 0 0 0 0 1 1 1 1
+  #69  [sorts.hpp dòng 26]  Đổi chỗ a[7] ↔ a[7]  (1 ↔ 1)   | p=1 i=6 j=7
+        mảng: 0 0 0 0 1 1 1 1
+  #70  [sorts.hpp dòng 71]  Cập nhật biến   | pos=7
+  #71  [sorts.hpp dòng 67]  Gọi quickSortMedian3(4, 6)
+  #72  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  4 >= 6  →  SAI
+  #73  [sorts.hpp dòng 60]  Cập nhật biến   | lo=4 mid=5 hi=6
+  #74  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  1 < 1  →  SAI   | lo=4 mid=5 hi=6
+  #75  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  1 < 1  →  SAI   | lo=4 mid=5 hi=6
+  #76  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  1 < 1  →  SAI   | lo=4 mid=5 hi=6
+  #77  [sorts.hpp dòng 19]  Cập nhật biến   | p=1 i=3 j=4
+  #78  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 1  →  ĐÚNG   | p=1 i=3 j=4
+  #79  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[4]  (1 ↔ 1)   | p=1 i=4 j=4
+        mảng: 0 0 0 0 1 1 1 1
+  #80  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 1  →  ĐÚNG   | p=1 i=4 j=5
+  #81  [sorts.hpp dòng 23]  Đổi chỗ a[5] ↔ a[5]  (1 ↔ 1)   | p=1 i=5 j=5
+        mảng: 0 0 0 0 1 1 1 1
+  #82  [sorts.hpp dòng 26]  Đổi chỗ a[6] ↔ a[6]  (1 ↔ 1)   | p=1 i=5 j=6
+        mảng: 0 0 0 0 1 1 1 1
+  #83  [sorts.hpp dòng 71]  Cập nhật biến   | pos=6
+  #84  [sorts.hpp dòng 67]  Gọi quickSortMedian3(4, 5)
+  #85  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  4 >= 5  →  SAI
+  #86  [sorts.hpp dòng 60]  Cập nhật biến   | lo=4 mid=4 hi=5
+  #87  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  1 < 1  →  SAI   | lo=4 mid=4 hi=5
+  #88  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  1 < 1  →  SAI   | lo=4 mid=4 hi=5
+  #89  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  1 < 1  →  SAI   | lo=4 mid=4 hi=5
+  #90  [sorts.hpp dòng 19]  Cập nhật biến   | p=1 i=3 j=4
+  #91  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 1  →  ĐÚNG   | p=1 i=3 j=4
+  #92  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[4]  (1 ↔ 1)   | p=1 i=4 j=4
+        mảng: 0 0 0 0 1 1 1 1
+  #93  [sorts.hpp dòng 26]  Đổi chỗ a[5] ↔ a[5]  (1 ↔ 1)   | p=1 i=4 j=5
+        mảng: 0 0 0 0 1 1 1 1
+  #94  [sorts.hpp dòng 71]  Cập nhật biến   | pos=5
+  #95  [sorts.hpp dòng 67]  Gọi quickSortMedian3(4, 4)
+  #96  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  4 >= 4  →  ĐÚNG
+  #97  [sorts.hpp dòng 67]  Xong quickSortMedian3(4, 4) — quay về nơi gọi
+  #98  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 5)
+  #99  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 5  →  ĐÚNG
+  #100  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 5) — quay về nơi gọi
+  #101  [sorts.hpp dòng 67]  Xong quickSortMedian3(4, 5) — quay về nơi gọi
+  #102  [sorts.hpp dòng 67]  Gọi quickSortMedian3(7, 6)
+  #103  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  7 >= 6  →  ĐÚNG
+  #104  [sorts.hpp dòng 67]  Xong quickSortMedian3(7, 6) — quay về nơi gọi
+  #105  [sorts.hpp dòng 67]  Xong quickSortMedian3(4, 6) — quay về nơi gọi
+  #106  [sorts.hpp dòng 67]  Gọi quickSortMedian3(8, 7)
+  #107  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  8 >= 7  →  ĐÚNG
+  #108  [sorts.hpp dòng 67]  Xong quickSortMedian3(8, 7) — quay về nơi gọi
+  #109  [sorts.hpp dòng 67]  Xong quickSortMedian3(4, 7) — quay về nơi gọi
+  #110  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 7) — quay về nơi gọi
+  #111  Kết thúc. Kết quả: 0 0 0 0 1 1 1 1
+------------------------------------------------------------------------
+Trường hợp: Nhiều giá trị trùng  [nhieu_trung]
+Đầu vào : 4 2 4 1 4 3 4
+Đầu ra  : 1 2 3 4 4 4 4
+Đáp án  : 1 2 3 4 4 4 4
+Kết luận: ĐÚNG
+So sánh = 30 ; Ghi mảng = 36 ; Lời gọi đệ quy = 11 ; Độ sâu lớn nhất = 5
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 6)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 6  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=3 hi=6
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  1 < 4  →  ĐÚNG   | lo=0 mid=3 hi=6
+  #5  [sorts.hpp dòng 61]  Đổi chỗ a[3] ↔ a[0]  (1 ↔ 4)   | lo=0 mid=3 hi=6
+        mảng: 1 2 4 4 4 3 4
+  #6  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  4 < 1  →  SAI   | lo=0 mid=3 hi=6
+  #7  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  4 < 4  →  SAI   | lo=0 mid=3 hi=6
+  #8  [sorts.hpp dòng 19]  Cập nhật biến   | p=4 i=-1 j=0
+  #9  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 4  →  ĐÚNG   | p=4 i=-1 j=0
+  #10  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=4 i=0 j=0
+        mảng: 1 2 4 4 4 3 4
+  #11  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2 <= 4  →  ĐÚNG   | p=4 i=0 j=1
+  #12  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | p=4 i=1 j=1
+        mảng: 1 2 4 4 4 3 4
+  #13  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 4  →  ĐÚNG   | p=4 i=1 j=2
+  #14  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (4 ↔ 4)   | p=4 i=2 j=2
+        mảng: 1 2 4 4 4 3 4
+  #15  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 4  →  ĐÚNG   | p=4 i=2 j=3
+  #16  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | p=4 i=3 j=3
+        mảng: 1 2 4 4 4 3 4
+  #17  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 4  →  ĐÚNG   | p=4 i=3 j=4
+  #18  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[4]  (4 ↔ 4)   | p=4 i=4 j=4
+        mảng: 1 2 4 4 4 3 4
+  #19  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 4  →  ĐÚNG   | p=4 i=4 j=5
+  #20  [sorts.hpp dòng 23]  Đổi chỗ a[5] ↔ a[5]  (3 ↔ 3)   | p=4 i=5 j=5
+        mảng: 1 2 4 4 4 3 4
+  #21  [sorts.hpp dòng 26]  Đổi chỗ a[6] ↔ a[6]  (4 ↔ 4)   | p=4 i=5 j=6
+        mảng: 1 2 4 4 4 3 4
+  #22  [sorts.hpp dòng 71]  Cập nhật biến   | pos=6
+  #23  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 5)
+  #24  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 5  →  SAI
+  #25  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=2 hi=5
+  #26  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  4 < 1  →  SAI   | lo=0 mid=2 hi=5
+  #27  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  3 < 1  →  SAI   | lo=0 mid=2 hi=5
+  #28  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  4 < 3  →  SAI   | lo=0 mid=2 hi=5
+  #29  [sorts.hpp dòng 19]  Cập nhật biến   | p=3 i=-1 j=0
+  #30  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 3  →  ĐÚNG   | p=3 i=-1 j=0
+  #31  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=3 i=0 j=0
+        mảng: 1 2 4 4 4 3 4
+  #32  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2 <= 3  →  ĐÚNG   | p=3 i=0 j=1
+  #33  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | p=3 i=1 j=1
+        mảng: 1 2 4 4 4 3 4
+  #34  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 3  →  SAI   | p=3 i=1 j=2
+  #35  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 3  →  SAI   | p=3 i=1 j=3
+  #36  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 3  →  SAI   | p=3 i=1 j=4
+  #37  [sorts.hpp dòng 26]  Đổi chỗ a[2] ↔ a[5]  (4 ↔ 3)   | p=3 i=1 j=5
+        mảng: 1 2 3 4 4 4 4
+  #38  [sorts.hpp dòng 71]  Cập nhật biến   | pos=2
+  #39  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 1)
+  #40  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 1  →  SAI
+  #41  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=0 hi=1
+  #42  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  1 < 1  →  SAI   | lo=0 mid=0 hi=1
+  #43  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  2 < 1  →  SAI   | lo=0 mid=0 hi=1
+  #44  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  1 < 2  →  ĐÚNG   | lo=0 mid=0 hi=1
+  #45  [sorts.hpp dòng 63]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 2)   | lo=0 mid=0 hi=1
+        mảng: 2 1 3 4 4 4 4
+  #46  [sorts.hpp dòng 19]  Cập nhật biến   | p=1 i=-1 j=0
+  #47  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2 <= 1  →  SAI   | p=1 i=-1 j=0
+  #48  [sorts.hpp dòng 26]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)   | p=1 i=-1 j=1
+        mảng: 1 2 3 4 4 4 4
+  #49  [sorts.hpp dòng 71]  Cập nhật biến   | pos=0
+  #50  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, -1)
+  #51  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= -1  →  ĐÚNG
+  #52  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, -1) — quay về nơi gọi
+  #53  [sorts.hpp dòng 67]  Gọi quickSortMedian3(1, 1)
+  #54  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  1 >= 1  →  ĐÚNG
+  #55  [sorts.hpp dòng 67]  Xong quickSortMedian3(1, 1) — quay về nơi gọi
+  #56  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 1) — quay về nơi gọi
+  #57  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 5)
+  #58  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 5  →  SAI
+  #59  [sorts.hpp dòng 60]  Cập nhật biến   | lo=3 mid=4 hi=5
+  #60  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  4 < 4  →  SAI   | lo=3 mid=4 hi=5
+  #61  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  4 < 4  →  SAI   | lo=3 mid=4 hi=5
+  #62  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  4 < 4  →  SAI   | lo=3 mid=4 hi=5
+  #63  [sorts.hpp dòng 19]  Cập nhật biến   | p=4 i=2 j=3
+  #64  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 4  →  ĐÚNG   | p=4 i=2 j=3
+  #65  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | p=4 i=3 j=3
+        mảng: 1 2 3 4 4 4 4
+  #66  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 4  →  ĐÚNG   | p=4 i=3 j=4
+  #67  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[4]  (4 ↔ 4)   | p=4 i=4 j=4
+        mảng: 1 2 3 4 4 4 4
+  #68  [sorts.hpp dòng 26]  Đổi chỗ a[5] ↔ a[5]  (4 ↔ 4)   | p=4 i=4 j=5
+        mảng: 1 2 3 4 4 4 4
+  #69  [sorts.hpp dòng 71]  Cập nhật biến   | pos=5
+  #70  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 4)
+  #71  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 4  →  SAI
+  #72  [sorts.hpp dòng 60]  Cập nhật biến   | lo=3 mid=3 hi=4
+  #73  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  4 < 4  →  SAI   | lo=3 mid=3 hi=4
+  #74  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  4 < 4  →  SAI   | lo=3 mid=3 hi=4
+  #75  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  4 < 4  →  SAI   | lo=3 mid=3 hi=4
+  #76  [sorts.hpp dòng 19]  Cập nhật biến   | p=4 i=2 j=3
+  #77  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 4  →  ĐÚNG   | p=4 i=2 j=3
+  #78  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | p=4 i=3 j=3
+        mảng: 1 2 3 4 4 4 4
+  #79  [sorts.hpp dòng 26]  Đổi chỗ a[4] ↔ a[4]  (4 ↔ 4)   | p=4 i=3 j=4
+        mảng: 1 2 3 4 4 4 4
+  #80  [sorts.hpp dòng 71]  Cập nhật biến   | pos=4
+  #81  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 3)
+  #82  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 3  →  ĐÚNG
+  #83  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 3) — quay về nơi gọi
+  #84  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 4)
+  #85  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 4  →  ĐÚNG
+  #86  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 4) — quay về nơi gọi
+  #87  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 4) — quay về nơi gọi
+  #88  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 5)
+  #89  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 5  →  ĐÚNG
+  #90  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 5) — quay về nơi gọi
+  #91  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 5) — quay về nơi gọi
+  #92  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 5) — quay về nơi gọi
+  #93  [sorts.hpp dòng 67]  Gọi quickSortMedian3(7, 6)
+  #94  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  7 >= 6  →  ĐÚNG
+  #95  [sorts.hpp dòng 67]  Xong quickSortMedian3(7, 6) — quay về nơi gọi
+  #96  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 6) — quay về nơi gọi
+  #97  Kết thúc. Kết quả: 1 2 3 4 4 4 4
+------------------------------------------------------------------------
+Trường hợp: Toàn số âm  [so_am]
+Đầu vào : -5 -1 -9 -3 -7 -2
+Đầu ra  : -9 -7 -5 -3 -2 -1
+Đáp án  : -9 -7 -5 -3 -2 -1
+Kết luận: ĐÚNG
+So sánh = 17 ; Ghi mảng = 18 ; Lời gọi đệ quy = 7 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 5)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 5  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=2 hi=5
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  -9 < -5  →  ĐÚNG   | lo=0 mid=2 hi=5
+  #5  [sorts.hpp dòng 61]  Đổi chỗ a[2] ↔ a[0]  (-9 ↔ -5)   | lo=0 mid=2 hi=5
+        mảng: -9 -1 -5 -3 -7 -2
+  #6  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  -2 < -9  →  SAI   | lo=0 mid=2 hi=5
+  #7  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  -5 < -2  →  ĐÚNG   | lo=0 mid=2 hi=5
+  #8  [sorts.hpp dòng 63]  Đổi chỗ a[2] ↔ a[5]  (-5 ↔ -2)   | lo=0 mid=2 hi=5
+        mảng: -9 -1 -2 -3 -7 -5
+  #9  [sorts.hpp dòng 19]  Cập nhật biến   | p=-5 i=-1 j=0
+  #10  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -9 <= -5  →  ĐÚNG   | p=-5 i=-1 j=0
+  #11  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (-9 ↔ -9)   | p=-5 i=0 j=0
+        mảng: -9 -1 -2 -3 -7 -5
+  #12  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -1 <= -5  →  SAI   | p=-5 i=0 j=1
+  #13  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -2 <= -5  →  SAI   | p=-5 i=0 j=2
+  #14  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -3 <= -5  →  SAI   | p=-5 i=0 j=3
+  #15  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -7 <= -5  →  ĐÚNG   | p=-5 i=0 j=4
+  #16  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[4]  (-1 ↔ -7)   | p=-5 i=1 j=4
+        mảng: -9 -7 -2 -3 -1 -5
+  #17  [sorts.hpp dòng 26]  Đổi chỗ a[2] ↔ a[5]  (-2 ↔ -5)   | p=-5 i=1 j=5
+        mảng: -9 -7 -5 -3 -1 -2
+  #18  [sorts.hpp dòng 71]  Cập nhật biến   | pos=2
+  #19  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 1)
+  #20  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 1  →  SAI
+  #21  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=0 hi=1
+  #22  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  -9 < -9  →  SAI   | lo=0 mid=0 hi=1
+  #23  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  -7 < -9  →  SAI   | lo=0 mid=0 hi=1
+  #24  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  -9 < -7  →  ĐÚNG   | lo=0 mid=0 hi=1
+  #25  [sorts.hpp dòng 63]  Đổi chỗ a[0] ↔ a[1]  (-9 ↔ -7)   | lo=0 mid=0 hi=1
+        mảng: -7 -9 -5 -3 -1 -2
+  #26  [sorts.hpp dòng 19]  Cập nhật biến   | p=-9 i=-1 j=0
+  #27  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -7 <= -9  →  SAI   | p=-9 i=-1 j=0
+  #28  [sorts.hpp dòng 26]  Đổi chỗ a[0] ↔ a[1]  (-7 ↔ -9)   | p=-9 i=-1 j=1
+        mảng: -9 -7 -5 -3 -1 -2
+  #29  [sorts.hpp dòng 71]  Cập nhật biến   | pos=0
+  #30  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, -1)
+  #31  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= -1  →  ĐÚNG
+  #32  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, -1) — quay về nơi gọi
+  #33  [sorts.hpp dòng 67]  Gọi quickSortMedian3(1, 1)
+  #34  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  1 >= 1  →  ĐÚNG
+  #35  [sorts.hpp dòng 67]  Xong quickSortMedian3(1, 1) — quay về nơi gọi
+  #36  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 1) — quay về nơi gọi
+  #37  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 5)
+  #38  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 5  →  SAI
+  #39  [sorts.hpp dòng 60]  Cập nhật biến   | lo=3 mid=4 hi=5
+  #40  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  -1 < -3  →  SAI   | lo=3 mid=4 hi=5
+  #41  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  -2 < -3  →  SAI   | lo=3 mid=4 hi=5
+  #42  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  -1 < -2  →  SAI   | lo=3 mid=4 hi=5
+  #43  [sorts.hpp dòng 19]  Cập nhật biến   | p=-2 i=2 j=3
+  #44  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -3 <= -2  →  ĐÚNG   | p=-2 i=2 j=3
+  #45  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[3]  (-3 ↔ -3)   | p=-2 i=3 j=3
+        mảng: -9 -7 -5 -3 -1 -2
+  #46  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -1 <= -2  →  SAI   | p=-2 i=3 j=4
+  #47  [sorts.hpp dòng 26]  Đổi chỗ a[4] ↔ a[5]  (-1 ↔ -2)   | p=-2 i=3 j=5
+        mảng: -9 -7 -5 -3 -2 -1
+  #48  [sorts.hpp dòng 71]  Cập nhật biến   | pos=4
+  #49  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 3)
+  #50  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 3  →  ĐÚNG
+  #51  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 3) — quay về nơi gọi
+  #52  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 5)
+  #53  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 5  →  ĐÚNG
+  #54  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 5) — quay về nơi gọi
+  #55  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 5) — quay về nơi gọi
+  #56  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 5) — quay về nơi gọi
+  #57  Kết thúc. Kết quả: -9 -7 -5 -3 -2 -1
+------------------------------------------------------------------------
+Trường hợp: Số âm, số 0, số dương  [am_duong]
+Đầu vào : 3 -2 0 -7 5 0 -1 8
+Đầu ra  : -7 -2 -1 0 0 3 5 8
+Đáp án  : -7 -2 -1 0 0 3 5 8
+Kết luận: ĐÚNG
+So sánh = 29 ; Ghi mảng = 34 ; Lời gọi đệ quy = 11 ; Độ sâu lớn nhất = 4
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 7)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 7  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=3 hi=7
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  -7 < 3  →  ĐÚNG   | lo=0 mid=3 hi=7
+  #5  [sorts.hpp dòng 61]  Đổi chỗ a[3] ↔ a[0]  (-7 ↔ 3)   | lo=0 mid=3 hi=7
+        mảng: -7 -2 0 3 5 0 -1 8
+  #6  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  8 < -7  →  SAI   | lo=0 mid=3 hi=7
+  #7  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  3 < 8  →  ĐÚNG   | lo=0 mid=3 hi=7
+  #8  [sorts.hpp dòng 63]  Đổi chỗ a[3] ↔ a[7]  (3 ↔ 8)   | lo=0 mid=3 hi=7
+        mảng: -7 -2 0 8 5 0 -1 3
+  #9  [sorts.hpp dòng 19]  Cập nhật biến   | p=3 i=-1 j=0
+  #10  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -7 <= 3  →  ĐÚNG   | p=3 i=-1 j=0
+  #11  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (-7 ↔ -7)   | p=3 i=0 j=0
+        mảng: -7 -2 0 8 5 0 -1 3
+  #12  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -2 <= 3  →  ĐÚNG   | p=3 i=0 j=1
+  #13  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (-2 ↔ -2)   | p=3 i=1 j=1
+        mảng: -7 -2 0 8 5 0 -1 3
+  #14  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  0 <= 3  →  ĐÚNG   | p=3 i=1 j=2
+  #15  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (0 ↔ 0)   | p=3 i=2 j=2
+        mảng: -7 -2 0 8 5 0 -1 3
+  #16  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  8 <= 3  →  SAI   | p=3 i=2 j=3
+  #17  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  5 <= 3  →  SAI   | p=3 i=2 j=4
+  #18  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  0 <= 3  →  ĐÚNG   | p=3 i=2 j=5
+  #19  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[5]  (8 ↔ 0)   | p=3 i=3 j=5
+        mảng: -7 -2 0 0 5 8 -1 3
+  #20  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -1 <= 3  →  ĐÚNG   | p=3 i=3 j=6
+  #21  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[6]  (5 ↔ -1)   | p=3 i=4 j=6
+        mảng: -7 -2 0 0 -1 8 5 3
+  #22  [sorts.hpp dòng 26]  Đổi chỗ a[5] ↔ a[7]  (8 ↔ 3)   | p=3 i=4 j=7
+        mảng: -7 -2 0 0 -1 3 5 8
+  #23  [sorts.hpp dòng 71]  Cập nhật biến   | pos=5
+  #24  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 4)
+  #25  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 4  →  SAI
+  #26  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=2 hi=4
+  #27  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  0 < -7  →  SAI   | lo=0 mid=2 hi=4
+  #28  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  -1 < -7  →  SAI   | lo=0 mid=2 hi=4
+  #29  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  0 < -1  →  SAI   | lo=0 mid=2 hi=4
+  #30  [sorts.hpp dòng 19]  Cập nhật biến   | p=-1 i=-1 j=0
+  #31  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -7 <= -1  →  ĐÚNG   | p=-1 i=-1 j=0
+  #32  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (-7 ↔ -7)   | p=-1 i=0 j=0
+        mảng: -7 -2 0 0 -1 3 5 8
+  #33  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -2 <= -1  →  ĐÚNG   | p=-1 i=0 j=1
+  #34  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (-2 ↔ -2)   | p=-1 i=1 j=1
+        mảng: -7 -2 0 0 -1 3 5 8
+  #35  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  0 <= -1  →  SAI   | p=-1 i=1 j=2
+  #36  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  0 <= -1  →  SAI   | p=-1 i=1 j=3
+  #37  [sorts.hpp dòng 26]  Đổi chỗ a[2] ↔ a[4]  (0 ↔ -1)   | p=-1 i=1 j=4
+        mảng: -7 -2 -1 0 0 3 5 8
+  #38  [sorts.hpp dòng 71]  Cập nhật biến   | pos=2
+  #39  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 1)
+  #40  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 1  →  SAI
+  #41  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=0 hi=1
+  #42  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  -7 < -7  →  SAI   | lo=0 mid=0 hi=1
+  #43  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  -2 < -7  →  SAI   | lo=0 mid=0 hi=1
+  #44  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  -7 < -2  →  ĐÚNG   | lo=0 mid=0 hi=1
+  #45  [sorts.hpp dòng 63]  Đổi chỗ a[0] ↔ a[1]  (-7 ↔ -2)   | lo=0 mid=0 hi=1
+        mảng: -2 -7 -1 0 0 3 5 8
+  #46  [sorts.hpp dòng 19]  Cập nhật biến   | p=-7 i=-1 j=0
+  #47  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -2 <= -7  →  SAI   | p=-7 i=-1 j=0
+  #48  [sorts.hpp dòng 26]  Đổi chỗ a[0] ↔ a[1]  (-2 ↔ -7)   | p=-7 i=-1 j=1
+        mảng: -7 -2 -1 0 0 3 5 8
+  #49  [sorts.hpp dòng 71]  Cập nhật biến   | pos=0
+  #50  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, -1)
+  #51  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= -1  →  ĐÚNG
+  #52  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, -1) — quay về nơi gọi
+  #53  [sorts.hpp dòng 67]  Gọi quickSortMedian3(1, 1)
+  #54  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  1 >= 1  →  ĐÚNG
+  #55  [sorts.hpp dòng 67]  Xong quickSortMedian3(1, 1) — quay về nơi gọi
+  #56  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 1) — quay về nơi gọi
+  #57  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 4)
+  #58  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 4  →  SAI
+  #59  [sorts.hpp dòng 60]  Cập nhật biến   | lo=3 mid=3 hi=4
+  #60  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  0 < 0  →  SAI   | lo=3 mid=3 hi=4
+  #61  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  0 < 0  →  SAI   | lo=3 mid=3 hi=4
+  #62  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  0 < 0  →  SAI   | lo=3 mid=3 hi=4
+  #63  [sorts.hpp dòng 19]  Cập nhật biến   | p=0 i=2 j=3
+  #64  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  0 <= 0  →  ĐÚNG   | p=0 i=2 j=3
+  #65  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[3]  (0 ↔ 0)   | p=0 i=3 j=3
+        mảng: -7 -2 -1 0 0 3 5 8
+  #66  [sorts.hpp dòng 26]  Đổi chỗ a[4] ↔ a[4]  (0 ↔ 0)   | p=0 i=3 j=4
+        mảng: -7 -2 -1 0 0 3 5 8
+  #67  [sorts.hpp dòng 71]  Cập nhật biến   | pos=4
+  #68  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 3)
+  #69  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 3  →  ĐÚNG
+  #70  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 3) — quay về nơi gọi
+  #71  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 4)
+  #72  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 4  →  ĐÚNG
+  #73  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 4) — quay về nơi gọi
+  #74  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 4) — quay về nơi gọi
+  #75  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 4) — quay về nơi gọi
+  #76  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 7)
+  #77  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 7  →  SAI
+  #78  [sorts.hpp dòng 60]  Cập nhật biến   | lo=6 mid=6 hi=7
+  #79  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  5 < 5  →  SAI   | lo=6 mid=6 hi=7
+  #80  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  8 < 5  →  SAI   | lo=6 mid=6 hi=7
+  #81  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  5 < 8  →  ĐÚNG   | lo=6 mid=6 hi=7
+  #82  [sorts.hpp dòng 63]  Đổi chỗ a[6] ↔ a[7]  (5 ↔ 8)   | lo=6 mid=6 hi=7
+        mảng: -7 -2 -1 0 0 3 8 5
+  #83  [sorts.hpp dòng 19]  Cập nhật biến   | p=5 i=5 j=6
+  #84  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  8 <= 5  →  SAI   | p=5 i=5 j=6
+  #85  [sorts.hpp dòng 26]  Đổi chỗ a[6] ↔ a[7]  (8 ↔ 5)   | p=5 i=5 j=7
+        mảng: -7 -2 -1 0 0 3 5 8
+  #86  [sorts.hpp dòng 71]  Cập nhật biến   | pos=6
+  #87  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 5)
+  #88  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 5  →  ĐÚNG
+  #89  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 5) — quay về nơi gọi
+  #90  [sorts.hpp dòng 67]  Gọi quickSortMedian3(7, 7)
+  #91  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  7 >= 7  →  ĐÚNG
+  #92  [sorts.hpp dòng 67]  Xong quickSortMedian3(7, 7) — quay về nơi gọi
+  #93  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 7) — quay về nơi gọi
+  #94  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 7) — quay về nơi gọi
+  #95  Kết thúc. Kết quả: -7 -2 -1 0 0 3 5 8
+------------------------------------------------------------------------
+Trường hợp: Giá trị biên của kiểu int  [bien_int]
+Đầu vào : 2147483647 -2147483648 0 -1 1 2147483647 -2147483648
+Đầu ra  : -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+Đáp án  : -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+Kết luận: ĐÚNG
+So sánh = 23 ; Ghi mảng = 26 ; Lời gọi đệ quy = 9 ; Độ sâu lớn nhất = 4
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 6)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 6  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=3 hi=6
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  -1 < 2147483647  →  ĐÚNG   | lo=0 mid=3 hi=6
+  #5  [sorts.hpp dòng 61]  Đổi chỗ a[3] ↔ a[0]  (-1 ↔ 2147483647)   | lo=0 mid=3 hi=6
+        mảng: -1 -2147483648 0 2147483647 1 2147483647 -2147483648
+  #6  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  -2147483648 < -1  →  ĐÚNG   | lo=0 mid=3 hi=6
+  #7  [sorts.hpp dòng 62]  Đổi chỗ a[6] ↔ a[0]  (-2147483648 ↔ -1)   | lo=0 mid=3 hi=6
+        mảng: -2147483648 -2147483648 0 2147483647 1 2147483647 -1
+  #8  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  2147483647 < -1  →  SAI   | lo=0 mid=3 hi=6
+  #9  [sorts.hpp dòng 19]  Cập nhật biến   | p=-1 i=-1 j=0
+  #10  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -2147483648 <= -1  →  ĐÚNG   | p=-1 i=-1 j=0
+  #11  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (-2147483648 ↔ -2147483648)   | p=-1 i=0 j=0
+        mảng: -2147483648 -2147483648 0 2147483647 1 2147483647 -1
+  #12  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -2147483648 <= -1  →  ĐÚNG   | p=-1 i=0 j=1
+  #13  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (-2147483648 ↔ -2147483648)   | p=-1 i=1 j=1
+        mảng: -2147483648 -2147483648 0 2147483647 1 2147483647 -1
+  #14  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  0 <= -1  →  SAI   | p=-1 i=1 j=2
+  #15  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2147483647 <= -1  →  SAI   | p=-1 i=1 j=3
+  #16  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= -1  →  SAI   | p=-1 i=1 j=4
+  #17  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2147483647 <= -1  →  SAI   | p=-1 i=1 j=5
+  #18  [sorts.hpp dòng 26]  Đổi chỗ a[2] ↔ a[6]  (0 ↔ -1)   | p=-1 i=1 j=6
+        mảng: -2147483648 -2147483648 -1 2147483647 1 2147483647 0
+  #19  [sorts.hpp dòng 71]  Cập nhật biến   | pos=2
+  #20  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 1)
+  #21  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 1  →  SAI
+  #22  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=0 hi=1
+  #23  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  -2147483648 < -2147483648  →  SAI   | lo=0 mid=0 hi=1
+  #24  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  -2147483648 < -2147483648  →  SAI   | lo=0 mid=0 hi=1
+  #25  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  -2147483648 < -2147483648  →  SAI   | lo=0 mid=0 hi=1
+  #26  [sorts.hpp dòng 19]  Cập nhật biến   | p=-2147483648 i=-1 j=0
+  #27  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -2147483648 <= -2147483648  →  ĐÚNG   | p=-2147483648 i=-1 j=0
+  #28  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (-2147483648 ↔ -2147483648)   | p=-2147483648 i=0 j=0
+        mảng: -2147483648 -2147483648 -1 2147483647 1 2147483647 0
+  #29  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[1]  (-2147483648 ↔ -2147483648)   | p=-2147483648 i=0 j=1
+        mảng: -2147483648 -2147483648 -1 2147483647 1 2147483647 0
+  #30  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #31  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #32  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #33  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #34  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 1)
+  #35  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 1  →  ĐÚNG
+  #36  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 1) — quay về nơi gọi
+  #37  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 1) — quay về nơi gọi
+  #38  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 6)
+  #39  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 6  →  SAI
+  #40  [sorts.hpp dòng 60]  Cập nhật biến   | lo=3 mid=4 hi=6
+  #41  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  1 < 2147483647  →  ĐÚNG   | lo=3 mid=4 hi=6
+  #42  [sorts.hpp dòng 61]  Đổi chỗ a[4] ↔ a[3]  (1 ↔ 2147483647)   | lo=3 mid=4 hi=6
+        mảng: -2147483648 -2147483648 -1 1 2147483647 2147483647 0
+  #43  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  0 < 1  →  ĐÚNG   | lo=3 mid=4 hi=6
+  #44  [sorts.hpp dòng 62]  Đổi chỗ a[6] ↔ a[3]  (0 ↔ 1)   | lo=3 mid=4 hi=6
+        mảng: -2147483648 -2147483648 -1 0 2147483647 2147483647 1
+  #45  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  2147483647 < 1  →  SAI   | lo=3 mid=4 hi=6
+  #46  [sorts.hpp dòng 19]  Cập nhật biến   | p=1 i=2 j=3
+  #47  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  0 <= 1  →  ĐÚNG   | p=1 i=2 j=3
+  #48  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[3]  (0 ↔ 0)   | p=1 i=3 j=3
+        mảng: -2147483648 -2147483648 -1 0 2147483647 2147483647 1
+  #49  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2147483647 <= 1  →  SAI   | p=1 i=3 j=4
+  #50  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2147483647 <= 1  →  SAI   | p=1 i=3 j=5
+  #51  [sorts.hpp dòng 26]  Đổi chỗ a[4] ↔ a[6]  (2147483647 ↔ 1)   | p=1 i=3 j=6
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #52  [sorts.hpp dòng 71]  Cập nhật biến   | pos=4
+  #53  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 3)
+  #54  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 3  →  ĐÚNG
+  #55  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 3) — quay về nơi gọi
+  #56  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 6)
+  #57  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 6  →  SAI
+  #58  [sorts.hpp dòng 60]  Cập nhật biến   | lo=5 mid=5 hi=6
+  #59  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  2147483647 < 2147483647  →  SAI   | lo=5 mid=5 hi=6
+  #60  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  2147483647 < 2147483647  →  SAI   | lo=5 mid=5 hi=6
+  #61  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  2147483647 < 2147483647  →  SAI   | lo=5 mid=5 hi=6
+  #62  [sorts.hpp dòng 19]  Cập nhật biến   | p=2147483647 i=4 j=5
+  #63  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2147483647 <= 2147483647  →  ĐÚNG   | p=2147483647 i=4 j=5
+  #64  [sorts.hpp dòng 23]  Đổi chỗ a[5] ↔ a[5]  (2147483647 ↔ 2147483647)   | p=2147483647 i=5 j=5
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #65  [sorts.hpp dòng 26]  Đổi chỗ a[6] ↔ a[6]  (2147483647 ↔ 2147483647)   | p=2147483647 i=5 j=6
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #66  [sorts.hpp dòng 71]  Cập nhật biến   | pos=6
+  #67  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 5)
+  #68  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 5  →  ĐÚNG
+  #69  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 5) — quay về nơi gọi
+  #70  [sorts.hpp dòng 67]  Gọi quickSortMedian3(7, 6)
+  #71  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  7 >= 6  →  ĐÚNG
+  #72  [sorts.hpp dòng 67]  Xong quickSortMedian3(7, 6) — quay về nơi gọi
+  #73  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 6) — quay về nơi gọi
+  #74  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 6) — quay về nơi gọi
+  #75  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 6) — quay về nơi gọi
+  #76  Kết thúc. Kết quả: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+------------------------------------------------------------------------
+Trường hợp: Gần như đã sắp xếp  [gan_sap]
+Đầu vào : 1 2 3 4 10 6 7 8 9 5
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 37 ; Ghi mảng = 36 ; Lời gọi đệ quy = 13 ; Độ sâu lớn nhất = 4
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 9)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 9  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=4 hi=9
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  10 < 1  →  SAI   | lo=0 mid=4 hi=9
+  #5  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  5 < 1  →  SAI   | lo=0 mid=4 hi=9
+  #6  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  10 < 5  →  SAI   | lo=0 mid=4 hi=9
+  #7  [sorts.hpp dòng 19]  Cập nhật biến   | p=5 i=-1 j=0
+  #8  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 5  →  ĐÚNG   | p=5 i=-1 j=0
+  #9  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=5 i=0 j=0
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #10  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2 <= 5  →  ĐÚNG   | p=5 i=0 j=1
+  #11  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | p=5 i=1 j=1
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #12  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 5  →  ĐÚNG   | p=5 i=1 j=2
+  #13  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | p=5 i=2 j=2
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #14  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 5  →  ĐÚNG   | p=5 i=2 j=3
+  #15  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | p=5 i=3 j=3
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #16  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  10 <= 5  →  SAI   | p=5 i=3 j=4
+  #17  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  6 <= 5  →  SAI   | p=5 i=3 j=5
+  #18  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 5  →  SAI   | p=5 i=3 j=6
+  #19  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  8 <= 5  →  SAI   | p=5 i=3 j=7
+  #20  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  9 <= 5  →  SAI   | p=5 i=3 j=8
+  #21  [sorts.hpp dòng 26]  Đổi chỗ a[4] ↔ a[9]  (10 ↔ 5)   | p=5 i=3 j=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #22  [sorts.hpp dòng 71]  Cập nhật biến   | pos=4
+  #23  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 3)
+  #24  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 3  →  SAI
+  #25  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=1 hi=3
+  #26  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  2 < 1  →  SAI   | lo=0 mid=1 hi=3
+  #27  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  4 < 1  →  SAI   | lo=0 mid=1 hi=3
+  #28  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  2 < 4  →  ĐÚNG   | lo=0 mid=1 hi=3
+  #29  [sorts.hpp dòng 63]  Đổi chỗ a[1] ↔ a[3]  (2 ↔ 4)   | lo=0 mid=1 hi=3
+        mảng: 1 4 3 2 5 6 7 8 9 10
+  #30  [sorts.hpp dòng 19]  Cập nhật biến   | p=2 i=-1 j=0
+  #31  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 2  →  ĐÚNG   | p=2 i=-1 j=0
+  #32  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=2 i=0 j=0
+        mảng: 1 4 3 2 5 6 7 8 9 10
+  #33  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 2  →  SAI   | p=2 i=0 j=1
+  #34  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 2  →  SAI   | p=2 i=0 j=2
+  #35  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[3]  (4 ↔ 2)   | p=2 i=0 j=3
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #36  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #37  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #38  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #39  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #40  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 3)
+  #41  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 3  →  SAI
+  #42  [sorts.hpp dòng 60]  Cập nhật biến   | lo=2 mid=2 hi=3
+  #43  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  3 < 3  →  SAI   | lo=2 mid=2 hi=3
+  #44  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  4 < 3  →  SAI   | lo=2 mid=2 hi=3
+  #45  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  3 < 4  →  ĐÚNG   | lo=2 mid=2 hi=3
+  #46  [sorts.hpp dòng 63]  Đổi chỗ a[2] ↔ a[3]  (3 ↔ 4)   | lo=2 mid=2 hi=3
+        mảng: 1 2 4 3 5 6 7 8 9 10
+  #47  [sorts.hpp dòng 19]  Cập nhật biến   | p=3 i=1 j=2
+  #48  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 3  →  SAI   | p=3 i=1 j=2
+  #49  [sorts.hpp dòng 26]  Đổi chỗ a[2] ↔ a[3]  (4 ↔ 3)   | p=3 i=1 j=3
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #50  [sorts.hpp dòng 71]  Cập nhật biến   | pos=2
+  #51  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 1)
+  #52  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 1  →  ĐÚNG
+  #53  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 1) — quay về nơi gọi
+  #54  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 3)
+  #55  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 3  →  ĐÚNG
+  #56  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 3) — quay về nơi gọi
+  #57  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 3) — quay về nơi gọi
+  #58  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 3) — quay về nơi gọi
+  #59  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 9)
+  #60  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 9  →  SAI
+  #61  [sorts.hpp dòng 60]  Cập nhật biến   | lo=5 mid=7 hi=9
+  #62  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  8 < 6  →  SAI   | lo=5 mid=7 hi=9
+  #63  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  10 < 6  →  SAI   | lo=5 mid=7 hi=9
+  #64  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  8 < 10  →  ĐÚNG   | lo=5 mid=7 hi=9
+  #65  [sorts.hpp dòng 63]  Đổi chỗ a[7] ↔ a[9]  (8 ↔ 10)   | lo=5 mid=7 hi=9
+        mảng: 1 2 3 4 5 6 7 10 9 8
+  #66  [sorts.hpp dòng 19]  Cập nhật biến   | p=8 i=4 j=5
+  #67  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  6 <= 8  →  ĐÚNG   | p=8 i=4 j=5
+  #68  [sorts.hpp dòng 23]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | p=8 i=5 j=5
+        mảng: 1 2 3 4 5 6 7 10 9 8
+  #69  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 8  →  ĐÚNG   | p=8 i=5 j=6
+  #70  [sorts.hpp dòng 23]  Đổi chỗ a[6] ↔ a[6]  (7 ↔ 7)   | p=8 i=6 j=6
+        mảng: 1 2 3 4 5 6 7 10 9 8
+  #71  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  10 <= 8  →  SAI   | p=8 i=6 j=7
+  #72  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  9 <= 8  →  SAI   | p=8 i=6 j=8
+  #73  [sorts.hpp dòng 26]  Đổi chỗ a[7] ↔ a[9]  (10 ↔ 8)   | p=8 i=6 j=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #74  [sorts.hpp dòng 71]  Cập nhật biến   | pos=7
+  #75  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 6)
+  #76  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 6  →  SAI
+  #77  [sorts.hpp dòng 60]  Cập nhật biến   | lo=5 mid=5 hi=6
+  #78  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  6 < 6  →  SAI   | lo=5 mid=5 hi=6
+  #79  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  7 < 6  →  SAI   | lo=5 mid=5 hi=6
+  #80  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  6 < 7  →  ĐÚNG   | lo=5 mid=5 hi=6
+  #81  [sorts.hpp dòng 63]  Đổi chỗ a[5] ↔ a[6]  (6 ↔ 7)   | lo=5 mid=5 hi=6
+        mảng: 1 2 3 4 5 7 6 8 9 10
+  #82  [sorts.hpp dòng 19]  Cập nhật biến   | p=6 i=4 j=5
+  #83  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 6  →  SAI   | p=6 i=4 j=5
+  #84  [sorts.hpp dòng 26]  Đổi chỗ a[5] ↔ a[6]  (7 ↔ 6)   | p=6 i=4 j=6
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #85  [sorts.hpp dòng 71]  Cập nhật biến   | pos=5
+  #86  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 4)
+  #87  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 4  →  ĐÚNG
+  #88  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 4) — quay về nơi gọi
+  #89  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 6)
+  #90  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 6  →  ĐÚNG
+  #91  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 6) — quay về nơi gọi
+  #92  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 6) — quay về nơi gọi
+  #93  [sorts.hpp dòng 67]  Gọi quickSortMedian3(8, 9)
+  #94  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  8 >= 9  →  SAI
+  #95  [sorts.hpp dòng 60]  Cập nhật biến   | lo=8 mid=8 hi=9
+  #96  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  9 < 9  →  SAI   | lo=8 mid=8 hi=9
+  #97  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  10 < 9  →  SAI   | lo=8 mid=8 hi=9
+  #98  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  9 < 10  →  ĐÚNG   | lo=8 mid=8 hi=9
+  #99  [sorts.hpp dòng 63]  Đổi chỗ a[8] ↔ a[9]  (9 ↔ 10)   | lo=8 mid=8 hi=9
+        mảng: 1 2 3 4 5 6 7 8 10 9
+  #100  [sorts.hpp dòng 19]  Cập nhật biến   | p=9 i=7 j=8
+  #101  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  10 <= 9  →  SAI   | p=9 i=7 j=8
+  #102  [sorts.hpp dòng 26]  Đổi chỗ a[8] ↔ a[9]  (10 ↔ 9)   | p=9 i=7 j=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #103  [sorts.hpp dòng 71]  Cập nhật biến   | pos=8
+  #104  [sorts.hpp dòng 67]  Gọi quickSortMedian3(8, 7)
+  #105  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  8 >= 7  →  ĐÚNG
+  #106  [sorts.hpp dòng 67]  Xong quickSortMedian3(8, 7) — quay về nơi gọi
+  #107  [sorts.hpp dòng 67]  Gọi quickSortMedian3(9, 9)
+  #108  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  9 >= 9  →  ĐÚNG
+  #109  [sorts.hpp dòng 67]  Xong quickSortMedian3(9, 9) — quay về nơi gọi
+  #110  [sorts.hpp dòng 67]  Xong quickSortMedian3(8, 9) — quay về nơi gọi
+  #111  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 9) — quay về nơi gọi
+  #112  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 9) — quay về nơi gọi
+  #113  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Tăng rồi giảm  [hinh_nui]
+Đầu vào : 1 3 5 7 9 8 6 4 2
+Đầu ra  : 1 2 3 4 5 6 7 8 9
+Đáp án  : 1 2 3 4 5 6 7 8 9
+Kết luận: ĐÚNG
+So sánh = 34 ; Ghi mảng = 30 ; Lời gọi đệ quy = 11 ; Độ sâu lớn nhất = 5
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 8)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 8  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=4 hi=8
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  9 < 1  →  SAI   | lo=0 mid=4 hi=8
+  #5  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  2 < 1  →  SAI   | lo=0 mid=4 hi=8
+  #6  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  9 < 2  →  SAI   | lo=0 mid=4 hi=8
+  #7  [sorts.hpp dòng 19]  Cập nhật biến   | p=2 i=-1 j=0
+  #8  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 2  →  ĐÚNG   | p=2 i=-1 j=0
+  #9  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=2 i=0 j=0
+        mảng: 1 3 5 7 9 8 6 4 2
+  #10  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 2  →  SAI   | p=2 i=0 j=1
+  #11  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  5 <= 2  →  SAI   | p=2 i=0 j=2
+  #12  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 2  →  SAI   | p=2 i=0 j=3
+  #13  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  9 <= 2  →  SAI   | p=2 i=0 j=4
+  #14  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  8 <= 2  →  SAI   | p=2 i=0 j=5
+  #15  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  6 <= 2  →  SAI   | p=2 i=0 j=6
+  #16  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 2  →  SAI   | p=2 i=0 j=7
+  #17  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[8]  (3 ↔ 2)   | p=2 i=0 j=8
+        mảng: 1 2 5 7 9 8 6 4 3
+  #18  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #19  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #20  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #21  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #22  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 8)
+  #23  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 8  →  SAI
+  #24  [sorts.hpp dòng 60]  Cập nhật biến   | lo=2 mid=5 hi=8
+  #25  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  8 < 5  →  SAI   | lo=2 mid=5 hi=8
+  #26  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  3 < 5  →  ĐÚNG   | lo=2 mid=5 hi=8
+  #27  [sorts.hpp dòng 62]  Đổi chỗ a[8] ↔ a[2]  (3 ↔ 5)   | lo=2 mid=5 hi=8
+        mảng: 1 2 3 7 9 8 6 4 5
+  #28  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  8 < 5  →  SAI   | lo=2 mid=5 hi=8
+  #29  [sorts.hpp dòng 19]  Cập nhật biến   | p=5 i=1 j=2
+  #30  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 5  →  ĐÚNG   | p=5 i=1 j=2
+  #31  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | p=5 i=2 j=2
+        mảng: 1 2 3 7 9 8 6 4 5
+  #32  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 5  →  SAI   | p=5 i=2 j=3
+  #33  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  9 <= 5  →  SAI   | p=5 i=2 j=4
+  #34  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  8 <= 5  →  SAI   | p=5 i=2 j=5
+  #35  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  6 <= 5  →  SAI   | p=5 i=2 j=6
+  #36  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 5  →  ĐÚNG   | p=5 i=2 j=7
+  #37  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[7]  (7 ↔ 4)   | p=5 i=3 j=7
+        mảng: 1 2 3 4 9 8 6 7 5
+  #38  [sorts.hpp dòng 26]  Đổi chỗ a[4] ↔ a[8]  (9 ↔ 5)   | p=5 i=3 j=8
+        mảng: 1 2 3 4 5 8 6 7 9
+  #39  [sorts.hpp dòng 71]  Cập nhật biến   | pos=4
+  #40  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 3)
+  #41  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 3  →  SAI
+  #42  [sorts.hpp dòng 60]  Cập nhật biến   | lo=2 mid=2 hi=3
+  #43  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  3 < 3  →  SAI   | lo=2 mid=2 hi=3
+  #44  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  4 < 3  →  SAI   | lo=2 mid=2 hi=3
+  #45  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  3 < 4  →  ĐÚNG   | lo=2 mid=2 hi=3
+  #46  [sorts.hpp dòng 63]  Đổi chỗ a[2] ↔ a[3]  (3 ↔ 4)   | lo=2 mid=2 hi=3
+        mảng: 1 2 4 3 5 8 6 7 9
+  #47  [sorts.hpp dòng 19]  Cập nhật biến   | p=3 i=1 j=2
+  #48  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 3  →  SAI   | p=3 i=1 j=2
+  #49  [sorts.hpp dòng 26]  Đổi chỗ a[2] ↔ a[3]  (4 ↔ 3)   | p=3 i=1 j=3
+        mảng: 1 2 3 4 5 8 6 7 9
+  #50  [sorts.hpp dòng 71]  Cập nhật biến   | pos=2
+  #51  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 1)
+  #52  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 1  →  ĐÚNG
+  #53  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 1) — quay về nơi gọi
+  #54  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 3)
+  #55  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 3  →  ĐÚNG
+  #56  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 3) — quay về nơi gọi
+  #57  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 3) — quay về nơi gọi
+  #58  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 8)
+  #59  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 8  →  SAI
+  #60  [sorts.hpp dòng 60]  Cập nhật biến   | lo=5 mid=6 hi=8
+  #61  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  6 < 8  →  ĐÚNG   | lo=5 mid=6 hi=8
+  #62  [sorts.hpp dòng 61]  Đổi chỗ a[6] ↔ a[5]  (6 ↔ 8)   | lo=5 mid=6 hi=8
+        mảng: 1 2 3 4 5 6 8 7 9
+  #63  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  9 < 6  →  SAI   | lo=5 mid=6 hi=8
+  #64  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  8 < 9  →  ĐÚNG   | lo=5 mid=6 hi=8
+  #65  [sorts.hpp dòng 63]  Đổi chỗ a[6] ↔ a[8]  (8 ↔ 9)   | lo=5 mid=6 hi=8
+        mảng: 1 2 3 4 5 6 9 7 8
+  #66  [sorts.hpp dòng 19]  Cập nhật biến   | p=8 i=4 j=5
+  #67  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  6 <= 8  →  ĐÚNG   | p=8 i=4 j=5
+  #68  [sorts.hpp dòng 23]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | p=8 i=5 j=5
+        mảng: 1 2 3 4 5 6 9 7 8
+  #69  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  9 <= 8  →  SAI   | p=8 i=5 j=6
+  #70  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 8  →  ĐÚNG   | p=8 i=5 j=7
+  #71  [sorts.hpp dòng 23]  Đổi chỗ a[6] ↔ a[7]  (9 ↔ 7)   | p=8 i=6 j=7
+        mảng: 1 2 3 4 5 6 7 9 8
+  #72  [sorts.hpp dòng 26]  Đổi chỗ a[7] ↔ a[8]  (9 ↔ 8)   | p=8 i=6 j=8
+        mảng: 1 2 3 4 5 6 7 8 9
+  #73  [sorts.hpp dòng 71]  Cập nhật biến   | pos=7
+  #74  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 6)
+  #75  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 6  →  SAI
+  #76  [sorts.hpp dòng 60]  Cập nhật biến   | lo=5 mid=5 hi=6
+  #77  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  6 < 6  →  SAI   | lo=5 mid=5 hi=6
+  #78  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  7 < 6  →  SAI   | lo=5 mid=5 hi=6
+  #79  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  6 < 7  →  ĐÚNG   | lo=5 mid=5 hi=6
+  #80  [sorts.hpp dòng 63]  Đổi chỗ a[5] ↔ a[6]  (6 ↔ 7)   | lo=5 mid=5 hi=6
+        mảng: 1 2 3 4 5 7 6 8 9
+  #81  [sorts.hpp dòng 19]  Cập nhật biến   | p=6 i=4 j=5
+  #82  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 6  →  SAI   | p=6 i=4 j=5
+  #83  [sorts.hpp dòng 26]  Đổi chỗ a[5] ↔ a[6]  (7 ↔ 6)   | p=6 i=4 j=6
+        mảng: 1 2 3 4 5 6 7 8 9
+  #84  [sorts.hpp dòng 71]  Cập nhật biến   | pos=5
+  #85  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 4)
+  #86  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 4  →  ĐÚNG
+  #87  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 4) — quay về nơi gọi
+  #88  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 6)
+  #89  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 6  →  ĐÚNG
+  #90  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 6) — quay về nơi gọi
+  #91  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 6) — quay về nơi gọi
+  #92  [sorts.hpp dòng 67]  Gọi quickSortMedian3(8, 8)
+  #93  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  8 >= 8  →  ĐÚNG
+  #94  [sorts.hpp dòng 67]  Xong quickSortMedian3(8, 8) — quay về nơi gọi
+  #95  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 8) — quay về nơi gọi
+  #96  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 8) — quay về nơi gọi
+  #97  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 8) — quay về nơi gọi
+  #98  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9
+------------------------------------------------------------------------
+Trường hợp: Răng cưa  [rang_cua]
+Đầu vào : 1 5 2 6 3 7 4 8
+Đầu ra  : 1 2 3 4 5 6 7 8
+Đáp án  : 1 2 3 4 5 6 7 8
+Kết luận: ĐÚNG
+So sánh = 26 ; Ghi mảng = 34 ; Lời gọi đệ quy = 9 ; Độ sâu lớn nhất = 4
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 7)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 7  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=3 hi=7
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  6 < 1  →  SAI   | lo=0 mid=3 hi=7
+  #5  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  8 < 1  →  SAI   | lo=0 mid=3 hi=7
+  #6  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  6 < 8  →  ĐÚNG   | lo=0 mid=3 hi=7
+  #7  [sorts.hpp dòng 63]  Đổi chỗ a[3] ↔ a[7]  (6 ↔ 8)   | lo=0 mid=3 hi=7
+        mảng: 1 5 2 8 3 7 4 6
+  #8  [sorts.hpp dòng 19]  Cập nhật biến   | p=6 i=-1 j=0
+  #9  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 6  →  ĐÚNG   | p=6 i=-1 j=0
+  #10  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=6 i=0 j=0
+        mảng: 1 5 2 8 3 7 4 6
+  #11  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  5 <= 6  →  ĐÚNG   | p=6 i=0 j=1
+  #12  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (5 ↔ 5)   | p=6 i=1 j=1
+        mảng: 1 5 2 8 3 7 4 6
+  #13  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2 <= 6  →  ĐÚNG   | p=6 i=1 j=2
+  #14  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (2 ↔ 2)   | p=6 i=2 j=2
+        mảng: 1 5 2 8 3 7 4 6
+  #15  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  8 <= 6  →  SAI   | p=6 i=2 j=3
+  #16  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 6  →  ĐÚNG   | p=6 i=2 j=4
+  #17  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[4]  (8 ↔ 3)   | p=6 i=3 j=4
+        mảng: 1 5 2 3 8 7 4 6
+  #18  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  7 <= 6  →  SAI   | p=6 i=3 j=5
+  #19  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 6  →  ĐÚNG   | p=6 i=3 j=6
+  #20  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[6]  (8 ↔ 4)   | p=6 i=4 j=6
+        mảng: 1 5 2 3 4 7 8 6
+  #21  [sorts.hpp dòng 26]  Đổi chỗ a[5] ↔ a[7]  (7 ↔ 6)   | p=6 i=4 j=7
+        mảng: 1 5 2 3 4 6 8 7
+  #22  [sorts.hpp dòng 71]  Cập nhật biến   | pos=5
+  #23  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 4)
+  #24  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 4  →  SAI
+  #25  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=2 hi=4
+  #26  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  2 < 1  →  SAI   | lo=0 mid=2 hi=4
+  #27  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  4 < 1  →  SAI   | lo=0 mid=2 hi=4
+  #28  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  2 < 4  →  ĐÚNG   | lo=0 mid=2 hi=4
+  #29  [sorts.hpp dòng 63]  Đổi chỗ a[2] ↔ a[4]  (2 ↔ 4)   | lo=0 mid=2 hi=4
+        mảng: 1 5 4 3 2 6 8 7
+  #30  [sorts.hpp dòng 19]  Cập nhật biến   | p=2 i=-1 j=0
+  #31  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 2  →  ĐÚNG   | p=2 i=-1 j=0
+  #32  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=2 i=0 j=0
+        mảng: 1 5 4 3 2 6 8 7
+  #33  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  5 <= 2  →  SAI   | p=2 i=0 j=1
+  #34  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 2  →  SAI   | p=2 i=0 j=2
+  #35  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 2  →  SAI   | p=2 i=0 j=3
+  #36  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[4]  (5 ↔ 2)   | p=2 i=0 j=4
+        mảng: 1 2 4 3 5 6 8 7
+  #37  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #38  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #39  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #40  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #41  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 4)
+  #42  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 4  →  SAI
+  #43  [sorts.hpp dòng 60]  Cập nhật biến   | lo=2 mid=3 hi=4
+  #44  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  3 < 4  →  ĐÚNG   | lo=2 mid=3 hi=4
+  #45  [sorts.hpp dòng 61]  Đổi chỗ a[3] ↔ a[2]  (3 ↔ 4)   | lo=2 mid=3 hi=4
+        mảng: 1 2 3 4 5 6 8 7
+  #46  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  5 < 3  →  SAI   | lo=2 mid=3 hi=4
+  #47  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  4 < 5  →  ĐÚNG   | lo=2 mid=3 hi=4
+  #48  [sorts.hpp dòng 63]  Đổi chỗ a[3] ↔ a[4]  (4 ↔ 5)   | lo=2 mid=3 hi=4
+        mảng: 1 2 3 5 4 6 8 7
+  #49  [sorts.hpp dòng 19]  Cập nhật biến   | p=4 i=1 j=2
+  #50  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 4  →  ĐÚNG   | p=4 i=1 j=2
+  #51  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | p=4 i=2 j=2
+        mảng: 1 2 3 5 4 6 8 7
+  #52  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  5 <= 4  →  SAI   | p=4 i=2 j=3
+  #53  [sorts.hpp dòng 26]  Đổi chỗ a[3] ↔ a[4]  (5 ↔ 4)   | p=4 i=2 j=4
+        mảng: 1 2 3 4 5 6 8 7
+  #54  [sorts.hpp dòng 71]  Cập nhật biến   | pos=3
+  #55  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 2)
+  #56  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 2  →  ĐÚNG
+  #57  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 2) — quay về nơi gọi
+  #58  [sorts.hpp dòng 67]  Gọi quickSortMedian3(4, 4)
+  #59  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  4 >= 4  →  ĐÚNG
+  #60  [sorts.hpp dòng 67]  Xong quickSortMedian3(4, 4) — quay về nơi gọi
+  #61  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 4) — quay về nơi gọi
+  #62  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 4) — quay về nơi gọi
+  #63  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 7)
+  #64  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 7  →  SAI
+  #65  [sorts.hpp dòng 60]  Cập nhật biến   | lo=6 mid=6 hi=7
+  #66  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  8 < 8  →  SAI   | lo=6 mid=6 hi=7
+  #67  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  7 < 8  →  ĐÚNG   | lo=6 mid=6 hi=7
+  #68  [sorts.hpp dòng 62]  Đổi chỗ a[7] ↔ a[6]  (7 ↔ 8)   | lo=6 mid=6 hi=7
+        mảng: 1 2 3 4 5 6 7 8
+  #69  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  7 < 8  →  ĐÚNG   | lo=6 mid=6 hi=7
+  #70  [sorts.hpp dòng 63]  Đổi chỗ a[6] ↔ a[7]  (7 ↔ 8)   | lo=6 mid=6 hi=7
+        mảng: 1 2 3 4 5 6 8 7
+  #71  [sorts.hpp dòng 19]  Cập nhật biến   | p=7 i=5 j=6
+  #72  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  8 <= 7  →  SAI   | p=7 i=5 j=6
+  #73  [sorts.hpp dòng 26]  Đổi chỗ a[6] ↔ a[7]  (8 ↔ 7)   | p=7 i=5 j=7
+        mảng: 1 2 3 4 5 6 7 8
+  #74  [sorts.hpp dòng 71]  Cập nhật biến   | pos=6
+  #75  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 5)
+  #76  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 5  →  ĐÚNG
+  #77  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 5) — quay về nơi gọi
+  #78  [sorts.hpp dòng 67]  Gọi quickSortMedian3(7, 7)
+  #79  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  7 >= 7  →  ĐÚNG
+  #80  [sorts.hpp dòng 67]  Xong quickSortMedian3(7, 7) — quay về nơi gọi
+  #81  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 7) — quay về nơi gọi
+  #82  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 7) — quay về nơi gọi
+  #83  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8
+------------------------------------------------------------------------
+Trường hợp: Ví dụ Hoare trong báo cáo  [hoare_mau]
+Đầu vào : 8 3 5 1 9 2 7
+Đầu ra  : 1 2 3 5 7 8 9
+Đáp án  : 1 2 3 5 7 8 9
+Kết luận: ĐÚNG
+So sánh = 23 ; Ghi mảng = 26 ; Lời gọi đệ quy = 9 ; Độ sâu lớn nhất = 4
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 6)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 6  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=3 hi=6
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  1 < 8  →  ĐÚNG   | lo=0 mid=3 hi=6
+  #5  [sorts.hpp dòng 61]  Đổi chỗ a[3] ↔ a[0]  (1 ↔ 8)   | lo=0 mid=3 hi=6
+        mảng: 1 3 5 8 9 2 7
+  #6  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  7 < 1  →  SAI   | lo=0 mid=3 hi=6
+  #7  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  8 < 7  →  SAI   | lo=0 mid=3 hi=6
+  #8  [sorts.hpp dòng 19]  Cập nhật biến   | p=7 i=-1 j=0
+  #9  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 7  →  ĐÚNG   | p=7 i=-1 j=0
+  #10  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=7 i=0 j=0
+        mảng: 1 3 5 8 9 2 7
+  #11  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 7  →  ĐÚNG   | p=7 i=0 j=1
+  #12  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (3 ↔ 3)   | p=7 i=1 j=1
+        mảng: 1 3 5 8 9 2 7
+  #13  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  5 <= 7  →  ĐÚNG   | p=7 i=1 j=2
+  #14  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (5 ↔ 5)   | p=7 i=2 j=2
+        mảng: 1 3 5 8 9 2 7
+  #15  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  8 <= 7  →  SAI   | p=7 i=2 j=3
+  #16  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  9 <= 7  →  SAI   | p=7 i=2 j=4
+  #17  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  2 <= 7  →  ĐÚNG   | p=7 i=2 j=5
+  #18  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[5]  (8 ↔ 2)   | p=7 i=3 j=5
+        mảng: 1 3 5 2 9 8 7
+  #19  [sorts.hpp dòng 26]  Đổi chỗ a[4] ↔ a[6]  (9 ↔ 7)   | p=7 i=3 j=6
+        mảng: 1 3 5 2 7 8 9
+  #20  [sorts.hpp dòng 71]  Cập nhật biến   | pos=4
+  #21  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 3)
+  #22  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 3  →  SAI
+  #23  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=1 hi=3
+  #24  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  3 < 1  →  SAI   | lo=0 mid=1 hi=3
+  #25  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  2 < 1  →  SAI   | lo=0 mid=1 hi=3
+  #26  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  3 < 2  →  SAI   | lo=0 mid=1 hi=3
+  #27  [sorts.hpp dòng 19]  Cập nhật biến   | p=2 i=-1 j=0
+  #28  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 2  →  ĐÚNG   | p=2 i=-1 j=0
+  #29  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=2 i=0 j=0
+        mảng: 1 3 5 2 7 8 9
+  #30  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  3 <= 2  →  SAI   | p=2 i=0 j=1
+  #31  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  5 <= 2  →  SAI   | p=2 i=0 j=2
+  #32  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[3]  (3 ↔ 2)   | p=2 i=0 j=3
+        mảng: 1 2 5 3 7 8 9
+  #33  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #34  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #35  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #36  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #37  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 3)
+  #38  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 3  →  SAI
+  #39  [sorts.hpp dòng 60]  Cập nhật biến   | lo=2 mid=2 hi=3
+  #40  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  5 < 5  →  SAI   | lo=2 mid=2 hi=3
+  #41  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  3 < 5  →  ĐÚNG   | lo=2 mid=2 hi=3
+  #42  [sorts.hpp dòng 62]  Đổi chỗ a[3] ↔ a[2]  (3 ↔ 5)   | lo=2 mid=2 hi=3
+        mảng: 1 2 3 5 7 8 9
+  #43  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  3 < 5  →  ĐÚNG   | lo=2 mid=2 hi=3
+  #44  [sorts.hpp dòng 63]  Đổi chỗ a[2] ↔ a[3]  (3 ↔ 5)   | lo=2 mid=2 hi=3
+        mảng: 1 2 5 3 7 8 9
+  #45  [sorts.hpp dòng 19]  Cập nhật biến   | p=3 i=1 j=2
+  #46  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  5 <= 3  →  SAI   | p=3 i=1 j=2
+  #47  [sorts.hpp dòng 26]  Đổi chỗ a[2] ↔ a[3]  (5 ↔ 3)   | p=3 i=1 j=3
+        mảng: 1 2 3 5 7 8 9
+  #48  [sorts.hpp dòng 71]  Cập nhật biến   | pos=2
+  #49  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 1)
+  #50  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 1  →  ĐÚNG
+  #51  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 1) — quay về nơi gọi
+  #52  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 3)
+  #53  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 3  →  ĐÚNG
+  #54  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 3) — quay về nơi gọi
+  #55  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 3) — quay về nơi gọi
+  #56  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 3) — quay về nơi gọi
+  #57  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 6)
+  #58  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 6  →  SAI
+  #59  [sorts.hpp dòng 60]  Cập nhật biến   | lo=5 mid=5 hi=6
+  #60  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  8 < 8  →  SAI   | lo=5 mid=5 hi=6
+  #61  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  9 < 8  →  SAI   | lo=5 mid=5 hi=6
+  #62  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  8 < 9  →  ĐÚNG   | lo=5 mid=5 hi=6
+  #63  [sorts.hpp dòng 63]  Đổi chỗ a[5] ↔ a[6]  (8 ↔ 9)   | lo=5 mid=5 hi=6
+        mảng: 1 2 3 5 7 9 8
+  #64  [sorts.hpp dòng 19]  Cập nhật biến   | p=8 i=4 j=5
+  #65  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  9 <= 8  →  SAI   | p=8 i=4 j=5
+  #66  [sorts.hpp dòng 26]  Đổi chỗ a[5] ↔ a[6]  (9 ↔ 8)   | p=8 i=4 j=6
+        mảng: 1 2 3 5 7 8 9
+  #67  [sorts.hpp dòng 71]  Cập nhật biến   | pos=5
+  #68  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 4)
+  #69  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 4  →  ĐÚNG
+  #70  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 4) — quay về nơi gọi
+  #71  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 6)
+  #72  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 6  →  ĐÚNG
+  #73  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 6) — quay về nơi gọi
+  #74  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 6) — quay về nơi gọi
+  #75  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 6) — quay về nơi gọi
+  #76  Kết thúc. Kết quả: 1 2 3 5 7 8 9
+------------------------------------------------------------------------
+Trường hợp: Ví dụ MergeSort / HeapSort  [mau_4]
+Đầu vào : 5 2 4 1
+Đầu ra  : 1 2 4 5
+Đáp án  : 1 2 4 5
+Kết luận: ĐÚNG
+So sánh = 10 ; Ghi mảng = 12 ; Lời gọi đệ quy = 5 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 3)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 3  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=1 hi=3
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  2 < 5  →  ĐÚNG   | lo=0 mid=1 hi=3
+  #5  [sorts.hpp dòng 61]  Đổi chỗ a[1] ↔ a[0]  (2 ↔ 5)   | lo=0 mid=1 hi=3
+        mảng: 2 5 4 1
+  #6  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  1 < 2  →  ĐÚNG   | lo=0 mid=1 hi=3
+  #7  [sorts.hpp dòng 62]  Đổi chỗ a[3] ↔ a[0]  (1 ↔ 2)   | lo=0 mid=1 hi=3
+        mảng: 1 5 4 2
+  #8  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  5 < 2  →  SAI   | lo=0 mid=1 hi=3
+  #9  [sorts.hpp dòng 19]  Cập nhật biến   | p=2 i=-1 j=0
+  #10  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  1 <= 2  →  ĐÚNG   | p=2 i=-1 j=0
+  #11  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | p=2 i=0 j=0
+        mảng: 1 5 4 2
+  #12  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  5 <= 2  →  SAI   | p=2 i=0 j=1
+  #13  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 2  →  SAI   | p=2 i=0 j=2
+  #14  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[3]  (5 ↔ 2)   | p=2 i=0 j=3
+        mảng: 1 2 4 5
+  #15  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #16  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #17  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #18  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #19  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 3)
+  #20  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 3  →  SAI
+  #21  [sorts.hpp dòng 60]  Cập nhật biến   | lo=2 mid=2 hi=3
+  #22  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  4 < 4  →  SAI   | lo=2 mid=2 hi=3
+  #23  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  5 < 4  →  SAI   | lo=2 mid=2 hi=3
+  #24  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  4 < 5  →  ĐÚNG   | lo=2 mid=2 hi=3
+  #25  [sorts.hpp dòng 63]  Đổi chỗ a[2] ↔ a[3]  (4 ↔ 5)   | lo=2 mid=2 hi=3
+        mảng: 1 2 5 4
+  #26  [sorts.hpp dòng 19]  Cập nhật biến   | p=4 i=1 j=2
+  #27  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  5 <= 4  →  SAI   | p=4 i=1 j=2
+  #28  [sorts.hpp dòng 26]  Đổi chỗ a[2] ↔ a[3]  (5 ↔ 4)   | p=4 i=1 j=3
+        mảng: 1 2 4 5
+  #29  [sorts.hpp dòng 71]  Cập nhật biến   | pos=2
+  #30  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 1)
+  #31  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 1  →  ĐÚNG
+  #32  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 1) — quay về nơi gọi
+  #33  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 3)
+  #34  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 3  →  ĐÚNG
+  #35  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 3) — quay về nơi gọi
+  #36  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 3) — quay về nơi gọi
+  #37  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 3) — quay về nơi gọi
+  #38  Kết thúc. Kết quả: 1 2 4 5
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 1  [ngau_nhien_1]
+Đầu vào : 69 89 61 95 33 4 82 10 29 32 99 43
+Đầu ra  : 4 10 29 32 33 43 61 69 82 89 95 99
+Đáp án  : 4 10 29 32 33 43 61 69 82 89 95 99
+Kết luận: ĐÚNG
+So sánh = 43 ; Ghi mảng = 46 ; Lời gọi đệ quy = 13 ; Độ sâu lớn nhất = 4
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 11)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 11  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=5 hi=11
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  4 < 69  →  ĐÚNG   | lo=0 mid=5 hi=11
+  #5  [sorts.hpp dòng 61]  Đổi chỗ a[5] ↔ a[0]  (4 ↔ 69)   | lo=0 mid=5 hi=11
+        mảng: 4 89 61 95 33 69 82 10 29 32 99 43
+  #6  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  43 < 4  →  SAI   | lo=0 mid=5 hi=11
+  #7  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  69 < 43  →  SAI   | lo=0 mid=5 hi=11
+  #8  [sorts.hpp dòng 19]  Cập nhật biến   | p=43 i=-1 j=0
+  #9  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 43  →  ĐÚNG   | p=43 i=-1 j=0
+  #10  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (4 ↔ 4)   | p=43 i=0 j=0
+        mảng: 4 89 61 95 33 69 82 10 29 32 99 43
+  #11  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  89 <= 43  →  SAI   | p=43 i=0 j=1
+  #12  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  61 <= 43  →  SAI   | p=43 i=0 j=2
+  #13  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  95 <= 43  →  SAI   | p=43 i=0 j=3
+  #14  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  33 <= 43  →  ĐÚNG   | p=43 i=0 j=4
+  #15  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[4]  (89 ↔ 33)   | p=43 i=1 j=4
+        mảng: 4 33 61 95 89 69 82 10 29 32 99 43
+  #16  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  69 <= 43  →  SAI   | p=43 i=1 j=5
+  #17  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  82 <= 43  →  SAI   | p=43 i=1 j=6
+  #18  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  10 <= 43  →  ĐÚNG   | p=43 i=1 j=7
+  #19  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[7]  (61 ↔ 10)   | p=43 i=2 j=7
+        mảng: 4 33 10 95 89 69 82 61 29 32 99 43
+  #20  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  29 <= 43  →  ĐÚNG   | p=43 i=2 j=8
+  #21  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[8]  (95 ↔ 29)   | p=43 i=3 j=8
+        mảng: 4 33 10 29 89 69 82 61 95 32 99 43
+  #22  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  32 <= 43  →  ĐÚNG   | p=43 i=3 j=9
+  #23  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[9]  (89 ↔ 32)   | p=43 i=4 j=9
+        mảng: 4 33 10 29 32 69 82 61 95 89 99 43
+  #24  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  99 <= 43  →  SAI   | p=43 i=4 j=10
+  #25  [sorts.hpp dòng 26]  Đổi chỗ a[5] ↔ a[11]  (69 ↔ 43)   | p=43 i=4 j=11
+        mảng: 4 33 10 29 32 43 82 61 95 89 99 69
+  #26  [sorts.hpp dòng 71]  Cập nhật biến   | pos=5
+  #27  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 4)
+  #28  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 4  →  SAI
+  #29  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=2 hi=4
+  #30  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  10 < 4  →  SAI   | lo=0 mid=2 hi=4
+  #31  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  32 < 4  →  SAI   | lo=0 mid=2 hi=4
+  #32  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  10 < 32  →  ĐÚNG   | lo=0 mid=2 hi=4
+  #33  [sorts.hpp dòng 63]  Đổi chỗ a[2] ↔ a[4]  (10 ↔ 32)   | lo=0 mid=2 hi=4
+        mảng: 4 33 32 29 10 43 82 61 95 89 99 69
+  #34  [sorts.hpp dòng 19]  Cập nhật biến   | p=10 i=-1 j=0
+  #35  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 10  →  ĐÚNG   | p=10 i=-1 j=0
+  #36  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (4 ↔ 4)   | p=10 i=0 j=0
+        mảng: 4 33 32 29 10 43 82 61 95 89 99 69
+  #37  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  33 <= 10  →  SAI   | p=10 i=0 j=1
+  #38  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  32 <= 10  →  SAI   | p=10 i=0 j=2
+  #39  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  29 <= 10  →  SAI   | p=10 i=0 j=3
+  #40  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[4]  (33 ↔ 10)   | p=10 i=0 j=4
+        mảng: 4 10 32 29 33 43 82 61 95 89 99 69
+  #41  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #42  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #43  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #44  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #45  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 4)
+  #46  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 4  →  SAI
+  #47  [sorts.hpp dòng 60]  Cập nhật biến   | lo=2 mid=3 hi=4
+  #48  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  29 < 32  →  ĐÚNG   | lo=2 mid=3 hi=4
+  #49  [sorts.hpp dòng 61]  Đổi chỗ a[3] ↔ a[2]  (29 ↔ 32)   | lo=2 mid=3 hi=4
+        mảng: 4 10 29 32 33 43 82 61 95 89 99 69
+  #50  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  33 < 29  →  SAI   | lo=2 mid=3 hi=4
+  #51  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  32 < 33  →  ĐÚNG   | lo=2 mid=3 hi=4
+  #52  [sorts.hpp dòng 63]  Đổi chỗ a[3] ↔ a[4]  (32 ↔ 33)   | lo=2 mid=3 hi=4
+        mảng: 4 10 29 33 32 43 82 61 95 89 99 69
+  #53  [sorts.hpp dòng 19]  Cập nhật biến   | p=32 i=1 j=2
+  #54  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  29 <= 32  →  ĐÚNG   | p=32 i=1 j=2
+  #55  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (29 ↔ 29)   | p=32 i=2 j=2
+        mảng: 4 10 29 33 32 43 82 61 95 89 99 69
+  #56  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  33 <= 32  →  SAI   | p=32 i=2 j=3
+  #57  [sorts.hpp dòng 26]  Đổi chỗ a[3] ↔ a[4]  (33 ↔ 32)   | p=32 i=2 j=4
+        mảng: 4 10 29 32 33 43 82 61 95 89 99 69
+  #58  [sorts.hpp dòng 71]  Cập nhật biến   | pos=3
+  #59  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 2)
+  #60  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 2  →  ĐÚNG
+  #61  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 2) — quay về nơi gọi
+  #62  [sorts.hpp dòng 67]  Gọi quickSortMedian3(4, 4)
+  #63  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  4 >= 4  →  ĐÚNG
+  #64  [sorts.hpp dòng 67]  Xong quickSortMedian3(4, 4) — quay về nơi gọi
+  #65  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 4) — quay về nơi gọi
+  #66  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 4) — quay về nơi gọi
+  #67  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 11)
+  #68  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 11  →  SAI
+  #69  [sorts.hpp dòng 60]  Cập nhật biến   | lo=6 mid=8 hi=11
+  #70  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  95 < 82  →  SAI   | lo=6 mid=8 hi=11
+  #71  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  69 < 82  →  ĐÚNG   | lo=6 mid=8 hi=11
+  #72  [sorts.hpp dòng 62]  Đổi chỗ a[11] ↔ a[6]  (69 ↔ 82)   | lo=6 mid=8 hi=11
+        mảng: 4 10 29 32 33 43 69 61 95 89 99 82
+  #73  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  95 < 82  →  SAI   | lo=6 mid=8 hi=11
+  #74  [sorts.hpp dòng 19]  Cập nhật biến   | p=82 i=5 j=6
+  #75  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  69 <= 82  →  ĐÚNG   | p=82 i=5 j=6
+  #76  [sorts.hpp dòng 23]  Đổi chỗ a[6] ↔ a[6]  (69 ↔ 69)   | p=82 i=6 j=6
+        mảng: 4 10 29 32 33 43 69 61 95 89 99 82
+  #77  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  61 <= 82  →  ĐÚNG   | p=82 i=6 j=7
+  #78  [sorts.hpp dòng 23]  Đổi chỗ a[7] ↔ a[7]  (61 ↔ 61)   | p=82 i=7 j=7
+        mảng: 4 10 29 32 33 43 69 61 95 89 99 82
+  #79  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  95 <= 82  →  SAI   | p=82 i=7 j=8
+  #80  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  89 <= 82  →  SAI   | p=82 i=7 j=9
+  #81  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  99 <= 82  →  SAI   | p=82 i=7 j=10
+  #82  [sorts.hpp dòng 26]  Đổi chỗ a[8] ↔ a[11]  (95 ↔ 82)   | p=82 i=7 j=11
+        mảng: 4 10 29 32 33 43 69 61 82 89 99 95
+  #83  [sorts.hpp dòng 71]  Cập nhật biến   | pos=8
+  #84  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 7)
+  #85  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 7  →  SAI
+  #86  [sorts.hpp dòng 60]  Cập nhật biến   | lo=6 mid=6 hi=7
+  #87  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  69 < 69  →  SAI   | lo=6 mid=6 hi=7
+  #88  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  61 < 69  →  ĐÚNG   | lo=6 mid=6 hi=7
+  #89  [sorts.hpp dòng 62]  Đổi chỗ a[7] ↔ a[6]  (61 ↔ 69)   | lo=6 mid=6 hi=7
+        mảng: 4 10 29 32 33 43 61 69 82 89 99 95
+  #90  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  61 < 69  →  ĐÚNG   | lo=6 mid=6 hi=7
+  #91  [sorts.hpp dòng 63]  Đổi chỗ a[6] ↔ a[7]  (61 ↔ 69)   | lo=6 mid=6 hi=7
+        mảng: 4 10 29 32 33 43 69 61 82 89 99 95
+  #92  [sorts.hpp dòng 19]  Cập nhật biến   | p=61 i=5 j=6
+  #93  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  69 <= 61  →  SAI   | p=61 i=5 j=6
+  #94  [sorts.hpp dòng 26]  Đổi chỗ a[6] ↔ a[7]  (69 ↔ 61)   | p=61 i=5 j=7
+        mảng: 4 10 29 32 33 43 61 69 82 89 99 95
+  #95  [sorts.hpp dòng 71]  Cập nhật biến   | pos=6
+  #96  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 5)
+  #97  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 5  →  ĐÚNG
+  #98  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 5) — quay về nơi gọi
+  #99  [sorts.hpp dòng 67]  Gọi quickSortMedian3(7, 7)
+  #100  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  7 >= 7  →  ĐÚNG
+  #101  [sorts.hpp dòng 67]  Xong quickSortMedian3(7, 7) — quay về nơi gọi
+  #102  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 7) — quay về nơi gọi
+  #103  [sorts.hpp dòng 67]  Gọi quickSortMedian3(9, 11)
+  #104  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  9 >= 11  →  SAI
+  #105  [sorts.hpp dòng 60]  Cập nhật biến   | lo=9 mid=10 hi=11
+  #106  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  99 < 89  →  SAI   | lo=9 mid=10 hi=11
+  #107  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  95 < 89  →  SAI   | lo=9 mid=10 hi=11
+  #108  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  99 < 95  →  SAI   | lo=9 mid=10 hi=11
+  #109  [sorts.hpp dòng 19]  Cập nhật biến   | p=95 i=8 j=9
+  #110  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  89 <= 95  →  ĐÚNG   | p=95 i=8 j=9
+  #111  [sorts.hpp dòng 23]  Đổi chỗ a[9] ↔ a[9]  (89 ↔ 89)   | p=95 i=9 j=9
+        mảng: 4 10 29 32 33 43 61 69 82 89 99 95
+  #112  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  99 <= 95  →  SAI   | p=95 i=9 j=10
+  #113  [sorts.hpp dòng 26]  Đổi chỗ a[10] ↔ a[11]  (99 ↔ 95)   | p=95 i=9 j=11
+        mảng: 4 10 29 32 33 43 61 69 82 89 95 99
+  #114  [sorts.hpp dòng 71]  Cập nhật biến   | pos=10
+  #115  [sorts.hpp dòng 67]  Gọi quickSortMedian3(9, 9)
+  #116  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  9 >= 9  →  ĐÚNG
+  #117  [sorts.hpp dòng 67]  Xong quickSortMedian3(9, 9) — quay về nơi gọi
+  #118  [sorts.hpp dòng 67]  Gọi quickSortMedian3(11, 11)
+  #119  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  11 >= 11  →  ĐÚNG
+  #120  [sorts.hpp dòng 67]  Xong quickSortMedian3(11, 11) — quay về nơi gọi
+  #121  [sorts.hpp dòng 67]  Xong quickSortMedian3(9, 11) — quay về nơi gọi
+  #122  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 11) — quay về nơi gọi
+  #123  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 11) — quay về nơi gọi
+  #124  Kết thúc. Kết quả: 4 10 29 32 33 43 61 69 82 89 95 99
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 2  [ngau_nhien_2]
+Đầu vào : 38 70 54 22 34 31 45 90 74 55 18 85
+Đầu ra  : 18 22 31 34 38 45 54 55 70 74 85 90
+Đáp án  : 18 22 31 34 38 45 54 55 70 74 85 90
+Kết luận: ĐÚNG
+So sánh = 47 ; Ghi mảng = 58 ; Lời gọi đệ quy = 15 ; Độ sâu lớn nhất = 5
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 11)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 11  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=5 hi=11
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  31 < 38  →  ĐÚNG   | lo=0 mid=5 hi=11
+  #5  [sorts.hpp dòng 61]  Đổi chỗ a[5] ↔ a[0]  (31 ↔ 38)   | lo=0 mid=5 hi=11
+        mảng: 31 70 54 22 34 38 45 90 74 55 18 85
+  #6  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  85 < 31  →  SAI   | lo=0 mid=5 hi=11
+  #7  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  38 < 85  →  ĐÚNG   | lo=0 mid=5 hi=11
+  #8  [sorts.hpp dòng 63]  Đổi chỗ a[5] ↔ a[11]  (38 ↔ 85)   | lo=0 mid=5 hi=11
+        mảng: 31 70 54 22 34 85 45 90 74 55 18 38
+  #9  [sorts.hpp dòng 19]  Cập nhật biến   | p=38 i=-1 j=0
+  #10  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  31 <= 38  →  ĐÚNG   | p=38 i=-1 j=0
+  #11  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (31 ↔ 31)   | p=38 i=0 j=0
+        mảng: 31 70 54 22 34 85 45 90 74 55 18 38
+  #12  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  70 <= 38  →  SAI   | p=38 i=0 j=1
+  #13  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  54 <= 38  →  SAI   | p=38 i=0 j=2
+  #14  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  22 <= 38  →  ĐÚNG   | p=38 i=0 j=3
+  #15  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[3]  (70 ↔ 22)   | p=38 i=1 j=3
+        mảng: 31 22 54 70 34 85 45 90 74 55 18 38
+  #16  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  34 <= 38  →  ĐÚNG   | p=38 i=1 j=4
+  #17  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[4]  (54 ↔ 34)   | p=38 i=2 j=4
+        mảng: 31 22 34 70 54 85 45 90 74 55 18 38
+  #18  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  85 <= 38  →  SAI   | p=38 i=2 j=5
+  #19  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  45 <= 38  →  SAI   | p=38 i=2 j=6
+  #20  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  90 <= 38  →  SAI   | p=38 i=2 j=7
+  #21  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  74 <= 38  →  SAI   | p=38 i=2 j=8
+  #22  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  55 <= 38  →  SAI   | p=38 i=2 j=9
+  #23  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  18 <= 38  →  ĐÚNG   | p=38 i=2 j=10
+  #24  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[10]  (70 ↔ 18)   | p=38 i=3 j=10
+        mảng: 31 22 34 18 54 85 45 90 74 55 70 38
+  #25  [sorts.hpp dòng 26]  Đổi chỗ a[4] ↔ a[11]  (54 ↔ 38)   | p=38 i=3 j=11
+        mảng: 31 22 34 18 38 85 45 90 74 55 70 54
+  #26  [sorts.hpp dòng 71]  Cập nhật biến   | pos=4
+  #27  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 3)
+  #28  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 3  →  SAI
+  #29  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=1 hi=3
+  #30  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  22 < 31  →  ĐÚNG   | lo=0 mid=1 hi=3
+  #31  [sorts.hpp dòng 61]  Đổi chỗ a[1] ↔ a[0]  (22 ↔ 31)   | lo=0 mid=1 hi=3
+        mảng: 22 31 34 18 38 85 45 90 74 55 70 54
+  #32  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  18 < 22  →  ĐÚNG   | lo=0 mid=1 hi=3
+  #33  [sorts.hpp dòng 62]  Đổi chỗ a[3] ↔ a[0]  (18 ↔ 22)   | lo=0 mid=1 hi=3
+        mảng: 18 31 34 22 38 85 45 90 74 55 70 54
+  #34  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  31 < 22  →  SAI   | lo=0 mid=1 hi=3
+  #35  [sorts.hpp dòng 19]  Cập nhật biến   | p=22 i=-1 j=0
+  #36  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  18 <= 22  →  ĐÚNG   | p=22 i=-1 j=0
+  #37  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (18 ↔ 18)   | p=22 i=0 j=0
+        mảng: 18 31 34 22 38 85 45 90 74 55 70 54
+  #38  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  31 <= 22  →  SAI   | p=22 i=0 j=1
+  #39  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  34 <= 22  →  SAI   | p=22 i=0 j=2
+  #40  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[3]  (31 ↔ 22)   | p=22 i=0 j=3
+        mảng: 18 22 34 31 38 85 45 90 74 55 70 54
+  #41  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #42  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #43  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #44  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #45  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 3)
+  #46  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 3  →  SAI
+  #47  [sorts.hpp dòng 60]  Cập nhật biến   | lo=2 mid=2 hi=3
+  #48  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  34 < 34  →  SAI   | lo=2 mid=2 hi=3
+  #49  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  31 < 34  →  ĐÚNG   | lo=2 mid=2 hi=3
+  #50  [sorts.hpp dòng 62]  Đổi chỗ a[3] ↔ a[2]  (31 ↔ 34)   | lo=2 mid=2 hi=3
+        mảng: 18 22 31 34 38 85 45 90 74 55 70 54
+  #51  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  31 < 34  →  ĐÚNG   | lo=2 mid=2 hi=3
+  #52  [sorts.hpp dòng 63]  Đổi chỗ a[2] ↔ a[3]  (31 ↔ 34)   | lo=2 mid=2 hi=3
+        mảng: 18 22 34 31 38 85 45 90 74 55 70 54
+  #53  [sorts.hpp dòng 19]  Cập nhật biến   | p=31 i=1 j=2
+  #54  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  34 <= 31  →  SAI   | p=31 i=1 j=2
+  #55  [sorts.hpp dòng 26]  Đổi chỗ a[2] ↔ a[3]  (34 ↔ 31)   | p=31 i=1 j=3
+        mảng: 18 22 31 34 38 85 45 90 74 55 70 54
+  #56  [sorts.hpp dòng 71]  Cập nhật biến   | pos=2
+  #57  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 1)
+  #58  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 1  →  ĐÚNG
+  #59  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 1) — quay về nơi gọi
+  #60  [sorts.hpp dòng 67]  Gọi quickSortMedian3(3, 3)
+  #61  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  3 >= 3  →  ĐÚNG
+  #62  [sorts.hpp dòng 67]  Xong quickSortMedian3(3, 3) — quay về nơi gọi
+  #63  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 3) — quay về nơi gọi
+  #64  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 3) — quay về nơi gọi
+  #65  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 11)
+  #66  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 11  →  SAI
+  #67  [sorts.hpp dòng 60]  Cập nhật biến   | lo=5 mid=8 hi=11
+  #68  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  74 < 85  →  ĐÚNG   | lo=5 mid=8 hi=11
+  #69  [sorts.hpp dòng 61]  Đổi chỗ a[8] ↔ a[5]  (74 ↔ 85)   | lo=5 mid=8 hi=11
+        mảng: 18 22 31 34 38 74 45 90 85 55 70 54
+  #70  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  54 < 74  →  ĐÚNG   | lo=5 mid=8 hi=11
+  #71  [sorts.hpp dòng 62]  Đổi chỗ a[11] ↔ a[5]  (54 ↔ 74)   | lo=5 mid=8 hi=11
+        mảng: 18 22 31 34 38 54 45 90 85 55 70 74
+  #72  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  85 < 74  →  SAI   | lo=5 mid=8 hi=11
+  #73  [sorts.hpp dòng 19]  Cập nhật biến   | p=74 i=4 j=5
+  #74  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  54 <= 74  →  ĐÚNG   | p=74 i=4 j=5
+  #75  [sorts.hpp dòng 23]  Đổi chỗ a[5] ↔ a[5]  (54 ↔ 54)   | p=74 i=5 j=5
+        mảng: 18 22 31 34 38 54 45 90 85 55 70 74
+  #76  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  45 <= 74  →  ĐÚNG   | p=74 i=5 j=6
+  #77  [sorts.hpp dòng 23]  Đổi chỗ a[6] ↔ a[6]  (45 ↔ 45)   | p=74 i=6 j=6
+        mảng: 18 22 31 34 38 54 45 90 85 55 70 74
+  #78  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  90 <= 74  →  SAI   | p=74 i=6 j=7
+  #79  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  85 <= 74  →  SAI   | p=74 i=6 j=8
+  #80  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  55 <= 74  →  ĐÚNG   | p=74 i=6 j=9
+  #81  [sorts.hpp dòng 23]  Đổi chỗ a[7] ↔ a[9]  (90 ↔ 55)   | p=74 i=7 j=9
+        mảng: 18 22 31 34 38 54 45 55 85 90 70 74
+  #82  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  70 <= 74  →  ĐÚNG   | p=74 i=7 j=10
+  #83  [sorts.hpp dòng 23]  Đổi chỗ a[8] ↔ a[10]  (85 ↔ 70)   | p=74 i=8 j=10
+        mảng: 18 22 31 34 38 54 45 55 70 90 85 74
+  #84  [sorts.hpp dòng 26]  Đổi chỗ a[9] ↔ a[11]  (90 ↔ 74)   | p=74 i=8 j=11
+        mảng: 18 22 31 34 38 54 45 55 70 74 85 90
+  #85  [sorts.hpp dòng 71]  Cập nhật biến   | pos=9
+  #86  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 8)
+  #87  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 8  →  SAI
+  #88  [sorts.hpp dòng 60]  Cập nhật biến   | lo=5 mid=6 hi=8
+  #89  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  45 < 54  →  ĐÚNG   | lo=5 mid=6 hi=8
+  #90  [sorts.hpp dòng 61]  Đổi chỗ a[6] ↔ a[5]  (45 ↔ 54)   | lo=5 mid=6 hi=8
+        mảng: 18 22 31 34 38 45 54 55 70 74 85 90
+  #91  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  70 < 45  →  SAI   | lo=5 mid=6 hi=8
+  #92  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  54 < 70  →  ĐÚNG   | lo=5 mid=6 hi=8
+  #93  [sorts.hpp dòng 63]  Đổi chỗ a[6] ↔ a[8]  (54 ↔ 70)   | lo=5 mid=6 hi=8
+        mảng: 18 22 31 34 38 45 70 55 54 74 85 90
+  #94  [sorts.hpp dòng 19]  Cập nhật biến   | p=54 i=4 j=5
+  #95  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  45 <= 54  →  ĐÚNG   | p=54 i=4 j=5
+  #96  [sorts.hpp dòng 23]  Đổi chỗ a[5] ↔ a[5]  (45 ↔ 45)   | p=54 i=5 j=5
+        mảng: 18 22 31 34 38 45 70 55 54 74 85 90
+  #97  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  70 <= 54  →  SAI   | p=54 i=5 j=6
+  #98  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  55 <= 54  →  SAI   | p=54 i=5 j=7
+  #99  [sorts.hpp dòng 26]  Đổi chỗ a[6] ↔ a[8]  (70 ↔ 54)   | p=54 i=5 j=8
+        mảng: 18 22 31 34 38 45 54 55 70 74 85 90
+  #100  [sorts.hpp dòng 71]  Cập nhật biến   | pos=6
+  #101  [sorts.hpp dòng 67]  Gọi quickSortMedian3(5, 5)
+  #102  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  5 >= 5  →  ĐÚNG
+  #103  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 5) — quay về nơi gọi
+  #104  [sorts.hpp dòng 67]  Gọi quickSortMedian3(7, 8)
+  #105  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  7 >= 8  →  SAI
+  #106  [sorts.hpp dòng 60]  Cập nhật biến   | lo=7 mid=7 hi=8
+  #107  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  55 < 55  →  SAI   | lo=7 mid=7 hi=8
+  #108  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  70 < 55  →  SAI   | lo=7 mid=7 hi=8
+  #109  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  55 < 70  →  ĐÚNG   | lo=7 mid=7 hi=8
+  #110  [sorts.hpp dòng 63]  Đổi chỗ a[7] ↔ a[8]  (55 ↔ 70)   | lo=7 mid=7 hi=8
+        mảng: 18 22 31 34 38 45 54 70 55 74 85 90
+  #111  [sorts.hpp dòng 19]  Cập nhật biến   | p=55 i=6 j=7
+  #112  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  70 <= 55  →  SAI   | p=55 i=6 j=7
+  #113  [sorts.hpp dòng 26]  Đổi chỗ a[7] ↔ a[8]  (70 ↔ 55)   | p=55 i=6 j=8
+        mảng: 18 22 31 34 38 45 54 55 70 74 85 90
+  #114  [sorts.hpp dòng 71]  Cập nhật biến   | pos=7
+  #115  [sorts.hpp dòng 67]  Gọi quickSortMedian3(7, 6)
+  #116  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  7 >= 6  →  ĐÚNG
+  #117  [sorts.hpp dòng 67]  Xong quickSortMedian3(7, 6) — quay về nơi gọi
+  #118  [sorts.hpp dòng 67]  Gọi quickSortMedian3(8, 8)
+  #119  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  8 >= 8  →  ĐÚNG
+  #120  [sorts.hpp dòng 67]  Xong quickSortMedian3(8, 8) — quay về nơi gọi
+  #121  [sorts.hpp dòng 67]  Xong quickSortMedian3(7, 8) — quay về nơi gọi
+  #122  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 8) — quay về nơi gọi
+  #123  [sorts.hpp dòng 67]  Gọi quickSortMedian3(10, 11)
+  #124  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  10 >= 11  →  SAI
+  #125  [sorts.hpp dòng 60]  Cập nhật biến   | lo=10 mid=10 hi=11
+  #126  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  85 < 85  →  SAI   | lo=10 mid=10 hi=11
+  #127  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  90 < 85  →  SAI   | lo=10 mid=10 hi=11
+  #128  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  85 < 90  →  ĐÚNG   | lo=10 mid=10 hi=11
+  #129  [sorts.hpp dòng 63]  Đổi chỗ a[10] ↔ a[11]  (85 ↔ 90)   | lo=10 mid=10 hi=11
+        mảng: 18 22 31 34 38 45 54 55 70 74 90 85
+  #130  [sorts.hpp dòng 19]  Cập nhật biến   | p=85 i=9 j=10
+  #131  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  90 <= 85  →  SAI   | p=85 i=9 j=10
+  #132  [sorts.hpp dòng 26]  Đổi chỗ a[10] ↔ a[11]  (90 ↔ 85)   | p=85 i=9 j=11
+        mảng: 18 22 31 34 38 45 54 55 70 74 85 90
+  #133  [sorts.hpp dòng 71]  Cập nhật biến   | pos=10
+  #134  [sorts.hpp dòng 67]  Gọi quickSortMedian3(10, 9)
+  #135  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  10 >= 9  →  ĐÚNG
+  #136  [sorts.hpp dòng 67]  Xong quickSortMedian3(10, 9) — quay về nơi gọi
+  #137  [sorts.hpp dòng 67]  Gọi quickSortMedian3(11, 11)
+  #138  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  11 >= 11  →  ĐÚNG
+  #139  [sorts.hpp dòng 67]  Xong quickSortMedian3(11, 11) — quay về nơi gọi
+  #140  [sorts.hpp dòng 67]  Xong quickSortMedian3(10, 11) — quay về nơi gọi
+  #141  [sorts.hpp dòng 67]  Xong quickSortMedian3(5, 11) — quay về nơi gọi
+  #142  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 11) — quay về nơi gọi
+  #143  Kết thúc. Kết quả: 18 22 31 34 38 45 54 55 70 74 85 90
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 3  [ngau_nhien_3]
+Đầu vào : 27 -12 19 -46 20 10 4 -15 -7 38 0 -49
+Đầu ra  : -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+Đáp án  : -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+Kết luận: ĐÚNG
+So sánh = 45 ; Ghi mảng = 58 ; Lời gọi đệ quy = 13 ; Độ sâu lớn nhất = 5
+Từng bước:
+  #1  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 11)
+  #2  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 11  →  SAI
+  #3  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=5 hi=11
+  #4  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  10 < 27  →  ĐÚNG   | lo=0 mid=5 hi=11
+  #5  [sorts.hpp dòng 61]  Đổi chỗ a[5] ↔ a[0]  (10 ↔ 27)   | lo=0 mid=5 hi=11
+        mảng: 10 -12 19 -46 20 27 4 -15 -7 38 0 -49
+  #6  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  -49 < 10  →  ĐÚNG   | lo=0 mid=5 hi=11
+  #7  [sorts.hpp dòng 62]  Đổi chỗ a[11] ↔ a[0]  (-49 ↔ 10)   | lo=0 mid=5 hi=11
+        mảng: -49 -12 19 -46 20 27 4 -15 -7 38 0 10
+  #8  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  27 < 10  →  SAI   | lo=0 mid=5 hi=11
+  #9  [sorts.hpp dòng 19]  Cập nhật biến   | p=10 i=-1 j=0
+  #10  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -49 <= 10  →  ĐÚNG   | p=10 i=-1 j=0
+  #11  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (-49 ↔ -49)   | p=10 i=0 j=0
+        mảng: -49 -12 19 -46 20 27 4 -15 -7 38 0 10
+  #12  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -12 <= 10  →  ĐÚNG   | p=10 i=0 j=1
+  #13  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (-12 ↔ -12)   | p=10 i=1 j=1
+        mảng: -49 -12 19 -46 20 27 4 -15 -7 38 0 10
+  #14  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  19 <= 10  →  SAI   | p=10 i=1 j=2
+  #15  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -46 <= 10  →  ĐÚNG   | p=10 i=1 j=3
+  #16  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[3]  (19 ↔ -46)   | p=10 i=2 j=3
+        mảng: -49 -12 -46 19 20 27 4 -15 -7 38 0 10
+  #17  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  20 <= 10  →  SAI   | p=10 i=2 j=4
+  #18  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  27 <= 10  →  SAI   | p=10 i=2 j=5
+  #19  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 10  →  ĐÚNG   | p=10 i=2 j=6
+  #20  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[6]  (19 ↔ 4)   | p=10 i=3 j=6
+        mảng: -49 -12 -46 4 20 27 19 -15 -7 38 0 10
+  #21  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -15 <= 10  →  ĐÚNG   | p=10 i=3 j=7
+  #22  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[7]  (20 ↔ -15)   | p=10 i=4 j=7
+        mảng: -49 -12 -46 4 -15 27 19 20 -7 38 0 10
+  #23  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -7 <= 10  →  ĐÚNG   | p=10 i=4 j=8
+  #24  [sorts.hpp dòng 23]  Đổi chỗ a[5] ↔ a[8]  (27 ↔ -7)   | p=10 i=5 j=8
+        mảng: -49 -12 -46 4 -15 -7 19 20 27 38 0 10
+  #25  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  38 <= 10  →  SAI   | p=10 i=5 j=9
+  #26  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  0 <= 10  →  ĐÚNG   | p=10 i=5 j=10
+  #27  [sorts.hpp dòng 23]  Đổi chỗ a[6] ↔ a[10]  (19 ↔ 0)   | p=10 i=6 j=10
+        mảng: -49 -12 -46 4 -15 -7 0 20 27 38 19 10
+  #28  [sorts.hpp dòng 26]  Đổi chỗ a[7] ↔ a[11]  (20 ↔ 10)   | p=10 i=6 j=11
+        mảng: -49 -12 -46 4 -15 -7 0 10 27 38 19 20
+  #29  [sorts.hpp dòng 71]  Cập nhật biến   | pos=7
+  #30  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 6)
+  #31  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 6  →  SAI
+  #32  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=3 hi=6
+  #33  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  4 < -49  →  SAI   | lo=0 mid=3 hi=6
+  #34  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  0 < -49  →  SAI   | lo=0 mid=3 hi=6
+  #35  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  4 < 0  →  SAI   | lo=0 mid=3 hi=6
+  #36  [sorts.hpp dòng 19]  Cập nhật biến   | p=0 i=-1 j=0
+  #37  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -49 <= 0  →  ĐÚNG   | p=0 i=-1 j=0
+  #38  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (-49 ↔ -49)   | p=0 i=0 j=0
+        mảng: -49 -12 -46 4 -15 -7 0 10 27 38 19 20
+  #39  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -12 <= 0  →  ĐÚNG   | p=0 i=0 j=1
+  #40  [sorts.hpp dòng 23]  Đổi chỗ a[1] ↔ a[1]  (-12 ↔ -12)   | p=0 i=1 j=1
+        mảng: -49 -12 -46 4 -15 -7 0 10 27 38 19 20
+  #41  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -46 <= 0  →  ĐÚNG   | p=0 i=1 j=2
+  #42  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (-46 ↔ -46)   | p=0 i=2 j=2
+        mảng: -49 -12 -46 4 -15 -7 0 10 27 38 19 20
+  #43  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  4 <= 0  →  SAI   | p=0 i=2 j=3
+  #44  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -15 <= 0  →  ĐÚNG   | p=0 i=2 j=4
+  #45  [sorts.hpp dòng 23]  Đổi chỗ a[3] ↔ a[4]  (4 ↔ -15)   | p=0 i=3 j=4
+        mảng: -49 -12 -46 -15 4 -7 0 10 27 38 19 20
+  #46  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -7 <= 0  →  ĐÚNG   | p=0 i=3 j=5
+  #47  [sorts.hpp dòng 23]  Đổi chỗ a[4] ↔ a[5]  (4 ↔ -7)   | p=0 i=4 j=5
+        mảng: -49 -12 -46 -15 -7 4 0 10 27 38 19 20
+  #48  [sorts.hpp dòng 26]  Đổi chỗ a[5] ↔ a[6]  (4 ↔ 0)   | p=0 i=4 j=6
+        mảng: -49 -12 -46 -15 -7 0 4 10 27 38 19 20
+  #49  [sorts.hpp dòng 71]  Cập nhật biến   | pos=5
+  #50  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 4)
+  #51  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 4  →  SAI
+  #52  [sorts.hpp dòng 60]  Cập nhật biến   | lo=0 mid=2 hi=4
+  #53  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  -46 < -49  →  SAI   | lo=0 mid=2 hi=4
+  #54  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  -7 < -49  →  SAI   | lo=0 mid=2 hi=4
+  #55  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  -46 < -7  →  ĐÚNG   | lo=0 mid=2 hi=4
+  #56  [sorts.hpp dòng 63]  Đổi chỗ a[2] ↔ a[4]  (-46 ↔ -7)   | lo=0 mid=2 hi=4
+        mảng: -49 -12 -7 -15 -46 0 4 10 27 38 19 20
+  #57  [sorts.hpp dòng 19]  Cập nhật biến   | p=-46 i=-1 j=0
+  #58  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -49 <= -46  →  ĐÚNG   | p=-46 i=-1 j=0
+  #59  [sorts.hpp dòng 23]  Đổi chỗ a[0] ↔ a[0]  (-49 ↔ -49)   | p=-46 i=0 j=0
+        mảng: -49 -12 -7 -15 -46 0 4 10 27 38 19 20
+  #60  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -12 <= -46  →  SAI   | p=-46 i=0 j=1
+  #61  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -7 <= -46  →  SAI   | p=-46 i=0 j=2
+  #62  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -15 <= -46  →  SAI   | p=-46 i=0 j=3
+  #63  [sorts.hpp dòng 26]  Đổi chỗ a[1] ↔ a[4]  (-12 ↔ -46)   | p=-46 i=0 j=4
+        mảng: -49 -46 -7 -15 -12 0 4 10 27 38 19 20
+  #64  [sorts.hpp dòng 71]  Cập nhật biến   | pos=1
+  #65  [sorts.hpp dòng 67]  Gọi quickSortMedian3(0, 0)
+  #66  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  0 >= 0  →  ĐÚNG
+  #67  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 0) — quay về nơi gọi
+  #68  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 4)
+  #69  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 4  →  SAI
+  #70  [sorts.hpp dòng 60]  Cập nhật biến   | lo=2 mid=3 hi=4
+  #71  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  -15 < -7  →  ĐÚNG   | lo=2 mid=3 hi=4
+  #72  [sorts.hpp dòng 61]  Đổi chỗ a[3] ↔ a[2]  (-15 ↔ -7)   | lo=2 mid=3 hi=4
+        mảng: -49 -46 -15 -7 -12 0 4 10 27 38 19 20
+  #73  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  -12 < -15  →  SAI   | lo=2 mid=3 hi=4
+  #74  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  -7 < -12  →  SAI   | lo=2 mid=3 hi=4
+  #75  [sorts.hpp dòng 19]  Cập nhật biến   | p=-12 i=1 j=2
+  #76  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -15 <= -12  →  ĐÚNG   | p=-12 i=1 j=2
+  #77  [sorts.hpp dòng 23]  Đổi chỗ a[2] ↔ a[2]  (-15 ↔ -15)   | p=-12 i=2 j=2
+        mảng: -49 -46 -15 -7 -12 0 4 10 27 38 19 20
+  #78  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  -7 <= -12  →  SAI   | p=-12 i=2 j=3
+  #79  [sorts.hpp dòng 26]  Đổi chỗ a[3] ↔ a[4]  (-7 ↔ -12)   | p=-12 i=2 j=4
+        mảng: -49 -46 -15 -12 -7 0 4 10 27 38 19 20
+  #80  [sorts.hpp dòng 71]  Cập nhật biến   | pos=3
+  #81  [sorts.hpp dòng 67]  Gọi quickSortMedian3(2, 2)
+  #82  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  2 >= 2  →  ĐÚNG
+  #83  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 2) — quay về nơi gọi
+  #84  [sorts.hpp dòng 67]  Gọi quickSortMedian3(4, 4)
+  #85  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  4 >= 4  →  ĐÚNG
+  #86  [sorts.hpp dòng 67]  Xong quickSortMedian3(4, 4) — quay về nơi gọi
+  #87  [sorts.hpp dòng 67]  Xong quickSortMedian3(2, 4) — quay về nơi gọi
+  #88  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 4) — quay về nơi gọi
+  #89  [sorts.hpp dòng 67]  Gọi quickSortMedian3(6, 6)
+  #90  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  6 >= 6  →  ĐÚNG
+  #91  [sorts.hpp dòng 67]  Xong quickSortMedian3(6, 6) — quay về nơi gọi
+  #92  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 6) — quay về nơi gọi
+  #93  [sorts.hpp dòng 67]  Gọi quickSortMedian3(8, 11)
+  #94  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  8 >= 11  →  SAI
+  #95  [sorts.hpp dòng 60]  Cập nhật biến   | lo=8 mid=9 hi=11
+  #96  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  38 < 27  →  SAI   | lo=8 mid=9 hi=11
+  #97  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  20 < 27  →  ĐÚNG   | lo=8 mid=9 hi=11
+  #98  [sorts.hpp dòng 62]  Đổi chỗ a[11] ↔ a[8]  (20 ↔ 27)   | lo=8 mid=9 hi=11
+        mảng: -49 -46 -15 -12 -7 0 4 10 20 38 19 27
+  #99  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  38 < 27  →  SAI   | lo=8 mid=9 hi=11
+  #100  [sorts.hpp dòng 19]  Cập nhật biến   | p=27 i=7 j=8
+  #101  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  20 <= 27  →  ĐÚNG   | p=27 i=7 j=8
+  #102  [sorts.hpp dòng 23]  Đổi chỗ a[8] ↔ a[8]  (20 ↔ 20)   | p=27 i=8 j=8
+        mảng: -49 -46 -15 -12 -7 0 4 10 20 38 19 27
+  #103  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  38 <= 27  →  SAI   | p=27 i=8 j=9
+  #104  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  19 <= 27  →  ĐÚNG   | p=27 i=8 j=10
+  #105  [sorts.hpp dòng 23]  Đổi chỗ a[9] ↔ a[10]  (38 ↔ 19)   | p=27 i=9 j=10
+        mảng: -49 -46 -15 -12 -7 0 4 10 20 19 38 27
+  #106  [sorts.hpp dòng 26]  Đổi chỗ a[10] ↔ a[11]  (38 ↔ 27)   | p=27 i=9 j=11
+        mảng: -49 -46 -15 -12 -7 0 4 10 20 19 27 38
+  #107  [sorts.hpp dòng 71]  Cập nhật biến   | pos=10
+  #108  [sorts.hpp dòng 67]  Gọi quickSortMedian3(8, 9)
+  #109  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  8 >= 9  →  SAI
+  #110  [sorts.hpp dòng 60]  Cập nhật biến   | lo=8 mid=8 hi=9
+  #111  [sorts.hpp dòng 61]  So sánh a[mid] < a[lo]  →  20 < 20  →  SAI   | lo=8 mid=8 hi=9
+  #112  [sorts.hpp dòng 62]  So sánh a[hi] < a[lo]  →  19 < 20  →  ĐÚNG   | lo=8 mid=8 hi=9
+  #113  [sorts.hpp dòng 62]  Đổi chỗ a[9] ↔ a[8]  (19 ↔ 20)   | lo=8 mid=8 hi=9
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+  #114  [sorts.hpp dòng 63]  So sánh a[mid] < a[hi]  →  19 < 20  →  ĐÚNG   | lo=8 mid=8 hi=9
+  #115  [sorts.hpp dòng 63]  Đổi chỗ a[8] ↔ a[9]  (19 ↔ 20)   | lo=8 mid=8 hi=9
+        mảng: -49 -46 -15 -12 -7 0 4 10 20 19 27 38
+  #116  [sorts.hpp dòng 19]  Cập nhật biến   | p=19 i=7 j=8
+  #117  [sorts.hpp dòng 21]  So sánh a[j] <= p  →  20 <= 19  →  SAI   | p=19 i=7 j=8
+  #118  [sorts.hpp dòng 26]  Đổi chỗ a[8] ↔ a[9]  (20 ↔ 19)   | p=19 i=7 j=9
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+  #119  [sorts.hpp dòng 71]  Cập nhật biến   | pos=8
+  #120  [sorts.hpp dòng 67]  Gọi quickSortMedian3(8, 7)
+  #121  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  8 >= 7  →  ĐÚNG
+  #122  [sorts.hpp dòng 67]  Xong quickSortMedian3(8, 7) — quay về nơi gọi
+  #123  [sorts.hpp dòng 67]  Gọi quickSortMedian3(9, 9)
+  #124  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  9 >= 9  →  ĐÚNG
+  #125  [sorts.hpp dòng 67]  Xong quickSortMedian3(9, 9) — quay về nơi gọi
+  #126  [sorts.hpp dòng 67]  Xong quickSortMedian3(8, 9) — quay về nơi gọi
+  #127  [sorts.hpp dòng 67]  Gọi quickSortMedian3(11, 11)
+  #128  [sorts.hpp dòng 68]  Kiểm tra lo >= hi  →  11 >= 11  →  ĐÚNG
+  #129  [sorts.hpp dòng 67]  Xong quickSortMedian3(11, 11) — quay về nơi gọi
+  #130  [sorts.hpp dòng 67]  Xong quickSortMedian3(8, 11) — quay về nơi gọi
+  #131  [sorts.hpp dòng 67]  Xong quickSortMedian3(0, 11) — quay về nơi gọi
+  #132  Kết thúc. Kết quả: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+------------------------------------------------------------------------
+Trường hợp: Lớn: 1000 số ngẫu nhiên  [lon_ngau_nhien]
+Đầu vào : 81476 507140 765508 906444 977972 950503 159353 498707 412512 981061 ... 466308 444368 469101 412266 537439 487572 479451 564807 900611 470175   (n = 1000)
+Đầu ra  : 367 974 1168 1414 4263 4559 5518 5812 6718 7192 ... 983439 984845 985133 985520 989363 994472 995032 996122 998853 999859   (n = 1000)
+Đáp án  : 367 974 1168 1414 4263 4559 5518 5812 6718 7192 ... 983439 984845 985133 985520 989363 994472 995032 996122 998853 999859   (n = 1000)
+Kết luận: ĐÚNG
+So sánh = 10960 ; Ghi mảng = 10398 ; Lời gọi đệ quy = 1129 ; Độ sâu lớn nhất = 17
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số đã sắp xếp  [lon_da_sap]
+Đầu vào : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đáp án  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 60678 ; Ghi mảng = 61426 ; Lời gọi đệ quy = 5905 ; Độ sâu lớn nhất = 13
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số sắp ngược  [lon_sap_nguoc]
+Đầu vào : 5000 4999 4998 4997 4996 4995 4994 4993 4992 4991 ... 10 9 8 7 6 5 4 3 2 1   (n = 5000)
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đáp án  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 106182 ; Ghi mảng = 121002 ; Lời gọi đệ quy = 5453 ; Độ sâu lớn nhất = 28
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số, chỉ 10 giá trị  [lon_trung]
+Đầu vào : 5 9 7 5 1 9 3 9 1 7 ... 9 3 6 0 1 3 8 2 0 7   (n = 5000)
+Đầu ra  : 0 0 0 0 0 0 0 0 0 0 ... 9 9 9 9 9 9 9 9 9 9   (n = 5000)
+Đáp án  : 0 0 0 0 0 0 0 0 0 0 ... 9 9 9 9 9 9 9 9 9 9   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 1280800 ; Ghi mảng = 2524670 ; Lời gọi đệ quy = 9981 ; Độ sâu lớn nhất = 540
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)

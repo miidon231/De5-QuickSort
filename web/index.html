@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề 5 · QuickSort chạy từng bước</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <b>Đề 5</b>
+    <span>Giải thuật đệ quy &amp; QuickSort</span>
+  </div>
+  <label>Thuật toán <select id="selAlgo"></select></label>
+  <label>Trường hợp <select id="selCase"></select></label>
+  <label class="chk"><input type="checkbox" id="chkPractice"> Luyện dò tay</label>
+</header>
+
+<main id="main">
+  <section id="codePane" aria-label="Mã nguồn C++">
+    <div class="pane-head">
+      <span id="fileName">sorts.hpp</span>
+      <span class="spacer"></span>
+      <label class="chk"><input type="checkbox" id="chkFull"> Cả file</label>
+      <button id="zoomOut" title="Thu nhỏ chữ (Ctrl -)">A−</button>
+      <button id="zoomIn" title="Phóng to chữ (Ctrl +)">A+</button>
+      <button id="btnPin" aria-pressed="false" title="Giữ nguyên cỡ chữ khi chạy">Ghim cỡ chữ</button>
+      <button id="btnHome" title="Về dòng đang chạy (Esc)">Về dòng đang chạy</button>
+    </div>
+    <div id="code" tabindex="0"></div>
+  </section>
+  <div id="splitter" title="Kéo để chỉnh độ rộng"></div>
+  <section id="viz" aria-label="Trạng thái thuật toán">
+    <div id="explain"></div>
+    <div id="quiz" hidden></div>
+    <div id="arrayBox"></div>
+    <div id="auxBox"></div>
+    <div id="treeBox"></div>
+    <div id="vars" class="chips"></div>
+    <div class="cols">
+      <div>
+        <h3>Ngăn xếp lời gọi</h3>
+        <ol id="stack"></ol>
+      </div>
+      <div>
+        <h3>Đếm phép toán</h3>
+        <dl id="counts">
+          <dt>So sánh</dt><dd id="nCmp">0</dd>
+          <dt>Ghi mảng</dt><dd id="nWr">0</dd>
+          <dt>Lời gọi</dt><dd id="nCall">0</dd>
+        </dl>
+      </div>
+      <div class="log-col">
+        <h3>Nhật ký bước (bấm để nhảy tới)</h3>
+        <ol id="log"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <button id="first" title="Về đầu (Home)">⏮</button>
+  <button id="prev" title="Lùi một bước (←)">◀ Lùi</button>
+  <button id="next" class="primary" title="Bước tiếp (→)">Bước tiếp ▶</button>
+  <button id="last" title="Tới cuối (End)">⏭</button>
+  <button id="play" title="Tự chạy (phím cách)">▶ Chạy</button>
+  <label class="speed">Tốc độ <input type="range" id="speed" min="1" max="10" value="4"></label>
+  <input type="range" id="scrub" min="0" value="0" aria-label="Kéo tới bước bất kỳ">
+  <span id="stepNo">0/0</span>
+</footer>
+
+<script src="data/index.js"></script>
+<script src="data/source.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

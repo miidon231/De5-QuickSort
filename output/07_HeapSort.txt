@@ -1,0 +1,2357 @@
+﻿HeapSort
+26 trường hợp có sẵn
+------------------------------------------------------------------------
+Trường hợp: Bộ mẫu 10 phần tử  [de_bai]
+Đầu vào : 29 10 14 37 14 3 29 18 9 14
+Đầu ra  : 3 9 10 14 14 14 18 29 29 37
+Đáp án  : 3 9 10 14 14 14 18 29 29 37
+Kết luận: ĐÚNG
+So sánh = 40 ; Ghi mảng = 50 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 9)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=4 L=9 R=10 big=4
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  14 > 14  →  SAI   | size=10 i=4 L=9 R=10 big=4
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=10 i=4 L=9 R=10 big=4
+  #5  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=3 L=7 R=8 big=3
+  #6  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  18 > 37  →  SAI   | size=10 i=3 L=7 R=8 big=3
+  #7  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  9 > 37  →  SAI   | size=10 i=3 L=7 R=8 big=3
+  #8  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=10 i=3 L=7 R=8 big=3
+  #9  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=2 L=5 R=6 big=2
+  #10  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 14  →  SAI   | size=10 i=2 L=5 R=6 big=2
+  #11  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  29 > 14  →  ĐÚNG   | size=10 i=2 L=5 R=6 big=2
+  #12  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 2  →  SAI   | size=10 i=2 L=5 R=6 big=6
+  #13  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[6]  (14 ↔ 29)   | size=10 i=2 L=5 R=6 big=6
+        mảng: 29 10 29 37 14 3 14 18 9 14
+  #14  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=6 L=13 R=14 big=6
+  #15  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 6  →  ĐÚNG   | size=10 i=6 L=13 R=14 big=6
+  #16  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=1 L=3 R=4 big=1
+  #17  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  37 > 10  →  ĐÚNG   | size=10 i=1 L=3 R=4 big=1
+  #18  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  14 > 37  →  SAI   | size=10 i=1 L=3 R=4 big=3
+  #19  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=10 i=1 L=3 R=4 big=3
+  #20  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (10 ↔ 37)   | size=10 i=1 L=3 R=4 big=3
+        mảng: 29 37 29 10 14 3 14 18 9 14
+  #21  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=3 L=7 R=8 big=3
+  #22  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  18 > 10  →  ĐÚNG   | size=10 i=3 L=7 R=8 big=3
+  #23  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  9 > 18  →  SAI   | size=10 i=3 L=7 R=8 big=7
+  #24  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 3  →  SAI   | size=10 i=3 L=7 R=8 big=7
+  #25  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[7]  (10 ↔ 18)   | size=10 i=3 L=7 R=8 big=7
+        mảng: 29 37 29 18 14 3 14 10 9 14
+  #26  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=7 L=15 R=16 big=7
+  #27  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 7  →  ĐÚNG   | size=10 i=7 L=15 R=16 big=7
+  #28  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=0 L=1 R=2 big=0
+  #29  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  37 > 29  →  ĐÚNG   | size=10 i=0 L=1 R=2 big=0
+  #30  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  29 > 37  →  SAI   | size=10 i=0 L=1 R=2 big=1
+  #31  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=10 i=0 L=1 R=2 big=1
+  #32  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (29 ↔ 37)   | size=10 i=0 L=1 R=2 big=1
+        mảng: 37 29 29 18 14 3 14 10 9 14
+  #33  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=1 L=3 R=4 big=1
+  #34  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  18 > 29  →  SAI   | size=10 i=1 L=3 R=4 big=1
+  #35  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  14 > 29  →  SAI   | size=10 i=1 L=3 R=4 big=1
+  #36  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=10 i=1 L=3 R=4 big=1
+  #37  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[9]  (37 ↔ 14)
+        mảng: 14 29 29 18 14 3 14 10 9 37
+  #38  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=0 L=1 R=2 big=0
+  #39  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  29 > 14  →  ĐÚNG   | size=9 i=0 L=1 R=2 big=0
+  #40  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  29 > 29  →  SAI   | size=9 i=0 L=1 R=2 big=1
+  #41  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=9 i=0 L=1 R=2 big=1
+  #42  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (14 ↔ 29)   | size=9 i=0 L=1 R=2 big=1
+        mảng: 29 14 29 18 14 3 14 10 9 37
+  #43  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=1 L=3 R=4 big=1
+  #44  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  18 > 14  →  ĐÚNG   | size=9 i=1 L=3 R=4 big=1
+  #45  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  14 > 18  →  SAI   | size=9 i=1 L=3 R=4 big=3
+  #46  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=9 i=1 L=3 R=4 big=3
+  #47  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (14 ↔ 18)   | size=9 i=1 L=3 R=4 big=3
+        mảng: 29 18 29 14 14 3 14 10 9 37
+  #48  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=3 L=7 R=8 big=3
+  #49  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > 14  →  SAI   | size=9 i=3 L=7 R=8 big=3
+  #50  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  9 > 14  →  SAI   | size=9 i=3 L=7 R=8 big=3
+  #51  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=9 i=3 L=7 R=8 big=3
+  #52  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[8]  (29 ↔ 9)
+        mảng: 9 18 29 14 14 3 14 10 29 37
+  #53  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=0 L=1 R=2 big=0
+  #54  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  18 > 9  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=0
+  #55  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  29 > 18  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=1
+  #56  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=8 i=0 L=1 R=2 big=2
+  #57  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (9 ↔ 29)   | size=8 i=0 L=1 R=2 big=2
+        mảng: 29 18 9 14 14 3 14 10 29 37
+  #58  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=2 L=5 R=6 big=2
+  #59  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 9  →  SAI   | size=8 i=2 L=5 R=6 big=2
+  #60  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  14 > 9  →  ĐÚNG   | size=8 i=2 L=5 R=6 big=2
+  #61  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 2  →  SAI   | size=8 i=2 L=5 R=6 big=6
+  #62  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[6]  (9 ↔ 14)   | size=8 i=2 L=5 R=6 big=6
+        mảng: 29 18 14 14 14 3 9 10 29 37
+  #63  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=6 L=13 R=14 big=6
+  #64  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 6  →  ĐÚNG   | size=8 i=6 L=13 R=14 big=6
+  #65  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[7]  (29 ↔ 10)
+        mảng: 10 18 14 14 14 3 9 29 29 37
+  #66  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #67  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  18 > 10  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #68  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  14 > 18  →  SAI   | size=7 i=0 L=1 R=2 big=1
+  #69  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=7 i=0 L=1 R=2 big=1
+  #70  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (10 ↔ 18)   | size=7 i=0 L=1 R=2 big=1
+        mảng: 18 10 14 14 14 3 9 29 29 37
+  #71  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=1 L=3 R=4 big=1
+  #72  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  14 > 10  →  ĐÚNG   | size=7 i=1 L=3 R=4 big=1
+  #73  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  14 > 14  →  SAI   | size=7 i=1 L=3 R=4 big=3
+  #74  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=7 i=1 L=3 R=4 big=3
+  #75  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (10 ↔ 14)   | size=7 i=1 L=3 R=4 big=3
+        mảng: 18 14 14 10 14 3 9 29 29 37
+  #76  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=3 L=7 R=8 big=3
+  #77  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=7 i=3 L=7 R=8 big=3
+  #78  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (18 ↔ 9)
+        mảng: 9 14 14 10 14 3 18 29 29 37
+  #79  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #80  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  14 > 9  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #81  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  14 > 14  →  SAI   | size=6 i=0 L=1 R=2 big=1
+  #82  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=6 i=0 L=1 R=2 big=1
+  #83  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (9 ↔ 14)   | size=6 i=0 L=1 R=2 big=1
+        mảng: 14 9 14 10 14 3 18 29 29 37
+  #84  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=1 L=3 R=4 big=1
+  #85  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > 9  →  ĐÚNG   | size=6 i=1 L=3 R=4 big=1
+  #86  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  14 > 10  →  ĐÚNG   | size=6 i=1 L=3 R=4 big=3
+  #87  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=6 i=1 L=3 R=4 big=4
+  #88  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (9 ↔ 14)   | size=6 i=1 L=3 R=4 big=4
+        mảng: 14 14 14 10 9 3 18 29 29 37
+  #89  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=4 L=9 R=10 big=4
+  #90  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=6 i=4 L=9 R=10 big=4
+  #91  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (14 ↔ 3)
+        mảng: 3 14 14 10 9 14 18 29 29 37
+  #92  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #93  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  14 > 3  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #94  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  14 > 14  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #95  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #96  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (3 ↔ 14)   | size=5 i=0 L=1 R=2 big=1
+        mảng: 14 3 14 10 9 14 18 29 29 37
+  #97  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=1 L=3 R=4 big=1
+  #98  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > 3  →  ĐÚNG   | size=5 i=1 L=3 R=4 big=1
+  #99  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  9 > 10  →  SAI   | size=5 i=1 L=3 R=4 big=3
+  #100  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=5 i=1 L=3 R=4 big=3
+  #101  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (3 ↔ 10)   | size=5 i=1 L=3 R=4 big=3
+        mảng: 14 10 14 3 9 14 18 29 29 37
+  #102  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=3 L=7 R=8 big=3
+  #103  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=5 i=3 L=7 R=8 big=3
+  #104  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (14 ↔ 9)
+        mảng: 9 10 14 3 14 14 18 29 29 37
+  #105  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #106  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > 9  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #107  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  14 > 10  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=1
+  #108  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=4 i=0 L=1 R=2 big=2
+  #109  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (9 ↔ 14)   | size=4 i=0 L=1 R=2 big=2
+        mảng: 14 10 9 3 14 14 18 29 29 37
+  #110  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=2 L=5 R=6 big=2
+  #111  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=4 i=2 L=5 R=6 big=2
+  #112  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (14 ↔ 3)
+        mảng: 3 10 9 14 14 14 18 29 29 37
+  #113  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #114  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > 3  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #115  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  9 > 10  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #116  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #117  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (3 ↔ 10)   | size=3 i=0 L=1 R=2 big=1
+        mảng: 10 3 9 14 14 14 18 29 29 37
+  #118  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=1 L=3 R=4 big=1
+  #119  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=3 i=1 L=3 R=4 big=1
+  #120  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (10 ↔ 9)
+        mảng: 9 3 10 14 14 14 18 29 29 37
+  #121  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #122  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 9  →  SAI   | size=2 i=0 L=1 R=2 big=0
+  #123  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #124  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (9 ↔ 3)
+        mảng: 3 9 10 14 14 14 18 29 29 37
+  #125  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #126  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #127  [sorts.hpp dòng 164]  Xong heapSort(0, 9) — quay về nơi gọi
+  #128  Kết thúc. Kết quả: 3 9 10 14 14 14 18 29 29 37
+------------------------------------------------------------------------
+Trường hợp: Mảng rỗng  [rong]
+Đầu vào : (rỗng)
+Đầu ra  : (rỗng)
+Đáp án  : (rỗng)
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, -1)
+  #2  [sorts.hpp dòng 164]  Xong heapSort(0, -1) — quay về nơi gọi
+  #3  Kết thúc. Kết quả: (rỗng)
+------------------------------------------------------------------------
+Trường hợp: 1 phần tử  [mot]
+Đầu vào : 42
+Đầu ra  : 42
+Đáp án  : 42
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 0)
+  #2  [sorts.hpp dòng 164]  Xong heapSort(0, 0) — quay về nơi gọi
+  #3  Kết thúc. Kết quả: 42
+------------------------------------------------------------------------
+Trường hợp: 2 phần tử đã đúng thứ tự  [hai_tang]
+Đầu vào : 1 2
+Đầu ra  : 1 2
+Đáp án  : 1 2
+Kết luận: ĐÚNG
+So sánh = 1 ; Ghi mảng = 4 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 1)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  2 > 1  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=2 i=0 L=1 R=2 big=1
+  #5  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 2)   | size=2 i=0 L=1 R=2 big=1
+        mảng: 2 1
+  #6  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=1 L=3 R=4 big=1
+  #7  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=2 i=1 L=3 R=4 big=1
+  #8  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)
+        mảng: 1 2
+  #9  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #10  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #11  [sorts.hpp dòng 164]  Xong heapSort(0, 1) — quay về nơi gọi
+  #12  Kết thúc. Kết quả: 1 2
+------------------------------------------------------------------------
+Trường hợp: 2 phần tử sai thứ tự  [hai_giam]
+Đầu vào : 2 1
+Đầu ra  : 1 2
+Đáp án  : 1 2
+Kết luận: ĐÚNG
+So sánh = 1 ; Ghi mảng = 2 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 1)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2  →  SAI   | size=2 i=0 L=1 R=2 big=0
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #5  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)
+        mảng: 1 2
+  #6  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #7  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #8  [sorts.hpp dòng 164]  Xong heapSort(0, 1) — quay về nơi gọi
+  #9  Kết thúc. Kết quả: 1 2
+------------------------------------------------------------------------
+Trường hợp: 3 phần tử  [ba]
+Đầu vào : 3 1 2
+Đầu ra  : 1 2 3
+Đáp án  : 1 2 3
+Kết luận: ĐÚNG
+So sánh = 3 ; Ghi mảng = 4 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 2)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 3  →  SAI   | size=3 i=0 L=1 R=2 big=0
+  #4  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 3  →  SAI   | size=3 i=0 L=1 R=2 big=0
+  #5  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #6  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (3 ↔ 2)
+        mảng: 2 1 3
+  #7  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #8  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2  →  SAI   | size=2 i=0 L=1 R=2 big=0
+  #9  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #10  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)
+        mảng: 1 2 3
+  #11  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #12  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #13  [sorts.hpp dòng 164]  Xong heapSort(0, 2) — quay về nơi gọi
+  #14  Kết thúc. Kết quả: 1 2 3
+------------------------------------------------------------------------
+Trường hợp: Đã sắp xếp  [da_sap]
+Đầu vào : 1 2 3 4 5 6 7 8 9 10
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 41 ; Ghi mảng = 60 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 9)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=4 L=9 R=10 big=4
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > 5  →  ĐÚNG   | size=10 i=4 L=9 R=10 big=4
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  9 == 4  →  SAI   | size=10 i=4 L=9 R=10 big=9
+  #5  [sorts.hpp dòng 158]  Đổi chỗ a[4] ↔ a[9]  (5 ↔ 10)   | size=10 i=4 L=9 R=10 big=9
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #6  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=9 L=19 R=20 big=9
+  #7  [sorts.hpp dòng 157]  Kiểm tra big == i  →  9 == 9  →  ĐÚNG   | size=10 i=9 L=19 R=20 big=9
+  #8  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=3 L=7 R=8 big=3
+  #9  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > 4  →  ĐÚNG   | size=10 i=3 L=7 R=8 big=3
+  #10  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  9 > 8  →  ĐÚNG   | size=10 i=3 L=7 R=8 big=7
+  #11  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 3  →  SAI   | size=10 i=3 L=7 R=8 big=8
+  #12  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[8]  (4 ↔ 9)   | size=10 i=3 L=7 R=8 big=8
+        mảng: 1 2 3 9 10 6 7 8 4 5
+  #13  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=8 L=17 R=18 big=8
+  #14  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 8  →  ĐÚNG   | size=10 i=8 L=17 R=18 big=8
+  #15  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=2 L=5 R=6 big=2
+  #16  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  6 > 3  →  ĐÚNG   | size=10 i=2 L=5 R=6 big=2
+  #17  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 6  →  ĐÚNG   | size=10 i=2 L=5 R=6 big=5
+  #18  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 2  →  SAI   | size=10 i=2 L=5 R=6 big=6
+  #19  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[6]  (3 ↔ 7)   | size=10 i=2 L=5 R=6 big=6
+        mảng: 1 2 7 9 10 6 3 8 4 5
+  #20  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=6 L=13 R=14 big=6
+  #21  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 6  →  ĐÚNG   | size=10 i=6 L=13 R=14 big=6
+  #22  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=1 L=3 R=4 big=1
+  #23  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  9 > 2  →  ĐÚNG   | size=10 i=1 L=3 R=4 big=1
+  #24  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  10 > 9  →  ĐÚNG   | size=10 i=1 L=3 R=4 big=3
+  #25  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=10 i=1 L=3 R=4 big=4
+  #26  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (2 ↔ 10)   | size=10 i=1 L=3 R=4 big=4
+        mảng: 1 10 7 9 2 6 3 8 4 5
+  #27  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=4 L=9 R=10 big=4
+  #28  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 2  →  ĐÚNG   | size=10 i=4 L=9 R=10 big=4
+  #29  [sorts.hpp dòng 157]  Kiểm tra big == i  →  9 == 4  →  SAI   | size=10 i=4 L=9 R=10 big=9
+  #30  [sorts.hpp dòng 158]  Đổi chỗ a[4] ↔ a[9]  (2 ↔ 5)   | size=10 i=4 L=9 R=10 big=9
+        mảng: 1 10 7 9 5 6 3 8 4 2
+  #31  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=9 L=19 R=20 big=9
+  #32  [sorts.hpp dòng 157]  Kiểm tra big == i  →  9 == 9  →  ĐÚNG   | size=10 i=9 L=19 R=20 big=9
+  #33  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=0 L=1 R=2 big=0
+  #34  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > 1  →  ĐÚNG   | size=10 i=0 L=1 R=2 big=0
+  #35  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 10  →  SAI   | size=10 i=0 L=1 R=2 big=1
+  #36  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=10 i=0 L=1 R=2 big=1
+  #37  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 10)   | size=10 i=0 L=1 R=2 big=1
+        mảng: 10 1 7 9 5 6 3 8 4 2
+  #38  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=1 L=3 R=4 big=1
+  #39  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  9 > 1  →  ĐÚNG   | size=10 i=1 L=3 R=4 big=1
+  #40  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  5 > 9  →  SAI   | size=10 i=1 L=3 R=4 big=3
+  #41  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=10 i=1 L=3 R=4 big=3
+  #42  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (1 ↔ 9)   | size=10 i=1 L=3 R=4 big=3
+        mảng: 10 9 7 1 5 6 3 8 4 2
+  #43  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=3 L=7 R=8 big=3
+  #44  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > 1  →  ĐÚNG   | size=10 i=3 L=7 R=8 big=3
+  #45  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 8  →  SAI   | size=10 i=3 L=7 R=8 big=7
+  #46  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 3  →  SAI   | size=10 i=3 L=7 R=8 big=7
+  #47  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[7]  (1 ↔ 8)   | size=10 i=3 L=7 R=8 big=7
+        mảng: 10 9 7 8 5 6 3 1 4 2
+  #48  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=7 L=15 R=16 big=7
+  #49  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 7  →  ĐÚNG   | size=10 i=7 L=15 R=16 big=7
+  #50  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[9]  (10 ↔ 2)
+        mảng: 2 9 7 8 5 6 3 1 4 10
+  #51  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=0 L=1 R=2 big=0
+  #52  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  9 > 2  →  ĐÚNG   | size=9 i=0 L=1 R=2 big=0
+  #53  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 9  →  SAI   | size=9 i=0 L=1 R=2 big=1
+  #54  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=9 i=0 L=1 R=2 big=1
+  #55  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 9)   | size=9 i=0 L=1 R=2 big=1
+        mảng: 9 2 7 8 5 6 3 1 4 10
+  #56  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=1 L=3 R=4 big=1
+  #57  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > 2  →  ĐÚNG   | size=9 i=1 L=3 R=4 big=1
+  #58  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  5 > 8  →  SAI   | size=9 i=1 L=3 R=4 big=3
+  #59  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=9 i=1 L=3 R=4 big=3
+  #60  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (2 ↔ 8)   | size=9 i=1 L=3 R=4 big=3
+        mảng: 9 8 7 2 5 6 3 1 4 10
+  #61  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=3 L=7 R=8 big=3
+  #62  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2  →  SAI   | size=9 i=3 L=7 R=8 big=3
+  #63  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 2  →  ĐÚNG   | size=9 i=3 L=7 R=8 big=3
+  #64  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 3  →  SAI   | size=9 i=3 L=7 R=8 big=8
+  #65  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[8]  (2 ↔ 4)   | size=9 i=3 L=7 R=8 big=8
+        mảng: 9 8 7 4 5 6 3 1 2 10
+  #66  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=8 L=17 R=18 big=8
+  #67  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 8  →  ĐÚNG   | size=9 i=8 L=17 R=18 big=8
+  #68  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[8]  (9 ↔ 2)
+        mảng: 2 8 7 4 5 6 3 1 9 10
+  #69  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=0 L=1 R=2 big=0
+  #70  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > 2  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=0
+  #71  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 8  →  SAI   | size=8 i=0 L=1 R=2 big=1
+  #72  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=8 i=0 L=1 R=2 big=1
+  #73  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 8)   | size=8 i=0 L=1 R=2 big=1
+        mảng: 8 2 7 4 5 6 3 1 9 10
+  #74  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=1 L=3 R=4 big=1
+  #75  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 2  →  ĐÚNG   | size=8 i=1 L=3 R=4 big=1
+  #76  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  5 > 4  →  ĐÚNG   | size=8 i=1 L=3 R=4 big=3
+  #77  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=8 i=1 L=3 R=4 big=4
+  #78  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (2 ↔ 5)   | size=8 i=1 L=3 R=4 big=4
+        mảng: 8 5 7 4 2 6 3 1 9 10
+  #79  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=4 L=9 R=10 big=4
+  #80  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=8 i=4 L=9 R=10 big=4
+  #81  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[7]  (8 ↔ 1)
+        mảng: 1 5 7 4 2 6 3 8 9 10
+  #82  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #83  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 1  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #84  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 5  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=1
+  #85  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=7 i=0 L=1 R=2 big=2
+  #86  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (1 ↔ 7)   | size=7 i=0 L=1 R=2 big=2
+        mảng: 7 5 1 4 2 6 3 8 9 10
+  #87  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=2 L=5 R=6 big=2
+  #88  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  6 > 1  →  ĐÚNG   | size=7 i=2 L=5 R=6 big=2
+  #89  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 6  →  SAI   | size=7 i=2 L=5 R=6 big=5
+  #90  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 2  →  SAI   | size=7 i=2 L=5 R=6 big=5
+  #91  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[5]  (1 ↔ 6)   | size=7 i=2 L=5 R=6 big=5
+        mảng: 7 5 6 4 2 1 3 8 9 10
+  #92  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=5 L=11 R=12 big=5
+  #93  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=7 i=5 L=11 R=12 big=5
+  #94  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (7 ↔ 3)
+        mảng: 3 5 6 4 2 1 7 8 9 10
+  #95  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #96  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 3  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #97  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  6 > 5  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=1
+  #98  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=6 i=0 L=1 R=2 big=2
+  #99  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (3 ↔ 6)   | size=6 i=0 L=1 R=2 big=2
+        mảng: 6 5 3 4 2 1 7 8 9 10
+  #100  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=2 L=5 R=6 big=2
+  #101  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 3  →  SAI   | size=6 i=2 L=5 R=6 big=2
+  #102  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=6 i=2 L=5 R=6 big=2
+  #103  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (6 ↔ 1)
+        mảng: 1 5 3 4 2 6 7 8 9 10
+  #104  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #105  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 1  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #106  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 5  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #107  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #108  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 5)   | size=5 i=0 L=1 R=2 big=1
+        mảng: 5 1 3 4 2 6 7 8 9 10
+  #109  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=1 L=3 R=4 big=1
+  #110  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 1  →  ĐÚNG   | size=5 i=1 L=3 R=4 big=1
+  #111  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 4  →  SAI   | size=5 i=1 L=3 R=4 big=3
+  #112  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=5 i=1 L=3 R=4 big=3
+  #113  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (1 ↔ 4)   | size=5 i=1 L=3 R=4 big=3
+        mảng: 5 4 3 1 2 6 7 8 9 10
+  #114  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=3 L=7 R=8 big=3
+  #115  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=5 i=3 L=7 R=8 big=3
+  #116  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (5 ↔ 2)
+        mảng: 2 4 3 1 5 6 7 8 9 10
+  #117  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #118  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 2  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #119  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 4  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #120  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #121  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 4)   | size=4 i=0 L=1 R=2 big=1
+        mảng: 4 2 3 1 5 6 7 8 9 10
+  #122  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=1 L=3 R=4 big=1
+  #123  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2  →  SAI   | size=4 i=1 L=3 R=4 big=1
+  #124  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=4 i=1 L=3 R=4 big=1
+  #125  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (4 ↔ 1)
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #126  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #127  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  2 > 1  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #128  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 2  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=1
+  #129  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=2
+  #130  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (1 ↔ 3)   | size=3 i=0 L=1 R=2 big=2
+        mảng: 3 2 1 4 5 6 7 8 9 10
+  #131  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=2 L=5 R=6 big=2
+  #132  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=3 i=2 L=5 R=6 big=2
+  #133  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (3 ↔ 1)
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #134  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #135  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  2 > 1  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #136  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=2 i=0 L=1 R=2 big=1
+  #137  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 2)   | size=2 i=0 L=1 R=2 big=1
+        mảng: 2 1 3 4 5 6 7 8 9 10
+  #138  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=1 L=3 R=4 big=1
+  #139  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=2 i=1 L=3 R=4 big=1
+  #140  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #141  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #142  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #143  [sorts.hpp dòng 164]  Xong heapSort(0, 9) — quay về nơi gọi
+  #144  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Sắp xếp ngược  [sap_nguoc]
+Đầu vào : 10 9 8 7 6 5 4 3 2 1
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 35 ; Ghi mảng = 42 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 9)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=4 L=9 R=10 big=4
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 6  →  SAI   | size=10 i=4 L=9 R=10 big=4
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=10 i=4 L=9 R=10 big=4
+  #5  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=3 L=7 R=8 big=3
+  #6  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 7  →  SAI   | size=10 i=3 L=7 R=8 big=3
+  #7  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 7  →  SAI   | size=10 i=3 L=7 R=8 big=3
+  #8  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=10 i=3 L=7 R=8 big=3
+  #9  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=2 L=5 R=6 big=2
+  #10  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 8  →  SAI   | size=10 i=2 L=5 R=6 big=2
+  #11  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 8  →  SAI   | size=10 i=2 L=5 R=6 big=2
+  #12  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=10 i=2 L=5 R=6 big=2
+  #13  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=1 L=3 R=4 big=1
+  #14  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 9  →  SAI   | size=10 i=1 L=3 R=4 big=1
+  #15  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  6 > 9  →  SAI   | size=10 i=1 L=3 R=4 big=1
+  #16  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=10 i=1 L=3 R=4 big=1
+  #17  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=0 L=1 R=2 big=0
+  #18  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  9 > 10  →  SAI   | size=10 i=0 L=1 R=2 big=0
+  #19  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  8 > 10  →  SAI   | size=10 i=0 L=1 R=2 big=0
+  #20  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=10 i=0 L=1 R=2 big=0
+  #21  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[9]  (10 ↔ 1)
+        mảng: 1 9 8 7 6 5 4 3 2 10
+  #22  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=0 L=1 R=2 big=0
+  #23  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  9 > 1  →  ĐÚNG   | size=9 i=0 L=1 R=2 big=0
+  #24  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  8 > 9  →  SAI   | size=9 i=0 L=1 R=2 big=1
+  #25  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=9 i=0 L=1 R=2 big=1
+  #26  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 9)   | size=9 i=0 L=1 R=2 big=1
+        mảng: 9 1 8 7 6 5 4 3 2 10
+  #27  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=1 L=3 R=4 big=1
+  #28  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 1  →  ĐÚNG   | size=9 i=1 L=3 R=4 big=1
+  #29  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  6 > 7  →  SAI   | size=9 i=1 L=3 R=4 big=3
+  #30  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=9 i=1 L=3 R=4 big=3
+  #31  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (1 ↔ 7)   | size=9 i=1 L=3 R=4 big=3
+        mảng: 9 7 8 1 6 5 4 3 2 10
+  #32  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=3 L=7 R=8 big=3
+  #33  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 1  →  ĐÚNG   | size=9 i=3 L=7 R=8 big=3
+  #34  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 3  →  SAI   | size=9 i=3 L=7 R=8 big=7
+  #35  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 3  →  SAI   | size=9 i=3 L=7 R=8 big=7
+  #36  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[7]  (1 ↔ 3)   | size=9 i=3 L=7 R=8 big=7
+        mảng: 9 7 8 3 6 5 4 1 2 10
+  #37  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=7 L=15 R=16 big=7
+  #38  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 7  →  ĐÚNG   | size=9 i=7 L=15 R=16 big=7
+  #39  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[8]  (9 ↔ 2)
+        mảng: 2 7 8 3 6 5 4 1 9 10
+  #40  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=0 L=1 R=2 big=0
+  #41  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 2  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=0
+  #42  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  8 > 7  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=1
+  #43  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=8 i=0 L=1 R=2 big=2
+  #44  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (2 ↔ 8)   | size=8 i=0 L=1 R=2 big=2
+        mảng: 8 7 2 3 6 5 4 1 9 10
+  #45  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=2 L=5 R=6 big=2
+  #46  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 2  →  ĐÚNG   | size=8 i=2 L=5 R=6 big=2
+  #47  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 5  →  SAI   | size=8 i=2 L=5 R=6 big=5
+  #48  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 2  →  SAI   | size=8 i=2 L=5 R=6 big=5
+  #49  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[5]  (2 ↔ 5)   | size=8 i=2 L=5 R=6 big=5
+        mảng: 8 7 5 3 6 2 4 1 9 10
+  #50  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=5 L=11 R=12 big=5
+  #51  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=8 i=5 L=11 R=12 big=5
+  #52  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[7]  (8 ↔ 1)
+        mảng: 1 7 5 3 6 2 4 8 9 10
+  #53  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #54  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 1  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #55  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  5 > 7  →  SAI   | size=7 i=0 L=1 R=2 big=1
+  #56  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=7 i=0 L=1 R=2 big=1
+  #57  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 7)   | size=7 i=0 L=1 R=2 big=1
+        mảng: 7 1 5 3 6 2 4 8 9 10
+  #58  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=1 L=3 R=4 big=1
+  #59  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 1  →  ĐÚNG   | size=7 i=1 L=3 R=4 big=1
+  #60  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  6 > 3  →  ĐÚNG   | size=7 i=1 L=3 R=4 big=3
+  #61  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=7 i=1 L=3 R=4 big=4
+  #62  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (1 ↔ 6)   | size=7 i=1 L=3 R=4 big=4
+        mảng: 7 6 5 3 1 2 4 8 9 10
+  #63  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=4 L=9 R=10 big=4
+  #64  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=7 i=4 L=9 R=10 big=4
+  #65  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (7 ↔ 4)
+        mảng: 4 6 5 3 1 2 7 8 9 10
+  #66  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #67  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  6 > 4  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #68  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  5 > 6  →  SAI   | size=6 i=0 L=1 R=2 big=1
+  #69  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=6 i=0 L=1 R=2 big=1
+  #70  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (4 ↔ 6)   | size=6 i=0 L=1 R=2 big=1
+        mảng: 6 4 5 3 1 2 7 8 9 10
+  #71  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=1 L=3 R=4 big=1
+  #72  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 4  →  SAI   | size=6 i=1 L=3 R=4 big=1
+  #73  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  1 > 4  →  SAI   | size=6 i=1 L=3 R=4 big=1
+  #74  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=6 i=1 L=3 R=4 big=1
+  #75  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (6 ↔ 2)
+        mảng: 2 4 5 3 1 6 7 8 9 10
+  #76  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #77  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 2  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #78  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  5 > 4  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=1
+  #79  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=5 i=0 L=1 R=2 big=2
+  #80  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (2 ↔ 5)   | size=5 i=0 L=1 R=2 big=2
+        mảng: 5 4 2 3 1 6 7 8 9 10
+  #81  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=2 L=5 R=6 big=2
+  #82  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=5 i=2 L=5 R=6 big=2
+  #83  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (5 ↔ 1)
+        mảng: 1 4 2 3 5 6 7 8 9 10
+  #84  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #85  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 1  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #86  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 4  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #87  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #88  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 4)   | size=4 i=0 L=1 R=2 big=1
+        mảng: 4 1 2 3 5 6 7 8 9 10
+  #89  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=1 L=3 R=4 big=1
+  #90  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 1  →  ĐÚNG   | size=4 i=1 L=3 R=4 big=1
+  #91  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=4 i=1 L=3 R=4 big=3
+  #92  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (1 ↔ 3)   | size=4 i=1 L=3 R=4 big=3
+        mảng: 4 3 2 1 5 6 7 8 9 10
+  #93  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=3 L=7 R=8 big=3
+  #94  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=4 i=3 L=7 R=8 big=3
+  #95  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (4 ↔ 1)
+        mảng: 1 3 2 4 5 6 7 8 9 10
+  #96  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #97  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 1  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #98  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 3  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #99  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #100  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 3)   | size=3 i=0 L=1 R=2 big=1
+        mảng: 3 1 2 4 5 6 7 8 9 10
+  #101  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=1 L=3 R=4 big=1
+  #102  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=3 i=1 L=3 R=4 big=1
+  #103  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (3 ↔ 2)
+        mảng: 2 1 3 4 5 6 7 8 9 10
+  #104  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #105  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2  →  SAI   | size=2 i=0 L=1 R=2 big=0
+  #106  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #107  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #108  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #109  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #110  [sorts.hpp dòng 164]  Xong heapSort(0, 9) — quay về nơi gọi
+  #111  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Toàn bằng nhau  [toan_bang]
+Đầu vào : 7 7 7 7 7 7 7 7
+Đầu ra  : 7 7 7 7 7 7 7 7
+Đáp án  : 7 7 7 7 7 7 7 7
+Kết luận: ĐÚNG
+So sánh = 18 ; Ghi mảng = 14 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 7)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=3 L=7 R=8 big=3
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 7  →  SAI   | size=8 i=3 L=7 R=8 big=3
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=8 i=3 L=7 R=8 big=3
+  #5  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=2 L=5 R=6 big=2
+  #6  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 7  →  SAI   | size=8 i=2 L=5 R=6 big=2
+  #7  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 7  →  SAI   | size=8 i=2 L=5 R=6 big=2
+  #8  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=8 i=2 L=5 R=6 big=2
+  #9  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=1 L=3 R=4 big=1
+  #10  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 7  →  SAI   | size=8 i=1 L=3 R=4 big=1
+  #11  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 7  →  SAI   | size=8 i=1 L=3 R=4 big=1
+  #12  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=8 i=1 L=3 R=4 big=1
+  #13  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=0 L=1 R=2 big=0
+  #14  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 7  →  SAI   | size=8 i=0 L=1 R=2 big=0
+  #15  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 7  →  SAI   | size=8 i=0 L=1 R=2 big=0
+  #16  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=0
+  #17  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[7]  (7 ↔ 7)
+        mảng: 7 7 7 7 7 7 7 7
+  #18  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #19  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 7  →  SAI   | size=7 i=0 L=1 R=2 big=0
+  #20  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 7  →  SAI   | size=7 i=0 L=1 R=2 big=0
+  #21  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #22  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (7 ↔ 7)
+        mảng: 7 7 7 7 7 7 7 7
+  #23  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #24  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 7  →  SAI   | size=6 i=0 L=1 R=2 big=0
+  #25  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 7  →  SAI   | size=6 i=0 L=1 R=2 big=0
+  #26  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #27  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (7 ↔ 7)
+        mảng: 7 7 7 7 7 7 7 7
+  #28  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #29  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 7  →  SAI   | size=5 i=0 L=1 R=2 big=0
+  #30  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 7  →  SAI   | size=5 i=0 L=1 R=2 big=0
+  #31  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #32  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (7 ↔ 7)
+        mảng: 7 7 7 7 7 7 7 7
+  #33  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #34  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 7  →  SAI   | size=4 i=0 L=1 R=2 big=0
+  #35  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 7  →  SAI   | size=4 i=0 L=1 R=2 big=0
+  #36  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #37  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (7 ↔ 7)
+        mảng: 7 7 7 7 7 7 7 7
+  #38  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #39  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 7  →  SAI   | size=3 i=0 L=1 R=2 big=0
+  #40  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 7  →  SAI   | size=3 i=0 L=1 R=2 big=0
+  #41  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #42  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (7 ↔ 7)
+        mảng: 7 7 7 7 7 7 7 7
+  #43  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #44  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 7  →  SAI   | size=2 i=0 L=1 R=2 big=0
+  #45  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #46  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (7 ↔ 7)
+        mảng: 7 7 7 7 7 7 7 7
+  #47  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #48  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #49  [sorts.hpp dòng 164]  Xong heapSort(0, 7) — quay về nơi gọi
+  #50  Kết thúc. Kết quả: 7 7 7 7 7 7 7 7
+------------------------------------------------------------------------
+Trường hợp: Chỉ có 2 giá trị  [hai_gia_tri]
+Đầu vào : 1 0 1 0 1 0 1 0
+Đầu ra  : 0 0 0 0 1 1 1 1
+Đáp án  : 0 0 0 0 1 1 1 1
+Kết luận: ĐÚNG
+So sánh = 20 ; Ghi mảng = 20 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 7)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=3 L=7 R=8 big=3
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > 0  →  SAI   | size=8 i=3 L=7 R=8 big=3
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=8 i=3 L=7 R=8 big=3
+  #5  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=2 L=5 R=6 big=2
+  #6  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > 1  →  SAI   | size=8 i=2 L=5 R=6 big=2
+  #7  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  1 > 1  →  SAI   | size=8 i=2 L=5 R=6 big=2
+  #8  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=8 i=2 L=5 R=6 big=2
+  #9  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=1 L=3 R=4 big=1
+  #10  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > 0  →  SAI   | size=8 i=1 L=3 R=4 big=1
+  #11  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  1 > 0  →  ĐÚNG   | size=8 i=1 L=3 R=4 big=1
+  #12  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=8 i=1 L=3 R=4 big=4
+  #13  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (0 ↔ 1)   | size=8 i=1 L=3 R=4 big=4
+        mảng: 1 1 1 0 0 0 1 0
+  #14  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=4 L=9 R=10 big=4
+  #15  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=8 i=4 L=9 R=10 big=4
+  #16  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=0 L=1 R=2 big=0
+  #17  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 1  →  SAI   | size=8 i=0 L=1 R=2 big=0
+  #18  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  1 > 1  →  SAI   | size=8 i=0 L=1 R=2 big=0
+  #19  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=0
+  #20  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[7]  (1 ↔ 0)
+        mảng: 0 1 1 0 0 0 1 1
+  #21  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #22  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 0  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #23  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  1 > 1  →  SAI   | size=7 i=0 L=1 R=2 big=1
+  #24  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=7 i=0 L=1 R=2 big=1
+  #25  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (0 ↔ 1)   | size=7 i=0 L=1 R=2 big=1
+        mảng: 1 0 1 0 0 0 1 1
+  #26  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=1 L=3 R=4 big=1
+  #27  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > 0  →  SAI   | size=7 i=1 L=3 R=4 big=1
+  #28  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  0 > 0  →  SAI   | size=7 i=1 L=3 R=4 big=1
+  #29  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=7 i=1 L=3 R=4 big=1
+  #30  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (1 ↔ 1)
+        mảng: 1 0 1 0 0 0 1 1
+  #31  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #32  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > 1  →  SAI   | size=6 i=0 L=1 R=2 big=0
+  #33  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  1 > 1  →  SAI   | size=6 i=0 L=1 R=2 big=0
+  #34  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #35  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (1 ↔ 0)
+        mảng: 0 0 1 0 0 1 1 1
+  #36  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #37  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > 0  →  SAI   | size=5 i=0 L=1 R=2 big=0
+  #38  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  1 > 0  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #39  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=5 i=0 L=1 R=2 big=2
+  #40  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (0 ↔ 1)   | size=5 i=0 L=1 R=2 big=2
+        mảng: 1 0 0 0 0 1 1 1
+  #41  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=2 L=5 R=6 big=2
+  #42  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=5 i=2 L=5 R=6 big=2
+  #43  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (1 ↔ 0)
+        mảng: 0 0 0 0 1 1 1 1
+  #44  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #45  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > 0  →  SAI   | size=4 i=0 L=1 R=2 big=0
+  #46  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  0 > 0  →  SAI   | size=4 i=0 L=1 R=2 big=0
+  #47  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #48  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (0 ↔ 0)
+        mảng: 0 0 0 0 1 1 1 1
+  #49  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #50  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > 0  →  SAI   | size=3 i=0 L=1 R=2 big=0
+  #51  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  0 > 0  →  SAI   | size=3 i=0 L=1 R=2 big=0
+  #52  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #53  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (0 ↔ 0)
+        mảng: 0 0 0 0 1 1 1 1
+  #54  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #55  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > 0  →  SAI   | size=2 i=0 L=1 R=2 big=0
+  #56  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #57  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (0 ↔ 0)
+        mảng: 0 0 0 0 1 1 1 1
+  #58  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #59  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #60  [sorts.hpp dòng 164]  Xong heapSort(0, 7) — quay về nơi gọi
+  #61  Kết thúc. Kết quả: 0 0 0 0 1 1 1 1
+------------------------------------------------------------------------
+Trường hợp: Nhiều giá trị trùng  [nhieu_trung]
+Đầu vào : 4 2 4 1 4 3 4
+Đầu ra  : 1 2 3 4 4 4 4
+Đáp án  : 1 2 3 4 4 4 4
+Kết luận: ĐÚNG
+So sánh = 17 ; Ghi mảng = 20 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 6)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=2 L=5 R=6 big=2
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 4  →  SAI   | size=7 i=2 L=5 R=6 big=2
+  #4  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 4  →  SAI   | size=7 i=2 L=5 R=6 big=2
+  #5  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=7 i=2 L=5 R=6 big=2
+  #6  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=1 L=3 R=4 big=1
+  #7  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2  →  SAI   | size=7 i=1 L=3 R=4 big=1
+  #8  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 2  →  ĐÚNG   | size=7 i=1 L=3 R=4 big=1
+  #9  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=7 i=1 L=3 R=4 big=4
+  #10  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (2 ↔ 4)   | size=7 i=1 L=3 R=4 big=4
+        mảng: 4 4 4 1 2 3 4
+  #11  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=4 L=9 R=10 big=4
+  #12  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=7 i=4 L=9 R=10 big=4
+  #13  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #14  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 4  →  SAI   | size=7 i=0 L=1 R=2 big=0
+  #15  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 4  →  SAI   | size=7 i=0 L=1 R=2 big=0
+  #16  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #17  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (4 ↔ 4)
+        mảng: 4 4 4 1 2 3 4
+  #18  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #19  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 4  →  SAI   | size=6 i=0 L=1 R=2 big=0
+  #20  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 4  →  SAI   | size=6 i=0 L=1 R=2 big=0
+  #21  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #22  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (4 ↔ 3)
+        mảng: 3 4 4 1 2 4 4
+  #23  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #24  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 3  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #25  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 4  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #26  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #27  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (3 ↔ 4)   | size=5 i=0 L=1 R=2 big=1
+        mảng: 4 3 4 1 2 4 4
+  #28  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=1 L=3 R=4 big=1
+  #29  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 3  →  SAI   | size=5 i=1 L=3 R=4 big=1
+  #30  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 3  →  SAI   | size=5 i=1 L=3 R=4 big=1
+  #31  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=5 i=1 L=3 R=4 big=1
+  #32  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (4 ↔ 2)
+        mảng: 2 3 4 1 4 4 4
+  #33  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #34  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 2  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #35  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 3  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=1
+  #36  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=4 i=0 L=1 R=2 big=2
+  #37  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (2 ↔ 4)   | size=4 i=0 L=1 R=2 big=2
+        mảng: 4 3 2 1 4 4 4
+  #38  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=2 L=5 R=6 big=2
+  #39  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=4 i=2 L=5 R=6 big=2
+  #40  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (4 ↔ 1)
+        mảng: 1 3 2 4 4 4 4
+  #41  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #42  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 1  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #43  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 3  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #44  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #45  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 3)   | size=3 i=0 L=1 R=2 big=1
+        mảng: 3 1 2 4 4 4 4
+  #46  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=1 L=3 R=4 big=1
+  #47  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=3 i=1 L=3 R=4 big=1
+  #48  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (3 ↔ 2)
+        mảng: 2 1 3 4 4 4 4
+  #49  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #50  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2  →  SAI   | size=2 i=0 L=1 R=2 big=0
+  #51  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #52  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)
+        mảng: 1 2 3 4 4 4 4
+  #53  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #54  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #55  [sorts.hpp dòng 164]  Xong heapSort(0, 6) — quay về nơi gọi
+  #56  Kết thúc. Kết quả: 1 2 3 4 4 4 4
+------------------------------------------------------------------------
+Trường hợp: Toàn số âm  [so_am]
+Đầu vào : -5 -1 -9 -3 -7 -2
+Đầu ra  : -9 -7 -5 -3 -2 -1
+Đáp án  : -9 -7 -5 -3 -2 -1
+Kết luận: ĐÚNG
+So sánh = 15 ; Ghi mảng = 26 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 5)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=2 L=5 R=6 big=2
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -2 > -9  →  ĐÚNG   | size=6 i=2 L=5 R=6 big=2
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 2  →  SAI   | size=6 i=2 L=5 R=6 big=5
+  #5  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[5]  (-9 ↔ -2)   | size=6 i=2 L=5 R=6 big=5
+        mảng: -5 -1 -2 -3 -7 -9
+  #6  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=5 L=11 R=12 big=5
+  #7  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=6 i=5 L=11 R=12 big=5
+  #8  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=1 L=3 R=4 big=1
+  #9  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -3 > -1  →  SAI   | size=6 i=1 L=3 R=4 big=1
+  #10  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -7 > -1  →  SAI   | size=6 i=1 L=3 R=4 big=1
+  #11  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=6 i=1 L=3 R=4 big=1
+  #12  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #13  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -1 > -5  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #14  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -2 > -1  →  SAI   | size=6 i=0 L=1 R=2 big=1
+  #15  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=6 i=0 L=1 R=2 big=1
+  #16  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-5 ↔ -1)   | size=6 i=0 L=1 R=2 big=1
+        mảng: -1 -5 -2 -3 -7 -9
+  #17  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=1 L=3 R=4 big=1
+  #18  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -3 > -5  →  ĐÚNG   | size=6 i=1 L=3 R=4 big=1
+  #19  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -7 > -3  →  SAI   | size=6 i=1 L=3 R=4 big=3
+  #20  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=6 i=1 L=3 R=4 big=3
+  #21  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (-5 ↔ -3)   | size=6 i=1 L=3 R=4 big=3
+        mảng: -1 -3 -2 -5 -7 -9
+  #22  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=3 L=7 R=8 big=3
+  #23  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=6 i=3 L=7 R=8 big=3
+  #24  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (-1 ↔ -9)
+        mảng: -9 -3 -2 -5 -7 -1
+  #25  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #26  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -3 > -9  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #27  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -2 > -3  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=1
+  #28  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=5 i=0 L=1 R=2 big=2
+  #29  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (-9 ↔ -2)   | size=5 i=0 L=1 R=2 big=2
+        mảng: -2 -3 -9 -5 -7 -1
+  #30  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=2 L=5 R=6 big=2
+  #31  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=5 i=2 L=5 R=6 big=2
+  #32  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (-2 ↔ -7)
+        mảng: -7 -3 -9 -5 -2 -1
+  #33  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #34  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -3 > -7  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #35  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -9 > -3  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #36  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #37  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-7 ↔ -3)   | size=4 i=0 L=1 R=2 big=1
+        mảng: -3 -7 -9 -5 -2 -1
+  #38  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=1 L=3 R=4 big=1
+  #39  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -5 > -7  →  ĐÚNG   | size=4 i=1 L=3 R=4 big=1
+  #40  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=4 i=1 L=3 R=4 big=3
+  #41  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (-7 ↔ -5)   | size=4 i=1 L=3 R=4 big=3
+        mảng: -3 -5 -9 -7 -2 -1
+  #42  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=3 L=7 R=8 big=3
+  #43  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=4 i=3 L=7 R=8 big=3
+  #44  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (-3 ↔ -7)
+        mảng: -7 -5 -9 -3 -2 -1
+  #45  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #46  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -5 > -7  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #47  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -9 > -5  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #48  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #49  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-7 ↔ -5)   | size=3 i=0 L=1 R=2 big=1
+        mảng: -5 -7 -9 -3 -2 -1
+  #50  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=1 L=3 R=4 big=1
+  #51  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=3 i=1 L=3 R=4 big=1
+  #52  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (-5 ↔ -9)
+        mảng: -9 -7 -5 -3 -2 -1
+  #53  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #54  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -7 > -9  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #55  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=2 i=0 L=1 R=2 big=1
+  #56  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-9 ↔ -7)   | size=2 i=0 L=1 R=2 big=1
+        mảng: -7 -9 -5 -3 -2 -1
+  #57  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=1 L=3 R=4 big=1
+  #58  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=2 i=1 L=3 R=4 big=1
+  #59  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (-7 ↔ -9)
+        mảng: -9 -7 -5 -3 -2 -1
+  #60  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #61  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #62  [sorts.hpp dòng 164]  Xong heapSort(0, 5) — quay về nơi gọi
+  #63  Kết thúc. Kết quả: -9 -7 -5 -3 -2 -1
+------------------------------------------------------------------------
+Trường hợp: Số âm, số 0, số dương  [am_duong]
+Đầu vào : 3 -2 0 -7 5 0 -1 8
+Đầu ra  : -7 -2 -1 0 0 3 5 8
+Đáp án  : -7 -2 -1 0 0 3 5 8
+Kết luận: ĐÚNG
+So sánh = 25 ; Ghi mảng = 34 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 7)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=3 L=7 R=8 big=3
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > -7  →  ĐÚNG   | size=8 i=3 L=7 R=8 big=3
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 3  →  SAI   | size=8 i=3 L=7 R=8 big=7
+  #5  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[7]  (-7 ↔ 8)   | size=8 i=3 L=7 R=8 big=7
+        mảng: 3 -2 0 8 5 0 -1 -7
+  #6  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=7 L=15 R=16 big=7
+  #7  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 7  →  ĐÚNG   | size=8 i=7 L=15 R=16 big=7
+  #8  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=2 L=5 R=6 big=2
+  #9  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > 0  →  SAI   | size=8 i=2 L=5 R=6 big=2
+  #10  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -1 > 0  →  SAI   | size=8 i=2 L=5 R=6 big=2
+  #11  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=8 i=2 L=5 R=6 big=2
+  #12  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=1 L=3 R=4 big=1
+  #13  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > -2  →  ĐÚNG   | size=8 i=1 L=3 R=4 big=1
+  #14  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  5 > 8  →  SAI   | size=8 i=1 L=3 R=4 big=3
+  #15  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=8 i=1 L=3 R=4 big=3
+  #16  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (-2 ↔ 8)   | size=8 i=1 L=3 R=4 big=3
+        mảng: 3 8 0 -2 5 0 -1 -7
+  #17  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=3 L=7 R=8 big=3
+  #18  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -7 > -2  →  SAI   | size=8 i=3 L=7 R=8 big=3
+  #19  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=8 i=3 L=7 R=8 big=3
+  #20  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=0 L=1 R=2 big=0
+  #21  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > 3  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=0
+  #22  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  0 > 8  →  SAI   | size=8 i=0 L=1 R=2 big=1
+  #23  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=8 i=0 L=1 R=2 big=1
+  #24  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (3 ↔ 8)   | size=8 i=0 L=1 R=2 big=1
+        mảng: 8 3 0 -2 5 0 -1 -7
+  #25  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=1 L=3 R=4 big=1
+  #26  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -2 > 3  →  SAI   | size=8 i=1 L=3 R=4 big=1
+  #27  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  5 > 3  →  ĐÚNG   | size=8 i=1 L=3 R=4 big=1
+  #28  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=8 i=1 L=3 R=4 big=4
+  #29  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (3 ↔ 5)   | size=8 i=1 L=3 R=4 big=4
+        mảng: 8 5 0 -2 3 0 -1 -7
+  #30  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=4 L=9 R=10 big=4
+  #31  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=8 i=4 L=9 R=10 big=4
+  #32  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[7]  (8 ↔ -7)
+        mảng: -7 5 0 -2 3 0 -1 8
+  #33  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #34  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > -7  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #35  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  0 > 5  →  SAI   | size=7 i=0 L=1 R=2 big=1
+  #36  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=7 i=0 L=1 R=2 big=1
+  #37  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-7 ↔ 5)   | size=7 i=0 L=1 R=2 big=1
+        mảng: 5 -7 0 -2 3 0 -1 8
+  #38  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=1 L=3 R=4 big=1
+  #39  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -2 > -7  →  ĐÚNG   | size=7 i=1 L=3 R=4 big=1
+  #40  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > -2  →  ĐÚNG   | size=7 i=1 L=3 R=4 big=3
+  #41  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=7 i=1 L=3 R=4 big=4
+  #42  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (-7 ↔ 3)   | size=7 i=1 L=3 R=4 big=4
+        mảng: 5 3 0 -2 -7 0 -1 8
+  #43  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=4 L=9 R=10 big=4
+  #44  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=7 i=4 L=9 R=10 big=4
+  #45  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (5 ↔ -1)
+        mảng: -1 3 0 -2 -7 0 5 8
+  #46  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #47  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > -1  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #48  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  0 > 3  →  SAI   | size=6 i=0 L=1 R=2 big=1
+  #49  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=6 i=0 L=1 R=2 big=1
+  #50  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-1 ↔ 3)   | size=6 i=0 L=1 R=2 big=1
+        mảng: 3 -1 0 -2 -7 0 5 8
+  #51  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=1 L=3 R=4 big=1
+  #52  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -2 > -1  →  SAI   | size=6 i=1 L=3 R=4 big=1
+  #53  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -7 > -1  →  SAI   | size=6 i=1 L=3 R=4 big=1
+  #54  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=6 i=1 L=3 R=4 big=1
+  #55  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (3 ↔ 0)
+        mảng: 0 -1 0 -2 -7 3 5 8
+  #56  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #57  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -1 > 0  →  SAI   | size=5 i=0 L=1 R=2 big=0
+  #58  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  0 > 0  →  SAI   | size=5 i=0 L=1 R=2 big=0
+  #59  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #60  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (0 ↔ -7)
+        mảng: -7 -1 0 -2 0 3 5 8
+  #61  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #62  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -1 > -7  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #63  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  0 > -1  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=1
+  #64  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=4 i=0 L=1 R=2 big=2
+  #65  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (-7 ↔ 0)   | size=4 i=0 L=1 R=2 big=2
+        mảng: 0 -1 -7 -2 0 3 5 8
+  #66  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=2 L=5 R=6 big=2
+  #67  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=4 i=2 L=5 R=6 big=2
+  #68  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (0 ↔ -2)
+        mảng: -2 -1 -7 0 0 3 5 8
+  #69  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #70  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -1 > -2  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #71  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -7 > -1  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #72  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #73  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-2 ↔ -1)   | size=3 i=0 L=1 R=2 big=1
+        mảng: -1 -2 -7 0 0 3 5 8
+  #74  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=1 L=3 R=4 big=1
+  #75  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=3 i=1 L=3 R=4 big=1
+  #76  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (-1 ↔ -7)
+        mảng: -7 -2 -1 0 0 3 5 8
+  #77  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #78  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -2 > -7  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #79  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=2 i=0 L=1 R=2 big=1
+  #80  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-7 ↔ -2)   | size=2 i=0 L=1 R=2 big=1
+        mảng: -2 -7 -1 0 0 3 5 8
+  #81  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=1 L=3 R=4 big=1
+  #82  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=2 i=1 L=3 R=4 big=1
+  #83  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (-2 ↔ -7)
+        mảng: -7 -2 -1 0 0 3 5 8
+  #84  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #85  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #86  [sorts.hpp dòng 164]  Xong heapSort(0, 7) — quay về nơi gọi
+  #87  Kết thúc. Kết quả: -7 -2 -1 0 0 3 5 8
+------------------------------------------------------------------------
+Trường hợp: Giá trị biên của kiểu int  [bien_int]
+Đầu vào : 2147483647 -2147483648 0 -1 1 2147483647 -2147483648
+Đầu ra  : -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+Đáp án  : -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+Kết luận: ĐÚNG
+So sánh = 18 ; Ghi mảng = 28 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 6)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=2 L=5 R=6 big=2
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  2147483647 > 0  →  ĐÚNG   | size=7 i=2 L=5 R=6 big=2
+  #4  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -2147483648 > 2147483647  →  SAI   | size=7 i=2 L=5 R=6 big=5
+  #5  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 2  →  SAI   | size=7 i=2 L=5 R=6 big=5
+  #6  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[5]  (0 ↔ 2147483647)   | size=7 i=2 L=5 R=6 big=5
+        mảng: 2147483647 -2147483648 2147483647 -1 1 0 -2147483648
+  #7  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=5 L=11 R=12 big=5
+  #8  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=7 i=5 L=11 R=12 big=5
+  #9  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=1 L=3 R=4 big=1
+  #10  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -1 > -2147483648  →  ĐÚNG   | size=7 i=1 L=3 R=4 big=1
+  #11  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  1 > -1  →  ĐÚNG   | size=7 i=1 L=3 R=4 big=3
+  #12  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=7 i=1 L=3 R=4 big=4
+  #13  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (-2147483648 ↔ 1)   | size=7 i=1 L=3 R=4 big=4
+        mảng: 2147483647 1 2147483647 -1 -2147483648 0 -2147483648
+  #14  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=4 L=9 R=10 big=4
+  #15  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=7 i=4 L=9 R=10 big=4
+  #16  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #17  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2147483647  →  SAI   | size=7 i=0 L=1 R=2 big=0
+  #18  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2147483647 > 2147483647  →  SAI   | size=7 i=0 L=1 R=2 big=0
+  #19  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #20  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (2147483647 ↔ -2147483648)
+        mảng: -2147483648 1 2147483647 -1 -2147483648 0 2147483647
+  #21  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #22  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > -2147483648  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #23  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2147483647 > 1  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=1
+  #24  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=6 i=0 L=1 R=2 big=2
+  #25  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (-2147483648 ↔ 2147483647)   | size=6 i=0 L=1 R=2 big=2
+        mảng: 2147483647 1 -2147483648 -1 -2147483648 0 2147483647
+  #26  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=2 L=5 R=6 big=2
+  #27  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > -2147483648  →  ĐÚNG   | size=6 i=2 L=5 R=6 big=2
+  #28  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 2  →  SAI   | size=6 i=2 L=5 R=6 big=5
+  #29  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[5]  (-2147483648 ↔ 0)   | size=6 i=2 L=5 R=6 big=5
+        mảng: 2147483647 1 0 -1 -2147483648 -2147483648 2147483647
+  #30  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=5 L=11 R=12 big=5
+  #31  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=6 i=5 L=11 R=12 big=5
+  #32  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (2147483647 ↔ -2147483648)
+        mảng: -2147483648 1 0 -1 -2147483648 2147483647 2147483647
+  #33  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #34  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > -2147483648  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #35  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  0 > 1  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #36  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #37  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-2147483648 ↔ 1)   | size=5 i=0 L=1 R=2 big=1
+        mảng: 1 -2147483648 0 -1 -2147483648 2147483647 2147483647
+  #38  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=1 L=3 R=4 big=1
+  #39  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -1 > -2147483648  →  ĐÚNG   | size=5 i=1 L=3 R=4 big=1
+  #40  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -2147483648 > -1  →  SAI   | size=5 i=1 L=3 R=4 big=3
+  #41  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=5 i=1 L=3 R=4 big=3
+  #42  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (-2147483648 ↔ -1)   | size=5 i=1 L=3 R=4 big=3
+        mảng: 1 -1 0 -2147483648 -2147483648 2147483647 2147483647
+  #43  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=3 L=7 R=8 big=3
+  #44  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=5 i=3 L=7 R=8 big=3
+  #45  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (1 ↔ -2147483648)
+        mảng: -2147483648 -1 0 -2147483648 1 2147483647 2147483647
+  #46  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #47  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -1 > -2147483648  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #48  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  0 > -1  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=1
+  #49  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=4 i=0 L=1 R=2 big=2
+  #50  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (-2147483648 ↔ 0)   | size=4 i=0 L=1 R=2 big=2
+        mảng: 0 -1 -2147483648 -2147483648 1 2147483647 2147483647
+  #51  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=2 L=5 R=6 big=2
+  #52  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=4 i=2 L=5 R=6 big=2
+  #53  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (0 ↔ -2147483648)
+        mảng: -2147483648 -1 -2147483648 0 1 2147483647 2147483647
+  #54  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #55  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -1 > -2147483648  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #56  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -2147483648 > -1  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #57  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #58  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-2147483648 ↔ -1)   | size=3 i=0 L=1 R=2 big=1
+        mảng: -1 -2147483648 -2147483648 0 1 2147483647 2147483647
+  #59  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=1 L=3 R=4 big=1
+  #60  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=3 i=1 L=3 R=4 big=1
+  #61  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (-1 ↔ -2147483648)
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #62  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #63  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -2147483648 > -2147483648  →  SAI   | size=2 i=0 L=1 R=2 big=0
+  #64  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #65  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (-2147483648 ↔ -2147483648)
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #66  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #67  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #68  [sorts.hpp dòng 164]  Xong heapSort(0, 6) — quay về nơi gọi
+  #69  Kết thúc. Kết quả: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+------------------------------------------------------------------------
+Trường hợp: Gần như đã sắp xếp  [gan_sap]
+Đầu vào : 1 2 3 4 10 6 7 8 9 5
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 41 ; Ghi mảng = 58 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 9)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=4 L=9 R=10 big=4
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 10  →  SAI   | size=10 i=4 L=9 R=10 big=4
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=10 i=4 L=9 R=10 big=4
+  #5  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=3 L=7 R=8 big=3
+  #6  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > 4  →  ĐÚNG   | size=10 i=3 L=7 R=8 big=3
+  #7  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  9 > 8  →  ĐÚNG   | size=10 i=3 L=7 R=8 big=7
+  #8  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 3  →  SAI   | size=10 i=3 L=7 R=8 big=8
+  #9  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[8]  (4 ↔ 9)   | size=10 i=3 L=7 R=8 big=8
+        mảng: 1 2 3 9 10 6 7 8 4 5
+  #10  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=8 L=17 R=18 big=8
+  #11  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 8  →  ĐÚNG   | size=10 i=8 L=17 R=18 big=8
+  #12  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=2 L=5 R=6 big=2
+  #13  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  6 > 3  →  ĐÚNG   | size=10 i=2 L=5 R=6 big=2
+  #14  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 6  →  ĐÚNG   | size=10 i=2 L=5 R=6 big=5
+  #15  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 2  →  SAI   | size=10 i=2 L=5 R=6 big=6
+  #16  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[6]  (3 ↔ 7)   | size=10 i=2 L=5 R=6 big=6
+        mảng: 1 2 7 9 10 6 3 8 4 5
+  #17  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=6 L=13 R=14 big=6
+  #18  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 6  →  ĐÚNG   | size=10 i=6 L=13 R=14 big=6
+  #19  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=1 L=3 R=4 big=1
+  #20  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  9 > 2  →  ĐÚNG   | size=10 i=1 L=3 R=4 big=1
+  #21  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  10 > 9  →  ĐÚNG   | size=10 i=1 L=3 R=4 big=3
+  #22  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=10 i=1 L=3 R=4 big=4
+  #23  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (2 ↔ 10)   | size=10 i=1 L=3 R=4 big=4
+        mảng: 1 10 7 9 2 6 3 8 4 5
+  #24  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=4 L=9 R=10 big=4
+  #25  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 2  →  ĐÚNG   | size=10 i=4 L=9 R=10 big=4
+  #26  [sorts.hpp dòng 157]  Kiểm tra big == i  →  9 == 4  →  SAI   | size=10 i=4 L=9 R=10 big=9
+  #27  [sorts.hpp dòng 158]  Đổi chỗ a[4] ↔ a[9]  (2 ↔ 5)   | size=10 i=4 L=9 R=10 big=9
+        mảng: 1 10 7 9 5 6 3 8 4 2
+  #28  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=9 L=19 R=20 big=9
+  #29  [sorts.hpp dòng 157]  Kiểm tra big == i  →  9 == 9  →  ĐÚNG   | size=10 i=9 L=19 R=20 big=9
+  #30  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=0 L=1 R=2 big=0
+  #31  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > 1  →  ĐÚNG   | size=10 i=0 L=1 R=2 big=0
+  #32  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 10  →  SAI   | size=10 i=0 L=1 R=2 big=1
+  #33  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=10 i=0 L=1 R=2 big=1
+  #34  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 10)   | size=10 i=0 L=1 R=2 big=1
+        mảng: 10 1 7 9 5 6 3 8 4 2
+  #35  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=1 L=3 R=4 big=1
+  #36  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  9 > 1  →  ĐÚNG   | size=10 i=1 L=3 R=4 big=1
+  #37  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  5 > 9  →  SAI   | size=10 i=1 L=3 R=4 big=3
+  #38  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=10 i=1 L=3 R=4 big=3
+  #39  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (1 ↔ 9)   | size=10 i=1 L=3 R=4 big=3
+        mảng: 10 9 7 1 5 6 3 8 4 2
+  #40  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=3 L=7 R=8 big=3
+  #41  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > 1  →  ĐÚNG   | size=10 i=3 L=7 R=8 big=3
+  #42  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 8  →  SAI   | size=10 i=3 L=7 R=8 big=7
+  #43  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 3  →  SAI   | size=10 i=3 L=7 R=8 big=7
+  #44  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[7]  (1 ↔ 8)   | size=10 i=3 L=7 R=8 big=7
+        mảng: 10 9 7 8 5 6 3 1 4 2
+  #45  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=7 L=15 R=16 big=7
+  #46  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 7  →  ĐÚNG   | size=10 i=7 L=15 R=16 big=7
+  #47  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[9]  (10 ↔ 2)
+        mảng: 2 9 7 8 5 6 3 1 4 10
+  #48  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=0 L=1 R=2 big=0
+  #49  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  9 > 2  →  ĐÚNG   | size=9 i=0 L=1 R=2 big=0
+  #50  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 9  →  SAI   | size=9 i=0 L=1 R=2 big=1
+  #51  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=9 i=0 L=1 R=2 big=1
+  #52  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 9)   | size=9 i=0 L=1 R=2 big=1
+        mảng: 9 2 7 8 5 6 3 1 4 10
+  #53  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=1 L=3 R=4 big=1
+  #54  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > 2  →  ĐÚNG   | size=9 i=1 L=3 R=4 big=1
+  #55  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  5 > 8  →  SAI   | size=9 i=1 L=3 R=4 big=3
+  #56  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=9 i=1 L=3 R=4 big=3
+  #57  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (2 ↔ 8)   | size=9 i=1 L=3 R=4 big=3
+        mảng: 9 8 7 2 5 6 3 1 4 10
+  #58  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=3 L=7 R=8 big=3
+  #59  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2  →  SAI   | size=9 i=3 L=7 R=8 big=3
+  #60  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 2  →  ĐÚNG   | size=9 i=3 L=7 R=8 big=3
+  #61  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 3  →  SAI   | size=9 i=3 L=7 R=8 big=8
+  #62  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[8]  (2 ↔ 4)   | size=9 i=3 L=7 R=8 big=8
+        mảng: 9 8 7 4 5 6 3 1 2 10
+  #63  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=8 L=17 R=18 big=8
+  #64  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 8  →  ĐÚNG   | size=9 i=8 L=17 R=18 big=8
+  #65  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[8]  (9 ↔ 2)
+        mảng: 2 8 7 4 5 6 3 1 9 10
+  #66  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=0 L=1 R=2 big=0
+  #67  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > 2  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=0
+  #68  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 8  →  SAI   | size=8 i=0 L=1 R=2 big=1
+  #69  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=8 i=0 L=1 R=2 big=1
+  #70  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 8)   | size=8 i=0 L=1 R=2 big=1
+        mảng: 8 2 7 4 5 6 3 1 9 10
+  #71  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=1 L=3 R=4 big=1
+  #72  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 2  →  ĐÚNG   | size=8 i=1 L=3 R=4 big=1
+  #73  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  5 > 4  →  ĐÚNG   | size=8 i=1 L=3 R=4 big=3
+  #74  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=8 i=1 L=3 R=4 big=4
+  #75  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (2 ↔ 5)   | size=8 i=1 L=3 R=4 big=4
+        mảng: 8 5 7 4 2 6 3 1 9 10
+  #76  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=4 L=9 R=10 big=4
+  #77  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=8 i=4 L=9 R=10 big=4
+  #78  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[7]  (8 ↔ 1)
+        mảng: 1 5 7 4 2 6 3 8 9 10
+  #79  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #80  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 1  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #81  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 5  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=1
+  #82  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=7 i=0 L=1 R=2 big=2
+  #83  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (1 ↔ 7)   | size=7 i=0 L=1 R=2 big=2
+        mảng: 7 5 1 4 2 6 3 8 9 10
+  #84  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=2 L=5 R=6 big=2
+  #85  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  6 > 1  →  ĐÚNG   | size=7 i=2 L=5 R=6 big=2
+  #86  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 6  →  SAI   | size=7 i=2 L=5 R=6 big=5
+  #87  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 2  →  SAI   | size=7 i=2 L=5 R=6 big=5
+  #88  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[5]  (1 ↔ 6)   | size=7 i=2 L=5 R=6 big=5
+        mảng: 7 5 6 4 2 1 3 8 9 10
+  #89  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=5 L=11 R=12 big=5
+  #90  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=7 i=5 L=11 R=12 big=5
+  #91  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (7 ↔ 3)
+        mảng: 3 5 6 4 2 1 7 8 9 10
+  #92  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #93  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 3  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #94  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  6 > 5  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=1
+  #95  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=6 i=0 L=1 R=2 big=2
+  #96  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (3 ↔ 6)   | size=6 i=0 L=1 R=2 big=2
+        mảng: 6 5 3 4 2 1 7 8 9 10
+  #97  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=2 L=5 R=6 big=2
+  #98  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 3  →  SAI   | size=6 i=2 L=5 R=6 big=2
+  #99  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=6 i=2 L=5 R=6 big=2
+  #100  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (6 ↔ 1)
+        mảng: 1 5 3 4 2 6 7 8 9 10
+  #101  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #102  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 1  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #103  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 5  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #104  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #105  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 5)   | size=5 i=0 L=1 R=2 big=1
+        mảng: 5 1 3 4 2 6 7 8 9 10
+  #106  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=1 L=3 R=4 big=1
+  #107  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 1  →  ĐÚNG   | size=5 i=1 L=3 R=4 big=1
+  #108  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 4  →  SAI   | size=5 i=1 L=3 R=4 big=3
+  #109  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=5 i=1 L=3 R=4 big=3
+  #110  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (1 ↔ 4)   | size=5 i=1 L=3 R=4 big=3
+        mảng: 5 4 3 1 2 6 7 8 9 10
+  #111  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=3 L=7 R=8 big=3
+  #112  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=5 i=3 L=7 R=8 big=3
+  #113  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (5 ↔ 2)
+        mảng: 2 4 3 1 5 6 7 8 9 10
+  #114  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #115  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 2  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #116  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 4  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #117  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #118  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 4)   | size=4 i=0 L=1 R=2 big=1
+        mảng: 4 2 3 1 5 6 7 8 9 10
+  #119  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=1 L=3 R=4 big=1
+  #120  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2  →  SAI   | size=4 i=1 L=3 R=4 big=1
+  #121  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=4 i=1 L=3 R=4 big=1
+  #122  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (4 ↔ 1)
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #123  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #124  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  2 > 1  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #125  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 2  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=1
+  #126  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=2
+  #127  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (1 ↔ 3)   | size=3 i=0 L=1 R=2 big=2
+        mảng: 3 2 1 4 5 6 7 8 9 10
+  #128  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=2 L=5 R=6 big=2
+  #129  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=3 i=2 L=5 R=6 big=2
+  #130  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (3 ↔ 1)
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #131  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #132  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  2 > 1  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #133  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=2 i=0 L=1 R=2 big=1
+  #134  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 2)   | size=2 i=0 L=1 R=2 big=1
+        mảng: 2 1 3 4 5 6 7 8 9 10
+  #135  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=1 L=3 R=4 big=1
+  #136  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=2 i=1 L=3 R=4 big=1
+  #137  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #138  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #139  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #140  [sorts.hpp dòng 164]  Xong heapSort(0, 9) — quay về nơi gọi
+  #141  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Tăng rồi giảm  [hinh_nui]
+Đầu vào : 1 3 5 7 9 8 6 4 2
+Đầu ra  : 1 2 3 4 5 6 7 8 9
+Đáp án  : 1 2 3 4 5 6 7 8 9
+Kết luận: ĐÚNG
+So sánh = 31 ; Ghi mảng = 44 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 8)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=3 L=7 R=8 big=3
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 7  →  SAI   | size=9 i=3 L=7 R=8 big=3
+  #4  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 7  →  SAI   | size=9 i=3 L=7 R=8 big=3
+  #5  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=9 i=3 L=7 R=8 big=3
+  #6  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=2 L=5 R=6 big=2
+  #7  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > 5  →  ĐÚNG   | size=9 i=2 L=5 R=6 big=2
+  #8  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  6 > 8  →  SAI   | size=9 i=2 L=5 R=6 big=5
+  #9  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 2  →  SAI   | size=9 i=2 L=5 R=6 big=5
+  #10  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[5]  (5 ↔ 8)   | size=9 i=2 L=5 R=6 big=5
+        mảng: 1 3 8 7 9 5 6 4 2
+  #11  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=5 L=11 R=12 big=5
+  #12  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=9 i=5 L=11 R=12 big=5
+  #13  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=1 L=3 R=4 big=1
+  #14  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 3  →  ĐÚNG   | size=9 i=1 L=3 R=4 big=1
+  #15  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  9 > 7  →  ĐÚNG   | size=9 i=1 L=3 R=4 big=3
+  #16  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=9 i=1 L=3 R=4 big=4
+  #17  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (3 ↔ 9)   | size=9 i=1 L=3 R=4 big=4
+        mảng: 1 9 8 7 3 5 6 4 2
+  #18  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=4 L=9 R=10 big=4
+  #19  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=9 i=4 L=9 R=10 big=4
+  #20  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=0 L=1 R=2 big=0
+  #21  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  9 > 1  →  ĐÚNG   | size=9 i=0 L=1 R=2 big=0
+  #22  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  8 > 9  →  SAI   | size=9 i=0 L=1 R=2 big=1
+  #23  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=9 i=0 L=1 R=2 big=1
+  #24  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 9)   | size=9 i=0 L=1 R=2 big=1
+        mảng: 9 1 8 7 3 5 6 4 2
+  #25  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=1 L=3 R=4 big=1
+  #26  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 1  →  ĐÚNG   | size=9 i=1 L=3 R=4 big=1
+  #27  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 7  →  SAI   | size=9 i=1 L=3 R=4 big=3
+  #28  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=9 i=1 L=3 R=4 big=3
+  #29  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (1 ↔ 7)   | size=9 i=1 L=3 R=4 big=3
+        mảng: 9 7 8 1 3 5 6 4 2
+  #30  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=3 L=7 R=8 big=3
+  #31  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 1  →  ĐÚNG   | size=9 i=3 L=7 R=8 big=3
+  #32  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 4  →  SAI   | size=9 i=3 L=7 R=8 big=7
+  #33  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 3  →  SAI   | size=9 i=3 L=7 R=8 big=7
+  #34  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[7]  (1 ↔ 4)   | size=9 i=3 L=7 R=8 big=7
+        mảng: 9 7 8 4 3 5 6 1 2
+  #35  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=7 L=15 R=16 big=7
+  #36  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 7  →  ĐÚNG   | size=9 i=7 L=15 R=16 big=7
+  #37  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[8]  (9 ↔ 2)
+        mảng: 2 7 8 4 3 5 6 1 9
+  #38  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=0 L=1 R=2 big=0
+  #39  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 2  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=0
+  #40  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  8 > 7  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=1
+  #41  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=8 i=0 L=1 R=2 big=2
+  #42  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (2 ↔ 8)   | size=8 i=0 L=1 R=2 big=2
+        mảng: 8 7 2 4 3 5 6 1 9
+  #43  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=2 L=5 R=6 big=2
+  #44  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 2  →  ĐÚNG   | size=8 i=2 L=5 R=6 big=2
+  #45  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  6 > 5  →  ĐÚNG   | size=8 i=2 L=5 R=6 big=5
+  #46  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 2  →  SAI   | size=8 i=2 L=5 R=6 big=6
+  #47  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[6]  (2 ↔ 6)   | size=8 i=2 L=5 R=6 big=6
+        mảng: 8 7 6 4 3 5 2 1 9
+  #48  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=6 L=13 R=14 big=6
+  #49  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 6  →  ĐÚNG   | size=8 i=6 L=13 R=14 big=6
+  #50  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[7]  (8 ↔ 1)
+        mảng: 1 7 6 4 3 5 2 8 9
+  #51  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #52  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 1  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #53  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  6 > 7  →  SAI   | size=7 i=0 L=1 R=2 big=1
+  #54  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=7 i=0 L=1 R=2 big=1
+  #55  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 7)   | size=7 i=0 L=1 R=2 big=1
+        mảng: 7 1 6 4 3 5 2 8 9
+  #56  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=1 L=3 R=4 big=1
+  #57  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 1  →  ĐÚNG   | size=7 i=1 L=3 R=4 big=1
+  #58  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 4  →  SAI   | size=7 i=1 L=3 R=4 big=3
+  #59  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=7 i=1 L=3 R=4 big=3
+  #60  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (1 ↔ 4)   | size=7 i=1 L=3 R=4 big=3
+        mảng: 7 4 6 1 3 5 2 8 9
+  #61  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=3 L=7 R=8 big=3
+  #62  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=7 i=3 L=7 R=8 big=3
+  #63  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (7 ↔ 2)
+        mảng: 2 4 6 1 3 5 7 8 9
+  #64  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #65  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 2  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #66  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  6 > 4  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=1
+  #67  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=6 i=0 L=1 R=2 big=2
+  #68  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (2 ↔ 6)   | size=6 i=0 L=1 R=2 big=2
+        mảng: 6 4 2 1 3 5 7 8 9
+  #69  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=2 L=5 R=6 big=2
+  #70  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 2  →  ĐÚNG   | size=6 i=2 L=5 R=6 big=2
+  #71  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 2  →  SAI   | size=6 i=2 L=5 R=6 big=5
+  #72  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[5]  (2 ↔ 5)   | size=6 i=2 L=5 R=6 big=5
+        mảng: 6 4 5 1 3 2 7 8 9
+  #73  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=5 L=11 R=12 big=5
+  #74  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=6 i=5 L=11 R=12 big=5
+  #75  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (6 ↔ 2)
+        mảng: 2 4 5 1 3 6 7 8 9
+  #76  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #77  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 2  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #78  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  5 > 4  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=1
+  #79  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=5 i=0 L=1 R=2 big=2
+  #80  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (2 ↔ 5)   | size=5 i=0 L=1 R=2 big=2
+        mảng: 5 4 2 1 3 6 7 8 9
+  #81  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=2 L=5 R=6 big=2
+  #82  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=5 i=2 L=5 R=6 big=2
+  #83  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (5 ↔ 3)
+        mảng: 3 4 2 1 5 6 7 8 9
+  #84  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #85  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  4 > 3  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #86  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 4  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #87  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #88  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (3 ↔ 4)   | size=4 i=0 L=1 R=2 big=1
+        mảng: 4 3 2 1 5 6 7 8 9
+  #89  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=1 L=3 R=4 big=1
+  #90  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 3  →  SAI   | size=4 i=1 L=3 R=4 big=1
+  #91  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=4 i=1 L=3 R=4 big=1
+  #92  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (4 ↔ 1)
+        mảng: 1 3 2 4 5 6 7 8 9
+  #93  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #94  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 1  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #95  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 3  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #96  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #97  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 3)   | size=3 i=0 L=1 R=2 big=1
+        mảng: 3 1 2 4 5 6 7 8 9
+  #98  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=1 L=3 R=4 big=1
+  #99  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=3 i=1 L=3 R=4 big=1
+  #100  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (3 ↔ 2)
+        mảng: 2 1 3 4 5 6 7 8 9
+  #101  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #102  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2  →  SAI   | size=2 i=0 L=1 R=2 big=0
+  #103  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #104  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)
+        mảng: 1 2 3 4 5 6 7 8 9
+  #105  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #106  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #107  [sorts.hpp dòng 164]  Xong heapSort(0, 8) — quay về nơi gọi
+  #108  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9
+------------------------------------------------------------------------
+Trường hợp: Răng cưa  [rang_cua]
+Đầu vào : 1 5 2 6 3 7 4 8
+Đầu ra  : 1 2 3 4 5 6 7 8
+Đáp án  : 1 2 3 4 5 6 7 8
+Kết luận: ĐÚNG
+So sánh = 28 ; Ghi mảng = 44 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 7)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=3 L=7 R=8 big=3
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > 6  →  ĐÚNG   | size=8 i=3 L=7 R=8 big=3
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 3  →  SAI   | size=8 i=3 L=7 R=8 big=7
+  #5  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[7]  (6 ↔ 8)   | size=8 i=3 L=7 R=8 big=7
+        mảng: 1 5 2 8 3 7 4 6
+  #6  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=7 L=15 R=16 big=7
+  #7  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 7  →  ĐÚNG   | size=8 i=7 L=15 R=16 big=7
+  #8  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=2 L=5 R=6 big=2
+  #9  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  7 > 2  →  ĐÚNG   | size=8 i=2 L=5 R=6 big=2
+  #10  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 7  →  SAI   | size=8 i=2 L=5 R=6 big=5
+  #11  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 2  →  SAI   | size=8 i=2 L=5 R=6 big=5
+  #12  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[5]  (2 ↔ 7)   | size=8 i=2 L=5 R=6 big=5
+        mảng: 1 5 7 8 3 2 4 6
+  #13  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=5 L=11 R=12 big=5
+  #14  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=8 i=5 L=11 R=12 big=5
+  #15  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=1 L=3 R=4 big=1
+  #16  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > 5  →  ĐÚNG   | size=8 i=1 L=3 R=4 big=1
+  #17  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 8  →  SAI   | size=8 i=1 L=3 R=4 big=3
+  #18  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=8 i=1 L=3 R=4 big=3
+  #19  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (5 ↔ 8)   | size=8 i=1 L=3 R=4 big=3
+        mảng: 1 8 7 5 3 2 4 6
+  #20  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=3 L=7 R=8 big=3
+  #21  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  6 > 5  →  ĐÚNG   | size=8 i=3 L=7 R=8 big=3
+  #22  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 3  →  SAI   | size=8 i=3 L=7 R=8 big=7
+  #23  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[7]  (5 ↔ 6)   | size=8 i=3 L=7 R=8 big=7
+        mảng: 1 8 7 6 3 2 4 5
+  #24  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=7 L=15 R=16 big=7
+  #25  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 7  →  ĐÚNG   | size=8 i=7 L=15 R=16 big=7
+  #26  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=0 L=1 R=2 big=0
+  #27  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > 1  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=0
+  #28  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 8  →  SAI   | size=8 i=0 L=1 R=2 big=1
+  #29  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=8 i=0 L=1 R=2 big=1
+  #30  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 8)   | size=8 i=0 L=1 R=2 big=1
+        mảng: 8 1 7 6 3 2 4 5
+  #31  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=1 L=3 R=4 big=1
+  #32  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  6 > 1  →  ĐÚNG   | size=8 i=1 L=3 R=4 big=1
+  #33  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 6  →  SAI   | size=8 i=1 L=3 R=4 big=3
+  #34  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=8 i=1 L=3 R=4 big=3
+  #35  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (1 ↔ 6)   | size=8 i=1 L=3 R=4 big=3
+        mảng: 8 6 7 1 3 2 4 5
+  #36  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=3 L=7 R=8 big=3
+  #37  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 1  →  ĐÚNG   | size=8 i=3 L=7 R=8 big=3
+  #38  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 3  →  SAI   | size=8 i=3 L=7 R=8 big=7
+  #39  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[7]  (1 ↔ 5)   | size=8 i=3 L=7 R=8 big=7
+        mảng: 8 6 7 5 3 2 4 1
+  #40  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=7 L=15 R=16 big=7
+  #41  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 7  →  ĐÚNG   | size=8 i=7 L=15 R=16 big=7
+  #42  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[7]  (8 ↔ 1)
+        mảng: 1 6 7 5 3 2 4 8
+  #43  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #44  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  6 > 1  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #45  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 6  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=1
+  #46  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=7 i=0 L=1 R=2 big=2
+  #47  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (1 ↔ 7)   | size=7 i=0 L=1 R=2 big=2
+        mảng: 7 6 1 5 3 2 4 8
+  #48  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=2 L=5 R=6 big=2
+  #49  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  2 > 1  →  ĐÚNG   | size=7 i=2 L=5 R=6 big=2
+  #50  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 2  →  ĐÚNG   | size=7 i=2 L=5 R=6 big=5
+  #51  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 2  →  SAI   | size=7 i=2 L=5 R=6 big=6
+  #52  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[6]  (1 ↔ 4)   | size=7 i=2 L=5 R=6 big=6
+        mảng: 7 6 4 5 3 2 1 8
+  #53  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=6 L=13 R=14 big=6
+  #54  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 6  →  ĐÚNG   | size=7 i=6 L=13 R=14 big=6
+  #55  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (7 ↔ 1)
+        mảng: 1 6 4 5 3 2 7 8
+  #56  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #57  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  6 > 1  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #58  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 6  →  SAI   | size=6 i=0 L=1 R=2 big=1
+  #59  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=6 i=0 L=1 R=2 big=1
+  #60  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 6)   | size=6 i=0 L=1 R=2 big=1
+        mảng: 6 1 4 5 3 2 7 8
+  #61  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=1 L=3 R=4 big=1
+  #62  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 1  →  ĐÚNG   | size=6 i=1 L=3 R=4 big=1
+  #63  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 5  →  SAI   | size=6 i=1 L=3 R=4 big=3
+  #64  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=6 i=1 L=3 R=4 big=3
+  #65  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (1 ↔ 5)   | size=6 i=1 L=3 R=4 big=3
+        mảng: 6 5 4 1 3 2 7 8
+  #66  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=3 L=7 R=8 big=3
+  #67  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=6 i=3 L=7 R=8 big=3
+  #68  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (6 ↔ 2)
+        mảng: 2 5 4 1 3 6 7 8
+  #69  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #70  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 2  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #71  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 5  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #72  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #73  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 5)   | size=5 i=0 L=1 R=2 big=1
+        mảng: 5 2 4 1 3 6 7 8
+  #74  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=1 L=3 R=4 big=1
+  #75  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2  →  SAI   | size=5 i=1 L=3 R=4 big=1
+  #76  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 2  →  ĐÚNG   | size=5 i=1 L=3 R=4 big=1
+  #77  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=5 i=1 L=3 R=4 big=4
+  #78  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (2 ↔ 3)   | size=5 i=1 L=3 R=4 big=4
+        mảng: 5 3 4 1 2 6 7 8
+  #79  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=4 L=9 R=10 big=4
+  #80  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=5 i=4 L=9 R=10 big=4
+  #81  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (5 ↔ 2)
+        mảng: 2 3 4 1 5 6 7 8
+  #82  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #83  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 2  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #84  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 3  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=1
+  #85  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=4 i=0 L=1 R=2 big=2
+  #86  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (2 ↔ 4)   | size=4 i=0 L=1 R=2 big=2
+        mảng: 4 3 2 1 5 6 7 8
+  #87  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=2 L=5 R=6 big=2
+  #88  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=4 i=2 L=5 R=6 big=2
+  #89  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (4 ↔ 1)
+        mảng: 1 3 2 4 5 6 7 8
+  #90  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #91  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 1  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #92  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 3  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #93  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #94  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 3)   | size=3 i=0 L=1 R=2 big=1
+        mảng: 3 1 2 4 5 6 7 8
+  #95  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=1 L=3 R=4 big=1
+  #96  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=3 i=1 L=3 R=4 big=1
+  #97  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (3 ↔ 2)
+        mảng: 2 1 3 4 5 6 7 8
+  #98  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #99  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2  →  SAI   | size=2 i=0 L=1 R=2 big=0
+  #100  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #101  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)
+        mảng: 1 2 3 4 5 6 7 8
+  #102  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #103  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #104  [sorts.hpp dòng 164]  Xong heapSort(0, 7) — quay về nơi gọi
+  #105  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8
+------------------------------------------------------------------------
+Trường hợp: Ví dụ Hoare trong báo cáo  [hoare_mau]
+Đầu vào : 8 3 5 1 9 2 7
+Đầu ra  : 1 2 3 5 7 8 9
+Đáp án  : 1 2 3 5 7 8 9
+Kết luận: ĐÚNG
+So sánh = 20 ; Ghi mảng = 26 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 6)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=2 L=5 R=6 big=2
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  2 > 5  →  SAI   | size=7 i=2 L=5 R=6 big=2
+  #4  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 5  →  ĐÚNG   | size=7 i=2 L=5 R=6 big=2
+  #5  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 2  →  SAI   | size=7 i=2 L=5 R=6 big=6
+  #6  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[6]  (5 ↔ 7)   | size=7 i=2 L=5 R=6 big=6
+        mảng: 8 3 7 1 9 2 5
+  #7  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=6 L=13 R=14 big=6
+  #8  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 6  →  ĐÚNG   | size=7 i=6 L=13 R=14 big=6
+  #9  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=1 L=3 R=4 big=1
+  #10  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 3  →  SAI   | size=7 i=1 L=3 R=4 big=1
+  #11  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  9 > 3  →  ĐÚNG   | size=7 i=1 L=3 R=4 big=1
+  #12  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=7 i=1 L=3 R=4 big=4
+  #13  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (3 ↔ 9)   | size=7 i=1 L=3 R=4 big=4
+        mảng: 8 9 7 1 3 2 5
+  #14  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=4 L=9 R=10 big=4
+  #15  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=7 i=4 L=9 R=10 big=4
+  #16  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #17  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  9 > 8  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #18  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 9  →  SAI   | size=7 i=0 L=1 R=2 big=1
+  #19  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=7 i=0 L=1 R=2 big=1
+  #20  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (8 ↔ 9)   | size=7 i=0 L=1 R=2 big=1
+        mảng: 9 8 7 1 3 2 5
+  #21  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=1 L=3 R=4 big=1
+  #22  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 8  →  SAI   | size=7 i=1 L=3 R=4 big=1
+  #23  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 8  →  SAI   | size=7 i=1 L=3 R=4 big=1
+  #24  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=7 i=1 L=3 R=4 big=1
+  #25  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (9 ↔ 5)
+        mảng: 5 8 7 1 3 2 9
+  #26  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #27  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  8 > 5  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #28  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 8  →  SAI   | size=6 i=0 L=1 R=2 big=1
+  #29  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=6 i=0 L=1 R=2 big=1
+  #30  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (5 ↔ 8)   | size=6 i=0 L=1 R=2 big=1
+        mảng: 8 5 7 1 3 2 9
+  #31  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=1 L=3 R=4 big=1
+  #32  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 5  →  SAI   | size=6 i=1 L=3 R=4 big=1
+  #33  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  3 > 5  →  SAI   | size=6 i=1 L=3 R=4 big=1
+  #34  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=6 i=1 L=3 R=4 big=1
+  #35  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (8 ↔ 2)
+        mảng: 2 5 7 1 3 8 9
+  #36  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #37  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 2  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #38  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  7 > 5  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=1
+  #39  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=5 i=0 L=1 R=2 big=2
+  #40  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (2 ↔ 7)   | size=5 i=0 L=1 R=2 big=2
+        mảng: 7 5 2 1 3 8 9
+  #41  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=2 L=5 R=6 big=2
+  #42  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=5 i=2 L=5 R=6 big=2
+  #43  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (7 ↔ 3)
+        mảng: 3 5 2 1 7 8 9
+  #44  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #45  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  5 > 3  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #46  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 5  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #47  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #48  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (3 ↔ 5)   | size=4 i=0 L=1 R=2 big=1
+        mảng: 5 3 2 1 7 8 9
+  #49  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=1 L=3 R=4 big=1
+  #50  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 3  →  SAI   | size=4 i=1 L=3 R=4 big=1
+  #51  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=4 i=1 L=3 R=4 big=1
+  #52  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (5 ↔ 1)
+        mảng: 1 3 2 5 7 8 9
+  #53  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #54  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  3 > 1  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #55  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  2 > 3  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #56  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #57  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 3)   | size=3 i=0 L=1 R=2 big=1
+        mảng: 3 1 2 5 7 8 9
+  #58  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=1 L=3 R=4 big=1
+  #59  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=3 i=1 L=3 R=4 big=1
+  #60  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (3 ↔ 2)
+        mảng: 2 1 3 5 7 8 9
+  #61  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #62  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2  →  SAI   | size=2 i=0 L=1 R=2 big=0
+  #63  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #64  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)
+        mảng: 1 2 3 5 7 8 9
+  #65  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #66  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #67  [sorts.hpp dòng 164]  Xong heapSort(0, 6) — quay về nơi gọi
+  #68  Kết thúc. Kết quả: 1 2 3 5 7 8 9
+------------------------------------------------------------------------
+Trường hợp: Ví dụ MergeSort / HeapSort  [mau_4]
+Đầu vào : 5 2 4 1
+Đầu ra  : 1 2 4 5
+Đáp án  : 1 2 4 5
+Kết luận: ĐÚNG
+So sánh = 6 ; Ghi mảng = 10 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 3)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=1 L=3 R=4 big=1
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  1 > 2  →  SAI   | size=4 i=1 L=3 R=4 big=1
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=4 i=1 L=3 R=4 big=1
+  #5  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #6  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  2 > 5  →  SAI   | size=4 i=0 L=1 R=2 big=0
+  #7  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 5  →  SAI   | size=4 i=0 L=1 R=2 big=0
+  #8  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #9  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (5 ↔ 1)
+        mảng: 1 2 4 5
+  #10  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #11  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  2 > 1  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #12  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 2  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=1
+  #13  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=2
+  #14  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (1 ↔ 4)   | size=3 i=0 L=1 R=2 big=2
+        mảng: 4 2 1 5
+  #15  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=2 L=5 R=6 big=2
+  #16  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=3 i=2 L=5 R=6 big=2
+  #17  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (4 ↔ 1)
+        mảng: 1 2 4 5
+  #18  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #19  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  2 > 1  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #20  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=2 i=0 L=1 R=2 big=1
+  #21  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 2)   | size=2 i=0 L=1 R=2 big=1
+        mảng: 2 1 4 5
+  #22  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=1 L=3 R=4 big=1
+  #23  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=2 i=1 L=3 R=4 big=1
+  #24  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)
+        mảng: 1 2 4 5
+  #25  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #26  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #27  [sorts.hpp dòng 164]  Xong heapSort(0, 3) — quay về nơi gọi
+  #28  Kết thúc. Kết quả: 1 2 4 5
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 1  [ngau_nhien_1]
+Đầu vào : 69 89 61 95 33 4 82 10 29 32 99 43
+Đầu ra  : 4 10 29 32 33 43 61 69 82 89 95 99
+Đáp án  : 4 10 29 32 33 43 61 69 82 89 95 99
+Kết luận: ĐÚNG
+So sánh = 53 ; Ghi mảng = 70 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 11)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=5 L=11 R=12 big=5
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  43 > 4  →  ĐÚNG   | size=12 i=5 L=11 R=12 big=5
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  11 == 5  →  SAI   | size=12 i=5 L=11 R=12 big=11
+  #5  [sorts.hpp dòng 158]  Đổi chỗ a[5] ↔ a[11]  (4 ↔ 43)   | size=12 i=5 L=11 R=12 big=11
+        mảng: 69 89 61 95 33 43 82 10 29 32 99 4
+  #6  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=11 L=23 R=24 big=11
+  #7  [sorts.hpp dòng 157]  Kiểm tra big == i  →  11 == 11  →  ĐÚNG   | size=12 i=11 L=23 R=24 big=11
+  #8  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=4 L=9 R=10 big=4
+  #9  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  32 > 33  →  SAI   | size=12 i=4 L=9 R=10 big=4
+  #10  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  99 > 33  →  ĐÚNG   | size=12 i=4 L=9 R=10 big=4
+  #11  [sorts.hpp dòng 157]  Kiểm tra big == i  →  10 == 4  →  SAI   | size=12 i=4 L=9 R=10 big=10
+  #12  [sorts.hpp dòng 158]  Đổi chỗ a[4] ↔ a[10]  (33 ↔ 99)   | size=12 i=4 L=9 R=10 big=10
+        mảng: 69 89 61 95 99 43 82 10 29 32 33 4
+  #13  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=10 L=21 R=22 big=10
+  #14  [sorts.hpp dòng 157]  Kiểm tra big == i  →  10 == 10  →  ĐÚNG   | size=12 i=10 L=21 R=22 big=10
+  #15  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=3 L=7 R=8 big=3
+  #16  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > 95  →  SAI   | size=12 i=3 L=7 R=8 big=3
+  #17  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  29 > 95  →  SAI   | size=12 i=3 L=7 R=8 big=3
+  #18  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=12 i=3 L=7 R=8 big=3
+  #19  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=2 L=5 R=6 big=2
+  #20  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  43 > 61  →  SAI   | size=12 i=2 L=5 R=6 big=2
+  #21  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  82 > 61  →  ĐÚNG   | size=12 i=2 L=5 R=6 big=2
+  #22  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 2  →  SAI   | size=12 i=2 L=5 R=6 big=6
+  #23  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[6]  (61 ↔ 82)   | size=12 i=2 L=5 R=6 big=6
+        mảng: 69 89 82 95 99 43 61 10 29 32 33 4
+  #24  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=6 L=13 R=14 big=6
+  #25  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 6  →  ĐÚNG   | size=12 i=6 L=13 R=14 big=6
+  #26  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=1 L=3 R=4 big=1
+  #27  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  95 > 89  →  ĐÚNG   | size=12 i=1 L=3 R=4 big=1
+  #28  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  99 > 95  →  ĐÚNG   | size=12 i=1 L=3 R=4 big=3
+  #29  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=12 i=1 L=3 R=4 big=4
+  #30  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (89 ↔ 99)   | size=12 i=1 L=3 R=4 big=4
+        mảng: 69 99 82 95 89 43 61 10 29 32 33 4
+  #31  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=4 L=9 R=10 big=4
+  #32  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  32 > 89  →  SAI   | size=12 i=4 L=9 R=10 big=4
+  #33  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  33 > 89  →  SAI   | size=12 i=4 L=9 R=10 big=4
+  #34  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=12 i=4 L=9 R=10 big=4
+  #35  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=0 L=1 R=2 big=0
+  #36  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  99 > 69  →  ĐÚNG   | size=12 i=0 L=1 R=2 big=0
+  #37  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  82 > 99  →  SAI   | size=12 i=0 L=1 R=2 big=1
+  #38  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=12 i=0 L=1 R=2 big=1
+  #39  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (69 ↔ 99)   | size=12 i=0 L=1 R=2 big=1
+        mảng: 99 69 82 95 89 43 61 10 29 32 33 4
+  #40  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=1 L=3 R=4 big=1
+  #41  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  95 > 69  →  ĐÚNG   | size=12 i=1 L=3 R=4 big=1
+  #42  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  89 > 95  →  SAI   | size=12 i=1 L=3 R=4 big=3
+  #43  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=12 i=1 L=3 R=4 big=3
+  #44  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (69 ↔ 95)   | size=12 i=1 L=3 R=4 big=3
+        mảng: 99 95 82 69 89 43 61 10 29 32 33 4
+  #45  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=3 L=7 R=8 big=3
+  #46  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > 69  →  SAI   | size=12 i=3 L=7 R=8 big=3
+  #47  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  29 > 69  →  SAI   | size=12 i=3 L=7 R=8 big=3
+  #48  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=12 i=3 L=7 R=8 big=3
+  #49  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[11]  (99 ↔ 4)
+        mảng: 4 95 82 69 89 43 61 10 29 32 33 99
+  #50  [sorts.hpp dòng 154]  Cập nhật biến   | size=11 i=0 L=1 R=2 big=0
+  #51  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  95 > 4  →  ĐÚNG   | size=11 i=0 L=1 R=2 big=0
+  #52  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  82 > 95  →  SAI   | size=11 i=0 L=1 R=2 big=1
+  #53  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=11 i=0 L=1 R=2 big=1
+  #54  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (4 ↔ 95)   | size=11 i=0 L=1 R=2 big=1
+        mảng: 95 4 82 69 89 43 61 10 29 32 33 99
+  #55  [sorts.hpp dòng 154]  Cập nhật biến   | size=11 i=1 L=3 R=4 big=1
+  #56  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  69 > 4  →  ĐÚNG   | size=11 i=1 L=3 R=4 big=1
+  #57  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  89 > 69  →  ĐÚNG   | size=11 i=1 L=3 R=4 big=3
+  #58  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=11 i=1 L=3 R=4 big=4
+  #59  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (4 ↔ 89)   | size=11 i=1 L=3 R=4 big=4
+        mảng: 95 89 82 69 4 43 61 10 29 32 33 99
+  #60  [sorts.hpp dòng 154]  Cập nhật biến   | size=11 i=4 L=9 R=10 big=4
+  #61  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  32 > 4  →  ĐÚNG   | size=11 i=4 L=9 R=10 big=4
+  #62  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  33 > 32  →  ĐÚNG   | size=11 i=4 L=9 R=10 big=9
+  #63  [sorts.hpp dòng 157]  Kiểm tra big == i  →  10 == 4  →  SAI   | size=11 i=4 L=9 R=10 big=10
+  #64  [sorts.hpp dòng 158]  Đổi chỗ a[4] ↔ a[10]  (4 ↔ 33)   | size=11 i=4 L=9 R=10 big=10
+        mảng: 95 89 82 69 33 43 61 10 29 32 4 99
+  #65  [sorts.hpp dòng 154]  Cập nhật biến   | size=11 i=10 L=21 R=22 big=10
+  #66  [sorts.hpp dòng 157]  Kiểm tra big == i  →  10 == 10  →  ĐÚNG   | size=11 i=10 L=21 R=22 big=10
+  #67  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[10]  (95 ↔ 4)
+        mảng: 4 89 82 69 33 43 61 10 29 32 95 99
+  #68  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=0 L=1 R=2 big=0
+  #69  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  89 > 4  →  ĐÚNG   | size=10 i=0 L=1 R=2 big=0
+  #70  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  82 > 89  →  SAI   | size=10 i=0 L=1 R=2 big=1
+  #71  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=10 i=0 L=1 R=2 big=1
+  #72  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (4 ↔ 89)   | size=10 i=0 L=1 R=2 big=1
+        mảng: 89 4 82 69 33 43 61 10 29 32 95 99
+  #73  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=1 L=3 R=4 big=1
+  #74  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  69 > 4  →  ĐÚNG   | size=10 i=1 L=3 R=4 big=1
+  #75  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  33 > 69  →  SAI   | size=10 i=1 L=3 R=4 big=3
+  #76  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=10 i=1 L=3 R=4 big=3
+  #77  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (4 ↔ 69)   | size=10 i=1 L=3 R=4 big=3
+        mảng: 89 69 82 4 33 43 61 10 29 32 95 99
+  #78  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=3 L=7 R=8 big=3
+  #79  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > 4  →  ĐÚNG   | size=10 i=3 L=7 R=8 big=3
+  #80  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  29 > 10  →  ĐÚNG   | size=10 i=3 L=7 R=8 big=7
+  #81  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 3  →  SAI   | size=10 i=3 L=7 R=8 big=8
+  #82  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[8]  (4 ↔ 29)   | size=10 i=3 L=7 R=8 big=8
+        mảng: 89 69 82 29 33 43 61 10 4 32 95 99
+  #83  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=8 L=17 R=18 big=8
+  #84  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 8  →  ĐÚNG   | size=10 i=8 L=17 R=18 big=8
+  #85  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[9]  (89 ↔ 32)
+        mảng: 32 69 82 29 33 43 61 10 4 89 95 99
+  #86  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=0 L=1 R=2 big=0
+  #87  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  69 > 32  →  ĐÚNG   | size=9 i=0 L=1 R=2 big=0
+  #88  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  82 > 69  →  ĐÚNG   | size=9 i=0 L=1 R=2 big=1
+  #89  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=9 i=0 L=1 R=2 big=2
+  #90  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (32 ↔ 82)   | size=9 i=0 L=1 R=2 big=2
+        mảng: 82 69 32 29 33 43 61 10 4 89 95 99
+  #91  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=2 L=5 R=6 big=2
+  #92  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  43 > 32  →  ĐÚNG   | size=9 i=2 L=5 R=6 big=2
+  #93  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  61 > 43  →  ĐÚNG   | size=9 i=2 L=5 R=6 big=5
+  #94  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 2  →  SAI   | size=9 i=2 L=5 R=6 big=6
+  #95  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[6]  (32 ↔ 61)   | size=9 i=2 L=5 R=6 big=6
+        mảng: 82 69 61 29 33 43 32 10 4 89 95 99
+  #96  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=6 L=13 R=14 big=6
+  #97  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 6  →  ĐÚNG   | size=9 i=6 L=13 R=14 big=6
+  #98  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[8]  (82 ↔ 4)
+        mảng: 4 69 61 29 33 43 32 10 82 89 95 99
+  #99  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=0 L=1 R=2 big=0
+  #100  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  69 > 4  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=0
+  #101  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  61 > 69  →  SAI   | size=8 i=0 L=1 R=2 big=1
+  #102  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=8 i=0 L=1 R=2 big=1
+  #103  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (4 ↔ 69)   | size=8 i=0 L=1 R=2 big=1
+        mảng: 69 4 61 29 33 43 32 10 82 89 95 99
+  #104  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=1 L=3 R=4 big=1
+  #105  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  29 > 4  →  ĐÚNG   | size=8 i=1 L=3 R=4 big=1
+  #106  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  33 > 29  →  ĐÚNG   | size=8 i=1 L=3 R=4 big=3
+  #107  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=8 i=1 L=3 R=4 big=4
+  #108  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (4 ↔ 33)   | size=8 i=1 L=3 R=4 big=4
+        mảng: 69 33 61 29 4 43 32 10 82 89 95 99
+  #109  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=4 L=9 R=10 big=4
+  #110  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=8 i=4 L=9 R=10 big=4
+  #111  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[7]  (69 ↔ 10)
+        mảng: 10 33 61 29 4 43 32 69 82 89 95 99
+  #112  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #113  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  33 > 10  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #114  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  61 > 33  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=1
+  #115  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=7 i=0 L=1 R=2 big=2
+  #116  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (10 ↔ 61)   | size=7 i=0 L=1 R=2 big=2
+        mảng: 61 33 10 29 4 43 32 69 82 89 95 99
+  #117  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=2 L=5 R=6 big=2
+  #118  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  43 > 10  →  ĐÚNG   | size=7 i=2 L=5 R=6 big=2
+  #119  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  32 > 43  →  SAI   | size=7 i=2 L=5 R=6 big=5
+  #120  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 2  →  SAI   | size=7 i=2 L=5 R=6 big=5
+  #121  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[5]  (10 ↔ 43)   | size=7 i=2 L=5 R=6 big=5
+        mảng: 61 33 43 29 4 10 32 69 82 89 95 99
+  #122  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=5 L=11 R=12 big=5
+  #123  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=7 i=5 L=11 R=12 big=5
+  #124  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (61 ↔ 32)
+        mảng: 32 33 43 29 4 10 61 69 82 89 95 99
+  #125  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #126  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  33 > 32  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #127  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  43 > 33  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=1
+  #128  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=6 i=0 L=1 R=2 big=2
+  #129  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (32 ↔ 43)   | size=6 i=0 L=1 R=2 big=2
+        mảng: 43 33 32 29 4 10 61 69 82 89 95 99
+  #130  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=2 L=5 R=6 big=2
+  #131  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > 32  →  SAI   | size=6 i=2 L=5 R=6 big=2
+  #132  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=6 i=2 L=5 R=6 big=2
+  #133  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (43 ↔ 10)
+        mảng: 10 33 32 29 4 43 61 69 82 89 95 99
+  #134  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #135  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  33 > 10  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #136  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  32 > 33  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #137  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #138  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (10 ↔ 33)   | size=5 i=0 L=1 R=2 big=1
+        mảng: 33 10 32 29 4 43 61 69 82 89 95 99
+  #139  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=1 L=3 R=4 big=1
+  #140  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  29 > 10  →  ĐÚNG   | size=5 i=1 L=3 R=4 big=1
+  #141  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 29  →  SAI   | size=5 i=1 L=3 R=4 big=3
+  #142  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=5 i=1 L=3 R=4 big=3
+  #143  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (10 ↔ 29)   | size=5 i=1 L=3 R=4 big=3
+        mảng: 33 29 32 10 4 43 61 69 82 89 95 99
+  #144  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=3 L=7 R=8 big=3
+  #145  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=5 i=3 L=7 R=8 big=3
+  #146  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (33 ↔ 4)
+        mảng: 4 29 32 10 33 43 61 69 82 89 95 99
+  #147  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #148  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  29 > 4  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #149  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  32 > 29  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=1
+  #150  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=4 i=0 L=1 R=2 big=2
+  #151  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (4 ↔ 32)   | size=4 i=0 L=1 R=2 big=2
+        mảng: 32 29 4 10 33 43 61 69 82 89 95 99
+  #152  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=2 L=5 R=6 big=2
+  #153  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=4 i=2 L=5 R=6 big=2
+  #154  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (32 ↔ 10)
+        mảng: 10 29 4 32 33 43 61 69 82 89 95 99
+  #155  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #156  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  29 > 10  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #157  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 29  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #158  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=1
+  #159  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (10 ↔ 29)   | size=3 i=0 L=1 R=2 big=1
+        mảng: 29 10 4 32 33 43 61 69 82 89 95 99
+  #160  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=1 L=3 R=4 big=1
+  #161  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=3 i=1 L=3 R=4 big=1
+  #162  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (29 ↔ 4)
+        mảng: 4 10 29 32 33 43 61 69 82 89 95 99
+  #163  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #164  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > 4  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #165  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=2 i=0 L=1 R=2 big=1
+  #166  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (4 ↔ 10)   | size=2 i=0 L=1 R=2 big=1
+        mảng: 10 4 29 32 33 43 61 69 82 89 95 99
+  #167  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=1 L=3 R=4 big=1
+  #168  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=2 i=1 L=3 R=4 big=1
+  #169  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (10 ↔ 4)
+        mảng: 4 10 29 32 33 43 61 69 82 89 95 99
+  #170  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #171  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #172  [sorts.hpp dòng 164]  Xong heapSort(0, 11) — quay về nơi gọi
+  #173  Kết thúc. Kết quả: 4 10 29 32 33 43 61 69 82 89 95 99
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 2  [ngau_nhien_2]
+Đầu vào : 38 70 54 22 34 31 45 90 74 55 18 85
+Đầu ra  : 18 22 31 34 38 45 54 55 70 74 85 90
+Đáp án  : 18 22 31 34 38 45 54 55 70 74 85 90
+Kết luận: ĐÚNG
+So sánh = 54 ; Ghi mảng = 80 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 11)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=5 L=11 R=12 big=5
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  85 > 31  →  ĐÚNG   | size=12 i=5 L=11 R=12 big=5
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  11 == 5  →  SAI   | size=12 i=5 L=11 R=12 big=11
+  #5  [sorts.hpp dòng 158]  Đổi chỗ a[5] ↔ a[11]  (31 ↔ 85)   | size=12 i=5 L=11 R=12 big=11
+        mảng: 38 70 54 22 34 85 45 90 74 55 18 31
+  #6  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=11 L=23 R=24 big=11
+  #7  [sorts.hpp dòng 157]  Kiểm tra big == i  →  11 == 11  →  ĐÚNG   | size=12 i=11 L=23 R=24 big=11
+  #8  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=4 L=9 R=10 big=4
+  #9  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  55 > 34  →  ĐÚNG   | size=12 i=4 L=9 R=10 big=4
+  #10  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  18 > 55  →  SAI   | size=12 i=4 L=9 R=10 big=9
+  #11  [sorts.hpp dòng 157]  Kiểm tra big == i  →  9 == 4  →  SAI   | size=12 i=4 L=9 R=10 big=9
+  #12  [sorts.hpp dòng 158]  Đổi chỗ a[4] ↔ a[9]  (34 ↔ 55)   | size=12 i=4 L=9 R=10 big=9
+        mảng: 38 70 54 22 55 85 45 90 74 34 18 31
+  #13  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=9 L=19 R=20 big=9
+  #14  [sorts.hpp dòng 157]  Kiểm tra big == i  →  9 == 9  →  ĐÚNG   | size=12 i=9 L=19 R=20 big=9
+  #15  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=3 L=7 R=8 big=3
+  #16  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  90 > 22  →  ĐÚNG   | size=12 i=3 L=7 R=8 big=3
+  #17  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  74 > 90  →  SAI   | size=12 i=3 L=7 R=8 big=7
+  #18  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 3  →  SAI   | size=12 i=3 L=7 R=8 big=7
+  #19  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[7]  (22 ↔ 90)   | size=12 i=3 L=7 R=8 big=7
+        mảng: 38 70 54 90 55 85 45 22 74 34 18 31
+  #20  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=7 L=15 R=16 big=7
+  #21  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 7  →  ĐÚNG   | size=12 i=7 L=15 R=16 big=7
+  #22  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=2 L=5 R=6 big=2
+  #23  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  85 > 54  →  ĐÚNG   | size=12 i=2 L=5 R=6 big=2
+  #24  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  45 > 85  →  SAI   | size=12 i=2 L=5 R=6 big=5
+  #25  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 2  →  SAI   | size=12 i=2 L=5 R=6 big=5
+  #26  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[5]  (54 ↔ 85)   | size=12 i=2 L=5 R=6 big=5
+        mảng: 38 70 85 90 55 54 45 22 74 34 18 31
+  #27  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=5 L=11 R=12 big=5
+  #28  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  31 > 54  →  SAI   | size=12 i=5 L=11 R=12 big=5
+  #29  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=12 i=5 L=11 R=12 big=5
+  #30  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=1 L=3 R=4 big=1
+  #31  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  90 > 70  →  ĐÚNG   | size=12 i=1 L=3 R=4 big=1
+  #32  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  55 > 90  →  SAI   | size=12 i=1 L=3 R=4 big=3
+  #33  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=12 i=1 L=3 R=4 big=3
+  #34  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (70 ↔ 90)   | size=12 i=1 L=3 R=4 big=3
+        mảng: 38 90 85 70 55 54 45 22 74 34 18 31
+  #35  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=3 L=7 R=8 big=3
+  #36  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  22 > 70  →  SAI   | size=12 i=3 L=7 R=8 big=3
+  #37  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  74 > 70  →  ĐÚNG   | size=12 i=3 L=7 R=8 big=3
+  #38  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 3  →  SAI   | size=12 i=3 L=7 R=8 big=8
+  #39  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[8]  (70 ↔ 74)   | size=12 i=3 L=7 R=8 big=8
+        mảng: 38 90 85 74 55 54 45 22 70 34 18 31
+  #40  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=8 L=17 R=18 big=8
+  #41  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 8  →  ĐÚNG   | size=12 i=8 L=17 R=18 big=8
+  #42  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=0 L=1 R=2 big=0
+  #43  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  90 > 38  →  ĐÚNG   | size=12 i=0 L=1 R=2 big=0
+  #44  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  85 > 90  →  SAI   | size=12 i=0 L=1 R=2 big=1
+  #45  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=12 i=0 L=1 R=2 big=1
+  #46  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (38 ↔ 90)   | size=12 i=0 L=1 R=2 big=1
+        mảng: 90 38 85 74 55 54 45 22 70 34 18 31
+  #47  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=1 L=3 R=4 big=1
+  #48  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  74 > 38  →  ĐÚNG   | size=12 i=1 L=3 R=4 big=1
+  #49  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  55 > 74  →  SAI   | size=12 i=1 L=3 R=4 big=3
+  #50  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=12 i=1 L=3 R=4 big=3
+  #51  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (38 ↔ 74)   | size=12 i=1 L=3 R=4 big=3
+        mảng: 90 74 85 38 55 54 45 22 70 34 18 31
+  #52  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=3 L=7 R=8 big=3
+  #53  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  22 > 38  →  SAI   | size=12 i=3 L=7 R=8 big=3
+  #54  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  70 > 38  →  ĐÚNG   | size=12 i=3 L=7 R=8 big=3
+  #55  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 3  →  SAI   | size=12 i=3 L=7 R=8 big=8
+  #56  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[8]  (38 ↔ 70)   | size=12 i=3 L=7 R=8 big=8
+        mảng: 90 74 85 70 55 54 45 22 38 34 18 31
+  #57  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=8 L=17 R=18 big=8
+  #58  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 8  →  ĐÚNG   | size=12 i=8 L=17 R=18 big=8
+  #59  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[11]  (90 ↔ 31)
+        mảng: 31 74 85 70 55 54 45 22 38 34 18 90
+  #60  [sorts.hpp dòng 154]  Cập nhật biến   | size=11 i=0 L=1 R=2 big=0
+  #61  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  74 > 31  →  ĐÚNG   | size=11 i=0 L=1 R=2 big=0
+  #62  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  85 > 74  →  ĐÚNG   | size=11 i=0 L=1 R=2 big=1
+  #63  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=11 i=0 L=1 R=2 big=2
+  #64  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (31 ↔ 85)   | size=11 i=0 L=1 R=2 big=2
+        mảng: 85 74 31 70 55 54 45 22 38 34 18 90
+  #65  [sorts.hpp dòng 154]  Cập nhật biến   | size=11 i=2 L=5 R=6 big=2
+  #66  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  54 > 31  →  ĐÚNG   | size=11 i=2 L=5 R=6 big=2
+  #67  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  45 > 54  →  SAI   | size=11 i=2 L=5 R=6 big=5
+  #68  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 2  →  SAI   | size=11 i=2 L=5 R=6 big=5
+  #69  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[5]  (31 ↔ 54)   | size=11 i=2 L=5 R=6 big=5
+        mảng: 85 74 54 70 55 31 45 22 38 34 18 90
+  #70  [sorts.hpp dòng 154]  Cập nhật biến   | size=11 i=5 L=11 R=12 big=5
+  #71  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=11 i=5 L=11 R=12 big=5
+  #72  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[10]  (85 ↔ 18)
+        mảng: 18 74 54 70 55 31 45 22 38 34 85 90
+  #73  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=0 L=1 R=2 big=0
+  #74  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  74 > 18  →  ĐÚNG   | size=10 i=0 L=1 R=2 big=0
+  #75  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  54 > 74  →  SAI   | size=10 i=0 L=1 R=2 big=1
+  #76  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=10 i=0 L=1 R=2 big=1
+  #77  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (18 ↔ 74)   | size=10 i=0 L=1 R=2 big=1
+        mảng: 74 18 54 70 55 31 45 22 38 34 85 90
+  #78  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=1 L=3 R=4 big=1
+  #79  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  70 > 18  →  ĐÚNG   | size=10 i=1 L=3 R=4 big=1
+  #80  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  55 > 70  →  SAI   | size=10 i=1 L=3 R=4 big=3
+  #81  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=10 i=1 L=3 R=4 big=3
+  #82  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (18 ↔ 70)   | size=10 i=1 L=3 R=4 big=3
+        mảng: 74 70 54 18 55 31 45 22 38 34 85 90
+  #83  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=3 L=7 R=8 big=3
+  #84  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  22 > 18  →  ĐÚNG   | size=10 i=3 L=7 R=8 big=3
+  #85  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  38 > 22  →  ĐÚNG   | size=10 i=3 L=7 R=8 big=7
+  #86  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 3  →  SAI   | size=10 i=3 L=7 R=8 big=8
+  #87  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[8]  (18 ↔ 38)   | size=10 i=3 L=7 R=8 big=8
+        mảng: 74 70 54 38 55 31 45 22 18 34 85 90
+  #88  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=8 L=17 R=18 big=8
+  #89  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 8  →  ĐÚNG   | size=10 i=8 L=17 R=18 big=8
+  #90  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[9]  (74 ↔ 34)
+        mảng: 34 70 54 38 55 31 45 22 18 74 85 90
+  #91  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=0 L=1 R=2 big=0
+  #92  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  70 > 34  →  ĐÚNG   | size=9 i=0 L=1 R=2 big=0
+  #93  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  54 > 70  →  SAI   | size=9 i=0 L=1 R=2 big=1
+  #94  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=9 i=0 L=1 R=2 big=1
+  #95  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (34 ↔ 70)   | size=9 i=0 L=1 R=2 big=1
+        mảng: 70 34 54 38 55 31 45 22 18 74 85 90
+  #96  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=1 L=3 R=4 big=1
+  #97  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  38 > 34  →  ĐÚNG   | size=9 i=1 L=3 R=4 big=1
+  #98  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  55 > 38  →  ĐÚNG   | size=9 i=1 L=3 R=4 big=3
+  #99  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=9 i=1 L=3 R=4 big=4
+  #100  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (34 ↔ 55)   | size=9 i=1 L=3 R=4 big=4
+        mảng: 70 55 54 38 34 31 45 22 18 74 85 90
+  #101  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=4 L=9 R=10 big=4
+  #102  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=9 i=4 L=9 R=10 big=4
+  #103  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[8]  (70 ↔ 18)
+        mảng: 18 55 54 38 34 31 45 22 70 74 85 90
+  #104  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=0 L=1 R=2 big=0
+  #105  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  55 > 18  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=0
+  #106  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  54 > 55  →  SAI   | size=8 i=0 L=1 R=2 big=1
+  #107  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=8 i=0 L=1 R=2 big=1
+  #108  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (18 ↔ 55)   | size=8 i=0 L=1 R=2 big=1
+        mảng: 55 18 54 38 34 31 45 22 70 74 85 90
+  #109  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=1 L=3 R=4 big=1
+  #110  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  38 > 18  →  ĐÚNG   | size=8 i=1 L=3 R=4 big=1
+  #111  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  34 > 38  →  SAI   | size=8 i=1 L=3 R=4 big=3
+  #112  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=8 i=1 L=3 R=4 big=3
+  #113  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (18 ↔ 38)   | size=8 i=1 L=3 R=4 big=3
+        mảng: 55 38 54 18 34 31 45 22 70 74 85 90
+  #114  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=3 L=7 R=8 big=3
+  #115  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  22 > 18  →  ĐÚNG   | size=8 i=3 L=7 R=8 big=3
+  #116  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 3  →  SAI   | size=8 i=3 L=7 R=8 big=7
+  #117  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[7]  (18 ↔ 22)   | size=8 i=3 L=7 R=8 big=7
+        mảng: 55 38 54 22 34 31 45 18 70 74 85 90
+  #118  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=7 L=15 R=16 big=7
+  #119  [sorts.hpp dòng 157]  Kiểm tra big == i  →  7 == 7  →  ĐÚNG   | size=8 i=7 L=15 R=16 big=7
+  #120  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[7]  (55 ↔ 18)
+        mảng: 18 38 54 22 34 31 45 55 70 74 85 90
+  #121  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #122  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  38 > 18  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #123  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  54 > 38  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=1
+  #124  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=7 i=0 L=1 R=2 big=2
+  #125  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (18 ↔ 54)   | size=7 i=0 L=1 R=2 big=2
+        mảng: 54 38 18 22 34 31 45 55 70 74 85 90
+  #126  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=2 L=5 R=6 big=2
+  #127  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  31 > 18  →  ĐÚNG   | size=7 i=2 L=5 R=6 big=2
+  #128  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  45 > 31  →  ĐÚNG   | size=7 i=2 L=5 R=6 big=5
+  #129  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 2  →  SAI   | size=7 i=2 L=5 R=6 big=6
+  #130  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[6]  (18 ↔ 45)   | size=7 i=2 L=5 R=6 big=6
+        mảng: 54 38 45 22 34 31 18 55 70 74 85 90
+  #131  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=6 L=13 R=14 big=6
+  #132  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 6  →  ĐÚNG   | size=7 i=6 L=13 R=14 big=6
+  #133  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (54 ↔ 18)
+        mảng: 18 38 45 22 34 31 54 55 70 74 85 90
+  #134  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #135  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  38 > 18  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #136  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  45 > 38  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=1
+  #137  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=6 i=0 L=1 R=2 big=2
+  #138  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (18 ↔ 45)   | size=6 i=0 L=1 R=2 big=2
+        mảng: 45 38 18 22 34 31 54 55 70 74 85 90
+  #139  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=2 L=5 R=6 big=2
+  #140  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  31 > 18  →  ĐÚNG   | size=6 i=2 L=5 R=6 big=2
+  #141  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 2  →  SAI   | size=6 i=2 L=5 R=6 big=5
+  #142  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[5]  (18 ↔ 31)   | size=6 i=2 L=5 R=6 big=5
+        mảng: 45 38 31 22 34 18 54 55 70 74 85 90
+  #143  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=5 L=11 R=12 big=5
+  #144  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=6 i=5 L=11 R=12 big=5
+  #145  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (45 ↔ 18)
+        mảng: 18 38 31 22 34 45 54 55 70 74 85 90
+  #146  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #147  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  38 > 18  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #148  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  31 > 38  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #149  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #150  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (18 ↔ 38)   | size=5 i=0 L=1 R=2 big=1
+        mảng: 38 18 31 22 34 45 54 55 70 74 85 90
+  #151  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=1 L=3 R=4 big=1
+  #152  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  22 > 18  →  ĐÚNG   | size=5 i=1 L=3 R=4 big=1
+  #153  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  34 > 22  →  ĐÚNG   | size=5 i=1 L=3 R=4 big=3
+  #154  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=5 i=1 L=3 R=4 big=4
+  #155  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (18 ↔ 34)   | size=5 i=1 L=3 R=4 big=4
+        mảng: 38 34 31 22 18 45 54 55 70 74 85 90
+  #156  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=4 L=9 R=10 big=4
+  #157  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=5 i=4 L=9 R=10 big=4
+  #158  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (38 ↔ 18)
+        mảng: 18 34 31 22 38 45 54 55 70 74 85 90
+  #159  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #160  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  34 > 18  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #161  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  31 > 34  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #162  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #163  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (18 ↔ 34)   | size=4 i=0 L=1 R=2 big=1
+        mảng: 34 18 31 22 38 45 54 55 70 74 85 90
+  #164  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=1 L=3 R=4 big=1
+  #165  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  22 > 18  →  ĐÚNG   | size=4 i=1 L=3 R=4 big=1
+  #166  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=4 i=1 L=3 R=4 big=3
+  #167  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (18 ↔ 22)   | size=4 i=1 L=3 R=4 big=3
+        mảng: 34 22 31 18 38 45 54 55 70 74 85 90
+  #168  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=3 L=7 R=8 big=3
+  #169  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=4 i=3 L=7 R=8 big=3
+  #170  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (34 ↔ 18)
+        mảng: 18 22 31 34 38 45 54 55 70 74 85 90
+  #171  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #172  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  22 > 18  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #173  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  31 > 22  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=1
+  #174  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=2
+  #175  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (18 ↔ 31)   | size=3 i=0 L=1 R=2 big=2
+        mảng: 31 22 18 34 38 45 54 55 70 74 85 90
+  #176  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=2 L=5 R=6 big=2
+  #177  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=3 i=2 L=5 R=6 big=2
+  #178  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (31 ↔ 18)
+        mảng: 18 22 31 34 38 45 54 55 70 74 85 90
+  #179  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #180  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  22 > 18  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #181  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=2 i=0 L=1 R=2 big=1
+  #182  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (18 ↔ 22)   | size=2 i=0 L=1 R=2 big=1
+        mảng: 22 18 31 34 38 45 54 55 70 74 85 90
+  #183  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=1 L=3 R=4 big=1
+  #184  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=2 i=1 L=3 R=4 big=1
+  #185  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (22 ↔ 18)
+        mảng: 18 22 31 34 38 45 54 55 70 74 85 90
+  #186  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #187  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #188  [sorts.hpp dòng 164]  Xong heapSort(0, 11) — quay về nơi gọi
+  #189  Kết thúc. Kết quả: 18 22 31 34 38 45 54 55 70 74 85 90
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 3  [ngau_nhien_3]
+Đầu vào : 27 -12 19 -46 20 10 4 -15 -7 38 0 -49
+Đầu ra  : -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+Đáp án  : -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+Kết luận: ĐÚNG
+So sánh = 52 ; Ghi mảng = 70 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sorts.hpp dòng 164]  Gọi heapSort(0, 11)
+  #2  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=5 L=11 R=12 big=5
+  #3  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -49 > 10  →  SAI   | size=12 i=5 L=11 R=12 big=5
+  #4  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=12 i=5 L=11 R=12 big=5
+  #5  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=4 L=9 R=10 big=4
+  #6  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  38 > 20  →  ĐÚNG   | size=12 i=4 L=9 R=10 big=4
+  #7  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  0 > 38  →  SAI   | size=12 i=4 L=9 R=10 big=9
+  #8  [sorts.hpp dòng 157]  Kiểm tra big == i  →  9 == 4  →  SAI   | size=12 i=4 L=9 R=10 big=9
+  #9  [sorts.hpp dòng 158]  Đổi chỗ a[4] ↔ a[9]  (20 ↔ 38)   | size=12 i=4 L=9 R=10 big=9
+        mảng: 27 -12 19 -46 38 10 4 -15 -7 20 0 -49
+  #10  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=9 L=19 R=20 big=9
+  #11  [sorts.hpp dòng 157]  Kiểm tra big == i  →  9 == 9  →  ĐÚNG   | size=12 i=9 L=19 R=20 big=9
+  #12  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=3 L=7 R=8 big=3
+  #13  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -15 > -46  →  ĐÚNG   | size=12 i=3 L=7 R=8 big=3
+  #14  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -7 > -15  →  ĐÚNG   | size=12 i=3 L=7 R=8 big=7
+  #15  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 3  →  SAI   | size=12 i=3 L=7 R=8 big=8
+  #16  [sorts.hpp dòng 158]  Đổi chỗ a[3] ↔ a[8]  (-46 ↔ -7)   | size=12 i=3 L=7 R=8 big=8
+        mảng: 27 -12 19 -7 38 10 4 -15 -46 20 0 -49
+  #17  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=8 L=17 R=18 big=8
+  #18  [sorts.hpp dòng 157]  Kiểm tra big == i  →  8 == 8  →  ĐÚNG   | size=12 i=8 L=17 R=18 big=8
+  #19  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=2 L=5 R=6 big=2
+  #20  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > 19  →  SAI   | size=12 i=2 L=5 R=6 big=2
+  #21  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 19  →  SAI   | size=12 i=2 L=5 R=6 big=2
+  #22  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=12 i=2 L=5 R=6 big=2
+  #23  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=1 L=3 R=4 big=1
+  #24  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -7 > -12  →  ĐÚNG   | size=12 i=1 L=3 R=4 big=1
+  #25  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  38 > -7  →  ĐÚNG   | size=12 i=1 L=3 R=4 big=3
+  #26  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=12 i=1 L=3 R=4 big=4
+  #27  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (-12 ↔ 38)   | size=12 i=1 L=3 R=4 big=4
+        mảng: 27 38 19 -7 -12 10 4 -15 -46 20 0 -49
+  #28  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=4 L=9 R=10 big=4
+  #29  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  20 > -12  →  ĐÚNG   | size=12 i=4 L=9 R=10 big=4
+  #30  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  0 > 20  →  SAI   | size=12 i=4 L=9 R=10 big=9
+  #31  [sorts.hpp dòng 157]  Kiểm tra big == i  →  9 == 4  →  SAI   | size=12 i=4 L=9 R=10 big=9
+  #32  [sorts.hpp dòng 158]  Đổi chỗ a[4] ↔ a[9]  (-12 ↔ 20)   | size=12 i=4 L=9 R=10 big=9
+        mảng: 27 38 19 -7 20 10 4 -15 -46 -12 0 -49
+  #33  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=9 L=19 R=20 big=9
+  #34  [sorts.hpp dòng 157]  Kiểm tra big == i  →  9 == 9  →  ĐÚNG   | size=12 i=9 L=19 R=20 big=9
+  #35  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=0 L=1 R=2 big=0
+  #36  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  38 > 27  →  ĐÚNG   | size=12 i=0 L=1 R=2 big=0
+  #37  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  19 > 38  →  SAI   | size=12 i=0 L=1 R=2 big=1
+  #38  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=12 i=0 L=1 R=2 big=1
+  #39  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (27 ↔ 38)   | size=12 i=0 L=1 R=2 big=1
+        mảng: 38 27 19 -7 20 10 4 -15 -46 -12 0 -49
+  #40  [sorts.hpp dòng 154]  Cập nhật biến   | size=12 i=1 L=3 R=4 big=1
+  #41  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -7 > 27  →  SAI   | size=12 i=1 L=3 R=4 big=1
+  #42  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  20 > 27  →  SAI   | size=12 i=1 L=3 R=4 big=1
+  #43  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=12 i=1 L=3 R=4 big=1
+  #44  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[11]  (38 ↔ -49)
+        mảng: -49 27 19 -7 20 10 4 -15 -46 -12 0 38
+  #45  [sorts.hpp dòng 154]  Cập nhật biến   | size=11 i=0 L=1 R=2 big=0
+  #46  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  27 > -49  →  ĐÚNG   | size=11 i=0 L=1 R=2 big=0
+  #47  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  19 > 27  →  SAI   | size=11 i=0 L=1 R=2 big=1
+  #48  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=11 i=0 L=1 R=2 big=1
+  #49  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-49 ↔ 27)   | size=11 i=0 L=1 R=2 big=1
+        mảng: 27 -49 19 -7 20 10 4 -15 -46 -12 0 38
+  #50  [sorts.hpp dòng 154]  Cập nhật biến   | size=11 i=1 L=3 R=4 big=1
+  #51  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -7 > -49  →  ĐÚNG   | size=11 i=1 L=3 R=4 big=1
+  #52  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  20 > -7  →  ĐÚNG   | size=11 i=1 L=3 R=4 big=3
+  #53  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=11 i=1 L=3 R=4 big=4
+  #54  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (-49 ↔ 20)   | size=11 i=1 L=3 R=4 big=4
+        mảng: 27 20 19 -7 -49 10 4 -15 -46 -12 0 38
+  #55  [sorts.hpp dòng 154]  Cập nhật biến   | size=11 i=4 L=9 R=10 big=4
+  #56  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -12 > -49  →  ĐÚNG   | size=11 i=4 L=9 R=10 big=4
+  #57  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  0 > -12  →  ĐÚNG   | size=11 i=4 L=9 R=10 big=9
+  #58  [sorts.hpp dòng 157]  Kiểm tra big == i  →  10 == 4  →  SAI   | size=11 i=4 L=9 R=10 big=10
+  #59  [sorts.hpp dòng 158]  Đổi chỗ a[4] ↔ a[10]  (-49 ↔ 0)   | size=11 i=4 L=9 R=10 big=10
+        mảng: 27 20 19 -7 0 10 4 -15 -46 -12 -49 38
+  #60  [sorts.hpp dòng 154]  Cập nhật biến   | size=11 i=10 L=21 R=22 big=10
+  #61  [sorts.hpp dòng 157]  Kiểm tra big == i  →  10 == 10  →  ĐÚNG   | size=11 i=10 L=21 R=22 big=10
+  #62  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[10]  (27 ↔ -49)
+        mảng: -49 20 19 -7 0 10 4 -15 -46 -12 27 38
+  #63  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=0 L=1 R=2 big=0
+  #64  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  20 > -49  →  ĐÚNG   | size=10 i=0 L=1 R=2 big=0
+  #65  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  19 > 20  →  SAI   | size=10 i=0 L=1 R=2 big=1
+  #66  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=10 i=0 L=1 R=2 big=1
+  #67  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-49 ↔ 20)   | size=10 i=0 L=1 R=2 big=1
+        mảng: 20 -49 19 -7 0 10 4 -15 -46 -12 27 38
+  #68  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=1 L=3 R=4 big=1
+  #69  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -7 > -49  →  ĐÚNG   | size=10 i=1 L=3 R=4 big=1
+  #70  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  0 > -7  →  ĐÚNG   | size=10 i=1 L=3 R=4 big=3
+  #71  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=10 i=1 L=3 R=4 big=4
+  #72  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (-49 ↔ 0)   | size=10 i=1 L=3 R=4 big=4
+        mảng: 20 0 19 -7 -49 10 4 -15 -46 -12 27 38
+  #73  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=4 L=9 R=10 big=4
+  #74  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -12 > -49  →  ĐÚNG   | size=10 i=4 L=9 R=10 big=4
+  #75  [sorts.hpp dòng 157]  Kiểm tra big == i  →  9 == 4  →  SAI   | size=10 i=4 L=9 R=10 big=9
+  #76  [sorts.hpp dòng 158]  Đổi chỗ a[4] ↔ a[9]  (-49 ↔ -12)   | size=10 i=4 L=9 R=10 big=9
+        mảng: 20 0 19 -7 -12 10 4 -15 -46 -49 27 38
+  #77  [sorts.hpp dòng 154]  Cập nhật biến   | size=10 i=9 L=19 R=20 big=9
+  #78  [sorts.hpp dòng 157]  Kiểm tra big == i  →  9 == 9  →  ĐÚNG   | size=10 i=9 L=19 R=20 big=9
+  #79  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[9]  (20 ↔ -49)
+        mảng: -49 0 19 -7 -12 10 4 -15 -46 20 27 38
+  #80  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=0 L=1 R=2 big=0
+  #81  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > -49  →  ĐÚNG   | size=9 i=0 L=1 R=2 big=0
+  #82  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  19 > 0  →  ĐÚNG   | size=9 i=0 L=1 R=2 big=1
+  #83  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=9 i=0 L=1 R=2 big=2
+  #84  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (-49 ↔ 19)   | size=9 i=0 L=1 R=2 big=2
+        mảng: 19 0 -49 -7 -12 10 4 -15 -46 20 27 38
+  #85  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=2 L=5 R=6 big=2
+  #86  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  10 > -49  →  ĐÚNG   | size=9 i=2 L=5 R=6 big=2
+  #87  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 10  →  SAI   | size=9 i=2 L=5 R=6 big=5
+  #88  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 2  →  SAI   | size=9 i=2 L=5 R=6 big=5
+  #89  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[5]  (-49 ↔ 10)   | size=9 i=2 L=5 R=6 big=5
+        mảng: 19 0 10 -7 -12 -49 4 -15 -46 20 27 38
+  #90  [sorts.hpp dòng 154]  Cập nhật biến   | size=9 i=5 L=11 R=12 big=5
+  #91  [sorts.hpp dòng 157]  Kiểm tra big == i  →  5 == 5  →  ĐÚNG   | size=9 i=5 L=11 R=12 big=5
+  #92  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[8]  (19 ↔ -46)
+        mảng: -46 0 10 -7 -12 -49 4 -15 19 20 27 38
+  #93  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=0 L=1 R=2 big=0
+  #94  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > -46  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=0
+  #95  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  10 > 0  →  ĐÚNG   | size=8 i=0 L=1 R=2 big=1
+  #96  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=8 i=0 L=1 R=2 big=2
+  #97  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (-46 ↔ 10)   | size=8 i=0 L=1 R=2 big=2
+        mảng: 10 0 -46 -7 -12 -49 4 -15 19 20 27 38
+  #98  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=2 L=5 R=6 big=2
+  #99  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -49 > -46  →  SAI   | size=8 i=2 L=5 R=6 big=2
+  #100  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > -46  →  ĐÚNG   | size=8 i=2 L=5 R=6 big=2
+  #101  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 2  →  SAI   | size=8 i=2 L=5 R=6 big=6
+  #102  [sorts.hpp dòng 158]  Đổi chỗ a[2] ↔ a[6]  (-46 ↔ 4)   | size=8 i=2 L=5 R=6 big=6
+        mảng: 10 0 4 -7 -12 -49 -46 -15 19 20 27 38
+  #103  [sorts.hpp dòng 154]  Cập nhật biến   | size=8 i=6 L=13 R=14 big=6
+  #104  [sorts.hpp dòng 157]  Kiểm tra big == i  →  6 == 6  →  ĐÚNG   | size=8 i=6 L=13 R=14 big=6
+  #105  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[7]  (10 ↔ -15)
+        mảng: -15 0 4 -7 -12 -49 -46 10 19 20 27 38
+  #106  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=0 L=1 R=2 big=0
+  #107  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > -15  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=0
+  #108  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  4 > 0  →  ĐÚNG   | size=7 i=0 L=1 R=2 big=1
+  #109  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=7 i=0 L=1 R=2 big=2
+  #110  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (-15 ↔ 4)   | size=7 i=0 L=1 R=2 big=2
+        mảng: 4 0 -15 -7 -12 -49 -46 10 19 20 27 38
+  #111  [sorts.hpp dòng 154]  Cập nhật biến   | size=7 i=2 L=5 R=6 big=2
+  #112  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -49 > -15  →  SAI   | size=7 i=2 L=5 R=6 big=2
+  #113  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -46 > -15  →  SAI   | size=7 i=2 L=5 R=6 big=2
+  #114  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=7 i=2 L=5 R=6 big=2
+  #115  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[6]  (4 ↔ -46)
+        mảng: -46 0 -15 -7 -12 -49 4 10 19 20 27 38
+  #116  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=0 L=1 R=2 big=0
+  #117  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  0 > -46  →  ĐÚNG   | size=6 i=0 L=1 R=2 big=0
+  #118  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -15 > 0  →  SAI   | size=6 i=0 L=1 R=2 big=1
+  #119  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=6 i=0 L=1 R=2 big=1
+  #120  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-46 ↔ 0)   | size=6 i=0 L=1 R=2 big=1
+        mảng: 0 -46 -15 -7 -12 -49 4 10 19 20 27 38
+  #121  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=1 L=3 R=4 big=1
+  #122  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -7 > -46  →  ĐÚNG   | size=6 i=1 L=3 R=4 big=1
+  #123  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -12 > -7  →  SAI   | size=6 i=1 L=3 R=4 big=3
+  #124  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=6 i=1 L=3 R=4 big=3
+  #125  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (-46 ↔ -7)   | size=6 i=1 L=3 R=4 big=3
+        mảng: 0 -7 -15 -46 -12 -49 4 10 19 20 27 38
+  #126  [sorts.hpp dòng 154]  Cập nhật biến   | size=6 i=3 L=7 R=8 big=3
+  #127  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=6 i=3 L=7 R=8 big=3
+  #128  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[5]  (0 ↔ -49)
+        mảng: -49 -7 -15 -46 -12 0 4 10 19 20 27 38
+  #129  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=0 L=1 R=2 big=0
+  #130  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -7 > -49  →  ĐÚNG   | size=5 i=0 L=1 R=2 big=0
+  #131  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -15 > -7  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #132  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=5 i=0 L=1 R=2 big=1
+  #133  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-49 ↔ -7)   | size=5 i=0 L=1 R=2 big=1
+        mảng: -7 -49 -15 -46 -12 0 4 10 19 20 27 38
+  #134  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=1 L=3 R=4 big=1
+  #135  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -46 > -49  →  ĐÚNG   | size=5 i=1 L=3 R=4 big=1
+  #136  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -12 > -46  →  ĐÚNG   | size=5 i=1 L=3 R=4 big=3
+  #137  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 1  →  SAI   | size=5 i=1 L=3 R=4 big=4
+  #138  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[4]  (-49 ↔ -12)   | size=5 i=1 L=3 R=4 big=4
+        mảng: -7 -12 -15 -46 -49 0 4 10 19 20 27 38
+  #139  [sorts.hpp dòng 154]  Cập nhật biến   | size=5 i=4 L=9 R=10 big=4
+  #140  [sorts.hpp dòng 157]  Kiểm tra big == i  →  4 == 4  →  ĐÚNG   | size=5 i=4 L=9 R=10 big=4
+  #141  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[4]  (-7 ↔ -49)
+        mảng: -49 -12 -15 -46 -7 0 4 10 19 20 27 38
+  #142  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=0 L=1 R=2 big=0
+  #143  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -12 > -49  →  ĐÚNG   | size=4 i=0 L=1 R=2 big=0
+  #144  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -15 > -12  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #145  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=4 i=0 L=1 R=2 big=1
+  #146  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-49 ↔ -12)   | size=4 i=0 L=1 R=2 big=1
+        mảng: -12 -49 -15 -46 -7 0 4 10 19 20 27 38
+  #147  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=1 L=3 R=4 big=1
+  #148  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -46 > -49  →  ĐÚNG   | size=4 i=1 L=3 R=4 big=1
+  #149  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 1  →  SAI   | size=4 i=1 L=3 R=4 big=3
+  #150  [sorts.hpp dòng 158]  Đổi chỗ a[1] ↔ a[3]  (-49 ↔ -46)   | size=4 i=1 L=3 R=4 big=3
+        mảng: -12 -46 -15 -49 -7 0 4 10 19 20 27 38
+  #151  [sorts.hpp dòng 154]  Cập nhật biến   | size=4 i=3 L=7 R=8 big=3
+  #152  [sorts.hpp dòng 157]  Kiểm tra big == i  →  3 == 3  →  ĐÚNG   | size=4 i=3 L=7 R=8 big=3
+  #153  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[3]  (-12 ↔ -49)
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+  #154  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=0 L=1 R=2 big=0
+  #155  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -46 > -49  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=0
+  #156  [sorts.hpp dòng 156]  So sánh a[R] > a[big]  →  -15 > -46  →  ĐÚNG   | size=3 i=0 L=1 R=2 big=1
+  #157  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 0  →  SAI   | size=3 i=0 L=1 R=2 big=2
+  #158  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[2]  (-49 ↔ -15)   | size=3 i=0 L=1 R=2 big=2
+        mảng: -15 -46 -49 -12 -7 0 4 10 19 20 27 38
+  #159  [sorts.hpp dòng 154]  Cập nhật biến   | size=3 i=2 L=5 R=6 big=2
+  #160  [sorts.hpp dòng 157]  Kiểm tra big == i  →  2 == 2  →  ĐÚNG   | size=3 i=2 L=5 R=6 big=2
+  #161  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[2]  (-15 ↔ -49)
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+  #162  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=0 L=1 R=2 big=0
+  #163  [sorts.hpp dòng 155]  So sánh a[L] > a[big]  →  -46 > -49  →  ĐÚNG   | size=2 i=0 L=1 R=2 big=0
+  #164  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 0  →  SAI   | size=2 i=0 L=1 R=2 big=1
+  #165  [sorts.hpp dòng 158]  Đổi chỗ a[0] ↔ a[1]  (-49 ↔ -46)   | size=2 i=0 L=1 R=2 big=1
+        mảng: -46 -49 -15 -12 -7 0 4 10 19 20 27 38
+  #166  [sorts.hpp dòng 154]  Cập nhật biến   | size=2 i=1 L=3 R=4 big=1
+  #167  [sorts.hpp dòng 157]  Kiểm tra big == i  →  1 == 1  →  ĐÚNG   | size=2 i=1 L=3 R=4 big=1
+  #168  [sorts.hpp dòng 167]  Đổi chỗ a[0] ↔ a[1]  (-46 ↔ -49)
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+  #169  [sorts.hpp dòng 154]  Cập nhật biến   | size=1 i=0 L=1 R=2 big=0
+  #170  [sorts.hpp dòng 157]  Kiểm tra big == i  →  0 == 0  →  ĐÚNG   | size=1 i=0 L=1 R=2 big=0
+  #171  [sorts.hpp dòng 164]  Xong heapSort(0, 11) — quay về nơi gọi
+  #172  Kết thúc. Kết quả: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+------------------------------------------------------------------------
+Trường hợp: Lớn: 1000 số ngẫu nhiên  [lon_ngau_nhien]
+Đầu vào : 81476 507140 765508 906444 977972 950503 159353 498707 412512 981061 ... 466308 444368 469101 412266 537439 487572 479451 564807 900611 470175   (n = 1000)
+Đầu ra  : 367 974 1168 1414 4263 4559 5518 5812 6718 7192 ... 983439 984845 985133 985520 989363 994472 995032 996122 998853 999859   (n = 1000)
+Đáp án  : 367 974 1168 1414 4263 4559 5518 5812 6718 7192 ... 983439 984845 985133 985520 989363 994472 995032 996122 998853 999859   (n = 1000)
+Kết luận: ĐÚNG
+So sánh = 16856 ; Ghi mảng = 18152 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số đã sắp xếp  [lon_da_sap]
+Đầu vào : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đáp án  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 112126 ; Ghi mảng = 121864 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số sắp ngược  [lon_sap_nguoc]
+Đầu vào : 5000 4999 4998 4997 4996 4995 4994 4993 4992 4991 ... 10 9 8 7 6 5 4 3 2 1   (n = 5000)
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đáp án  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 103227 ; Ghi mảng = 106872 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số, chỉ 10 giá trị  [lon_trung]
+Đầu vào : 5 9 7 5 1 9 3 9 1 7 ... 9 3 6 0 1 3 8 2 0 7   (n = 5000)
+Đầu ra  : 0 0 0 0 0 0 0 0 0 0 ... 9 9 9 9 9 9 9 9 9 9   (n = 5000)
+Đáp án  : 0 0 0 0 0 0 0 0 0 0 ... 9 9 9 9 9 9 9 9 9 9   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 99840 ; Ghi mảng = 103558 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)

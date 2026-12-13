@@ -1,0 +1,15 @@
+name: kiem-thu
+on: [push, pull_request]
+jobs:
+  run_all:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiem tra bo du lieu
+        run: cd tests && sha256sum -c MANIFEST.sha256
+      - name: Bien dich va chay moi truong hop
+        run: make run
+      - name: Bien dich chuong trinh do
+        run: |
+          g++ -O2 -std=c++17 -DMODE_TIME src/bench.cpp -o build/bench_time
+          g++ -O2 -std=c++17 -DMODE_COUNT src/bench.cpp -o build/bench_count

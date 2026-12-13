@@ -1,0 +1,5 @@
+CPU: Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz
+RAM: 8 GB
+He dieu hanh: Microsoft Windows 11 Home Single Language 10.0.26300
+Trinh bien dich: g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0
+Co bien dich: -O2 -std=c++17 -static -Wl,--stack,536870912

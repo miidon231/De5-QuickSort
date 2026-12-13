@@ -1,0 +1,168 @@
+﻿Fibonacci — quy hoạch động
+11 trường hợp có sẵn
+------------------------------------------------------------------------
+Trường hợp: F(0)  [f0]
+Đầu vào : n = 0
+Đầu ra  : 0
+Đáp án  : 0
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [memo.hpp dòng 41]  Gọi fibQuyHoach(0)
+  #2  [memo.hpp dòng 42]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #3  [memo.hpp dòng 41]  Xong fibQuyHoach(0) — quay về nơi gọi
+  #4  Kết thúc. Kết quả: 0
+------------------------------------------------------------------------
+Trường hợp: F(1)  [f1]
+Đầu vào : n = 1
+Đầu ra  : 1
+Đáp án  : 1
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [memo.hpp dòng 41]  Gọi fibQuyHoach(1)
+  #2  [memo.hpp dòng 42]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #3  [memo.hpp dòng 41]  Xong fibQuyHoach(1) — quay về nơi gọi
+  #4  Kết thúc. Kết quả: 1
+------------------------------------------------------------------------
+Trường hợp: F(2)  [f2]
+Đầu vào : n = 2
+Đầu ra  : 1
+Đáp án  : 1
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 3 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [memo.hpp dòng 41]  Gọi fibQuyHoach(2)
+  #2  [memo.hpp dòng 42]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #3  [memo.hpp dòng 43]  Ghi nhớ bang[0] = 0
+        mảng: 0 -1 -1
+  #4  [memo.hpp dòng 44]  Ghi nhớ bang[1] = 1
+        mảng: 0 1 -1
+  #5  [memo.hpp dòng 47]  Ghi nhớ bang[2] = 1   | i=2
+        mảng: 0 1 1
+  #6  [memo.hpp dòng 41]  Xong fibQuyHoach(2) — quay về nơi gọi
+  #7  Kết thúc. Kết quả: 1
+------------------------------------------------------------------------
+Trường hợp: F(5)  [f5]
+Đầu vào : n = 5
+Đầu ra  : 5
+Đáp án  : 5
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 6 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [memo.hpp dòng 41]  Gọi fibQuyHoach(5)
+  #2  [memo.hpp dòng 42]  Kiểm tra n <= 1  →  5 <= 1  →  SAI
+  #3  [memo.hpp dòng 43]  Ghi nhớ bang[0] = 0
+        mảng: 0 -1 -1 -1 -1 -1
+  #4  [memo.hpp dòng 44]  Ghi nhớ bang[1] = 1
+        mảng: 0 1 -1 -1 -1 -1
+  #5  [memo.hpp dòng 47]  Ghi nhớ bang[2] = 1   | i=2
+        mảng: 0 1 1 -1 -1 -1
+  #6  [memo.hpp dòng 47]  Ghi nhớ bang[3] = 2   | i=3
+        mảng: 0 1 1 2 -1 -1
+  #7  [memo.hpp dòng 47]  Ghi nhớ bang[4] = 3   | i=4
+        mảng: 0 1 1 2 3 -1
+  #8  [memo.hpp dòng 47]  Ghi nhớ bang[5] = 5   | i=5
+        mảng: 0 1 1 2 3 5
+  #9  [memo.hpp dòng 41]  Xong fibQuyHoach(5) — quay về nơi gọi
+  #10  Kết thúc. Kết quả: 5
+------------------------------------------------------------------------
+Trường hợp: F(6)  [f6]
+Đầu vào : n = 6
+Đầu ra  : 8
+Đáp án  : 8
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 7 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [memo.hpp dòng 41]  Gọi fibQuyHoach(6)
+  #2  [memo.hpp dòng 42]  Kiểm tra n <= 1  →  6 <= 1  →  SAI
+  #3  [memo.hpp dòng 43]  Ghi nhớ bang[0] = 0
+        mảng: 0 -1 -1 -1 -1 -1 -1
+  #4  [memo.hpp dòng 44]  Ghi nhớ bang[1] = 1
+        mảng: 0 1 -1 -1 -1 -1 -1
+  #5  [memo.hpp dòng 47]  Ghi nhớ bang[2] = 1   | i=2
+        mảng: 0 1 1 -1 -1 -1 -1
+  #6  [memo.hpp dòng 47]  Ghi nhớ bang[3] = 2   | i=3
+        mảng: 0 1 1 2 -1 -1 -1
+  #7  [memo.hpp dòng 47]  Ghi nhớ bang[4] = 3   | i=4
+        mảng: 0 1 1 2 3 -1 -1
+  #8  [memo.hpp dòng 47]  Ghi nhớ bang[5] = 5   | i=5
+        mảng: 0 1 1 2 3 5 -1
+  #9  [memo.hpp dòng 47]  Ghi nhớ bang[6] = 8   | i=6
+        mảng: 0 1 1 2 3 5 8
+  #10  [memo.hpp dòng 41]  Xong fibQuyHoach(6) — quay về nơi gọi
+  #11  Kết thúc. Kết quả: 8
+------------------------------------------------------------------------
+Trường hợp: F(10)  [f10]
+Đầu vào : n = 10
+Đầu ra  : 55
+Đáp án  : 55
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 11 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [memo.hpp dòng 41]  Gọi fibQuyHoach(10)
+  #2  [memo.hpp dòng 42]  Kiểm tra n <= 1  →  10 <= 1  →  SAI
+  #3  [memo.hpp dòng 43]  Ghi nhớ bang[0] = 0
+        mảng: 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+  #4  [memo.hpp dòng 44]  Ghi nhớ bang[1] = 1
+        mảng: 0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+  #5  [memo.hpp dòng 47]  Ghi nhớ bang[2] = 1   | i=2
+        mảng: 0 1 1 -1 -1 -1 -1 -1 -1 -1 -1
+  #6  [memo.hpp dòng 47]  Ghi nhớ bang[3] = 2   | i=3
+        mảng: 0 1 1 2 -1 -1 -1 -1 -1 -1 -1
+  #7  [memo.hpp dòng 47]  Ghi nhớ bang[4] = 3   | i=4
+        mảng: 0 1 1 2 3 -1 -1 -1 -1 -1 -1
+  #8  [memo.hpp dòng 47]  Ghi nhớ bang[5] = 5   | i=5
+        mảng: 0 1 1 2 3 5 -1 -1 -1 -1 -1
+  #9  [memo.hpp dòng 47]  Ghi nhớ bang[6] = 8   | i=6
+        mảng: 0 1 1 2 3 5 8 -1 -1 -1 -1
+  #10  [memo.hpp dòng 47]  Ghi nhớ bang[7] = 13   | i=7
+        mảng: 0 1 1 2 3 5 8 13 -1 -1 -1
+  #11  [memo.hpp dòng 47]  Ghi nhớ bang[8] = 21   | i=8
+        mảng: 0 1 1 2 3 5 8 13 21 -1 -1
+  #12  [memo.hpp dòng 47]  Ghi nhớ bang[9] = 34   | i=9
+        mảng: 0 1 1 2 3 5 8 13 21 34 -1
+  #13  [memo.hpp dòng 47]  Ghi nhớ bang[10] = 55   | i=10
+        mảng: 0 1 1 2 3 5 8 13 21 34 55
+  #14  [memo.hpp dòng 41]  Xong fibQuyHoach(10) — quay về nơi gọi
+  #15  Kết thúc. Kết quả: 55
+------------------------------------------------------------------------
+Trường hợp: F(20)  [f20]
+Đầu vào : n = 20
+Đầu ra  : 6765
+Đáp án  : 6765
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 21 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: F(25)  [f25]
+Đầu vào : n = 25
+Đầu ra  : 75025
+Đáp án  : 75025
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 26 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: F(30)  [f30]
+Đầu vào : n = 30
+Đầu ra  : 832040
+Đáp án  : 832040
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 31 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: F(40)  [f40]
+Đầu vào : n = 40
+Đầu ra  : 102334155
+Đáp án  : 102334155
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 41 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: F(45)  [f45]
+Đầu vào : n = 45
+Đầu ra  : 1134903170
+Đáp án  : 1134903170
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 46 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)

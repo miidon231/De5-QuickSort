@@ -1,0 +1,2184 @@
+﻿LeetCode 912 — Sort an Array
+26 trường hợp có sẵn
+------------------------------------------------------------------------
+Trường hợp: Bộ mẫu 10 phần tử  [de_bai]
+Đầu vào : 29 10 14 37 14 3 29 18 9 14
+Đầu ra  : 3 9 10 14 14 14 18 29 29 37
+Đáp án  : 3 9 10 14 14 14 18 29 29 37
+Kết luận: ĐÚNG
+So sánh = 33 ; Ghi mảng = 24 ; Lời gọi đệ quy = 5 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 9)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 9  →  ĐÚNG   | lo=0 hi=9
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=9 p=14 lt=0 i=0 gt=9
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  29 < 14  →  SAI   | lo=0 hi=9 p=14 lt=0 i=0 gt=9
+  #5  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  29 > 14  →  ĐÚNG   | lo=0 hi=9 p=14 lt=0 i=0 gt=9
+  #6  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[9]  (29 ↔ 14)   | lo=0 hi=9 p=14 lt=0 i=0 gt=9
+        mảng: 14 10 14 37 14 3 29 18 9 29
+  #7  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  14 < 14  →  SAI   | lo=0 hi=9 p=14 lt=0 i=0 gt=8
+  #8  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  14 > 14  →  SAI   | lo=0 hi=9 p=14 lt=0 i=0 gt=8
+  #9  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=9 p=14 lt=0 i=1 gt=8
+  #10  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 14  →  ĐÚNG   | lo=0 hi=9 p=14 lt=0 i=1 gt=8
+  #11  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[1]  (14 ↔ 10)   | lo=0 hi=9 p=14 lt=0 i=1 gt=8
+        mảng: 10 14 14 37 14 3 29 18 9 29
+  #12  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  14 < 14  →  SAI   | lo=0 hi=9 p=14 lt=1 i=2 gt=8
+  #13  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  14 > 14  →  SAI   | lo=0 hi=9 p=14 lt=1 i=2 gt=8
+  #14  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=9 p=14 lt=1 i=3 gt=8
+  #15  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  37 < 14  →  SAI   | lo=0 hi=9 p=14 lt=1 i=3 gt=8
+  #16  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  37 > 14  →  ĐÚNG   | lo=0 hi=9 p=14 lt=1 i=3 gt=8
+  #17  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[8]  (37 ↔ 9)   | lo=0 hi=9 p=14 lt=1 i=3 gt=8
+        mảng: 10 14 14 9 14 3 29 18 37 29
+  #18  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 14  →  ĐÚNG   | lo=0 hi=9 p=14 lt=1 i=3 gt=7
+  #19  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[3]  (14 ↔ 9)   | lo=0 hi=9 p=14 lt=1 i=3 gt=7
+        mảng: 10 9 14 14 14 3 29 18 37 29
+  #20  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  14 < 14  →  SAI   | lo=0 hi=9 p=14 lt=2 i=4 gt=7
+  #21  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  14 > 14  →  SAI   | lo=0 hi=9 p=14 lt=2 i=4 gt=7
+  #22  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=9 p=14 lt=2 i=5 gt=7
+  #23  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 14  →  ĐÚNG   | lo=0 hi=9 p=14 lt=2 i=5 gt=7
+  #24  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[5]  (14 ↔ 3)   | lo=0 hi=9 p=14 lt=2 i=5 gt=7
+        mảng: 10 9 3 14 14 14 29 18 37 29
+  #25  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  29 < 14  →  SAI   | lo=0 hi=9 p=14 lt=3 i=6 gt=7
+  #26  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  29 > 14  →  ĐÚNG   | lo=0 hi=9 p=14 lt=3 i=6 gt=7
+  #27  [leetcode.hpp dòng 32]  Đổi chỗ a[6] ↔ a[7]  (29 ↔ 18)   | lo=0 hi=9 p=14 lt=3 i=6 gt=7
+        mảng: 10 9 3 14 14 14 18 29 37 29
+  #28  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  18 < 14  →  SAI   | lo=0 hi=9 p=14 lt=3 i=6 gt=6
+  #29  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  18 > 14  →  ĐÚNG   | lo=0 hi=9 p=14 lt=3 i=6 gt=6
+  #30  [leetcode.hpp dòng 32]  Đổi chỗ a[6] ↔ a[6]  (18 ↔ 18)   | lo=0 hi=9 p=14 lt=3 i=6 gt=6
+        mảng: 10 9 3 14 14 14 18 29 37 29
+  #31  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  3 < 4  →  ĐÚNG   | lo=0 hi=9 p=14 lt=3 i=6 gt=5
+  #32  [leetcode.hpp dòng 24]  Gọi qs(0, 2)
+  #33  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 2  →  ĐÚNG   | lo=0 hi=2
+  #34  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=2 p=3 lt=0 i=0 gt=2
+  #35  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 3  →  SAI   | lo=0 hi=2 p=3 lt=0 i=0 gt=2
+  #36  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  10 > 3  →  ĐÚNG   | lo=0 hi=2 p=3 lt=0 i=0 gt=2
+  #37  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[2]  (10 ↔ 3)   | lo=0 hi=2 p=3 lt=0 i=0 gt=2
+        mảng: 3 9 10 14 14 14 18 29 37 29
+  #38  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 3  →  SAI   | lo=0 hi=2 p=3 lt=0 i=0 gt=1
+  #39  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 3  →  SAI   | lo=0 hi=2 p=3 lt=0 i=0 gt=1
+  #40  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=2 p=3 lt=0 i=1 gt=1
+  #41  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 3  →  SAI   | lo=0 hi=2 p=3 lt=0 i=1 gt=1
+  #42  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 3  →  ĐÚNG   | lo=0 hi=2 p=3 lt=0 i=1 gt=1
+  #43  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[1]  (9 ↔ 9)   | lo=0 hi=2 p=3 lt=0 i=1 gt=1
+        mảng: 3 9 10 14 14 14 18 29 37 29
+  #44  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 2  →  ĐÚNG   | lo=0 hi=2 p=3 lt=0 i=1 gt=0
+  #45  [leetcode.hpp dòng 24]  Gọi qs(0, -1)
+  #46  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < -1  →  SAI   | lo=0 hi=-1
+  #47  [leetcode.hpp dòng 24]  Xong qs(0, -1) — quay về nơi gọi
+  #48  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=1 hi=2 p=3 lt=0 i=1 gt=0
+  #49  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 2  →  ĐÚNG   | lo=1 hi=2
+  #50  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=1 hi=2 p=10 lt=1 i=1 gt=2
+  #51  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 10  →  ĐÚNG   | lo=1 hi=2 p=10 lt=1 i=1 gt=2
+  #52  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[1]  (9 ↔ 9)   | lo=1 hi=2 p=10 lt=1 i=1 gt=2
+        mảng: 3 9 10 14 14 14 18 29 37 29
+  #53  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 10  →  SAI   | lo=1 hi=2 p=10 lt=2 i=2 gt=2
+  #54  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  10 > 10  →  SAI   | lo=1 hi=2 p=10 lt=2 i=2 gt=2
+  #55  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=1 hi=2 p=10 lt=2 i=3 gt=2
+  #56  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 0  →  SAI   | lo=1 hi=2 p=10 lt=2 i=3 gt=2
+  #57  [leetcode.hpp dòng 24]  Gọi qs(3, 2)
+  #58  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 2  →  SAI   | lo=3 hi=2
+  #59  [leetcode.hpp dòng 24]  Xong qs(3, 2) — quay về nơi gọi
+  #60  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=1 hi=1 p=10 lt=2 i=3 gt=2
+  #61  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 1  →  SAI   | lo=1 hi=1
+  #62  [leetcode.hpp dòng 24]  Xong qs(0, 2) — quay về nơi gọi
+  #63  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=6 hi=9 p=14 lt=3 i=6 gt=5
+  #64  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  6 < 9  →  ĐÚNG   | lo=6 hi=9
+  #65  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=6 hi=9 p=29 lt=6 i=6 gt=9
+  #66  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  18 < 29  →  ĐÚNG   | lo=6 hi=9 p=29 lt=6 i=6 gt=9
+  #67  [leetcode.hpp dòng 31]  Đổi chỗ a[6] ↔ a[6]  (18 ↔ 18)   | lo=6 hi=9 p=29 lt=6 i=6 gt=9
+        mảng: 3 9 10 14 14 14 18 29 37 29
+  #68  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  29 < 29  →  SAI   | lo=6 hi=9 p=29 lt=7 i=7 gt=9
+  #69  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  29 > 29  →  SAI   | lo=6 hi=9 p=29 lt=7 i=7 gt=9
+  #70  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=6 hi=9 p=29 lt=7 i=8 gt=9
+  #71  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  37 < 29  →  SAI   | lo=6 hi=9 p=29 lt=7 i=8 gt=9
+  #72  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  37 > 29  →  ĐÚNG   | lo=6 hi=9 p=29 lt=7 i=8 gt=9
+  #73  [leetcode.hpp dòng 32]  Đổi chỗ a[8] ↔ a[9]  (37 ↔ 29)   | lo=6 hi=9 p=29 lt=7 i=8 gt=9
+        mảng: 3 9 10 14 14 14 18 29 29 37
+  #74  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  29 < 29  →  SAI   | lo=6 hi=9 p=29 lt=7 i=8 gt=8
+  #75  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  29 > 29  →  SAI   | lo=6 hi=9 p=29 lt=7 i=8 gt=8
+  #76  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=6 hi=9 p=29 lt=7 i=9 gt=8
+  #77  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 1  →  SAI   | lo=6 hi=9 p=29 lt=7 i=9 gt=8
+  #78  [leetcode.hpp dòng 24]  Gọi qs(9, 9)
+  #79  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  9 < 9  →  SAI   | lo=9 hi=9
+  #80  [leetcode.hpp dòng 24]  Xong qs(9, 9) — quay về nơi gọi
+  #81  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=6 hi=6 p=29 lt=7 i=9 gt=8
+  #82  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  6 < 6  →  SAI   | lo=6 hi=6
+  #83  [leetcode.hpp dòng 24]  Xong qs(0, 9) — quay về nơi gọi
+  #84  Kết thúc. Kết quả: 3 9 10 14 14 14 18 29 29 37
+------------------------------------------------------------------------
+Trường hợp: Mảng rỗng  [rong]
+Đầu vào : (rỗng)
+Đầu ra  : (rỗng)
+Đáp án  : (rỗng)
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, -1)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < -1  →  SAI   | lo=0 hi=-1
+  #3  [leetcode.hpp dòng 24]  Xong qs(0, -1) — quay về nơi gọi
+  #4  Kết thúc. Kết quả: (rỗng)
+------------------------------------------------------------------------
+Trường hợp: 1 phần tử  [mot]
+Đầu vào : 42
+Đầu ra  : 42
+Đáp án  : 42
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 0)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 0  →  SAI   | lo=0 hi=0
+  #3  [leetcode.hpp dòng 24]  Xong qs(0, 0) — quay về nơi gọi
+  #4  Kết thúc. Kết quả: 42
+------------------------------------------------------------------------
+Trường hợp: 2 phần tử đã đúng thứ tự  [hai_tang]
+Đầu vào : 1 2
+Đầu ra  : 1 2
+Đáp án  : 1 2
+Kết luận: ĐÚNG
+So sánh = 3 ; Ghi mảng = 2 ; Lời gọi đệ quy = 2 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 1)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 1  →  ĐÚNG   | lo=0 hi=1
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=1 p=2 lt=0 i=0 gt=1
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 2  →  ĐÚNG   | lo=0 hi=1 p=2 lt=0 i=0 gt=1
+  #5  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | lo=0 hi=1 p=2 lt=0 i=0 gt=1
+        mảng: 1 2
+  #6  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 2  →  SAI   | lo=0 hi=1 p=2 lt=1 i=1 gt=1
+  #7  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2 > 2  →  SAI   | lo=0 hi=1 p=2 lt=1 i=1 gt=1
+  #8  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=1 p=2 lt=1 i=2 gt=1
+  #9  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 0  →  SAI   | lo=0 hi=1 p=2 lt=1 i=2 gt=1
+  #10  [leetcode.hpp dòng 24]  Gọi qs(2, 1)
+  #11  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 1  →  SAI   | lo=2 hi=1
+  #12  [leetcode.hpp dòng 24]  Xong qs(2, 1) — quay về nơi gọi
+  #13  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=0 p=2 lt=1 i=2 gt=1
+  #14  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 0  →  SAI   | lo=0 hi=0
+  #15  [leetcode.hpp dòng 24]  Xong qs(0, 1) — quay về nơi gọi
+  #16  Kết thúc. Kết quả: 1 2
+------------------------------------------------------------------------
+Trường hợp: 2 phần tử sai thứ tự  [hai_giam]
+Đầu vào : 2 1
+Đầu ra  : 1 2
+Đáp án  : 1 2
+Kết luận: ĐÚNG
+So sánh = 4 ; Ghi mảng = 2 ; Lời gọi đệ quy = 2 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 1)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 1  →  ĐÚNG   | lo=0 hi=1
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=1 p=1 lt=0 i=0 gt=1
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 1  →  SAI   | lo=0 hi=1 p=1 lt=0 i=0 gt=1
+  #5  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2 > 1  →  ĐÚNG   | lo=0 hi=1 p=1 lt=0 i=0 gt=1
+  #6  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)   | lo=0 hi=1 p=1 lt=0 i=0 gt=1
+        mảng: 1 2
+  #7  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 1  →  SAI   | lo=0 hi=1 p=1 lt=0 i=0 gt=0
+  #8  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 1  →  SAI   | lo=0 hi=1 p=1 lt=0 i=0 gt=0
+  #9  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=1 p=1 lt=0 i=1 gt=0
+  #10  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=0 hi=1 p=1 lt=0 i=1 gt=0
+  #11  [leetcode.hpp dòng 24]  Gọi qs(0, -1)
+  #12  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < -1  →  SAI   | lo=0 hi=-1
+  #13  [leetcode.hpp dòng 24]  Xong qs(0, -1) — quay về nơi gọi
+  #14  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=1 hi=1 p=1 lt=0 i=1 gt=0
+  #15  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 1  →  SAI   | lo=1 hi=1
+  #16  [leetcode.hpp dòng 24]  Xong qs(0, 1) — quay về nơi gọi
+  #17  Kết thúc. Kết quả: 1 2
+------------------------------------------------------------------------
+Trường hợp: 3 phần tử  [ba]
+Đầu vào : 3 1 2
+Đầu ra  : 1 2 3
+Đáp án  : 1 2 3
+Kết luận: ĐÚNG
+So sánh = 10 ; Ghi mảng = 6 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 2)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 2  →  ĐÚNG   | lo=0 hi=2
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=2 p=1 lt=0 i=0 gt=2
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 1  →  SAI   | lo=0 hi=2 p=1 lt=0 i=0 gt=2
+  #5  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 1  →  ĐÚNG   | lo=0 hi=2 p=1 lt=0 i=0 gt=2
+  #6  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[2]  (3 ↔ 2)   | lo=0 hi=2 p=1 lt=0 i=0 gt=2
+        mảng: 2 1 3
+  #7  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 1  →  SAI   | lo=0 hi=2 p=1 lt=0 i=0 gt=1
+  #8  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2 > 1  →  ĐÚNG   | lo=0 hi=2 p=1 lt=0 i=0 gt=1
+  #9  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)   | lo=0 hi=2 p=1 lt=0 i=0 gt=1
+        mảng: 1 2 3
+  #10  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 1  →  SAI   | lo=0 hi=2 p=1 lt=0 i=0 gt=0
+  #11  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 1  →  SAI   | lo=0 hi=2 p=1 lt=0 i=0 gt=0
+  #12  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=2 p=1 lt=0 i=1 gt=0
+  #13  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 2  →  ĐÚNG   | lo=0 hi=2 p=1 lt=0 i=1 gt=0
+  #14  [leetcode.hpp dòng 24]  Gọi qs(0, -1)
+  #15  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < -1  →  SAI   | lo=0 hi=-1
+  #16  [leetcode.hpp dòng 24]  Xong qs(0, -1) — quay về nơi gọi
+  #17  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=1 hi=2 p=1 lt=0 i=1 gt=0
+  #18  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 2  →  ĐÚNG   | lo=1 hi=2
+  #19  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=1 hi=2 p=2 lt=1 i=1 gt=2
+  #20  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 2  →  SAI   | lo=1 hi=2 p=2 lt=1 i=1 gt=2
+  #21  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2 > 2  →  SAI   | lo=1 hi=2 p=2 lt=1 i=1 gt=2
+  #22  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=1 hi=2 p=2 lt=1 i=2 gt=2
+  #23  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 2  →  SAI   | lo=1 hi=2 p=2 lt=1 i=2 gt=2
+  #24  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 2  →  ĐÚNG   | lo=1 hi=2 p=2 lt=1 i=2 gt=2
+  #25  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | lo=1 hi=2 p=2 lt=1 i=2 gt=2
+        mảng: 1 2 3
+  #26  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=1 hi=2 p=2 lt=1 i=2 gt=1
+  #27  [leetcode.hpp dòng 24]  Gọi qs(1, 0)
+  #28  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 0  →  SAI   | lo=1 hi=0
+  #29  [leetcode.hpp dòng 24]  Xong qs(1, 0) — quay về nơi gọi
+  #30  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=2 hi=2 p=2 lt=1 i=2 gt=1
+  #31  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 2  →  SAI   | lo=2 hi=2
+  #32  [leetcode.hpp dòng 24]  Xong qs(0, 2) — quay về nơi gọi
+  #33  Kết thúc. Kết quả: 1 2 3
+------------------------------------------------------------------------
+Trường hợp: Đã sắp xếp  [da_sap]
+Đầu vào : 1 2 3 4 5 6 7 8 9 10
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 51 ; Ghi mảng = 56 ; Lời gọi đệ quy = 8 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 9)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 9  →  ĐÚNG   | lo=0 hi=9
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=9 p=10 lt=0 i=0 gt=9
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 10  →  ĐÚNG   | lo=0 hi=9 p=10 lt=0 i=0 gt=9
+  #5  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | lo=0 hi=9 p=10 lt=0 i=0 gt=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #6  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 10  →  ĐÚNG   | lo=0 hi=9 p=10 lt=1 i=1 gt=9
+  #7  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | lo=0 hi=9 p=10 lt=1 i=1 gt=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #8  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 10  →  ĐÚNG   | lo=0 hi=9 p=10 lt=2 i=2 gt=9
+  #9  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | lo=0 hi=9 p=10 lt=2 i=2 gt=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #10  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 10  →  ĐÚNG   | lo=0 hi=9 p=10 lt=3 i=3 gt=9
+  #11  [leetcode.hpp dòng 31]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | lo=0 hi=9 p=10 lt=3 i=3 gt=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #12  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 10  →  ĐÚNG   | lo=0 hi=9 p=10 lt=4 i=4 gt=9
+  #13  [leetcode.hpp dòng 31]  Đổi chỗ a[4] ↔ a[4]  (5 ↔ 5)   | lo=0 hi=9 p=10 lt=4 i=4 gt=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #14  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 10  →  ĐÚNG   | lo=0 hi=9 p=10 lt=5 i=5 gt=9
+  #15  [leetcode.hpp dòng 31]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | lo=0 hi=9 p=10 lt=5 i=5 gt=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #16  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 10  →  ĐÚNG   | lo=0 hi=9 p=10 lt=6 i=6 gt=9
+  #17  [leetcode.hpp dòng 31]  Đổi chỗ a[6] ↔ a[6]  (7 ↔ 7)   | lo=0 hi=9 p=10 lt=6 i=6 gt=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #18  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 10  →  ĐÚNG   | lo=0 hi=9 p=10 lt=7 i=7 gt=9
+  #19  [leetcode.hpp dòng 31]  Đổi chỗ a[7] ↔ a[7]  (8 ↔ 8)   | lo=0 hi=9 p=10 lt=7 i=7 gt=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #20  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 10  →  ĐÚNG   | lo=0 hi=9 p=10 lt=8 i=8 gt=9
+  #21  [leetcode.hpp dòng 31]  Đổi chỗ a[8] ↔ a[8]  (9 ↔ 9)   | lo=0 hi=9 p=10 lt=8 i=8 gt=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #22  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 10  →  SAI   | lo=0 hi=9 p=10 lt=9 i=9 gt=9
+  #23  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  10 > 10  →  SAI   | lo=0 hi=9 p=10 lt=9 i=9 gt=9
+  #24  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=9 p=10 lt=9 i=10 gt=9
+  #25  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  9 < 0  →  SAI   | lo=0 hi=9 p=10 lt=9 i=10 gt=9
+  #26  [leetcode.hpp dòng 24]  Gọi qs(10, 9)
+  #27  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  10 < 9  →  SAI   | lo=10 hi=9
+  #28  [leetcode.hpp dòng 24]  Xong qs(10, 9) — quay về nơi gọi
+  #29  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=8 p=10 lt=9 i=10 gt=9
+  #30  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 8  →  ĐÚNG   | lo=0 hi=8
+  #31  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=8 p=6 lt=0 i=0 gt=8
+  #32  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 6  →  ĐÚNG   | lo=0 hi=8 p=6 lt=0 i=0 gt=8
+  #33  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | lo=0 hi=8 p=6 lt=0 i=0 gt=8
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #34  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 6  →  ĐÚNG   | lo=0 hi=8 p=6 lt=1 i=1 gt=8
+  #35  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | lo=0 hi=8 p=6 lt=1 i=1 gt=8
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #36  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 6  →  ĐÚNG   | lo=0 hi=8 p=6 lt=2 i=2 gt=8
+  #37  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | lo=0 hi=8 p=6 lt=2 i=2 gt=8
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #38  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 6  →  ĐÚNG   | lo=0 hi=8 p=6 lt=3 i=3 gt=8
+  #39  [leetcode.hpp dòng 31]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | lo=0 hi=8 p=6 lt=3 i=3 gt=8
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #40  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 6  →  ĐÚNG   | lo=0 hi=8 p=6 lt=4 i=4 gt=8
+  #41  [leetcode.hpp dòng 31]  Đổi chỗ a[4] ↔ a[4]  (5 ↔ 5)   | lo=0 hi=8 p=6 lt=4 i=4 gt=8
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #42  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 6  →  SAI   | lo=0 hi=8 p=6 lt=5 i=5 gt=8
+  #43  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  6 > 6  →  SAI   | lo=0 hi=8 p=6 lt=5 i=5 gt=8
+  #44  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=8 p=6 lt=5 i=6 gt=8
+  #45  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 6  →  SAI   | lo=0 hi=8 p=6 lt=5 i=6 gt=8
+  #46  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 6  →  ĐÚNG   | lo=0 hi=8 p=6 lt=5 i=6 gt=8
+  #47  [leetcode.hpp dòng 32]  Đổi chỗ a[6] ↔ a[8]  (7 ↔ 9)   | lo=0 hi=8 p=6 lt=5 i=6 gt=8
+        mảng: 1 2 3 4 5 6 9 8 7 10
+  #48  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 6  →  SAI   | lo=0 hi=8 p=6 lt=5 i=6 gt=7
+  #49  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 6  →  ĐÚNG   | lo=0 hi=8 p=6 lt=5 i=6 gt=7
+  #50  [leetcode.hpp dòng 32]  Đổi chỗ a[6] ↔ a[7]  (9 ↔ 8)   | lo=0 hi=8 p=6 lt=5 i=6 gt=7
+        mảng: 1 2 3 4 5 6 8 9 7 10
+  #51  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 6  →  SAI   | lo=0 hi=8 p=6 lt=5 i=6 gt=6
+  #52  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 6  →  ĐÚNG   | lo=0 hi=8 p=6 lt=5 i=6 gt=6
+  #53  [leetcode.hpp dòng 32]  Đổi chỗ a[6] ↔ a[6]  (8 ↔ 8)   | lo=0 hi=8 p=6 lt=5 i=6 gt=6
+        mảng: 1 2 3 4 5 6 8 9 7 10
+  #54  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  5 < 3  →  SAI   | lo=0 hi=8 p=6 lt=5 i=6 gt=5
+  #55  [leetcode.hpp dòng 24]  Gọi qs(6, 8)
+  #56  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  6 < 8  →  ĐÚNG   | lo=6 hi=8
+  #57  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=6 hi=8 p=7 lt=6 i=6 gt=8
+  #58  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 7  →  SAI   | lo=6 hi=8 p=7 lt=6 i=6 gt=8
+  #59  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 7  →  ĐÚNG   | lo=6 hi=8 p=7 lt=6 i=6 gt=8
+  #60  [leetcode.hpp dòng 32]  Đổi chỗ a[6] ↔ a[8]  (8 ↔ 7)   | lo=6 hi=8 p=7 lt=6 i=6 gt=8
+        mảng: 1 2 3 4 5 6 7 9 8 10
+  #61  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 7  →  SAI   | lo=6 hi=8 p=7 lt=6 i=6 gt=7
+  #62  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 7  →  SAI   | lo=6 hi=8 p=7 lt=6 i=6 gt=7
+  #63  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=6 hi=8 p=7 lt=6 i=7 gt=7
+  #64  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 7  →  SAI   | lo=6 hi=8 p=7 lt=6 i=7 gt=7
+  #65  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 7  →  ĐÚNG   | lo=6 hi=8 p=7 lt=6 i=7 gt=7
+  #66  [leetcode.hpp dòng 32]  Đổi chỗ a[7] ↔ a[7]  (9 ↔ 9)   | lo=6 hi=8 p=7 lt=6 i=7 gt=7
+        mảng: 1 2 3 4 5 6 7 9 8 10
+  #67  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 2  →  ĐÚNG   | lo=6 hi=8 p=7 lt=6 i=7 gt=6
+  #68  [leetcode.hpp dòng 24]  Gọi qs(6, 5)
+  #69  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  6 < 5  →  SAI   | lo=6 hi=5
+  #70  [leetcode.hpp dòng 24]  Xong qs(6, 5) — quay về nơi gọi
+  #71  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=7 hi=8 p=7 lt=6 i=7 gt=6
+  #72  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  7 < 8  →  ĐÚNG   | lo=7 hi=8
+  #73  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=7 hi=8 p=8 lt=7 i=7 gt=8
+  #74  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 8  →  SAI   | lo=7 hi=8 p=8 lt=7 i=7 gt=8
+  #75  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 8  →  ĐÚNG   | lo=7 hi=8 p=8 lt=7 i=7 gt=8
+  #76  [leetcode.hpp dòng 32]  Đổi chỗ a[7] ↔ a[8]  (9 ↔ 8)   | lo=7 hi=8 p=8 lt=7 i=7 gt=8
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #77  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 8  →  SAI   | lo=7 hi=8 p=8 lt=7 i=7 gt=7
+  #78  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 8  →  SAI   | lo=7 hi=8 p=8 lt=7 i=7 gt=7
+  #79  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=7 hi=8 p=8 lt=7 i=8 gt=7
+  #80  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=7 hi=8 p=8 lt=7 i=8 gt=7
+  #81  [leetcode.hpp dòng 24]  Gọi qs(7, 6)
+  #82  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  7 < 6  →  SAI   | lo=7 hi=6
+  #83  [leetcode.hpp dòng 24]  Xong qs(7, 6) — quay về nơi gọi
+  #84  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=8 hi=8 p=8 lt=7 i=8 gt=7
+  #85  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  8 < 8  →  SAI   | lo=8 hi=8
+  #86  [leetcode.hpp dòng 24]  Xong qs(6, 8) — quay về nơi gọi
+  #87  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=4 p=6 lt=5 i=6 gt=5
+  #88  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 4  →  ĐÚNG   | lo=0 hi=4
+  #89  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=4 p=5 lt=0 i=0 gt=4
+  #90  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 5  →  ĐÚNG   | lo=0 hi=4 p=5 lt=0 i=0 gt=4
+  #91  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | lo=0 hi=4 p=5 lt=0 i=0 gt=4
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #92  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 5  →  ĐÚNG   | lo=0 hi=4 p=5 lt=1 i=1 gt=4
+  #93  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | lo=0 hi=4 p=5 lt=1 i=1 gt=4
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #94  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 5  →  ĐÚNG   | lo=0 hi=4 p=5 lt=2 i=2 gt=4
+  #95  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | lo=0 hi=4 p=5 lt=2 i=2 gt=4
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #96  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 5  →  ĐÚNG   | lo=0 hi=4 p=5 lt=3 i=3 gt=4
+  #97  [leetcode.hpp dòng 31]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | lo=0 hi=4 p=5 lt=3 i=3 gt=4
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #98  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 5  →  SAI   | lo=0 hi=4 p=5 lt=4 i=4 gt=4
+  #99  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > 5  →  SAI   | lo=0 hi=4 p=5 lt=4 i=4 gt=4
+  #100  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=4 p=5 lt=4 i=5 gt=4
+  #101  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  4 < 0  →  SAI   | lo=0 hi=4 p=5 lt=4 i=5 gt=4
+  #102  [leetcode.hpp dòng 24]  Gọi qs(5, 4)
+  #103  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  5 < 4  →  SAI   | lo=5 hi=4
+  #104  [leetcode.hpp dòng 24]  Xong qs(5, 4) — quay về nơi gọi
+  #105  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=3 p=5 lt=4 i=5 gt=4
+  #106  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 3  →  ĐÚNG   | lo=0 hi=3
+  #107  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=3 p=2 lt=0 i=0 gt=3
+  #108  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 2  →  ĐÚNG   | lo=0 hi=3 p=2 lt=0 i=0 gt=3
+  #109  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | lo=0 hi=3 p=2 lt=0 i=0 gt=3
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #110  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 2  →  SAI   | lo=0 hi=3 p=2 lt=1 i=1 gt=3
+  #111  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2 > 2  →  SAI   | lo=0 hi=3 p=2 lt=1 i=1 gt=3
+  #112  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=3 p=2 lt=1 i=2 gt=3
+  #113  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 2  →  SAI   | lo=0 hi=3 p=2 lt=1 i=2 gt=3
+  #114  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 2  →  ĐÚNG   | lo=0 hi=3 p=2 lt=1 i=2 gt=3
+  #115  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[3]  (3 ↔ 4)   | lo=0 hi=3 p=2 lt=1 i=2 gt=3
+        mảng: 1 2 4 3 5 6 7 8 9 10
+  #116  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 2  →  SAI   | lo=0 hi=3 p=2 lt=1 i=2 gt=2
+  #117  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 2  →  ĐÚNG   | lo=0 hi=3 p=2 lt=1 i=2 gt=2
+  #118  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[2]  (4 ↔ 4)   | lo=0 hi=3 p=2 lt=1 i=2 gt=2
+        mảng: 1 2 4 3 5 6 7 8 9 10
+  #119  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 2  →  ĐÚNG   | lo=0 hi=3 p=2 lt=1 i=2 gt=1
+  #120  [leetcode.hpp dòng 24]  Gọi qs(0, 0)
+  #121  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 0  →  SAI   | lo=0 hi=0
+  #122  [leetcode.hpp dòng 24]  Xong qs(0, 0) — quay về nơi gọi
+  #123  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=2 hi=3 p=2 lt=1 i=2 gt=1
+  #124  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 3  →  ĐÚNG   | lo=2 hi=3
+  #125  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=2 hi=3 p=3 lt=2 i=2 gt=3
+  #126  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 3  →  SAI   | lo=2 hi=3 p=3 lt=2 i=2 gt=3
+  #127  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 3  →  ĐÚNG   | lo=2 hi=3 p=3 lt=2 i=2 gt=3
+  #128  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[3]  (4 ↔ 3)   | lo=2 hi=3 p=3 lt=2 i=2 gt=3
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #129  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 3  →  SAI   | lo=2 hi=3 p=3 lt=2 i=2 gt=2
+  #130  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 3  →  SAI   | lo=2 hi=3 p=3 lt=2 i=2 gt=2
+  #131  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=2 hi=3 p=3 lt=2 i=3 gt=2
+  #132  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=2 hi=3 p=3 lt=2 i=3 gt=2
+  #133  [leetcode.hpp dòng 24]  Gọi qs(2, 1)
+  #134  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 1  →  SAI   | lo=2 hi=1
+  #135  [leetcode.hpp dòng 24]  Xong qs(2, 1) — quay về nơi gọi
+  #136  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=3 hi=3 p=3 lt=2 i=3 gt=2
+  #137  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 3  →  SAI   | lo=3 hi=3
+  #138  [leetcode.hpp dòng 24]  Xong qs(0, 9) — quay về nơi gọi
+  #139  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Sắp xếp ngược  [sap_nguoc]
+Đầu vào : 10 9 8 7 6 5 4 3 2 1
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 68 ; Ghi mảng = 68 ; Lời gọi đệ quy = 8 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 9)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 9  →  ĐÚNG   | lo=0 hi=9
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=9 p=1 lt=0 i=0 gt=9
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 1  →  SAI   | lo=0 hi=9 p=1 lt=0 i=0 gt=9
+  #5  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  10 > 1  →  ĐÚNG   | lo=0 hi=9 p=1 lt=0 i=0 gt=9
+  #6  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[9]  (10 ↔ 1)   | lo=0 hi=9 p=1 lt=0 i=0 gt=9
+        mảng: 1 9 8 7 6 5 4 3 2 10
+  #7  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 1  →  SAI   | lo=0 hi=9 p=1 lt=0 i=0 gt=8
+  #8  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 1  →  SAI   | lo=0 hi=9 p=1 lt=0 i=0 gt=8
+  #9  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=9 p=1 lt=0 i=1 gt=8
+  #10  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 1  →  SAI   | lo=0 hi=9 p=1 lt=0 i=1 gt=8
+  #11  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 1  →  ĐÚNG   | lo=0 hi=9 p=1 lt=0 i=1 gt=8
+  #12  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[8]  (9 ↔ 2)   | lo=0 hi=9 p=1 lt=0 i=1 gt=8
+        mảng: 1 2 8 7 6 5 4 3 9 10
+  #13  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 1  →  SAI   | lo=0 hi=9 p=1 lt=0 i=1 gt=7
+  #14  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2 > 1  →  ĐÚNG   | lo=0 hi=9 p=1 lt=0 i=1 gt=7
+  #15  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[7]  (2 ↔ 3)   | lo=0 hi=9 p=1 lt=0 i=1 gt=7
+        mảng: 1 3 8 7 6 5 4 2 9 10
+  #16  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 1  →  SAI   | lo=0 hi=9 p=1 lt=0 i=1 gt=6
+  #17  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 1  →  ĐÚNG   | lo=0 hi=9 p=1 lt=0 i=1 gt=6
+  #18  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[6]  (3 ↔ 4)   | lo=0 hi=9 p=1 lt=0 i=1 gt=6
+        mảng: 1 4 8 7 6 5 3 2 9 10
+  #19  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 1  →  SAI   | lo=0 hi=9 p=1 lt=0 i=1 gt=5
+  #20  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 1  →  ĐÚNG   | lo=0 hi=9 p=1 lt=0 i=1 gt=5
+  #21  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[5]  (4 ↔ 5)   | lo=0 hi=9 p=1 lt=0 i=1 gt=5
+        mảng: 1 5 8 7 6 4 3 2 9 10
+  #22  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 1  →  SAI   | lo=0 hi=9 p=1 lt=0 i=1 gt=4
+  #23  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > 1  →  ĐÚNG   | lo=0 hi=9 p=1 lt=0 i=1 gt=4
+  #24  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[4]  (5 ↔ 6)   | lo=0 hi=9 p=1 lt=0 i=1 gt=4
+        mảng: 1 6 8 7 5 4 3 2 9 10
+  #25  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 1  →  SAI   | lo=0 hi=9 p=1 lt=0 i=1 gt=3
+  #26  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  6 > 1  →  ĐÚNG   | lo=0 hi=9 p=1 lt=0 i=1 gt=3
+  #27  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[3]  (6 ↔ 7)   | lo=0 hi=9 p=1 lt=0 i=1 gt=3
+        mảng: 1 7 8 6 5 4 3 2 9 10
+  #28  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 1  →  SAI   | lo=0 hi=9 p=1 lt=0 i=1 gt=2
+  #29  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 1  →  ĐÚNG   | lo=0 hi=9 p=1 lt=0 i=1 gt=2
+  #30  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[2]  (7 ↔ 8)   | lo=0 hi=9 p=1 lt=0 i=1 gt=2
+        mảng: 1 8 7 6 5 4 3 2 9 10
+  #31  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 1  →  SAI   | lo=0 hi=9 p=1 lt=0 i=1 gt=1
+  #32  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 1  →  ĐÚNG   | lo=0 hi=9 p=1 lt=0 i=1 gt=1
+  #33  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[1]  (8 ↔ 8)   | lo=0 hi=9 p=1 lt=0 i=1 gt=1
+        mảng: 1 8 7 6 5 4 3 2 9 10
+  #34  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 9  →  ĐÚNG   | lo=0 hi=9 p=1 lt=0 i=1 gt=0
+  #35  [leetcode.hpp dòng 24]  Gọi qs(0, -1)
+  #36  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < -1  →  SAI   | lo=0 hi=-1
+  #37  [leetcode.hpp dòng 24]  Xong qs(0, -1) — quay về nơi gọi
+  #38  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=1 hi=9 p=1 lt=0 i=1 gt=0
+  #39  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 9  →  ĐÚNG   | lo=1 hi=9
+  #40  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=1 hi=9 p=3 lt=1 i=1 gt=9
+  #41  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 3  →  SAI   | lo=1 hi=9 p=3 lt=1 i=1 gt=9
+  #42  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 3  →  ĐÚNG   | lo=1 hi=9 p=3 lt=1 i=1 gt=9
+  #43  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[9]  (8 ↔ 10)   | lo=1 hi=9 p=3 lt=1 i=1 gt=9
+        mảng: 1 10 7 6 5 4 3 2 9 8
+  #44  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 3  →  SAI   | lo=1 hi=9 p=3 lt=1 i=1 gt=8
+  #45  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  10 > 3  →  ĐÚNG   | lo=1 hi=9 p=3 lt=1 i=1 gt=8
+  #46  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[8]  (10 ↔ 9)   | lo=1 hi=9 p=3 lt=1 i=1 gt=8
+        mảng: 1 9 7 6 5 4 3 2 10 8
+  #47  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 3  →  SAI   | lo=1 hi=9 p=3 lt=1 i=1 gt=7
+  #48  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 3  →  ĐÚNG   | lo=1 hi=9 p=3 lt=1 i=1 gt=7
+  #49  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[7]  (9 ↔ 2)   | lo=1 hi=9 p=3 lt=1 i=1 gt=7
+        mảng: 1 2 7 6 5 4 3 9 10 8
+  #50  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 3  →  ĐÚNG   | lo=1 hi=9 p=3 lt=1 i=1 gt=6
+  #51  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | lo=1 hi=9 p=3 lt=1 i=1 gt=6
+        mảng: 1 2 7 6 5 4 3 9 10 8
+  #52  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 3  →  SAI   | lo=1 hi=9 p=3 lt=2 i=2 gt=6
+  #53  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 3  →  ĐÚNG   | lo=1 hi=9 p=3 lt=2 i=2 gt=6
+  #54  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[6]  (7 ↔ 3)   | lo=1 hi=9 p=3 lt=2 i=2 gt=6
+        mảng: 1 2 3 6 5 4 7 9 10 8
+  #55  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 3  →  SAI   | lo=1 hi=9 p=3 lt=2 i=2 gt=5
+  #56  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 3  →  SAI   | lo=1 hi=9 p=3 lt=2 i=2 gt=5
+  #57  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=1 hi=9 p=3 lt=2 i=3 gt=5
+  #58  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 3  →  SAI   | lo=1 hi=9 p=3 lt=2 i=3 gt=5
+  #59  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  6 > 3  →  ĐÚNG   | lo=1 hi=9 p=3 lt=2 i=3 gt=5
+  #60  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[5]  (6 ↔ 4)   | lo=1 hi=9 p=3 lt=2 i=3 gt=5
+        mảng: 1 2 3 4 5 6 7 9 10 8
+  #61  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 3  →  SAI   | lo=1 hi=9 p=3 lt=2 i=3 gt=4
+  #62  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 3  →  ĐÚNG   | lo=1 hi=9 p=3 lt=2 i=3 gt=4
+  #63  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[4]  (4 ↔ 5)   | lo=1 hi=9 p=3 lt=2 i=3 gt=4
+        mảng: 1 2 3 5 4 6 7 9 10 8
+  #64  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 3  →  SAI   | lo=1 hi=9 p=3 lt=2 i=3 gt=3
+  #65  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > 3  →  ĐÚNG   | lo=1 hi=9 p=3 lt=2 i=3 gt=3
+  #66  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[3]  (5 ↔ 5)   | lo=1 hi=9 p=3 lt=2 i=3 gt=3
+        mảng: 1 2 3 5 4 6 7 9 10 8
+  #67  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 7  →  ĐÚNG   | lo=1 hi=9 p=3 lt=2 i=3 gt=2
+  #68  [leetcode.hpp dòng 24]  Gọi qs(1, 1)
+  #69  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 1  →  SAI   | lo=1 hi=1
+  #70  [leetcode.hpp dòng 24]  Xong qs(1, 1) — quay về nơi gọi
+  #71  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=3 hi=9 p=3 lt=2 i=3 gt=2
+  #72  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 9  →  ĐÚNG   | lo=3 hi=9
+  #73  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=3 hi=9 p=10 lt=3 i=3 gt=9
+  #74  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 10  →  ĐÚNG   | lo=3 hi=9 p=10 lt=3 i=3 gt=9
+  #75  [leetcode.hpp dòng 31]  Đổi chỗ a[3] ↔ a[3]  (5 ↔ 5)   | lo=3 hi=9 p=10 lt=3 i=3 gt=9
+        mảng: 1 2 3 5 4 6 7 9 10 8
+  #76  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 10  →  ĐÚNG   | lo=3 hi=9 p=10 lt=4 i=4 gt=9
+  #77  [leetcode.hpp dòng 31]  Đổi chỗ a[4] ↔ a[4]  (4 ↔ 4)   | lo=3 hi=9 p=10 lt=4 i=4 gt=9
+        mảng: 1 2 3 5 4 6 7 9 10 8
+  #78  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 10  →  ĐÚNG   | lo=3 hi=9 p=10 lt=5 i=5 gt=9
+  #79  [leetcode.hpp dòng 31]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | lo=3 hi=9 p=10 lt=5 i=5 gt=9
+        mảng: 1 2 3 5 4 6 7 9 10 8
+  #80  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 10  →  ĐÚNG   | lo=3 hi=9 p=10 lt=6 i=6 gt=9
+  #81  [leetcode.hpp dòng 31]  Đổi chỗ a[6] ↔ a[6]  (7 ↔ 7)   | lo=3 hi=9 p=10 lt=6 i=6 gt=9
+        mảng: 1 2 3 5 4 6 7 9 10 8
+  #82  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 10  →  ĐÚNG   | lo=3 hi=9 p=10 lt=7 i=7 gt=9
+  #83  [leetcode.hpp dòng 31]  Đổi chỗ a[7] ↔ a[7]  (9 ↔ 9)   | lo=3 hi=9 p=10 lt=7 i=7 gt=9
+        mảng: 1 2 3 5 4 6 7 9 10 8
+  #84  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 10  →  SAI   | lo=3 hi=9 p=10 lt=8 i=8 gt=9
+  #85  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  10 > 10  →  SAI   | lo=3 hi=9 p=10 lt=8 i=8 gt=9
+  #86  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=3 hi=9 p=10 lt=8 i=9 gt=9
+  #87  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 10  →  ĐÚNG   | lo=3 hi=9 p=10 lt=8 i=9 gt=9
+  #88  [leetcode.hpp dòng 31]  Đổi chỗ a[8] ↔ a[9]  (10 ↔ 8)   | lo=3 hi=9 p=10 lt=8 i=9 gt=9
+        mảng: 1 2 3 5 4 6 7 9 8 10
+  #89  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  6 < 0  →  SAI   | lo=3 hi=9 p=10 lt=9 i=10 gt=9
+  #90  [leetcode.hpp dòng 24]  Gọi qs(10, 9)
+  #91  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  10 < 9  →  SAI   | lo=10 hi=9
+  #92  [leetcode.hpp dòng 24]  Xong qs(10, 9) — quay về nơi gọi
+  #93  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=3 hi=8 p=10 lt=9 i=10 gt=9
+  #94  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 8  →  ĐÚNG   | lo=3 hi=8
+  #95  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=3 hi=8 p=8 lt=3 i=3 gt=8
+  #96  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 8  →  ĐÚNG   | lo=3 hi=8 p=8 lt=3 i=3 gt=8
+  #97  [leetcode.hpp dòng 31]  Đổi chỗ a[3] ↔ a[3]  (5 ↔ 5)   | lo=3 hi=8 p=8 lt=3 i=3 gt=8
+        mảng: 1 2 3 5 4 6 7 9 8 10
+  #98  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 8  →  ĐÚNG   | lo=3 hi=8 p=8 lt=4 i=4 gt=8
+  #99  [leetcode.hpp dòng 31]  Đổi chỗ a[4] ↔ a[4]  (4 ↔ 4)   | lo=3 hi=8 p=8 lt=4 i=4 gt=8
+        mảng: 1 2 3 5 4 6 7 9 8 10
+  #100  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 8  →  ĐÚNG   | lo=3 hi=8 p=8 lt=5 i=5 gt=8
+  #101  [leetcode.hpp dòng 31]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | lo=3 hi=8 p=8 lt=5 i=5 gt=8
+        mảng: 1 2 3 5 4 6 7 9 8 10
+  #102  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 8  →  ĐÚNG   | lo=3 hi=8 p=8 lt=6 i=6 gt=8
+  #103  [leetcode.hpp dòng 31]  Đổi chỗ a[6] ↔ a[6]  (7 ↔ 7)   | lo=3 hi=8 p=8 lt=6 i=6 gt=8
+        mảng: 1 2 3 5 4 6 7 9 8 10
+  #104  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 8  →  SAI   | lo=3 hi=8 p=8 lt=7 i=7 gt=8
+  #105  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 8  →  ĐÚNG   | lo=3 hi=8 p=8 lt=7 i=7 gt=8
+  #106  [leetcode.hpp dòng 32]  Đổi chỗ a[7] ↔ a[8]  (9 ↔ 8)   | lo=3 hi=8 p=8 lt=7 i=7 gt=8
+        mảng: 1 2 3 5 4 6 7 8 9 10
+  #107  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 8  →  SAI   | lo=3 hi=8 p=8 lt=7 i=7 gt=7
+  #108  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 8  →  SAI   | lo=3 hi=8 p=8 lt=7 i=7 gt=7
+  #109  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=3 hi=8 p=8 lt=7 i=8 gt=7
+  #110  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  4 < 1  →  SAI   | lo=3 hi=8 p=8 lt=7 i=8 gt=7
+  #111  [leetcode.hpp dòng 24]  Gọi qs(8, 8)
+  #112  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  8 < 8  →  SAI   | lo=8 hi=8
+  #113  [leetcode.hpp dòng 24]  Xong qs(8, 8) — quay về nơi gọi
+  #114  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=3 hi=6 p=8 lt=7 i=8 gt=7
+  #115  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 6  →  ĐÚNG   | lo=3 hi=6
+  #116  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=3 hi=6 p=7 lt=3 i=3 gt=6
+  #117  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 7  →  ĐÚNG   | lo=3 hi=6 p=7 lt=3 i=3 gt=6
+  #118  [leetcode.hpp dòng 31]  Đổi chỗ a[3] ↔ a[3]  (5 ↔ 5)   | lo=3 hi=6 p=7 lt=3 i=3 gt=6
+        mảng: 1 2 3 5 4 6 7 8 9 10
+  #119  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 7  →  ĐÚNG   | lo=3 hi=6 p=7 lt=4 i=4 gt=6
+  #120  [leetcode.hpp dòng 31]  Đổi chỗ a[4] ↔ a[4]  (4 ↔ 4)   | lo=3 hi=6 p=7 lt=4 i=4 gt=6
+        mảng: 1 2 3 5 4 6 7 8 9 10
+  #121  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 7  →  ĐÚNG   | lo=3 hi=6 p=7 lt=5 i=5 gt=6
+  #122  [leetcode.hpp dòng 31]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | lo=3 hi=6 p=7 lt=5 i=5 gt=6
+        mảng: 1 2 3 5 4 6 7 8 9 10
+  #123  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 7  →  SAI   | lo=3 hi=6 p=7 lt=6 i=6 gt=6
+  #124  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 7  →  SAI   | lo=3 hi=6 p=7 lt=6 i=6 gt=6
+  #125  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=3 hi=6 p=7 lt=6 i=7 gt=6
+  #126  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  3 < 0  →  SAI   | lo=3 hi=6 p=7 lt=6 i=7 gt=6
+  #127  [leetcode.hpp dòng 24]  Gọi qs(7, 6)
+  #128  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  7 < 6  →  SAI   | lo=7 hi=6
+  #129  [leetcode.hpp dòng 24]  Xong qs(7, 6) — quay về nơi gọi
+  #130  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=3 hi=5 p=7 lt=6 i=7 gt=6
+  #131  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 5  →  ĐÚNG   | lo=3 hi=5
+  #132  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=3 hi=5 p=4 lt=3 i=3 gt=5
+  #133  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 4  →  SAI   | lo=3 hi=5 p=4 lt=3 i=3 gt=5
+  #134  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > 4  →  ĐÚNG   | lo=3 hi=5 p=4 lt=3 i=3 gt=5
+  #135  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[5]  (5 ↔ 6)   | lo=3 hi=5 p=4 lt=3 i=3 gt=5
+        mảng: 1 2 3 6 4 5 7 8 9 10
+  #136  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 4  →  SAI   | lo=3 hi=5 p=4 lt=3 i=3 gt=4
+  #137  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  6 > 4  →  ĐÚNG   | lo=3 hi=5 p=4 lt=3 i=3 gt=4
+  #138  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[4]  (6 ↔ 4)   | lo=3 hi=5 p=4 lt=3 i=3 gt=4
+        mảng: 1 2 3 4 6 5 7 8 9 10
+  #139  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 4  →  SAI   | lo=3 hi=5 p=4 lt=3 i=3 gt=3
+  #140  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 4  →  SAI   | lo=3 hi=5 p=4 lt=3 i=3 gt=3
+  #141  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=3 hi=5 p=4 lt=3 i=4 gt=3
+  #142  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 2  →  ĐÚNG   | lo=3 hi=5 p=4 lt=3 i=4 gt=3
+  #143  [leetcode.hpp dòng 24]  Gọi qs(3, 2)
+  #144  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 2  →  SAI   | lo=3 hi=2
+  #145  [leetcode.hpp dòng 24]  Xong qs(3, 2) — quay về nơi gọi
+  #146  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=4 hi=5 p=4 lt=3 i=4 gt=3
+  #147  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 5  →  ĐÚNG   | lo=4 hi=5
+  #148  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=4 hi=5 p=5 lt=4 i=4 gt=5
+  #149  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 5  →  SAI   | lo=4 hi=5 p=5 lt=4 i=4 gt=5
+  #150  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  6 > 5  →  ĐÚNG   | lo=4 hi=5 p=5 lt=4 i=4 gt=5
+  #151  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[5]  (6 ↔ 5)   | lo=4 hi=5 p=5 lt=4 i=4 gt=5
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #152  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 5  →  SAI   | lo=4 hi=5 p=5 lt=4 i=4 gt=4
+  #153  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > 5  →  SAI   | lo=4 hi=5 p=5 lt=4 i=4 gt=4
+  #154  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=4 hi=5 p=5 lt=4 i=5 gt=4
+  #155  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=4 hi=5 p=5 lt=4 i=5 gt=4
+  #156  [leetcode.hpp dòng 24]  Gọi qs(4, 3)
+  #157  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 3  →  SAI   | lo=4 hi=3
+  #158  [leetcode.hpp dòng 24]  Xong qs(4, 3) — quay về nơi gọi
+  #159  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=5 hi=5 p=5 lt=4 i=5 gt=4
+  #160  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  5 < 5  →  SAI   | lo=5 hi=5
+  #161  [leetcode.hpp dòng 24]  Xong qs(0, 9) — quay về nơi gọi
+  #162  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Toàn bằng nhau  [toan_bang]
+Đầu vào : 7 7 7 7 7 7 7 7
+Đầu ra  : 7 7 7 7 7 7 7 7
+Đáp án  : 7 7 7 7 7 7 7 7
+Kết luận: ĐÚNG
+So sánh = 16 ; Ghi mảng = 0 ; Lời gọi đệ quy = 2 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 7)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 7  →  ĐÚNG   | lo=0 hi=7
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=7 p=7 lt=0 i=0 gt=7
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=0 gt=7
+  #5  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=0 gt=7
+  #6  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=7 lt=0 i=1 gt=7
+  #7  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=1 gt=7
+  #8  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=1 gt=7
+  #9  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=7 lt=0 i=2 gt=7
+  #10  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=2 gt=7
+  #11  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=2 gt=7
+  #12  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=7 lt=0 i=3 gt=7
+  #13  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=3 gt=7
+  #14  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=3 gt=7
+  #15  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=7 lt=0 i=4 gt=7
+  #16  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=4 gt=7
+  #17  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=4 gt=7
+  #18  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=7 lt=0 i=5 gt=7
+  #19  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=5 gt=7
+  #20  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=5 gt=7
+  #21  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=7 lt=0 i=6 gt=7
+  #22  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=6 gt=7
+  #23  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=6 gt=7
+  #24  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=7 lt=0 i=7 gt=7
+  #25  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=7 gt=7
+  #26  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 7  →  SAI   | lo=0 hi=7 p=7 lt=0 i=7 gt=7
+  #27  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=7 lt=0 i=8 gt=7
+  #28  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 0  →  SAI   | lo=0 hi=7 p=7 lt=0 i=8 gt=7
+  #29  [leetcode.hpp dòng 24]  Gọi qs(8, 7)
+  #30  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  8 < 7  →  SAI   | lo=8 hi=7
+  #31  [leetcode.hpp dòng 24]  Xong qs(8, 7) — quay về nơi gọi
+  #32  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=-1 p=7 lt=0 i=8 gt=7
+  #33  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < -1  →  SAI   | lo=0 hi=-1
+  #34  [leetcode.hpp dòng 24]  Xong qs(0, 7) — quay về nơi gọi
+  #35  Kết thúc. Kết quả: 7 7 7 7 7 7 7 7
+------------------------------------------------------------------------
+Trường hợp: Chỉ có 2 giá trị  [hai_gia_tri]
+Đầu vào : 1 0 1 0 1 0 1 0
+Đầu ra  : 0 0 0 0 1 1 1 1
+Đáp án  : 0 0 0 0 1 1 1 1
+Kết luận: ĐÚNG
+So sánh = 24 ; Ghi mảng = 8 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 7)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 7  →  ĐÚNG   | lo=0 hi=7
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=7 p=0 lt=0 i=0 gt=7
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 0  →  SAI   | lo=0 hi=7 p=0 lt=0 i=0 gt=7
+  #5  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 0  →  ĐÚNG   | lo=0 hi=7 p=0 lt=0 i=0 gt=7
+  #6  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[7]  (1 ↔ 0)   | lo=0 hi=7 p=0 lt=0 i=0 gt=7
+        mảng: 0 0 1 0 1 0 1 1
+  #7  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  0 < 0  →  SAI   | lo=0 hi=7 p=0 lt=0 i=0 gt=6
+  #8  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  0 > 0  →  SAI   | lo=0 hi=7 p=0 lt=0 i=0 gt=6
+  #9  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=0 lt=0 i=1 gt=6
+  #10  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  0 < 0  →  SAI   | lo=0 hi=7 p=0 lt=0 i=1 gt=6
+  #11  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  0 > 0  →  SAI   | lo=0 hi=7 p=0 lt=0 i=1 gt=6
+  #12  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=0 lt=0 i=2 gt=6
+  #13  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 0  →  SAI   | lo=0 hi=7 p=0 lt=0 i=2 gt=6
+  #14  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 0  →  ĐÚNG   | lo=0 hi=7 p=0 lt=0 i=2 gt=6
+  #15  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[6]  (1 ↔ 1)   | lo=0 hi=7 p=0 lt=0 i=2 gt=6
+        mảng: 0 0 1 0 1 0 1 1
+  #16  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 0  →  SAI   | lo=0 hi=7 p=0 lt=0 i=2 gt=5
+  #17  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 0  →  ĐÚNG   | lo=0 hi=7 p=0 lt=0 i=2 gt=5
+  #18  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[5]  (1 ↔ 0)   | lo=0 hi=7 p=0 lt=0 i=2 gt=5
+        mảng: 0 0 0 0 1 1 1 1
+  #19  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  0 < 0  →  SAI   | lo=0 hi=7 p=0 lt=0 i=2 gt=4
+  #20  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  0 > 0  →  SAI   | lo=0 hi=7 p=0 lt=0 i=2 gt=4
+  #21  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=0 lt=0 i=3 gt=4
+  #22  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  0 < 0  →  SAI   | lo=0 hi=7 p=0 lt=0 i=3 gt=4
+  #23  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  0 > 0  →  SAI   | lo=0 hi=7 p=0 lt=0 i=3 gt=4
+  #24  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=0 lt=0 i=4 gt=4
+  #25  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 0  →  SAI   | lo=0 hi=7 p=0 lt=0 i=4 gt=4
+  #26  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 0  →  ĐÚNG   | lo=0 hi=7 p=0 lt=0 i=4 gt=4
+  #27  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[4]  (1 ↔ 1)   | lo=0 hi=7 p=0 lt=0 i=4 gt=4
+        mảng: 0 0 0 0 1 1 1 1
+  #28  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 4  →  ĐÚNG   | lo=0 hi=7 p=0 lt=0 i=4 gt=3
+  #29  [leetcode.hpp dòng 24]  Gọi qs(0, -1)
+  #30  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < -1  →  SAI   | lo=0 hi=-1
+  #31  [leetcode.hpp dòng 24]  Xong qs(0, -1) — quay về nơi gọi
+  #32  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=4 hi=7 p=0 lt=0 i=4 gt=3
+  #33  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 7  →  ĐÚNG   | lo=4 hi=7
+  #34  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=4 hi=7 p=1 lt=4 i=4 gt=7
+  #35  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 1  →  SAI   | lo=4 hi=7 p=1 lt=4 i=4 gt=7
+  #36  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 1  →  SAI   | lo=4 hi=7 p=1 lt=4 i=4 gt=7
+  #37  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=4 hi=7 p=1 lt=4 i=5 gt=7
+  #38  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 1  →  SAI   | lo=4 hi=7 p=1 lt=4 i=5 gt=7
+  #39  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 1  →  SAI   | lo=4 hi=7 p=1 lt=4 i=5 gt=7
+  #40  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=4 hi=7 p=1 lt=4 i=6 gt=7
+  #41  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 1  →  SAI   | lo=4 hi=7 p=1 lt=4 i=6 gt=7
+  #42  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 1  →  SAI   | lo=4 hi=7 p=1 lt=4 i=6 gt=7
+  #43  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=4 hi=7 p=1 lt=4 i=7 gt=7
+  #44  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 1  →  SAI   | lo=4 hi=7 p=1 lt=4 i=7 gt=7
+  #45  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 1  →  SAI   | lo=4 hi=7 p=1 lt=4 i=7 gt=7
+  #46  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=4 hi=7 p=1 lt=4 i=8 gt=7
+  #47  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 0  →  SAI   | lo=4 hi=7 p=1 lt=4 i=8 gt=7
+  #48  [leetcode.hpp dòng 24]  Gọi qs(8, 7)
+  #49  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  8 < 7  →  SAI   | lo=8 hi=7
+  #50  [leetcode.hpp dòng 24]  Xong qs(8, 7) — quay về nơi gọi
+  #51  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=4 hi=3 p=1 lt=4 i=8 gt=7
+  #52  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 3  →  SAI   | lo=4 hi=3
+  #53  [leetcode.hpp dòng 24]  Xong qs(0, 7) — quay về nơi gọi
+  #54  Kết thúc. Kết quả: 0 0 0 0 1 1 1 1
+------------------------------------------------------------------------
+Trường hợp: Nhiều giá trị trùng  [nhieu_trung]
+Đầu vào : 4 2 4 1 4 3 4
+Đầu ra  : 1 2 3 4 4 4 4
+Đáp án  : 1 2 3 4 4 4 4
+Kết luận: ĐÚNG
+So sánh = 19 ; Ghi mảng = 12 ; Lời gọi đệ quy = 4 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 6)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 6  →  ĐÚNG   | lo=0 hi=6
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=6 p=4 lt=0 i=0 gt=6
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 4  →  SAI   | lo=0 hi=6 p=4 lt=0 i=0 gt=6
+  #5  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 4  →  SAI   | lo=0 hi=6 p=4 lt=0 i=0 gt=6
+  #6  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=6 p=4 lt=0 i=1 gt=6
+  #7  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 4  →  ĐÚNG   | lo=0 hi=6 p=4 lt=0 i=1 gt=6
+  #8  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[1]  (4 ↔ 2)   | lo=0 hi=6 p=4 lt=0 i=1 gt=6
+        mảng: 2 4 4 1 4 3 4
+  #9  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 4  →  SAI   | lo=0 hi=6 p=4 lt=1 i=2 gt=6
+  #10  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 4  →  SAI   | lo=0 hi=6 p=4 lt=1 i=2 gt=6
+  #11  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=6 p=4 lt=1 i=3 gt=6
+  #12  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 4  →  ĐÚNG   | lo=0 hi=6 p=4 lt=1 i=3 gt=6
+  #13  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[3]  (4 ↔ 1)   | lo=0 hi=6 p=4 lt=1 i=3 gt=6
+        mảng: 2 1 4 4 4 3 4
+  #14  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 4  →  SAI   | lo=0 hi=6 p=4 lt=2 i=4 gt=6
+  #15  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 4  →  SAI   | lo=0 hi=6 p=4 lt=2 i=4 gt=6
+  #16  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=6 p=4 lt=2 i=5 gt=6
+  #17  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 4  →  ĐÚNG   | lo=0 hi=6 p=4 lt=2 i=5 gt=6
+  #18  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[5]  (4 ↔ 3)   | lo=0 hi=6 p=4 lt=2 i=5 gt=6
+        mảng: 2 1 3 4 4 4 4
+  #19  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 4  →  SAI   | lo=0 hi=6 p=4 lt=3 i=6 gt=6
+  #20  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 4  →  SAI   | lo=0 hi=6 p=4 lt=3 i=6 gt=6
+  #21  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=6 p=4 lt=3 i=7 gt=6
+  #22  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  3 < 0  →  SAI   | lo=0 hi=6 p=4 lt=3 i=7 gt=6
+  #23  [leetcode.hpp dòng 24]  Gọi qs(7, 6)
+  #24  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  7 < 6  →  SAI   | lo=7 hi=6
+  #25  [leetcode.hpp dòng 24]  Xong qs(7, 6) — quay về nơi gọi
+  #26  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=2 p=4 lt=3 i=7 gt=6
+  #27  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 2  →  ĐÚNG   | lo=0 hi=2
+  #28  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=2 p=3 lt=0 i=0 gt=2
+  #29  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 3  →  ĐÚNG   | lo=0 hi=2 p=3 lt=0 i=0 gt=2
+  #30  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (2 ↔ 2)   | lo=0 hi=2 p=3 lt=0 i=0 gt=2
+        mảng: 2 1 3 4 4 4 4
+  #31  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 3  →  ĐÚNG   | lo=0 hi=2 p=3 lt=1 i=1 gt=2
+  #32  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[1]  (1 ↔ 1)   | lo=0 hi=2 p=3 lt=1 i=1 gt=2
+        mảng: 2 1 3 4 4 4 4
+  #33  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 3  →  SAI   | lo=0 hi=2 p=3 lt=2 i=2 gt=2
+  #34  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 3  →  SAI   | lo=0 hi=2 p=3 lt=2 i=2 gt=2
+  #35  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=2 p=3 lt=2 i=3 gt=2
+  #36  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  2 < 0  →  SAI   | lo=0 hi=2 p=3 lt=2 i=3 gt=2
+  #37  [leetcode.hpp dòng 24]  Gọi qs(3, 2)
+  #38  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 2  →  SAI   | lo=3 hi=2
+  #39  [leetcode.hpp dòng 24]  Xong qs(3, 2) — quay về nơi gọi
+  #40  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=1 p=3 lt=2 i=3 gt=2
+  #41  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 1  →  ĐÚNG   | lo=0 hi=1
+  #42  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=1 p=1 lt=0 i=0 gt=1
+  #43  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 1  →  SAI   | lo=0 hi=1 p=1 lt=0 i=0 gt=1
+  #44  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2 > 1  →  ĐÚNG   | lo=0 hi=1 p=1 lt=0 i=0 gt=1
+  #45  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)   | lo=0 hi=1 p=1 lt=0 i=0 gt=1
+        mảng: 1 2 3 4 4 4 4
+  #46  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 1  →  SAI   | lo=0 hi=1 p=1 lt=0 i=0 gt=0
+  #47  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 1  →  SAI   | lo=0 hi=1 p=1 lt=0 i=0 gt=0
+  #48  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=1 p=1 lt=0 i=1 gt=0
+  #49  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=0 hi=1 p=1 lt=0 i=1 gt=0
+  #50  [leetcode.hpp dòng 24]  Gọi qs(0, -1)
+  #51  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < -1  →  SAI   | lo=0 hi=-1
+  #52  [leetcode.hpp dòng 24]  Xong qs(0, -1) — quay về nơi gọi
+  #53  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=1 hi=1 p=1 lt=0 i=1 gt=0
+  #54  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 1  →  SAI   | lo=1 hi=1
+  #55  [leetcode.hpp dòng 24]  Xong qs(0, 6) — quay về nơi gọi
+  #56  Kết thúc. Kết quả: 1 2 3 4 4 4 4
+------------------------------------------------------------------------
+Trường hợp: Toàn số âm  [so_am]
+Đầu vào : -5 -1 -9 -3 -7 -2
+Đầu ra  : -9 -7 -5 -3 -2 -1
+Đáp án  : -9 -7 -5 -3 -2 -1
+Kết luận: ĐÚNG
+So sánh = 22 ; Ghi mảng = 22 ; Lời gọi đệ quy = 5 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 5)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 5  →  ĐÚNG   | lo=0 hi=5
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=5 p=-1 lt=0 i=0 gt=5
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -5 < -1  →  ĐÚNG   | lo=0 hi=5 p=-1 lt=0 i=0 gt=5
+  #5  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (-5 ↔ -5)   | lo=0 hi=5 p=-1 lt=0 i=0 gt=5
+        mảng: -5 -1 -9 -3 -7 -2
+  #6  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -1 < -1  →  SAI   | lo=0 hi=5 p=-1 lt=1 i=1 gt=5
+  #7  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -1 > -1  →  SAI   | lo=0 hi=5 p=-1 lt=1 i=1 gt=5
+  #8  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=5 p=-1 lt=1 i=2 gt=5
+  #9  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -9 < -1  →  ĐÚNG   | lo=0 hi=5 p=-1 lt=1 i=2 gt=5
+  #10  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[2]  (-1 ↔ -9)   | lo=0 hi=5 p=-1 lt=1 i=2 gt=5
+        mảng: -5 -9 -1 -3 -7 -2
+  #11  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -3 < -1  →  ĐÚNG   | lo=0 hi=5 p=-1 lt=2 i=3 gt=5
+  #12  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[3]  (-1 ↔ -3)   | lo=0 hi=5 p=-1 lt=2 i=3 gt=5
+        mảng: -5 -9 -3 -1 -7 -2
+  #13  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -7 < -1  →  ĐÚNG   | lo=0 hi=5 p=-1 lt=3 i=4 gt=5
+  #14  [leetcode.hpp dòng 31]  Đổi chỗ a[3] ↔ a[4]  (-1 ↔ -7)   | lo=0 hi=5 p=-1 lt=3 i=4 gt=5
+        mảng: -5 -9 -3 -7 -1 -2
+  #15  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -2 < -1  →  ĐÚNG   | lo=0 hi=5 p=-1 lt=4 i=5 gt=5
+  #16  [leetcode.hpp dòng 31]  Đổi chỗ a[4] ↔ a[5]  (-1 ↔ -2)   | lo=0 hi=5 p=-1 lt=4 i=5 gt=5
+        mảng: -5 -9 -3 -7 -2 -1
+  #17  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  5 < 0  →  SAI   | lo=0 hi=5 p=-1 lt=5 i=6 gt=5
+  #18  [leetcode.hpp dòng 24]  Gọi qs(6, 5)
+  #19  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  6 < 5  →  SAI   | lo=6 hi=5
+  #20  [leetcode.hpp dòng 24]  Xong qs(6, 5) — quay về nơi gọi
+  #21  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=4 p=-1 lt=5 i=6 gt=5
+  #22  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 4  →  ĐÚNG   | lo=0 hi=4
+  #23  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=4 p=-5 lt=0 i=0 gt=4
+  #24  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -5 < -5  →  SAI   | lo=0 hi=4 p=-5 lt=0 i=0 gt=4
+  #25  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -5 > -5  →  SAI   | lo=0 hi=4 p=-5 lt=0 i=0 gt=4
+  #26  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=4 p=-5 lt=0 i=1 gt=4
+  #27  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -9 < -5  →  ĐÚNG   | lo=0 hi=4 p=-5 lt=0 i=1 gt=4
+  #28  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[1]  (-5 ↔ -9)   | lo=0 hi=4 p=-5 lt=0 i=1 gt=4
+        mảng: -9 -5 -3 -7 -2 -1
+  #29  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -3 < -5  →  SAI   | lo=0 hi=4 p=-5 lt=1 i=2 gt=4
+  #30  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -3 > -5  →  ĐÚNG   | lo=0 hi=4 p=-5 lt=1 i=2 gt=4
+  #31  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[4]  (-3 ↔ -2)   | lo=0 hi=4 p=-5 lt=1 i=2 gt=4
+        mảng: -9 -5 -2 -7 -3 -1
+  #32  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -2 < -5  →  SAI   | lo=0 hi=4 p=-5 lt=1 i=2 gt=3
+  #33  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -2 > -5  →  ĐÚNG   | lo=0 hi=4 p=-5 lt=1 i=2 gt=3
+  #34  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[3]  (-2 ↔ -7)   | lo=0 hi=4 p=-5 lt=1 i=2 gt=3
+        mảng: -9 -5 -7 -2 -3 -1
+  #35  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -7 < -5  →  ĐÚNG   | lo=0 hi=4 p=-5 lt=1 i=2 gt=2
+  #36  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[2]  (-5 ↔ -7)   | lo=0 hi=4 p=-5 lt=1 i=2 gt=2
+        mảng: -9 -7 -5 -2 -3 -1
+  #37  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  2 < 2  →  SAI   | lo=0 hi=4 p=-5 lt=2 i=3 gt=2
+  #38  [leetcode.hpp dòng 24]  Gọi qs(3, 4)
+  #39  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 4  →  ĐÚNG   | lo=3 hi=4
+  #40  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=3 hi=4 p=-3 lt=3 i=3 gt=4
+  #41  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -2 < -3  →  SAI   | lo=3 hi=4 p=-3 lt=3 i=3 gt=4
+  #42  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -2 > -3  →  ĐÚNG   | lo=3 hi=4 p=-3 lt=3 i=3 gt=4
+  #43  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[4]  (-2 ↔ -3)   | lo=3 hi=4 p=-3 lt=3 i=3 gt=4
+        mảng: -9 -7 -5 -3 -2 -1
+  #44  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -3 < -3  →  SAI   | lo=3 hi=4 p=-3 lt=3 i=3 gt=3
+  #45  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -3 > -3  →  SAI   | lo=3 hi=4 p=-3 lt=3 i=3 gt=3
+  #46  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=3 hi=4 p=-3 lt=3 i=4 gt=3
+  #47  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=3 hi=4 p=-3 lt=3 i=4 gt=3
+  #48  [leetcode.hpp dòng 24]  Gọi qs(3, 2)
+  #49  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 2  →  SAI   | lo=3 hi=2
+  #50  [leetcode.hpp dòng 24]  Xong qs(3, 2) — quay về nơi gọi
+  #51  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=4 hi=4 p=-3 lt=3 i=4 gt=3
+  #52  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 4  →  SAI   | lo=4 hi=4
+  #53  [leetcode.hpp dòng 24]  Xong qs(3, 4) — quay về nơi gọi
+  #54  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=1 p=-5 lt=2 i=3 gt=2
+  #55  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 1  →  ĐÚNG   | lo=0 hi=1
+  #56  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=1 p=-7 lt=0 i=0 gt=1
+  #57  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -9 < -7  →  ĐÚNG   | lo=0 hi=1 p=-7 lt=0 i=0 gt=1
+  #58  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (-9 ↔ -9)   | lo=0 hi=1 p=-7 lt=0 i=0 gt=1
+        mảng: -9 -7 -5 -3 -2 -1
+  #59  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -7 < -7  →  SAI   | lo=0 hi=1 p=-7 lt=1 i=1 gt=1
+  #60  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -7 > -7  →  SAI   | lo=0 hi=1 p=-7 lt=1 i=1 gt=1
+  #61  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=1 p=-7 lt=1 i=2 gt=1
+  #62  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 0  →  SAI   | lo=0 hi=1 p=-7 lt=1 i=2 gt=1
+  #63  [leetcode.hpp dòng 24]  Gọi qs(2, 1)
+  #64  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 1  →  SAI   | lo=2 hi=1
+  #65  [leetcode.hpp dòng 24]  Xong qs(2, 1) — quay về nơi gọi
+  #66  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=0 p=-7 lt=1 i=2 gt=1
+  #67  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 0  →  SAI   | lo=0 hi=0
+  #68  [leetcode.hpp dòng 24]  Xong qs(0, 5) — quay về nơi gọi
+  #69  Kết thúc. Kết quả: -9 -7 -5 -3 -2 -1
+------------------------------------------------------------------------
+Trường hợp: Số âm, số 0, số dương  [am_duong]
+Đầu vào : 3 -2 0 -7 5 0 -1 8
+Đầu ra  : -7 -2 -1 0 0 3 5 8
+Đáp án  : -7 -2 -1 0 0 3 5 8
+Kết luận: ĐÚNG
+So sánh = 31 ; Ghi mảng = 26 ; Lời gọi đệ quy = 4 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 7)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 7  →  ĐÚNG   | lo=0 hi=7
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=7 p=-2 lt=0 i=0 gt=7
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < -2  →  SAI   | lo=0 hi=7 p=-2 lt=0 i=0 gt=7
+  #5  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > -2  →  ĐÚNG   | lo=0 hi=7 p=-2 lt=0 i=0 gt=7
+  #6  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[7]  (3 ↔ 8)   | lo=0 hi=7 p=-2 lt=0 i=0 gt=7
+        mảng: 8 -2 0 -7 5 0 -1 3
+  #7  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < -2  →  SAI   | lo=0 hi=7 p=-2 lt=0 i=0 gt=6
+  #8  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > -2  →  ĐÚNG   | lo=0 hi=7 p=-2 lt=0 i=0 gt=6
+  #9  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[6]  (8 ↔ -1)   | lo=0 hi=7 p=-2 lt=0 i=0 gt=6
+        mảng: -1 -2 0 -7 5 0 8 3
+  #10  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -1 < -2  →  SAI   | lo=0 hi=7 p=-2 lt=0 i=0 gt=5
+  #11  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -1 > -2  →  ĐÚNG   | lo=0 hi=7 p=-2 lt=0 i=0 gt=5
+  #12  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[5]  (-1 ↔ 0)   | lo=0 hi=7 p=-2 lt=0 i=0 gt=5
+        mảng: 0 -2 0 -7 5 -1 8 3
+  #13  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  0 < -2  →  SAI   | lo=0 hi=7 p=-2 lt=0 i=0 gt=4
+  #14  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  0 > -2  →  ĐÚNG   | lo=0 hi=7 p=-2 lt=0 i=0 gt=4
+  #15  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[4]  (0 ↔ 5)   | lo=0 hi=7 p=-2 lt=0 i=0 gt=4
+        mảng: 5 -2 0 -7 0 -1 8 3
+  #16  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < -2  →  SAI   | lo=0 hi=7 p=-2 lt=0 i=0 gt=3
+  #17  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > -2  →  ĐÚNG   | lo=0 hi=7 p=-2 lt=0 i=0 gt=3
+  #18  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[3]  (5 ↔ -7)   | lo=0 hi=7 p=-2 lt=0 i=0 gt=3
+        mảng: -7 -2 0 5 0 -1 8 3
+  #19  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -7 < -2  →  ĐÚNG   | lo=0 hi=7 p=-2 lt=0 i=0 gt=2
+  #20  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (-7 ↔ -7)   | lo=0 hi=7 p=-2 lt=0 i=0 gt=2
+        mảng: -7 -2 0 5 0 -1 8 3
+  #21  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -2 < -2  →  SAI   | lo=0 hi=7 p=-2 lt=1 i=1 gt=2
+  #22  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -2 > -2  →  SAI   | lo=0 hi=7 p=-2 lt=1 i=1 gt=2
+  #23  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=-2 lt=1 i=2 gt=2
+  #24  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  0 < -2  →  SAI   | lo=0 hi=7 p=-2 lt=1 i=2 gt=2
+  #25  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  0 > -2  →  ĐÚNG   | lo=0 hi=7 p=-2 lt=1 i=2 gt=2
+  #26  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[2]  (0 ↔ 0)   | lo=0 hi=7 p=-2 lt=1 i=2 gt=2
+        mảng: -7 -2 0 5 0 -1 8 3
+  #27  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 6  →  ĐÚNG   | lo=0 hi=7 p=-2 lt=1 i=2 gt=1
+  #28  [leetcode.hpp dòng 24]  Gọi qs(0, 0)
+  #29  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 0  →  SAI   | lo=0 hi=0
+  #30  [leetcode.hpp dòng 24]  Xong qs(0, 0) — quay về nơi gọi
+  #31  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=2 hi=7 p=-2 lt=1 i=2 gt=1
+  #32  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 7  →  ĐÚNG   | lo=2 hi=7
+  #33  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=2 hi=7 p=0 lt=2 i=2 gt=7
+  #34  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  0 < 0  →  SAI   | lo=2 hi=7 p=0 lt=2 i=2 gt=7
+  #35  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  0 > 0  →  SAI   | lo=2 hi=7 p=0 lt=2 i=2 gt=7
+  #36  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=2 hi=7 p=0 lt=2 i=3 gt=7
+  #37  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 0  →  SAI   | lo=2 hi=7 p=0 lt=2 i=3 gt=7
+  #38  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > 0  →  ĐÚNG   | lo=2 hi=7 p=0 lt=2 i=3 gt=7
+  #39  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[7]  (5 ↔ 3)   | lo=2 hi=7 p=0 lt=2 i=3 gt=7
+        mảng: -7 -2 0 3 0 -1 8 5
+  #40  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 0  →  SAI   | lo=2 hi=7 p=0 lt=2 i=3 gt=6
+  #41  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 0  →  ĐÚNG   | lo=2 hi=7 p=0 lt=2 i=3 gt=6
+  #42  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[6]  (3 ↔ 8)   | lo=2 hi=7 p=0 lt=2 i=3 gt=6
+        mảng: -7 -2 0 8 0 -1 3 5
+  #43  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 0  →  SAI   | lo=2 hi=7 p=0 lt=2 i=3 gt=5
+  #44  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 0  →  ĐÚNG   | lo=2 hi=7 p=0 lt=2 i=3 gt=5
+  #45  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[5]  (8 ↔ -1)   | lo=2 hi=7 p=0 lt=2 i=3 gt=5
+        mảng: -7 -2 0 -1 0 8 3 5
+  #46  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -1 < 0  →  ĐÚNG   | lo=2 hi=7 p=0 lt=2 i=3 gt=4
+  #47  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[3]  (0 ↔ -1)   | lo=2 hi=7 p=0 lt=2 i=3 gt=4
+        mảng: -7 -2 -1 0 0 8 3 5
+  #48  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  0 < 0  →  SAI   | lo=2 hi=7 p=0 lt=3 i=4 gt=4
+  #49  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  0 > 0  →  SAI   | lo=2 hi=7 p=0 lt=3 i=4 gt=4
+  #50  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=2 hi=7 p=0 lt=3 i=5 gt=4
+  #51  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 3  →  ĐÚNG   | lo=2 hi=7 p=0 lt=3 i=5 gt=4
+  #52  [leetcode.hpp dòng 24]  Gọi qs(2, 2)
+  #53  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 2  →  SAI   | lo=2 hi=2
+  #54  [leetcode.hpp dòng 24]  Xong qs(2, 2) — quay về nơi gọi
+  #55  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=5 hi=7 p=0 lt=3 i=5 gt=4
+  #56  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  5 < 7  →  ĐÚNG   | lo=5 hi=7
+  #57  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=5 hi=7 p=5 lt=5 i=5 gt=7
+  #58  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 5  →  SAI   | lo=5 hi=7 p=5 lt=5 i=5 gt=7
+  #59  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 5  →  ĐÚNG   | lo=5 hi=7 p=5 lt=5 i=5 gt=7
+  #60  [leetcode.hpp dòng 32]  Đổi chỗ a[5] ↔ a[7]  (8 ↔ 5)   | lo=5 hi=7 p=5 lt=5 i=5 gt=7
+        mảng: -7 -2 -1 0 0 5 3 8
+  #61  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 5  →  SAI   | lo=5 hi=7 p=5 lt=5 i=5 gt=6
+  #62  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > 5  →  SAI   | lo=5 hi=7 p=5 lt=5 i=5 gt=6
+  #63  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=5 hi=7 p=5 lt=5 i=6 gt=6
+  #64  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 5  →  ĐÚNG   | lo=5 hi=7 p=5 lt=5 i=6 gt=6
+  #65  [leetcode.hpp dòng 31]  Đổi chỗ a[5] ↔ a[6]  (5 ↔ 3)   | lo=5 hi=7 p=5 lt=5 i=6 gt=6
+        mảng: -7 -2 -1 0 0 3 5 8
+  #66  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 1  →  SAI   | lo=5 hi=7 p=5 lt=6 i=7 gt=6
+  #67  [leetcode.hpp dòng 24]  Gọi qs(7, 7)
+  #68  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  7 < 7  →  SAI   | lo=7 hi=7
+  #69  [leetcode.hpp dòng 24]  Xong qs(7, 7) — quay về nơi gọi
+  #70  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=5 hi=5 p=5 lt=6 i=7 gt=6
+  #71  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  5 < 5  →  SAI   | lo=5 hi=5
+  #72  [leetcode.hpp dòng 24]  Xong qs(0, 7) — quay về nơi gọi
+  #73  Kết thúc. Kết quả: -7 -2 -1 0 0 3 5 8
+------------------------------------------------------------------------
+Trường hợp: Giá trị biên của kiểu int  [bien_int]
+Đầu vào : 2147483647 -2147483648 0 -1 1 2147483647 -2147483648
+Đầu ra  : -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+Đáp án  : -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+Kết luận: ĐÚNG
+So sánh = 24 ; Ghi mảng = 18 ; Lời gọi đệ quy = 5 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 6)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 6  →  ĐÚNG   | lo=0 hi=6
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=6 p=0 lt=0 i=0 gt=6
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2147483647 < 0  →  SAI   | lo=0 hi=6 p=0 lt=0 i=0 gt=6
+  #5  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2147483647 > 0  →  ĐÚNG   | lo=0 hi=6 p=0 lt=0 i=0 gt=6
+  #6  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[6]  (2147483647 ↔ -2147483648)   | lo=0 hi=6 p=0 lt=0 i=0 gt=6
+        mảng: -2147483648 -2147483648 0 -1 1 2147483647 2147483647
+  #7  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -2147483648 < 0  →  ĐÚNG   | lo=0 hi=6 p=0 lt=0 i=0 gt=5
+  #8  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (-2147483648 ↔ -2147483648)   | lo=0 hi=6 p=0 lt=0 i=0 gt=5
+        mảng: -2147483648 -2147483648 0 -1 1 2147483647 2147483647
+  #9  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -2147483648 < 0  →  ĐÚNG   | lo=0 hi=6 p=0 lt=1 i=1 gt=5
+  #10  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[1]  (-2147483648 ↔ -2147483648)   | lo=0 hi=6 p=0 lt=1 i=1 gt=5
+        mảng: -2147483648 -2147483648 0 -1 1 2147483647 2147483647
+  #11  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  0 < 0  →  SAI   | lo=0 hi=6 p=0 lt=2 i=2 gt=5
+  #12  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  0 > 0  →  SAI   | lo=0 hi=6 p=0 lt=2 i=2 gt=5
+  #13  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=6 p=0 lt=2 i=3 gt=5
+  #14  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -1 < 0  →  ĐÚNG   | lo=0 hi=6 p=0 lt=2 i=3 gt=5
+  #15  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[3]  (0 ↔ -1)   | lo=0 hi=6 p=0 lt=2 i=3 gt=5
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #16  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 0  →  SAI   | lo=0 hi=6 p=0 lt=3 i=4 gt=5
+  #17  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 0  →  ĐÚNG   | lo=0 hi=6 p=0 lt=3 i=4 gt=5
+  #18  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[5]  (1 ↔ 2147483647)   | lo=0 hi=6 p=0 lt=3 i=4 gt=5
+        mảng: -2147483648 -2147483648 -1 0 2147483647 1 2147483647
+  #19  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2147483647 < 0  →  SAI   | lo=0 hi=6 p=0 lt=3 i=4 gt=4
+  #20  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2147483647 > 0  →  ĐÚNG   | lo=0 hi=6 p=0 lt=3 i=4 gt=4
+  #21  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[4]  (2147483647 ↔ 2147483647)   | lo=0 hi=6 p=0 lt=3 i=4 gt=4
+        mảng: -2147483648 -2147483648 -1 0 2147483647 1 2147483647
+  #22  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  3 < 3  →  SAI   | lo=0 hi=6 p=0 lt=3 i=4 gt=3
+  #23  [leetcode.hpp dòng 24]  Gọi qs(4, 6)
+  #24  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 6  →  ĐÚNG   | lo=4 hi=6
+  #25  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=4 hi=6 p=2147483647 lt=4 i=4 gt=6
+  #26  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2147483647 < 2147483647  →  SAI   | lo=4 hi=6 p=2147483647 lt=4 i=4 gt=6
+  #27  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2147483647 > 2147483647  →  SAI   | lo=4 hi=6 p=2147483647 lt=4 i=4 gt=6
+  #28  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=4 hi=6 p=2147483647 lt=4 i=5 gt=6
+  #29  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 2147483647  →  ĐÚNG   | lo=4 hi=6 p=2147483647 lt=4 i=5 gt=6
+  #30  [leetcode.hpp dòng 31]  Đổi chỗ a[4] ↔ a[5]  (2147483647 ↔ 1)   | lo=4 hi=6 p=2147483647 lt=4 i=5 gt=6
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #31  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2147483647 < 2147483647  →  SAI   | lo=4 hi=6 p=2147483647 lt=5 i=6 gt=6
+  #32  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2147483647 > 2147483647  →  SAI   | lo=4 hi=6 p=2147483647 lt=5 i=6 gt=6
+  #33  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=4 hi=6 p=2147483647 lt=5 i=7 gt=6
+  #34  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 0  →  SAI   | lo=4 hi=6 p=2147483647 lt=5 i=7 gt=6
+  #35  [leetcode.hpp dòng 24]  Gọi qs(7, 6)
+  #36  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  7 < 6  →  SAI   | lo=7 hi=6
+  #37  [leetcode.hpp dòng 24]  Xong qs(7, 6) — quay về nơi gọi
+  #38  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=4 hi=4 p=2147483647 lt=5 i=7 gt=6
+  #39  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 4  →  SAI   | lo=4 hi=4
+  #40  [leetcode.hpp dòng 24]  Xong qs(4, 6) — quay về nơi gọi
+  #41  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=2 p=0 lt=3 i=4 gt=3
+  #42  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 2  →  ĐÚNG   | lo=0 hi=2
+  #43  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=2 p=-1 lt=0 i=0 gt=2
+  #44  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -2147483648 < -1  →  ĐÚNG   | lo=0 hi=2 p=-1 lt=0 i=0 gt=2
+  #45  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (-2147483648 ↔ -2147483648)   | lo=0 hi=2 p=-1 lt=0 i=0 gt=2
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #46  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -2147483648 < -1  →  ĐÚNG   | lo=0 hi=2 p=-1 lt=1 i=1 gt=2
+  #47  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[1]  (-2147483648 ↔ -2147483648)   | lo=0 hi=2 p=-1 lt=1 i=1 gt=2
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #48  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -1 < -1  →  SAI   | lo=0 hi=2 p=-1 lt=2 i=2 gt=2
+  #49  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -1 > -1  →  SAI   | lo=0 hi=2 p=-1 lt=2 i=2 gt=2
+  #50  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=2 p=-1 lt=2 i=3 gt=2
+  #51  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  2 < 0  →  SAI   | lo=0 hi=2 p=-1 lt=2 i=3 gt=2
+  #52  [leetcode.hpp dòng 24]  Gọi qs(3, 2)
+  #53  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 2  →  SAI   | lo=3 hi=2
+  #54  [leetcode.hpp dòng 24]  Xong qs(3, 2) — quay về nơi gọi
+  #55  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=1 p=-1 lt=2 i=3 gt=2
+  #56  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 1  →  ĐÚNG   | lo=0 hi=1
+  #57  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=1 p=-2147483648 lt=0 i=0 gt=1
+  #58  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -2147483648 < -2147483648  →  SAI   | lo=0 hi=1 p=-2147483648 lt=0 i=0 gt=1
+  #59  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -2147483648 > -2147483648  →  SAI   | lo=0 hi=1 p=-2147483648 lt=0 i=0 gt=1
+  #60  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=1 p=-2147483648 lt=0 i=1 gt=1
+  #61  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -2147483648 < -2147483648  →  SAI   | lo=0 hi=1 p=-2147483648 lt=0 i=1 gt=1
+  #62  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -2147483648 > -2147483648  →  SAI   | lo=0 hi=1 p=-2147483648 lt=0 i=1 gt=1
+  #63  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=1 p=-2147483648 lt=0 i=2 gt=1
+  #64  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 0  →  SAI   | lo=0 hi=1 p=-2147483648 lt=0 i=2 gt=1
+  #65  [leetcode.hpp dòng 24]  Gọi qs(2, 1)
+  #66  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 1  →  SAI   | lo=2 hi=1
+  #67  [leetcode.hpp dòng 24]  Xong qs(2, 1) — quay về nơi gọi
+  #68  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=-1 p=-2147483648 lt=0 i=2 gt=1
+  #69  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < -1  →  SAI   | lo=0 hi=-1
+  #70  [leetcode.hpp dòng 24]  Xong qs(0, 6) — quay về nơi gọi
+  #71  Kết thúc. Kết quả: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+------------------------------------------------------------------------
+Trường hợp: Gần như đã sắp xếp  [gan_sap]
+Đầu vào : 1 2 3 4 10 6 7 8 9 5
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 50 ; Ghi mảng = 46 ; Lời gọi đệ quy = 8 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 9)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 9  →  ĐÚNG   | lo=0 hi=9
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=9 p=5 lt=0 i=0 gt=9
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 5  →  ĐÚNG   | lo=0 hi=9 p=5 lt=0 i=0 gt=9
+  #5  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | lo=0 hi=9 p=5 lt=0 i=0 gt=9
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #6  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 5  →  ĐÚNG   | lo=0 hi=9 p=5 lt=1 i=1 gt=9
+  #7  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | lo=0 hi=9 p=5 lt=1 i=1 gt=9
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #8  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 5  →  ĐÚNG   | lo=0 hi=9 p=5 lt=2 i=2 gt=9
+  #9  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | lo=0 hi=9 p=5 lt=2 i=2 gt=9
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #10  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 5  →  ĐÚNG   | lo=0 hi=9 p=5 lt=3 i=3 gt=9
+  #11  [leetcode.hpp dòng 31]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | lo=0 hi=9 p=5 lt=3 i=3 gt=9
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #12  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 5  →  SAI   | lo=0 hi=9 p=5 lt=4 i=4 gt=9
+  #13  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  10 > 5  →  ĐÚNG   | lo=0 hi=9 p=5 lt=4 i=4 gt=9
+  #14  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[9]  (10 ↔ 5)   | lo=0 hi=9 p=5 lt=4 i=4 gt=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #15  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 5  →  SAI   | lo=0 hi=9 p=5 lt=4 i=4 gt=8
+  #16  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > 5  →  SAI   | lo=0 hi=9 p=5 lt=4 i=4 gt=8
+  #17  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=9 p=5 lt=4 i=5 gt=8
+  #18  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 5  →  SAI   | lo=0 hi=9 p=5 lt=4 i=5 gt=8
+  #19  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  6 > 5  →  ĐÚNG   | lo=0 hi=9 p=5 lt=4 i=5 gt=8
+  #20  [leetcode.hpp dòng 32]  Đổi chỗ a[5] ↔ a[8]  (6 ↔ 9)   | lo=0 hi=9 p=5 lt=4 i=5 gt=8
+        mảng: 1 2 3 4 5 9 7 8 6 10
+  #21  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 5  →  SAI   | lo=0 hi=9 p=5 lt=4 i=5 gt=7
+  #22  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 5  →  ĐÚNG   | lo=0 hi=9 p=5 lt=4 i=5 gt=7
+  #23  [leetcode.hpp dòng 32]  Đổi chỗ a[5] ↔ a[7]  (9 ↔ 8)   | lo=0 hi=9 p=5 lt=4 i=5 gt=7
+        mảng: 1 2 3 4 5 8 7 9 6 10
+  #24  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 5  →  SAI   | lo=0 hi=9 p=5 lt=4 i=5 gt=6
+  #25  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 5  →  ĐÚNG   | lo=0 hi=9 p=5 lt=4 i=5 gt=6
+  #26  [leetcode.hpp dòng 32]  Đổi chỗ a[5] ↔ a[6]  (8 ↔ 7)   | lo=0 hi=9 p=5 lt=4 i=5 gt=6
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #27  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 5  →  SAI   | lo=0 hi=9 p=5 lt=4 i=5 gt=5
+  #28  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 5  →  ĐÚNG   | lo=0 hi=9 p=5 lt=4 i=5 gt=5
+  #29  [leetcode.hpp dòng 32]  Đổi chỗ a[5] ↔ a[5]  (7 ↔ 7)   | lo=0 hi=9 p=5 lt=4 i=5 gt=5
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #30  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  4 < 5  →  ĐÚNG   | lo=0 hi=9 p=5 lt=4 i=5 gt=4
+  #31  [leetcode.hpp dòng 24]  Gọi qs(0, 3)
+  #32  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 3  →  ĐÚNG   | lo=0 hi=3
+  #33  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=3 p=1 lt=0 i=0 gt=3
+  #34  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 1  →  SAI   | lo=0 hi=3 p=1 lt=0 i=0 gt=3
+  #35  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 1  →  SAI   | lo=0 hi=3 p=1 lt=0 i=0 gt=3
+  #36  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=3 p=1 lt=0 i=1 gt=3
+  #37  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 1  →  SAI   | lo=0 hi=3 p=1 lt=0 i=1 gt=3
+  #38  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2 > 1  →  ĐÚNG   | lo=0 hi=3 p=1 lt=0 i=1 gt=3
+  #39  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[3]  (2 ↔ 4)   | lo=0 hi=3 p=1 lt=0 i=1 gt=3
+        mảng: 1 4 3 2 5 7 8 9 6 10
+  #40  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 1  →  SAI   | lo=0 hi=3 p=1 lt=0 i=1 gt=2
+  #41  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 1  →  ĐÚNG   | lo=0 hi=3 p=1 lt=0 i=1 gt=2
+  #42  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[2]  (4 ↔ 3)   | lo=0 hi=3 p=1 lt=0 i=1 gt=2
+        mảng: 1 3 4 2 5 7 8 9 6 10
+  #43  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 1  →  SAI   | lo=0 hi=3 p=1 lt=0 i=1 gt=1
+  #44  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 1  →  ĐÚNG   | lo=0 hi=3 p=1 lt=0 i=1 gt=1
+  #45  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[1]  (3 ↔ 3)   | lo=0 hi=3 p=1 lt=0 i=1 gt=1
+        mảng: 1 3 4 2 5 7 8 9 6 10
+  #46  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 3  →  ĐÚNG   | lo=0 hi=3 p=1 lt=0 i=1 gt=0
+  #47  [leetcode.hpp dòng 24]  Gọi qs(0, -1)
+  #48  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < -1  →  SAI   | lo=0 hi=-1
+  #49  [leetcode.hpp dòng 24]  Xong qs(0, -1) — quay về nơi gọi
+  #50  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=1 hi=3 p=1 lt=0 i=1 gt=0
+  #51  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 3  →  ĐÚNG   | lo=1 hi=3
+  #52  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=1 hi=3 p=2 lt=1 i=1 gt=3
+  #53  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 2  →  SAI   | lo=1 hi=3 p=2 lt=1 i=1 gt=3
+  #54  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 2  →  ĐÚNG   | lo=1 hi=3 p=2 lt=1 i=1 gt=3
+  #55  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[3]  (3 ↔ 2)   | lo=1 hi=3 p=2 lt=1 i=1 gt=3
+        mảng: 1 2 4 3 5 7 8 9 6 10
+  #56  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 2  →  SAI   | lo=1 hi=3 p=2 lt=1 i=1 gt=2
+  #57  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2 > 2  →  SAI   | lo=1 hi=3 p=2 lt=1 i=1 gt=2
+  #58  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=1 hi=3 p=2 lt=1 i=2 gt=2
+  #59  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 2  →  SAI   | lo=1 hi=3 p=2 lt=1 i=2 gt=2
+  #60  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 2  →  ĐÚNG   | lo=1 hi=3 p=2 lt=1 i=2 gt=2
+  #61  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[2]  (4 ↔ 4)   | lo=1 hi=3 p=2 lt=1 i=2 gt=2
+        mảng: 1 2 4 3 5 7 8 9 6 10
+  #62  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 2  →  ĐÚNG   | lo=1 hi=3 p=2 lt=1 i=2 gt=1
+  #63  [leetcode.hpp dòng 24]  Gọi qs(1, 0)
+  #64  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 0  →  SAI   | lo=1 hi=0
+  #65  [leetcode.hpp dòng 24]  Xong qs(1, 0) — quay về nơi gọi
+  #66  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=2 hi=3 p=2 lt=1 i=2 gt=1
+  #67  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 3  →  ĐÚNG   | lo=2 hi=3
+  #68  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=2 hi=3 p=3 lt=2 i=2 gt=3
+  #69  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 3  →  SAI   | lo=2 hi=3 p=3 lt=2 i=2 gt=3
+  #70  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 3  →  ĐÚNG   | lo=2 hi=3 p=3 lt=2 i=2 gt=3
+  #71  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[3]  (4 ↔ 3)   | lo=2 hi=3 p=3 lt=2 i=2 gt=3
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #72  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 3  →  SAI   | lo=2 hi=3 p=3 lt=2 i=2 gt=2
+  #73  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 3  →  SAI   | lo=2 hi=3 p=3 lt=2 i=2 gt=2
+  #74  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=2 hi=3 p=3 lt=2 i=3 gt=2
+  #75  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=2 hi=3 p=3 lt=2 i=3 gt=2
+  #76  [leetcode.hpp dòng 24]  Gọi qs(2, 1)
+  #77  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 1  →  SAI   | lo=2 hi=1
+  #78  [leetcode.hpp dòng 24]  Xong qs(2, 1) — quay về nơi gọi
+  #79  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=3 hi=3 p=3 lt=2 i=3 gt=2
+  #80  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 3  →  SAI   | lo=3 hi=3
+  #81  [leetcode.hpp dòng 24]  Xong qs(0, 3) — quay về nơi gọi
+  #82  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=5 hi=9 p=5 lt=4 i=5 gt=4
+  #83  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  5 < 9  →  ĐÚNG   | lo=5 hi=9
+  #84  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=5 hi=9 p=10 lt=5 i=5 gt=9
+  #85  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 10  →  ĐÚNG   | lo=5 hi=9 p=10 lt=5 i=5 gt=9
+  #86  [leetcode.hpp dòng 31]  Đổi chỗ a[5] ↔ a[5]  (7 ↔ 7)   | lo=5 hi=9 p=10 lt=5 i=5 gt=9
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #87  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 10  →  ĐÚNG   | lo=5 hi=9 p=10 lt=6 i=6 gt=9
+  #88  [leetcode.hpp dòng 31]  Đổi chỗ a[6] ↔ a[6]  (8 ↔ 8)   | lo=5 hi=9 p=10 lt=6 i=6 gt=9
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #89  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 10  →  ĐÚNG   | lo=5 hi=9 p=10 lt=7 i=7 gt=9
+  #90  [leetcode.hpp dòng 31]  Đổi chỗ a[7] ↔ a[7]  (9 ↔ 9)   | lo=5 hi=9 p=10 lt=7 i=7 gt=9
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #91  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 10  →  ĐÚNG   | lo=5 hi=9 p=10 lt=8 i=8 gt=9
+  #92  [leetcode.hpp dòng 31]  Đổi chỗ a[8] ↔ a[8]  (6 ↔ 6)   | lo=5 hi=9 p=10 lt=8 i=8 gt=9
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #93  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 10  →  SAI   | lo=5 hi=9 p=10 lt=9 i=9 gt=9
+  #94  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  10 > 10  →  SAI   | lo=5 hi=9 p=10 lt=9 i=9 gt=9
+  #95  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=5 hi=9 p=10 lt=9 i=10 gt=9
+  #96  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  4 < 0  →  SAI   | lo=5 hi=9 p=10 lt=9 i=10 gt=9
+  #97  [leetcode.hpp dòng 24]  Gọi qs(10, 9)
+  #98  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  10 < 9  →  SAI   | lo=10 hi=9
+  #99  [leetcode.hpp dòng 24]  Xong qs(10, 9) — quay về nơi gọi
+  #100  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=5 hi=8 p=10 lt=9 i=10 gt=9
+  #101  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  5 < 8  →  ĐÚNG   | lo=5 hi=8
+  #102  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=5 hi=8 p=8 lt=5 i=5 gt=8
+  #103  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 8  →  ĐÚNG   | lo=5 hi=8 p=8 lt=5 i=5 gt=8
+  #104  [leetcode.hpp dòng 31]  Đổi chỗ a[5] ↔ a[5]  (7 ↔ 7)   | lo=5 hi=8 p=8 lt=5 i=5 gt=8
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #105  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 8  →  SAI   | lo=5 hi=8 p=8 lt=6 i=6 gt=8
+  #106  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 8  →  SAI   | lo=5 hi=8 p=8 lt=6 i=6 gt=8
+  #107  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=5 hi=8 p=8 lt=6 i=7 gt=8
+  #108  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 8  →  SAI   | lo=5 hi=8 p=8 lt=6 i=7 gt=8
+  #109  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 8  →  ĐÚNG   | lo=5 hi=8 p=8 lt=6 i=7 gt=8
+  #110  [leetcode.hpp dòng 32]  Đổi chỗ a[7] ↔ a[8]  (9 ↔ 6)   | lo=5 hi=8 p=8 lt=6 i=7 gt=8
+        mảng: 1 2 3 4 5 7 8 6 9 10
+  #111  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 8  →  ĐÚNG   | lo=5 hi=8 p=8 lt=6 i=7 gt=7
+  #112  [leetcode.hpp dòng 31]  Đổi chỗ a[6] ↔ a[7]  (8 ↔ 6)   | lo=5 hi=8 p=8 lt=6 i=7 gt=7
+        mảng: 1 2 3 4 5 7 6 8 9 10
+  #113  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  2 < 1  →  SAI   | lo=5 hi=8 p=8 lt=7 i=8 gt=7
+  #114  [leetcode.hpp dòng 24]  Gọi qs(8, 8)
+  #115  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  8 < 8  →  SAI   | lo=8 hi=8
+  #116  [leetcode.hpp dòng 24]  Xong qs(8, 8) — quay về nơi gọi
+  #117  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=5 hi=6 p=8 lt=7 i=8 gt=7
+  #118  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  5 < 6  →  ĐÚNG   | lo=5 hi=6
+  #119  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=5 hi=6 p=6 lt=5 i=5 gt=6
+  #120  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 6  →  SAI   | lo=5 hi=6 p=6 lt=5 i=5 gt=6
+  #121  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 6  →  ĐÚNG   | lo=5 hi=6 p=6 lt=5 i=5 gt=6
+  #122  [leetcode.hpp dòng 32]  Đổi chỗ a[5] ↔ a[6]  (7 ↔ 6)   | lo=5 hi=6 p=6 lt=5 i=5 gt=6
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #123  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 6  →  SAI   | lo=5 hi=6 p=6 lt=5 i=5 gt=5
+  #124  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  6 > 6  →  SAI   | lo=5 hi=6 p=6 lt=5 i=5 gt=5
+  #125  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=5 hi=6 p=6 lt=5 i=6 gt=5
+  #126  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=5 hi=6 p=6 lt=5 i=6 gt=5
+  #127  [leetcode.hpp dòng 24]  Gọi qs(5, 4)
+  #128  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  5 < 4  →  SAI   | lo=5 hi=4
+  #129  [leetcode.hpp dòng 24]  Xong qs(5, 4) — quay về nơi gọi
+  #130  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=6 hi=6 p=6 lt=5 i=6 gt=5
+  #131  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  6 < 6  →  SAI   | lo=6 hi=6
+  #132  [leetcode.hpp dòng 24]  Xong qs(0, 9) — quay về nơi gọi
+  #133  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Tăng rồi giảm  [hinh_nui]
+Đầu vào : 1 3 5 7 9 8 6 4 2
+Đầu ra  : 1 2 3 4 5 6 7 8 9
+Đáp án  : 1 2 3 4 5 6 7 8 9
+Kết luận: ĐÚNG
+So sánh = 42 ; Ghi mảng = 36 ; Lời gọi đệ quy = 6 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 8)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 8  →  ĐÚNG   | lo=0 hi=8
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=8 p=3 lt=0 i=0 gt=8
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 3  →  ĐÚNG   | lo=0 hi=8 p=3 lt=0 i=0 gt=8
+  #5  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | lo=0 hi=8 p=3 lt=0 i=0 gt=8
+        mảng: 1 3 5 7 9 8 6 4 2
+  #6  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 3  →  SAI   | lo=0 hi=8 p=3 lt=1 i=1 gt=8
+  #7  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 3  →  SAI   | lo=0 hi=8 p=3 lt=1 i=1 gt=8
+  #8  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=8 p=3 lt=1 i=2 gt=8
+  #9  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 3  →  SAI   | lo=0 hi=8 p=3 lt=1 i=2 gt=8
+  #10  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > 3  →  ĐÚNG   | lo=0 hi=8 p=3 lt=1 i=2 gt=8
+  #11  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[8]  (5 ↔ 2)   | lo=0 hi=8 p=3 lt=1 i=2 gt=8
+        mảng: 1 3 2 7 9 8 6 4 5
+  #12  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 3  →  ĐÚNG   | lo=0 hi=8 p=3 lt=1 i=2 gt=7
+  #13  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[2]  (3 ↔ 2)   | lo=0 hi=8 p=3 lt=1 i=2 gt=7
+        mảng: 1 2 3 7 9 8 6 4 5
+  #14  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 3  →  SAI   | lo=0 hi=8 p=3 lt=2 i=3 gt=7
+  #15  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 3  →  ĐÚNG   | lo=0 hi=8 p=3 lt=2 i=3 gt=7
+  #16  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[7]  (7 ↔ 4)   | lo=0 hi=8 p=3 lt=2 i=3 gt=7
+        mảng: 1 2 3 4 9 8 6 7 5
+  #17  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 3  →  SAI   | lo=0 hi=8 p=3 lt=2 i=3 gt=6
+  #18  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 3  →  ĐÚNG   | lo=0 hi=8 p=3 lt=2 i=3 gt=6
+  #19  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[6]  (4 ↔ 6)   | lo=0 hi=8 p=3 lt=2 i=3 gt=6
+        mảng: 1 2 3 6 9 8 4 7 5
+  #20  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 3  →  SAI   | lo=0 hi=8 p=3 lt=2 i=3 gt=5
+  #21  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  6 > 3  →  ĐÚNG   | lo=0 hi=8 p=3 lt=2 i=3 gt=5
+  #22  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[5]  (6 ↔ 8)   | lo=0 hi=8 p=3 lt=2 i=3 gt=5
+        mảng: 1 2 3 8 9 6 4 7 5
+  #23  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 3  →  SAI   | lo=0 hi=8 p=3 lt=2 i=3 gt=4
+  #24  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 3  →  ĐÚNG   | lo=0 hi=8 p=3 lt=2 i=3 gt=4
+  #25  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[4]  (8 ↔ 9)   | lo=0 hi=8 p=3 lt=2 i=3 gt=4
+        mảng: 1 2 3 9 8 6 4 7 5
+  #26  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 3  →  SAI   | lo=0 hi=8 p=3 lt=2 i=3 gt=3
+  #27  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 3  →  ĐÚNG   | lo=0 hi=8 p=3 lt=2 i=3 gt=3
+  #28  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[3]  (9 ↔ 9)   | lo=0 hi=8 p=3 lt=2 i=3 gt=3
+        mảng: 1 2 3 9 8 6 4 7 5
+  #29  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  2 < 6  →  ĐÚNG   | lo=0 hi=8 p=3 lt=2 i=3 gt=2
+  #30  [leetcode.hpp dòng 24]  Gọi qs(0, 1)
+  #31  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 1  →  ĐÚNG   | lo=0 hi=1
+  #32  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=1 p=1 lt=0 i=0 gt=1
+  #33  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 1  →  SAI   | lo=0 hi=1 p=1 lt=0 i=0 gt=1
+  #34  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 1  →  SAI   | lo=0 hi=1 p=1 lt=0 i=0 gt=1
+  #35  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=1 p=1 lt=0 i=1 gt=1
+  #36  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 1  →  SAI   | lo=0 hi=1 p=1 lt=0 i=1 gt=1
+  #37  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2 > 1  →  ĐÚNG   | lo=0 hi=1 p=1 lt=0 i=1 gt=1
+  #38  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | lo=0 hi=1 p=1 lt=0 i=1 gt=1
+        mảng: 1 2 3 9 8 6 4 7 5
+  #39  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=0 hi=1 p=1 lt=0 i=1 gt=0
+  #40  [leetcode.hpp dòng 24]  Gọi qs(0, -1)
+  #41  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < -1  →  SAI   | lo=0 hi=-1
+  #42  [leetcode.hpp dòng 24]  Xong qs(0, -1) — quay về nơi gọi
+  #43  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=1 hi=1 p=1 lt=0 i=1 gt=0
+  #44  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 1  →  SAI   | lo=1 hi=1
+  #45  [leetcode.hpp dòng 24]  Xong qs(0, 1) — quay về nơi gọi
+  #46  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=3 hi=8 p=3 lt=2 i=3 gt=2
+  #47  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 8  →  ĐÚNG   | lo=3 hi=8
+  #48  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=3 hi=8 p=5 lt=3 i=3 gt=8
+  #49  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 5  →  SAI   | lo=3 hi=8 p=5 lt=3 i=3 gt=8
+  #50  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 5  →  ĐÚNG   | lo=3 hi=8 p=5 lt=3 i=3 gt=8
+  #51  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[8]  (9 ↔ 5)   | lo=3 hi=8 p=5 lt=3 i=3 gt=8
+        mảng: 1 2 3 5 8 6 4 7 9
+  #52  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 5  →  SAI   | lo=3 hi=8 p=5 lt=3 i=3 gt=7
+  #53  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > 5  →  SAI   | lo=3 hi=8 p=5 lt=3 i=3 gt=7
+  #54  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=3 hi=8 p=5 lt=3 i=4 gt=7
+  #55  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 5  →  SAI   | lo=3 hi=8 p=5 lt=3 i=4 gt=7
+  #56  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 5  →  ĐÚNG   | lo=3 hi=8 p=5 lt=3 i=4 gt=7
+  #57  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[7]  (8 ↔ 7)   | lo=3 hi=8 p=5 lt=3 i=4 gt=7
+        mảng: 1 2 3 5 7 6 4 8 9
+  #58  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 5  →  SAI   | lo=3 hi=8 p=5 lt=3 i=4 gt=6
+  #59  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 5  →  ĐÚNG   | lo=3 hi=8 p=5 lt=3 i=4 gt=6
+  #60  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[6]  (7 ↔ 4)   | lo=3 hi=8 p=5 lt=3 i=4 gt=6
+        mảng: 1 2 3 5 4 6 7 8 9
+  #61  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 5  →  ĐÚNG   | lo=3 hi=8 p=5 lt=3 i=4 gt=5
+  #62  [leetcode.hpp dòng 31]  Đổi chỗ a[3] ↔ a[4]  (5 ↔ 4)   | lo=3 hi=8 p=5 lt=3 i=4 gt=5
+        mảng: 1 2 3 4 5 6 7 8 9
+  #63  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 5  →  SAI   | lo=3 hi=8 p=5 lt=4 i=5 gt=5
+  #64  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  6 > 5  →  ĐÚNG   | lo=3 hi=8 p=5 lt=4 i=5 gt=5
+  #65  [leetcode.hpp dòng 32]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | lo=3 hi=8 p=5 lt=4 i=5 gt=5
+        mảng: 1 2 3 4 5 6 7 8 9
+  #66  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 4  →  ĐÚNG   | lo=3 hi=8 p=5 lt=4 i=5 gt=4
+  #67  [leetcode.hpp dòng 24]  Gọi qs(3, 3)
+  #68  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 3  →  SAI   | lo=3 hi=3
+  #69  [leetcode.hpp dòng 24]  Xong qs(3, 3) — quay về nơi gọi
+  #70  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=5 hi=8 p=5 lt=4 i=5 gt=4
+  #71  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  5 < 8  →  ĐÚNG   | lo=5 hi=8
+  #72  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=5 hi=8 p=7 lt=5 i=5 gt=8
+  #73  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 7  →  ĐÚNG   | lo=5 hi=8 p=7 lt=5 i=5 gt=8
+  #74  [leetcode.hpp dòng 31]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | lo=5 hi=8 p=7 lt=5 i=5 gt=8
+        mảng: 1 2 3 4 5 6 7 8 9
+  #75  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 7  →  SAI   | lo=5 hi=8 p=7 lt=6 i=6 gt=8
+  #76  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 7  →  SAI   | lo=5 hi=8 p=7 lt=6 i=6 gt=8
+  #77  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=5 hi=8 p=7 lt=6 i=7 gt=8
+  #78  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 7  →  SAI   | lo=5 hi=8 p=7 lt=6 i=7 gt=8
+  #79  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 7  →  ĐÚNG   | lo=5 hi=8 p=7 lt=6 i=7 gt=8
+  #80  [leetcode.hpp dòng 32]  Đổi chỗ a[7] ↔ a[8]  (8 ↔ 9)   | lo=5 hi=8 p=7 lt=6 i=7 gt=8
+        mảng: 1 2 3 4 5 6 7 9 8
+  #81  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 7  →  SAI   | lo=5 hi=8 p=7 lt=6 i=7 gt=7
+  #82  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 7  →  ĐÚNG   | lo=5 hi=8 p=7 lt=6 i=7 gt=7
+  #83  [leetcode.hpp dòng 32]  Đổi chỗ a[7] ↔ a[7]  (9 ↔ 9)   | lo=5 hi=8 p=7 lt=6 i=7 gt=7
+        mảng: 1 2 3 4 5 6 7 9 8
+  #84  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 2  →  ĐÚNG   | lo=5 hi=8 p=7 lt=6 i=7 gt=6
+  #85  [leetcode.hpp dòng 24]  Gọi qs(5, 5)
+  #86  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  5 < 5  →  SAI   | lo=5 hi=5
+  #87  [leetcode.hpp dòng 24]  Xong qs(5, 5) — quay về nơi gọi
+  #88  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=7 hi=8 p=7 lt=6 i=7 gt=6
+  #89  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  7 < 8  →  ĐÚNG   | lo=7 hi=8
+  #90  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=7 hi=8 p=8 lt=7 i=7 gt=8
+  #91  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 8  →  SAI   | lo=7 hi=8 p=8 lt=7 i=7 gt=8
+  #92  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 8  →  ĐÚNG   | lo=7 hi=8 p=8 lt=7 i=7 gt=8
+  #93  [leetcode.hpp dòng 32]  Đổi chỗ a[7] ↔ a[8]  (9 ↔ 8)   | lo=7 hi=8 p=8 lt=7 i=7 gt=8
+        mảng: 1 2 3 4 5 6 7 8 9
+  #94  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 8  →  SAI   | lo=7 hi=8 p=8 lt=7 i=7 gt=7
+  #95  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 8  →  SAI   | lo=7 hi=8 p=8 lt=7 i=7 gt=7
+  #96  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=7 hi=8 p=8 lt=7 i=8 gt=7
+  #97  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=7 hi=8 p=8 lt=7 i=8 gt=7
+  #98  [leetcode.hpp dòng 24]  Gọi qs(7, 6)
+  #99  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  7 < 6  →  SAI   | lo=7 hi=6
+  #100  [leetcode.hpp dòng 24]  Xong qs(7, 6) — quay về nơi gọi
+  #101  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=8 hi=8 p=8 lt=7 i=8 gt=7
+  #102  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  8 < 8  →  SAI   | lo=8 hi=8
+  #103  [leetcode.hpp dòng 24]  Xong qs(0, 8) — quay về nơi gọi
+  #104  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9
+------------------------------------------------------------------------
+Trường hợp: Răng cưa  [rang_cua]
+Đầu vào : 1 5 2 6 3 7 4 8
+Đầu ra  : 1 2 3 4 5 6 7 8
+Đáp án  : 1 2 3 4 5 6 7 8
+Kết luận: ĐÚNG
+So sánh = 32 ; Ghi mảng = 28 ; Lời gọi đệ quy = 6 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 7)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 7  →  ĐÚNG   | lo=0 hi=7
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=7 p=5 lt=0 i=0 gt=7
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 5  →  ĐÚNG   | lo=0 hi=7 p=5 lt=0 i=0 gt=7
+  #5  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | lo=0 hi=7 p=5 lt=0 i=0 gt=7
+        mảng: 1 5 2 6 3 7 4 8
+  #6  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 5  →  SAI   | lo=0 hi=7 p=5 lt=1 i=1 gt=7
+  #7  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > 5  →  SAI   | lo=0 hi=7 p=5 lt=1 i=1 gt=7
+  #8  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=5 lt=1 i=2 gt=7
+  #9  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 5  →  ĐÚNG   | lo=0 hi=7 p=5 lt=1 i=2 gt=7
+  #10  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[2]  (5 ↔ 2)   | lo=0 hi=7 p=5 lt=1 i=2 gt=7
+        mảng: 1 2 5 6 3 7 4 8
+  #11  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 5  →  SAI   | lo=0 hi=7 p=5 lt=2 i=3 gt=7
+  #12  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  6 > 5  →  ĐÚNG   | lo=0 hi=7 p=5 lt=2 i=3 gt=7
+  #13  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[7]  (6 ↔ 8)   | lo=0 hi=7 p=5 lt=2 i=3 gt=7
+        mảng: 1 2 5 8 3 7 4 6
+  #14  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 5  →  SAI   | lo=0 hi=7 p=5 lt=2 i=3 gt=6
+  #15  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 5  →  ĐÚNG   | lo=0 hi=7 p=5 lt=2 i=3 gt=6
+  #16  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[6]  (8 ↔ 4)   | lo=0 hi=7 p=5 lt=2 i=3 gt=6
+        mảng: 1 2 5 4 3 7 8 6
+  #17  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 5  →  ĐÚNG   | lo=0 hi=7 p=5 lt=2 i=3 gt=5
+  #18  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[3]  (5 ↔ 4)   | lo=0 hi=7 p=5 lt=2 i=3 gt=5
+        mảng: 1 2 4 5 3 7 8 6
+  #19  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 5  →  ĐÚNG   | lo=0 hi=7 p=5 lt=3 i=4 gt=5
+  #20  [leetcode.hpp dòng 31]  Đổi chỗ a[3] ↔ a[4]  (5 ↔ 3)   | lo=0 hi=7 p=5 lt=3 i=4 gt=5
+        mảng: 1 2 4 3 5 7 8 6
+  #21  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 5  →  SAI   | lo=0 hi=7 p=5 lt=4 i=5 gt=5
+  #22  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 5  →  ĐÚNG   | lo=0 hi=7 p=5 lt=4 i=5 gt=5
+  #23  [leetcode.hpp dòng 32]  Đổi chỗ a[5] ↔ a[5]  (7 ↔ 7)   | lo=0 hi=7 p=5 lt=4 i=5 gt=5
+        mảng: 1 2 4 3 5 7 8 6
+  #24  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  4 < 3  →  SAI   | lo=0 hi=7 p=5 lt=4 i=5 gt=4
+  #25  [leetcode.hpp dòng 24]  Gọi qs(5, 7)
+  #26  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  5 < 7  →  ĐÚNG   | lo=5 hi=7
+  #27  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=5 hi=7 p=6 lt=5 i=5 gt=7
+  #28  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 6  →  SAI   | lo=5 hi=7 p=6 lt=5 i=5 gt=7
+  #29  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 6  →  ĐÚNG   | lo=5 hi=7 p=6 lt=5 i=5 gt=7
+  #30  [leetcode.hpp dòng 32]  Đổi chỗ a[5] ↔ a[7]  (7 ↔ 6)   | lo=5 hi=7 p=6 lt=5 i=5 gt=7
+        mảng: 1 2 4 3 5 6 8 7
+  #31  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  6 < 6  →  SAI   | lo=5 hi=7 p=6 lt=5 i=5 gt=6
+  #32  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  6 > 6  →  SAI   | lo=5 hi=7 p=6 lt=5 i=5 gt=6
+  #33  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=5 hi=7 p=6 lt=5 i=6 gt=6
+  #34  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 6  →  SAI   | lo=5 hi=7 p=6 lt=5 i=6 gt=6
+  #35  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 6  →  ĐÚNG   | lo=5 hi=7 p=6 lt=5 i=6 gt=6
+  #36  [leetcode.hpp dòng 32]  Đổi chỗ a[6] ↔ a[6]  (8 ↔ 8)   | lo=5 hi=7 p=6 lt=5 i=6 gt=6
+        mảng: 1 2 4 3 5 6 8 7
+  #37  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 2  →  ĐÚNG   | lo=5 hi=7 p=6 lt=5 i=6 gt=5
+  #38  [leetcode.hpp dòng 24]  Gọi qs(5, 4)
+  #39  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  5 < 4  →  SAI   | lo=5 hi=4
+  #40  [leetcode.hpp dòng 24]  Xong qs(5, 4) — quay về nơi gọi
+  #41  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=6 hi=7 p=6 lt=5 i=6 gt=5
+  #42  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  6 < 7  →  ĐÚNG   | lo=6 hi=7
+  #43  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=6 hi=7 p=7 lt=6 i=6 gt=7
+  #44  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 7  →  SAI   | lo=6 hi=7 p=7 lt=6 i=6 gt=7
+  #45  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 7  →  ĐÚNG   | lo=6 hi=7 p=7 lt=6 i=6 gt=7
+  #46  [leetcode.hpp dòng 32]  Đổi chỗ a[6] ↔ a[7]  (8 ↔ 7)   | lo=6 hi=7 p=7 lt=6 i=6 gt=7
+        mảng: 1 2 4 3 5 6 7 8
+  #47  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 7  →  SAI   | lo=6 hi=7 p=7 lt=6 i=6 gt=6
+  #48  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 7  →  SAI   | lo=6 hi=7 p=7 lt=6 i=6 gt=6
+  #49  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=6 hi=7 p=7 lt=6 i=7 gt=6
+  #50  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=6 hi=7 p=7 lt=6 i=7 gt=6
+  #51  [leetcode.hpp dòng 24]  Gọi qs(6, 5)
+  #52  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  6 < 5  →  SAI   | lo=6 hi=5
+  #53  [leetcode.hpp dòng 24]  Xong qs(6, 5) — quay về nơi gọi
+  #54  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=7 hi=7 p=7 lt=6 i=7 gt=6
+  #55  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  7 < 7  →  SAI   | lo=7 hi=7
+  #56  [leetcode.hpp dòng 24]  Xong qs(5, 7) — quay về nơi gọi
+  #57  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=3 p=5 lt=4 i=5 gt=4
+  #58  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 3  →  ĐÚNG   | lo=0 hi=3
+  #59  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=3 p=2 lt=0 i=0 gt=3
+  #60  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 2  →  ĐÚNG   | lo=0 hi=3 p=2 lt=0 i=0 gt=3
+  #61  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | lo=0 hi=3 p=2 lt=0 i=0 gt=3
+        mảng: 1 2 4 3 5 6 7 8
+  #62  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 2  →  SAI   | lo=0 hi=3 p=2 lt=1 i=1 gt=3
+  #63  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2 > 2  →  SAI   | lo=0 hi=3 p=2 lt=1 i=1 gt=3
+  #64  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=3 p=2 lt=1 i=2 gt=3
+  #65  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 2  →  SAI   | lo=0 hi=3 p=2 lt=1 i=2 gt=3
+  #66  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 2  →  ĐÚNG   | lo=0 hi=3 p=2 lt=1 i=2 gt=3
+  #67  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[3]  (4 ↔ 3)   | lo=0 hi=3 p=2 lt=1 i=2 gt=3
+        mảng: 1 2 3 4 5 6 7 8
+  #68  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 2  →  SAI   | lo=0 hi=3 p=2 lt=1 i=2 gt=2
+  #69  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 2  →  ĐÚNG   | lo=0 hi=3 p=2 lt=1 i=2 gt=2
+  #70  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | lo=0 hi=3 p=2 lt=1 i=2 gt=2
+        mảng: 1 2 3 4 5 6 7 8
+  #71  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 2  →  ĐÚNG   | lo=0 hi=3 p=2 lt=1 i=2 gt=1
+  #72  [leetcode.hpp dòng 24]  Gọi qs(0, 0)
+  #73  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 0  →  SAI   | lo=0 hi=0
+  #74  [leetcode.hpp dòng 24]  Xong qs(0, 0) — quay về nơi gọi
+  #75  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=2 hi=3 p=2 lt=1 i=2 gt=1
+  #76  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 3  →  ĐÚNG   | lo=2 hi=3
+  #77  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=2 hi=3 p=4 lt=2 i=2 gt=3
+  #78  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 4  →  ĐÚNG   | lo=2 hi=3 p=4 lt=2 i=2 gt=3
+  #79  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | lo=2 hi=3 p=4 lt=2 i=2 gt=3
+        mảng: 1 2 3 4 5 6 7 8
+  #80  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 4  →  SAI   | lo=2 hi=3 p=4 lt=3 i=3 gt=3
+  #81  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 4  →  SAI   | lo=2 hi=3 p=4 lt=3 i=3 gt=3
+  #82  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=2 hi=3 p=4 lt=3 i=4 gt=3
+  #83  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 0  →  SAI   | lo=2 hi=3 p=4 lt=3 i=4 gt=3
+  #84  [leetcode.hpp dòng 24]  Gọi qs(4, 3)
+  #85  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 3  →  SAI   | lo=4 hi=3
+  #86  [leetcode.hpp dòng 24]  Xong qs(4, 3) — quay về nơi gọi
+  #87  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=2 hi=2 p=4 lt=3 i=4 gt=3
+  #88  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 2  →  SAI   | lo=2 hi=2
+  #89  [leetcode.hpp dòng 24]  Xong qs(0, 7) — quay về nơi gọi
+  #90  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8
+------------------------------------------------------------------------
+Trường hợp: Ví dụ Hoare trong báo cáo  [hoare_mau]
+Đầu vào : 8 3 5 1 9 2 7
+Đầu ra  : 1 2 3 5 7 8 9
+Đáp án  : 1 2 3 5 7 8 9
+Kết luận: ĐÚNG
+So sánh = 26 ; Ghi mảng = 22 ; Lời gọi đệ quy = 5 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 6)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 6  →  ĐÚNG   | lo=0 hi=6
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=6 p=5 lt=0 i=0 gt=6
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 5  →  SAI   | lo=0 hi=6 p=5 lt=0 i=0 gt=6
+  #5  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 5  →  ĐÚNG   | lo=0 hi=6 p=5 lt=0 i=0 gt=6
+  #6  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[6]  (8 ↔ 7)   | lo=0 hi=6 p=5 lt=0 i=0 gt=6
+        mảng: 7 3 5 1 9 2 8
+  #7  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 5  →  SAI   | lo=0 hi=6 p=5 lt=0 i=0 gt=5
+  #8  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  7 > 5  →  ĐÚNG   | lo=0 hi=6 p=5 lt=0 i=0 gt=5
+  #9  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[5]  (7 ↔ 2)   | lo=0 hi=6 p=5 lt=0 i=0 gt=5
+        mảng: 2 3 5 1 9 7 8
+  #10  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 5  →  ĐÚNG   | lo=0 hi=6 p=5 lt=0 i=0 gt=4
+  #11  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (2 ↔ 2)   | lo=0 hi=6 p=5 lt=0 i=0 gt=4
+        mảng: 2 3 5 1 9 7 8
+  #12  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 5  →  ĐÚNG   | lo=0 hi=6 p=5 lt=1 i=1 gt=4
+  #13  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[1]  (3 ↔ 3)   | lo=0 hi=6 p=5 lt=1 i=1 gt=4
+        mảng: 2 3 5 1 9 7 8
+  #14  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 5  →  SAI   | lo=0 hi=6 p=5 lt=2 i=2 gt=4
+  #15  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > 5  →  SAI   | lo=0 hi=6 p=5 lt=2 i=2 gt=4
+  #16  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=6 p=5 lt=2 i=3 gt=4
+  #17  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 5  →  ĐÚNG   | lo=0 hi=6 p=5 lt=2 i=3 gt=4
+  #18  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[3]  (5 ↔ 1)   | lo=0 hi=6 p=5 lt=2 i=3 gt=4
+        mảng: 2 3 1 5 9 7 8
+  #19  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 5  →  SAI   | lo=0 hi=6 p=5 lt=3 i=4 gt=4
+  #20  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 5  →  ĐÚNG   | lo=0 hi=6 p=5 lt=3 i=4 gt=4
+  #21  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[4]  (9 ↔ 9)   | lo=0 hi=6 p=5 lt=3 i=4 gt=4
+        mảng: 2 3 1 5 9 7 8
+  #22  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  3 < 3  →  SAI   | lo=0 hi=6 p=5 lt=3 i=4 gt=3
+  #23  [leetcode.hpp dòng 24]  Gọi qs(4, 6)
+  #24  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 6  →  ĐÚNG   | lo=4 hi=6
+  #25  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=4 hi=6 p=8 lt=4 i=4 gt=6
+  #26  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  9 < 8  →  SAI   | lo=4 hi=6 p=8 lt=4 i=4 gt=6
+  #27  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  9 > 8  →  ĐÚNG   | lo=4 hi=6 p=8 lt=4 i=4 gt=6
+  #28  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[6]  (9 ↔ 8)   | lo=4 hi=6 p=8 lt=4 i=4 gt=6
+        mảng: 2 3 1 5 8 7 9
+  #29  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  8 < 8  →  SAI   | lo=4 hi=6 p=8 lt=4 i=4 gt=5
+  #30  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  8 > 8  →  SAI   | lo=4 hi=6 p=8 lt=4 i=4 gt=5
+  #31  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=4 hi=6 p=8 lt=4 i=5 gt=5
+  #32  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  7 < 8  →  ĐÚNG   | lo=4 hi=6 p=8 lt=4 i=5 gt=5
+  #33  [leetcode.hpp dòng 31]  Đổi chỗ a[4] ↔ a[5]  (8 ↔ 7)   | lo=4 hi=6 p=8 lt=4 i=5 gt=5
+        mảng: 2 3 1 5 7 8 9
+  #34  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 1  →  SAI   | lo=4 hi=6 p=8 lt=5 i=6 gt=5
+  #35  [leetcode.hpp dòng 24]  Gọi qs(6, 6)
+  #36  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  6 < 6  →  SAI   | lo=6 hi=6
+  #37  [leetcode.hpp dòng 24]  Xong qs(6, 6) — quay về nơi gọi
+  #38  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=4 hi=4 p=8 lt=5 i=6 gt=5
+  #39  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 4  →  SAI   | lo=4 hi=4
+  #40  [leetcode.hpp dòng 24]  Xong qs(4, 6) — quay về nơi gọi
+  #41  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=2 p=5 lt=3 i=4 gt=3
+  #42  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 2  →  ĐÚNG   | lo=0 hi=2
+  #43  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=2 p=1 lt=0 i=0 gt=2
+  #44  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 1  →  SAI   | lo=0 hi=2 p=1 lt=0 i=0 gt=2
+  #45  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2 > 1  →  ĐÚNG   | lo=0 hi=2 p=1 lt=0 i=0 gt=2
+  #46  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[2]  (2 ↔ 1)   | lo=0 hi=2 p=1 lt=0 i=0 gt=2
+        mảng: 1 3 2 5 7 8 9
+  #47  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 1  →  SAI   | lo=0 hi=2 p=1 lt=0 i=0 gt=1
+  #48  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  1 > 1  →  SAI   | lo=0 hi=2 p=1 lt=0 i=0 gt=1
+  #49  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=2 p=1 lt=0 i=1 gt=1
+  #50  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 1  →  SAI   | lo=0 hi=2 p=1 lt=0 i=1 gt=1
+  #51  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 1  →  ĐÚNG   | lo=0 hi=2 p=1 lt=0 i=1 gt=1
+  #52  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[1]  (3 ↔ 3)   | lo=0 hi=2 p=1 lt=0 i=1 gt=1
+        mảng: 1 3 2 5 7 8 9
+  #53  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 2  →  ĐÚNG   | lo=0 hi=2 p=1 lt=0 i=1 gt=0
+  #54  [leetcode.hpp dòng 24]  Gọi qs(0, -1)
+  #55  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < -1  →  SAI   | lo=0 hi=-1
+  #56  [leetcode.hpp dòng 24]  Xong qs(0, -1) — quay về nơi gọi
+  #57  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=1 hi=2 p=1 lt=0 i=1 gt=0
+  #58  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 2  →  ĐÚNG   | lo=1 hi=2
+  #59  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=1 hi=2 p=2 lt=1 i=1 gt=2
+  #60  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  3 < 2  →  SAI   | lo=1 hi=2 p=2 lt=1 i=1 gt=2
+  #61  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  3 > 2  →  ĐÚNG   | lo=1 hi=2 p=2 lt=1 i=1 gt=2
+  #62  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[2]  (3 ↔ 2)   | lo=1 hi=2 p=2 lt=1 i=1 gt=2
+        mảng: 1 2 3 5 7 8 9
+  #63  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 2  →  SAI   | lo=1 hi=2 p=2 lt=1 i=1 gt=1
+  #64  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2 > 2  →  SAI   | lo=1 hi=2 p=2 lt=1 i=1 gt=1
+  #65  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=1 hi=2 p=2 lt=1 i=2 gt=1
+  #66  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=1 hi=2 p=2 lt=1 i=2 gt=1
+  #67  [leetcode.hpp dòng 24]  Gọi qs(1, 0)
+  #68  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 0  →  SAI   | lo=1 hi=0
+  #69  [leetcode.hpp dòng 24]  Xong qs(1, 0) — quay về nơi gọi
+  #70  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=2 hi=2 p=2 lt=1 i=2 gt=1
+  #71  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 2  →  SAI   | lo=2 hi=2
+  #72  [leetcode.hpp dòng 24]  Xong qs(0, 6) — quay về nơi gọi
+  #73  Kết thúc. Kết quả: 1 2 3 5 7 8 9
+------------------------------------------------------------------------
+Trường hợp: Ví dụ MergeSort / HeapSort  [mau_4]
+Đầu vào : 5 2 4 1
+Đầu ra  : 1 2 4 5
+Đáp án  : 1 2 4 5
+Kết luận: ĐÚNG
+So sánh = 11 ; Ghi mảng = 8 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 3)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 3  →  ĐÚNG   | lo=0 hi=3
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=3 p=2 lt=0 i=0 gt=3
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 2  →  SAI   | lo=0 hi=3 p=2 lt=0 i=0 gt=3
+  #5  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > 2  →  ĐÚNG   | lo=0 hi=3 p=2 lt=0 i=0 gt=3
+  #6  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[3]  (5 ↔ 1)   | lo=0 hi=3 p=2 lt=0 i=0 gt=3
+        mảng: 1 2 4 5
+  #7  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  1 < 2  →  ĐÚNG   | lo=0 hi=3 p=2 lt=0 i=0 gt=2
+  #8  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | lo=0 hi=3 p=2 lt=0 i=0 gt=2
+        mảng: 1 2 4 5
+  #9  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  2 < 2  →  SAI   | lo=0 hi=3 p=2 lt=1 i=1 gt=2
+  #10  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  2 > 2  →  SAI   | lo=0 hi=3 p=2 lt=1 i=1 gt=2
+  #11  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=3 p=2 lt=1 i=2 gt=2
+  #12  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 2  →  SAI   | lo=0 hi=3 p=2 lt=1 i=2 gt=2
+  #13  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 2  →  ĐÚNG   | lo=0 hi=3 p=2 lt=1 i=2 gt=2
+  #14  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[2]  (4 ↔ 4)   | lo=0 hi=3 p=2 lt=1 i=2 gt=2
+        mảng: 1 2 4 5
+  #15  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 2  →  ĐÚNG   | lo=0 hi=3 p=2 lt=1 i=2 gt=1
+  #16  [leetcode.hpp dòng 24]  Gọi qs(0, 0)
+  #17  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 0  →  SAI   | lo=0 hi=0
+  #18  [leetcode.hpp dòng 24]  Xong qs(0, 0) — quay về nơi gọi
+  #19  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=2 hi=3 p=2 lt=1 i=2 gt=1
+  #20  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 3  →  ĐÚNG   | lo=2 hi=3
+  #21  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=2 hi=3 p=4 lt=2 i=2 gt=3
+  #22  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 4  →  SAI   | lo=2 hi=3 p=4 lt=2 i=2 gt=3
+  #23  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 4  →  SAI   | lo=2 hi=3 p=4 lt=2 i=2 gt=3
+  #24  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=2 hi=3 p=4 lt=2 i=3 gt=3
+  #25  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  5 < 4  →  SAI   | lo=2 hi=3 p=4 lt=2 i=3 gt=3
+  #26  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  5 > 4  →  ĐÚNG   | lo=2 hi=3 p=4 lt=2 i=3 gt=3
+  #27  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[3]  (5 ↔ 5)   | lo=2 hi=3 p=4 lt=2 i=3 gt=3
+        mảng: 1 2 4 5
+  #28  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=2 hi=3 p=4 lt=2 i=3 gt=2
+  #29  [leetcode.hpp dòng 24]  Gọi qs(2, 1)
+  #30  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 1  →  SAI   | lo=2 hi=1
+  #31  [leetcode.hpp dòng 24]  Xong qs(2, 1) — quay về nơi gọi
+  #32  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=3 hi=3 p=4 lt=2 i=3 gt=2
+  #33  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 3  →  SAI   | lo=3 hi=3
+  #34  [leetcode.hpp dòng 24]  Xong qs(0, 3) — quay về nơi gọi
+  #35  Kết thúc. Kết quả: 1 2 4 5
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 1  [ngau_nhien_1]
+Đầu vào : 69 89 61 95 33 4 82 10 29 32 99 43
+Đầu ra  : 4 10 29 32 33 43 61 69 82 89 95 99
+Đáp án  : 4 10 29 32 33 43 61 69 82 89 95 99
+Kết luận: ĐÚNG
+So sánh = 57 ; Ghi mảng = 58 ; Lời gọi đệ quy = 9 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 11)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 11  →  ĐÚNG   | lo=0 hi=11
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=11 p=89 lt=0 i=0 gt=11
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  69 < 89  →  ĐÚNG   | lo=0 hi=11 p=89 lt=0 i=0 gt=11
+  #5  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (69 ↔ 69)   | lo=0 hi=11 p=89 lt=0 i=0 gt=11
+        mảng: 69 89 61 95 33 4 82 10 29 32 99 43
+  #6  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  89 < 89  →  SAI   | lo=0 hi=11 p=89 lt=1 i=1 gt=11
+  #7  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  89 > 89  →  SAI   | lo=0 hi=11 p=89 lt=1 i=1 gt=11
+  #8  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=11 p=89 lt=1 i=2 gt=11
+  #9  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  61 < 89  →  ĐÚNG   | lo=0 hi=11 p=89 lt=1 i=2 gt=11
+  #10  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[2]  (89 ↔ 61)   | lo=0 hi=11 p=89 lt=1 i=2 gt=11
+        mảng: 69 61 89 95 33 4 82 10 29 32 99 43
+  #11  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  95 < 89  →  SAI   | lo=0 hi=11 p=89 lt=2 i=3 gt=11
+  #12  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  95 > 89  →  ĐÚNG   | lo=0 hi=11 p=89 lt=2 i=3 gt=11
+  #13  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[11]  (95 ↔ 43)   | lo=0 hi=11 p=89 lt=2 i=3 gt=11
+        mảng: 69 61 89 43 33 4 82 10 29 32 99 95
+  #14  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  43 < 89  →  ĐÚNG   | lo=0 hi=11 p=89 lt=2 i=3 gt=10
+  #15  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[3]  (89 ↔ 43)   | lo=0 hi=11 p=89 lt=2 i=3 gt=10
+        mảng: 69 61 43 89 33 4 82 10 29 32 99 95
+  #16  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  33 < 89  →  ĐÚNG   | lo=0 hi=11 p=89 lt=3 i=4 gt=10
+  #17  [leetcode.hpp dòng 31]  Đổi chỗ a[3] ↔ a[4]  (89 ↔ 33)   | lo=0 hi=11 p=89 lt=3 i=4 gt=10
+        mảng: 69 61 43 33 89 4 82 10 29 32 99 95
+  #18  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 89  →  ĐÚNG   | lo=0 hi=11 p=89 lt=4 i=5 gt=10
+  #19  [leetcode.hpp dòng 31]  Đổi chỗ a[4] ↔ a[5]  (89 ↔ 4)   | lo=0 hi=11 p=89 lt=4 i=5 gt=10
+        mảng: 69 61 43 33 4 89 82 10 29 32 99 95
+  #20  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  82 < 89  →  ĐÚNG   | lo=0 hi=11 p=89 lt=5 i=6 gt=10
+  #21  [leetcode.hpp dòng 31]  Đổi chỗ a[5] ↔ a[6]  (89 ↔ 82)   | lo=0 hi=11 p=89 lt=5 i=6 gt=10
+        mảng: 69 61 43 33 4 82 89 10 29 32 99 95
+  #22  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 89  →  ĐÚNG   | lo=0 hi=11 p=89 lt=6 i=7 gt=10
+  #23  [leetcode.hpp dòng 31]  Đổi chỗ a[6] ↔ a[7]  (89 ↔ 10)   | lo=0 hi=11 p=89 lt=6 i=7 gt=10
+        mảng: 69 61 43 33 4 82 10 89 29 32 99 95
+  #24  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  29 < 89  →  ĐÚNG   | lo=0 hi=11 p=89 lt=7 i=8 gt=10
+  #25  [leetcode.hpp dòng 31]  Đổi chỗ a[7] ↔ a[8]  (89 ↔ 29)   | lo=0 hi=11 p=89 lt=7 i=8 gt=10
+        mảng: 69 61 43 33 4 82 10 29 89 32 99 95
+  #26  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  32 < 89  →  ĐÚNG   | lo=0 hi=11 p=89 lt=8 i=9 gt=10
+  #27  [leetcode.hpp dòng 31]  Đổi chỗ a[8] ↔ a[9]  (89 ↔ 32)   | lo=0 hi=11 p=89 lt=8 i=9 gt=10
+        mảng: 69 61 43 33 4 82 10 29 32 89 99 95
+  #28  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  99 < 89  →  SAI   | lo=0 hi=11 p=89 lt=9 i=10 gt=10
+  #29  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  99 > 89  →  ĐÚNG   | lo=0 hi=11 p=89 lt=9 i=10 gt=10
+  #30  [leetcode.hpp dòng 32]  Đổi chỗ a[10] ↔ a[10]  (99 ↔ 99)   | lo=0 hi=11 p=89 lt=9 i=10 gt=10
+        mảng: 69 61 43 33 4 82 10 29 32 89 99 95
+  #31  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  9 < 2  →  SAI   | lo=0 hi=11 p=89 lt=9 i=10 gt=9
+  #32  [leetcode.hpp dòng 24]  Gọi qs(10, 11)
+  #33  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  10 < 11  →  ĐÚNG   | lo=10 hi=11
+  #34  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=10 hi=11 p=99 lt=10 i=10 gt=11
+  #35  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  99 < 99  →  SAI   | lo=10 hi=11 p=99 lt=10 i=10 gt=11
+  #36  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  99 > 99  →  SAI   | lo=10 hi=11 p=99 lt=10 i=10 gt=11
+  #37  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=10 hi=11 p=99 lt=10 i=11 gt=11
+  #38  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  95 < 99  →  ĐÚNG   | lo=10 hi=11 p=99 lt=10 i=11 gt=11
+  #39  [leetcode.hpp dòng 31]  Đổi chỗ a[10] ↔ a[11]  (99 ↔ 95)   | lo=10 hi=11 p=99 lt=10 i=11 gt=11
+        mảng: 69 61 43 33 4 82 10 29 32 89 95 99
+  #40  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 0  →  SAI   | lo=10 hi=11 p=99 lt=11 i=12 gt=11
+  #41  [leetcode.hpp dòng 24]  Gọi qs(12, 11)
+  #42  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  12 < 11  →  SAI   | lo=12 hi=11
+  #43  [leetcode.hpp dòng 24]  Xong qs(12, 11) — quay về nơi gọi
+  #44  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=10 hi=10 p=99 lt=11 i=12 gt=11
+  #45  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  10 < 10  →  SAI   | lo=10 hi=10
+  #46  [leetcode.hpp dòng 24]  Xong qs(10, 11) — quay về nơi gọi
+  #47  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=8 p=89 lt=9 i=10 gt=9
+  #48  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 8  →  ĐÚNG   | lo=0 hi=8
+  #49  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=8 p=32 lt=0 i=0 gt=8
+  #50  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  69 < 32  →  SAI   | lo=0 hi=8 p=32 lt=0 i=0 gt=8
+  #51  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  69 > 32  →  ĐÚNG   | lo=0 hi=8 p=32 lt=0 i=0 gt=8
+  #52  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[8]  (69 ↔ 32)   | lo=0 hi=8 p=32 lt=0 i=0 gt=8
+        mảng: 32 61 43 33 4 82 10 29 69 89 95 99
+  #53  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  32 < 32  →  SAI   | lo=0 hi=8 p=32 lt=0 i=0 gt=7
+  #54  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  32 > 32  →  SAI   | lo=0 hi=8 p=32 lt=0 i=0 gt=7
+  #55  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=8 p=32 lt=0 i=1 gt=7
+  #56  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  61 < 32  →  SAI   | lo=0 hi=8 p=32 lt=0 i=1 gt=7
+  #57  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  61 > 32  →  ĐÚNG   | lo=0 hi=8 p=32 lt=0 i=1 gt=7
+  #58  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[7]  (61 ↔ 29)   | lo=0 hi=8 p=32 lt=0 i=1 gt=7
+        mảng: 32 29 43 33 4 82 10 61 69 89 95 99
+  #59  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  29 < 32  →  ĐÚNG   | lo=0 hi=8 p=32 lt=0 i=1 gt=6
+  #60  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[1]  (32 ↔ 29)   | lo=0 hi=8 p=32 lt=0 i=1 gt=6
+        mảng: 29 32 43 33 4 82 10 61 69 89 95 99
+  #61  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  43 < 32  →  SAI   | lo=0 hi=8 p=32 lt=1 i=2 gt=6
+  #62  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  43 > 32  →  ĐÚNG   | lo=0 hi=8 p=32 lt=1 i=2 gt=6
+  #63  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[6]  (43 ↔ 10)   | lo=0 hi=8 p=32 lt=1 i=2 gt=6
+        mảng: 29 32 10 33 4 82 43 61 69 89 95 99
+  #64  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 32  →  ĐÚNG   | lo=0 hi=8 p=32 lt=1 i=2 gt=5
+  #65  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[2]  (32 ↔ 10)   | lo=0 hi=8 p=32 lt=1 i=2 gt=5
+        mảng: 29 10 32 33 4 82 43 61 69 89 95 99
+  #66  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  33 < 32  →  SAI   | lo=0 hi=8 p=32 lt=2 i=3 gt=5
+  #67  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  33 > 32  →  ĐÚNG   | lo=0 hi=8 p=32 lt=2 i=3 gt=5
+  #68  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[5]  (33 ↔ 82)   | lo=0 hi=8 p=32 lt=2 i=3 gt=5
+        mảng: 29 10 32 82 4 33 43 61 69 89 95 99
+  #69  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  82 < 32  →  SAI   | lo=0 hi=8 p=32 lt=2 i=3 gt=4
+  #70  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  82 > 32  →  ĐÚNG   | lo=0 hi=8 p=32 lt=2 i=3 gt=4
+  #71  [leetcode.hpp dòng 32]  Đổi chỗ a[3] ↔ a[4]  (82 ↔ 4)   | lo=0 hi=8 p=32 lt=2 i=3 gt=4
+        mảng: 29 10 32 4 82 33 43 61 69 89 95 99
+  #72  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 32  →  ĐÚNG   | lo=0 hi=8 p=32 lt=2 i=3 gt=3
+  #73  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[3]  (32 ↔ 4)   | lo=0 hi=8 p=32 lt=2 i=3 gt=3
+        mảng: 29 10 4 32 82 33 43 61 69 89 95 99
+  #74  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  3 < 5  →  ĐÚNG   | lo=0 hi=8 p=32 lt=3 i=4 gt=3
+  #75  [leetcode.hpp dòng 24]  Gọi qs(0, 2)
+  #76  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 2  →  ĐÚNG   | lo=0 hi=2
+  #77  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=2 p=4 lt=0 i=0 gt=2
+  #78  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  29 < 4  →  SAI   | lo=0 hi=2 p=4 lt=0 i=0 gt=2
+  #79  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  29 > 4  →  ĐÚNG   | lo=0 hi=2 p=4 lt=0 i=0 gt=2
+  #80  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[2]  (29 ↔ 4)   | lo=0 hi=2 p=4 lt=0 i=0 gt=2
+        mảng: 4 10 29 32 82 33 43 61 69 89 95 99
+  #81  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 4  →  SAI   | lo=0 hi=2 p=4 lt=0 i=0 gt=1
+  #82  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 4  →  SAI   | lo=0 hi=2 p=4 lt=0 i=0 gt=1
+  #83  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=2 p=4 lt=0 i=1 gt=1
+  #84  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 4  →  SAI   | lo=0 hi=2 p=4 lt=0 i=1 gt=1
+  #85  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  10 > 4  →  ĐÚNG   | lo=0 hi=2 p=4 lt=0 i=1 gt=1
+  #86  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[1]  (10 ↔ 10)   | lo=0 hi=2 p=4 lt=0 i=1 gt=1
+        mảng: 4 10 29 32 82 33 43 61 69 89 95 99
+  #87  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 2  →  ĐÚNG   | lo=0 hi=2 p=4 lt=0 i=1 gt=0
+  #88  [leetcode.hpp dòng 24]  Gọi qs(0, -1)
+  #89  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < -1  →  SAI   | lo=0 hi=-1
+  #90  [leetcode.hpp dòng 24]  Xong qs(0, -1) — quay về nơi gọi
+  #91  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=1 hi=2 p=4 lt=0 i=1 gt=0
+  #92  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 2  →  ĐÚNG   | lo=1 hi=2
+  #93  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=1 hi=2 p=29 lt=1 i=1 gt=2
+  #94  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 29  →  ĐÚNG   | lo=1 hi=2 p=29 lt=1 i=1 gt=2
+  #95  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[1]  (10 ↔ 10)   | lo=1 hi=2 p=29 lt=1 i=1 gt=2
+        mảng: 4 10 29 32 82 33 43 61 69 89 95 99
+  #96  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  29 < 29  →  SAI   | lo=1 hi=2 p=29 lt=2 i=2 gt=2
+  #97  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  29 > 29  →  SAI   | lo=1 hi=2 p=29 lt=2 i=2 gt=2
+  #98  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=1 hi=2 p=29 lt=2 i=3 gt=2
+  #99  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 0  →  SAI   | lo=1 hi=2 p=29 lt=2 i=3 gt=2
+  #100  [leetcode.hpp dòng 24]  Gọi qs(3, 2)
+  #101  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  3 < 2  →  SAI   | lo=3 hi=2
+  #102  [leetcode.hpp dòng 24]  Xong qs(3, 2) — quay về nơi gọi
+  #103  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=1 hi=1 p=29 lt=2 i=3 gt=2
+  #104  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  1 < 1  →  SAI   | lo=1 hi=1
+  #105  [leetcode.hpp dòng 24]  Xong qs(0, 2) — quay về nơi gọi
+  #106  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=4 hi=8 p=32 lt=3 i=4 gt=3
+  #107  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 8  →  ĐÚNG   | lo=4 hi=8
+  #108  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=4 hi=8 p=61 lt=4 i=4 gt=8
+  #109  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  82 < 61  →  SAI   | lo=4 hi=8 p=61 lt=4 i=4 gt=8
+  #110  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  82 > 61  →  ĐÚNG   | lo=4 hi=8 p=61 lt=4 i=4 gt=8
+  #111  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[8]  (82 ↔ 69)   | lo=4 hi=8 p=61 lt=4 i=4 gt=8
+        mảng: 4 10 29 32 69 33 43 61 82 89 95 99
+  #112  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  69 < 61  →  SAI   | lo=4 hi=8 p=61 lt=4 i=4 gt=7
+  #113  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  69 > 61  →  ĐÚNG   | lo=4 hi=8 p=61 lt=4 i=4 gt=7
+  #114  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[7]  (69 ↔ 61)   | lo=4 hi=8 p=61 lt=4 i=4 gt=7
+        mảng: 4 10 29 32 61 33 43 69 82 89 95 99
+  #115  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  61 < 61  →  SAI   | lo=4 hi=8 p=61 lt=4 i=4 gt=6
+  #116  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  61 > 61  →  SAI   | lo=4 hi=8 p=61 lt=4 i=4 gt=6
+  #117  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=4 hi=8 p=61 lt=4 i=5 gt=6
+  #118  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  33 < 61  →  ĐÚNG   | lo=4 hi=8 p=61 lt=4 i=5 gt=6
+  #119  [leetcode.hpp dòng 31]  Đổi chỗ a[4] ↔ a[5]  (61 ↔ 33)   | lo=4 hi=8 p=61 lt=4 i=5 gt=6
+        mảng: 4 10 29 32 33 61 43 69 82 89 95 99
+  #120  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  43 < 61  →  ĐÚNG   | lo=4 hi=8 p=61 lt=5 i=6 gt=6
+  #121  [leetcode.hpp dòng 31]  Đổi chỗ a[5] ↔ a[6]  (61 ↔ 43)   | lo=4 hi=8 p=61 lt=5 i=6 gt=6
+        mảng: 4 10 29 32 33 43 61 69 82 89 95 99
+  #122  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  2 < 2  →  SAI   | lo=4 hi=8 p=61 lt=6 i=7 gt=6
+  #123  [leetcode.hpp dòng 24]  Gọi qs(7, 8)
+  #124  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  7 < 8  →  ĐÚNG   | lo=7 hi=8
+  #125  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=7 hi=8 p=82 lt=7 i=7 gt=8
+  #126  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  69 < 82  →  ĐÚNG   | lo=7 hi=8 p=82 lt=7 i=7 gt=8
+  #127  [leetcode.hpp dòng 31]  Đổi chỗ a[7] ↔ a[7]  (69 ↔ 69)   | lo=7 hi=8 p=82 lt=7 i=7 gt=8
+        mảng: 4 10 29 32 33 43 61 69 82 89 95 99
+  #128  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  82 < 82  →  SAI   | lo=7 hi=8 p=82 lt=8 i=8 gt=8
+  #129  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  82 > 82  →  SAI   | lo=7 hi=8 p=82 lt=8 i=8 gt=8
+  #130  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=7 hi=8 p=82 lt=8 i=9 gt=8
+  #131  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 0  →  SAI   | lo=7 hi=8 p=82 lt=8 i=9 gt=8
+  #132  [leetcode.hpp dòng 24]  Gọi qs(9, 8)
+  #133  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  9 < 8  →  SAI   | lo=9 hi=8
+  #134  [leetcode.hpp dòng 24]  Xong qs(9, 8) — quay về nơi gọi
+  #135  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=7 hi=7 p=82 lt=8 i=9 gt=8
+  #136  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  7 < 7  →  SAI   | lo=7 hi=7
+  #137  [leetcode.hpp dòng 24]  Xong qs(7, 8) — quay về nơi gọi
+  #138  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=4 hi=5 p=61 lt=6 i=7 gt=6
+  #139  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 5  →  ĐÚNG   | lo=4 hi=5
+  #140  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=4 hi=5 p=33 lt=4 i=4 gt=5
+  #141  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  33 < 33  →  SAI   | lo=4 hi=5 p=33 lt=4 i=4 gt=5
+  #142  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  33 > 33  →  SAI   | lo=4 hi=5 p=33 lt=4 i=4 gt=5
+  #143  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=4 hi=5 p=33 lt=4 i=5 gt=5
+  #144  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  43 < 33  →  SAI   | lo=4 hi=5 p=33 lt=4 i=5 gt=5
+  #145  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  43 > 33  →  ĐÚNG   | lo=4 hi=5 p=33 lt=4 i=5 gt=5
+  #146  [leetcode.hpp dòng 32]  Đổi chỗ a[5] ↔ a[5]  (43 ↔ 43)   | lo=4 hi=5 p=33 lt=4 i=5 gt=5
+        mảng: 4 10 29 32 33 43 61 69 82 89 95 99
+  #147  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=4 hi=5 p=33 lt=4 i=5 gt=4
+  #148  [leetcode.hpp dòng 24]  Gọi qs(4, 3)
+  #149  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 3  →  SAI   | lo=4 hi=3
+  #150  [leetcode.hpp dòng 24]  Xong qs(4, 3) — quay về nơi gọi
+  #151  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=5 hi=5 p=33 lt=4 i=5 gt=4
+  #152  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  5 < 5  →  SAI   | lo=5 hi=5
+  #153  [leetcode.hpp dòng 24]  Xong qs(0, 11) — quay về nơi gọi
+  #154  Kết thúc. Kết quả: 4 10 29 32 33 43 61 69 82 89 95 99
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 2  [ngau_nhien_2]
+Đầu vào : 38 70 54 22 34 31 45 90 74 55 18 85
+Đầu ra  : 18 22 31 34 38 45 54 55 70 74 85 90
+Đáp án  : 18 22 31 34 38 45 54 55 70 74 85 90
+Kết luận: ĐÚNG
+So sánh = 50 ; Ghi mảng = 56 ; Lời gọi đệ quy = 8 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 11)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 11  →  ĐÚNG   | lo=0 hi=11
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=11 p=70 lt=0 i=0 gt=11
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  38 < 70  →  ĐÚNG   | lo=0 hi=11 p=70 lt=0 i=0 gt=11
+  #5  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (38 ↔ 38)   | lo=0 hi=11 p=70 lt=0 i=0 gt=11
+        mảng: 38 70 54 22 34 31 45 90 74 55 18 85
+  #6  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  70 < 70  →  SAI   | lo=0 hi=11 p=70 lt=1 i=1 gt=11
+  #7  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  70 > 70  →  SAI   | lo=0 hi=11 p=70 lt=1 i=1 gt=11
+  #8  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=11 p=70 lt=1 i=2 gt=11
+  #9  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  54 < 70  →  ĐÚNG   | lo=0 hi=11 p=70 lt=1 i=2 gt=11
+  #10  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[2]  (70 ↔ 54)   | lo=0 hi=11 p=70 lt=1 i=2 gt=11
+        mảng: 38 54 70 22 34 31 45 90 74 55 18 85
+  #11  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  22 < 70  →  ĐÚNG   | lo=0 hi=11 p=70 lt=2 i=3 gt=11
+  #12  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[3]  (70 ↔ 22)   | lo=0 hi=11 p=70 lt=2 i=3 gt=11
+        mảng: 38 54 22 70 34 31 45 90 74 55 18 85
+  #13  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  34 < 70  →  ĐÚNG   | lo=0 hi=11 p=70 lt=3 i=4 gt=11
+  #14  [leetcode.hpp dòng 31]  Đổi chỗ a[3] ↔ a[4]  (70 ↔ 34)   | lo=0 hi=11 p=70 lt=3 i=4 gt=11
+        mảng: 38 54 22 34 70 31 45 90 74 55 18 85
+  #15  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  31 < 70  →  ĐÚNG   | lo=0 hi=11 p=70 lt=4 i=5 gt=11
+  #16  [leetcode.hpp dòng 31]  Đổi chỗ a[4] ↔ a[5]  (70 ↔ 31)   | lo=0 hi=11 p=70 lt=4 i=5 gt=11
+        mảng: 38 54 22 34 31 70 45 90 74 55 18 85
+  #17  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  45 < 70  →  ĐÚNG   | lo=0 hi=11 p=70 lt=5 i=6 gt=11
+  #18  [leetcode.hpp dòng 31]  Đổi chỗ a[5] ↔ a[6]  (70 ↔ 45)   | lo=0 hi=11 p=70 lt=5 i=6 gt=11
+        mảng: 38 54 22 34 31 45 70 90 74 55 18 85
+  #19  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  90 < 70  →  SAI   | lo=0 hi=11 p=70 lt=6 i=7 gt=11
+  #20  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  90 > 70  →  ĐÚNG   | lo=0 hi=11 p=70 lt=6 i=7 gt=11
+  #21  [leetcode.hpp dòng 32]  Đổi chỗ a[7] ↔ a[11]  (90 ↔ 85)   | lo=0 hi=11 p=70 lt=6 i=7 gt=11
+        mảng: 38 54 22 34 31 45 70 85 74 55 18 90
+  #22  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  85 < 70  →  SAI   | lo=0 hi=11 p=70 lt=6 i=7 gt=10
+  #23  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  85 > 70  →  ĐÚNG   | lo=0 hi=11 p=70 lt=6 i=7 gt=10
+  #24  [leetcode.hpp dòng 32]  Đổi chỗ a[7] ↔ a[10]  (85 ↔ 18)   | lo=0 hi=11 p=70 lt=6 i=7 gt=10
+        mảng: 38 54 22 34 31 45 70 18 74 55 85 90
+  #25  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  18 < 70  →  ĐÚNG   | lo=0 hi=11 p=70 lt=6 i=7 gt=9
+  #26  [leetcode.hpp dòng 31]  Đổi chỗ a[6] ↔ a[7]  (70 ↔ 18)   | lo=0 hi=11 p=70 lt=6 i=7 gt=9
+        mảng: 38 54 22 34 31 45 18 70 74 55 85 90
+  #27  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  74 < 70  →  SAI   | lo=0 hi=11 p=70 lt=7 i=8 gt=9
+  #28  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  74 > 70  →  ĐÚNG   | lo=0 hi=11 p=70 lt=7 i=8 gt=9
+  #29  [leetcode.hpp dòng 32]  Đổi chỗ a[8] ↔ a[9]  (74 ↔ 55)   | lo=0 hi=11 p=70 lt=7 i=8 gt=9
+        mảng: 38 54 22 34 31 45 18 70 55 74 85 90
+  #30  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  55 < 70  →  ĐÚNG   | lo=0 hi=11 p=70 lt=7 i=8 gt=8
+  #31  [leetcode.hpp dòng 31]  Đổi chỗ a[7] ↔ a[8]  (70 ↔ 55)   | lo=0 hi=11 p=70 lt=7 i=8 gt=8
+        mảng: 38 54 22 34 31 45 18 55 70 74 85 90
+  #32  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  8 < 3  →  SAI   | lo=0 hi=11 p=70 lt=8 i=9 gt=8
+  #33  [leetcode.hpp dòng 24]  Gọi qs(9, 11)
+  #34  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  9 < 11  →  ĐÚNG   | lo=9 hi=11
+  #35  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=9 hi=11 p=90 lt=9 i=9 gt=11
+  #36  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  74 < 90  →  ĐÚNG   | lo=9 hi=11 p=90 lt=9 i=9 gt=11
+  #37  [leetcode.hpp dòng 31]  Đổi chỗ a[9] ↔ a[9]  (74 ↔ 74)   | lo=9 hi=11 p=90 lt=9 i=9 gt=11
+        mảng: 38 54 22 34 31 45 18 55 70 74 85 90
+  #38  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  85 < 90  →  ĐÚNG   | lo=9 hi=11 p=90 lt=10 i=10 gt=11
+  #39  [leetcode.hpp dòng 31]  Đổi chỗ a[10] ↔ a[10]  (85 ↔ 85)   | lo=9 hi=11 p=90 lt=10 i=10 gt=11
+        mảng: 38 54 22 34 31 45 18 55 70 74 85 90
+  #40  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  90 < 90  →  SAI   | lo=9 hi=11 p=90 lt=11 i=11 gt=11
+  #41  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  90 > 90  →  SAI   | lo=9 hi=11 p=90 lt=11 i=11 gt=11
+  #42  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=9 hi=11 p=90 lt=11 i=12 gt=11
+  #43  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  2 < 0  →  SAI   | lo=9 hi=11 p=90 lt=11 i=12 gt=11
+  #44  [leetcode.hpp dòng 24]  Gọi qs(12, 11)
+  #45  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  12 < 11  →  SAI   | lo=12 hi=11
+  #46  [leetcode.hpp dòng 24]  Xong qs(12, 11) — quay về nơi gọi
+  #47  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=9 hi=10 p=90 lt=11 i=12 gt=11
+  #48  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  9 < 10  →  ĐÚNG   | lo=9 hi=10
+  #49  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=9 hi=10 p=85 lt=9 i=9 gt=10
+  #50  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  74 < 85  →  ĐÚNG   | lo=9 hi=10 p=85 lt=9 i=9 gt=10
+  #51  [leetcode.hpp dòng 31]  Đổi chỗ a[9] ↔ a[9]  (74 ↔ 74)   | lo=9 hi=10 p=85 lt=9 i=9 gt=10
+        mảng: 38 54 22 34 31 45 18 55 70 74 85 90
+  #52  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  85 < 85  →  SAI   | lo=9 hi=10 p=85 lt=10 i=10 gt=10
+  #53  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  85 > 85  →  SAI   | lo=9 hi=10 p=85 lt=10 i=10 gt=10
+  #54  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=9 hi=10 p=85 lt=10 i=11 gt=10
+  #55  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 0  →  SAI   | lo=9 hi=10 p=85 lt=10 i=11 gt=10
+  #56  [leetcode.hpp dòng 24]  Gọi qs(11, 10)
+  #57  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  11 < 10  →  SAI   | lo=11 hi=10
+  #58  [leetcode.hpp dòng 24]  Xong qs(11, 10) — quay về nơi gọi
+  #59  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=9 hi=9 p=85 lt=10 i=11 gt=10
+  #60  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  9 < 9  →  SAI   | lo=9 hi=9
+  #61  [leetcode.hpp dòng 24]  Xong qs(9, 11) — quay về nơi gọi
+  #62  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=7 p=70 lt=8 i=9 gt=8
+  #63  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 7  →  ĐÚNG   | lo=0 hi=7
+  #64  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=7 p=45 lt=0 i=0 gt=7
+  #65  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  38 < 45  →  ĐÚNG   | lo=0 hi=7 p=45 lt=0 i=0 gt=7
+  #66  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (38 ↔ 38)   | lo=0 hi=7 p=45 lt=0 i=0 gt=7
+        mảng: 38 54 22 34 31 45 18 55 70 74 85 90
+  #67  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  54 < 45  →  SAI   | lo=0 hi=7 p=45 lt=1 i=1 gt=7
+  #68  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  54 > 45  →  ĐÚNG   | lo=0 hi=7 p=45 lt=1 i=1 gt=7
+  #69  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[7]  (54 ↔ 55)   | lo=0 hi=7 p=45 lt=1 i=1 gt=7
+        mảng: 38 55 22 34 31 45 18 54 70 74 85 90
+  #70  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  55 < 45  →  SAI   | lo=0 hi=7 p=45 lt=1 i=1 gt=6
+  #71  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  55 > 45  →  ĐÚNG   | lo=0 hi=7 p=45 lt=1 i=1 gt=6
+  #72  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[6]  (55 ↔ 18)   | lo=0 hi=7 p=45 lt=1 i=1 gt=6
+        mảng: 38 18 22 34 31 45 55 54 70 74 85 90
+  #73  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  18 < 45  →  ĐÚNG   | lo=0 hi=7 p=45 lt=1 i=1 gt=5
+  #74  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[1]  (18 ↔ 18)   | lo=0 hi=7 p=45 lt=1 i=1 gt=5
+        mảng: 38 18 22 34 31 45 55 54 70 74 85 90
+  #75  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  22 < 45  →  ĐÚNG   | lo=0 hi=7 p=45 lt=2 i=2 gt=5
+  #76  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[2]  (22 ↔ 22)   | lo=0 hi=7 p=45 lt=2 i=2 gt=5
+        mảng: 38 18 22 34 31 45 55 54 70 74 85 90
+  #77  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  34 < 45  →  ĐÚNG   | lo=0 hi=7 p=45 lt=3 i=3 gt=5
+  #78  [leetcode.hpp dòng 31]  Đổi chỗ a[3] ↔ a[3]  (34 ↔ 34)   | lo=0 hi=7 p=45 lt=3 i=3 gt=5
+        mảng: 38 18 22 34 31 45 55 54 70 74 85 90
+  #79  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  31 < 45  →  ĐÚNG   | lo=0 hi=7 p=45 lt=4 i=4 gt=5
+  #80  [leetcode.hpp dòng 31]  Đổi chỗ a[4] ↔ a[4]  (31 ↔ 31)   | lo=0 hi=7 p=45 lt=4 i=4 gt=5
+        mảng: 38 18 22 34 31 45 55 54 70 74 85 90
+  #81  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  45 < 45  →  SAI   | lo=0 hi=7 p=45 lt=5 i=5 gt=5
+  #82  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  45 > 45  →  SAI   | lo=0 hi=7 p=45 lt=5 i=5 gt=5
+  #83  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=7 p=45 lt=5 i=6 gt=5
+  #84  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  5 < 2  →  SAI   | lo=0 hi=7 p=45 lt=5 i=6 gt=5
+  #85  [leetcode.hpp dòng 24]  Gọi qs(6, 7)
+  #86  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  6 < 7  →  ĐÚNG   | lo=6 hi=7
+  #87  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=6 hi=7 p=54 lt=6 i=6 gt=7
+  #88  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  55 < 54  →  SAI   | lo=6 hi=7 p=54 lt=6 i=6 gt=7
+  #89  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  55 > 54  →  ĐÚNG   | lo=6 hi=7 p=54 lt=6 i=6 gt=7
+  #90  [leetcode.hpp dòng 32]  Đổi chỗ a[6] ↔ a[7]  (55 ↔ 54)   | lo=6 hi=7 p=54 lt=6 i=6 gt=7
+        mảng: 38 18 22 34 31 45 54 55 70 74 85 90
+  #91  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  54 < 54  →  SAI   | lo=6 hi=7 p=54 lt=6 i=6 gt=6
+  #92  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  54 > 54  →  SAI   | lo=6 hi=7 p=54 lt=6 i=6 gt=6
+  #93  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=6 hi=7 p=54 lt=6 i=7 gt=6
+  #94  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=6 hi=7 p=54 lt=6 i=7 gt=6
+  #95  [leetcode.hpp dòng 24]  Gọi qs(6, 5)
+  #96  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  6 < 5  →  SAI   | lo=6 hi=5
+  #97  [leetcode.hpp dòng 24]  Xong qs(6, 5) — quay về nơi gọi
+  #98  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=7 hi=7 p=54 lt=6 i=7 gt=6
+  #99  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  7 < 7  →  SAI   | lo=7 hi=7
+  #100  [leetcode.hpp dòng 24]  Xong qs(6, 7) — quay về nơi gọi
+  #101  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=4 p=45 lt=5 i=6 gt=5
+  #102  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 4  →  ĐÚNG   | lo=0 hi=4
+  #103  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=4 p=34 lt=0 i=0 gt=4
+  #104  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  38 < 34  →  SAI   | lo=0 hi=4 p=34 lt=0 i=0 gt=4
+  #105  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  38 > 34  →  ĐÚNG   | lo=0 hi=4 p=34 lt=0 i=0 gt=4
+  #106  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[4]  (38 ↔ 31)   | lo=0 hi=4 p=34 lt=0 i=0 gt=4
+        mảng: 31 18 22 34 38 45 54 55 70 74 85 90
+  #107  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  31 < 34  →  ĐÚNG   | lo=0 hi=4 p=34 lt=0 i=0 gt=3
+  #108  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (31 ↔ 31)   | lo=0 hi=4 p=34 lt=0 i=0 gt=3
+        mảng: 31 18 22 34 38 45 54 55 70 74 85 90
+  #109  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  18 < 34  →  ĐÚNG   | lo=0 hi=4 p=34 lt=1 i=1 gt=3
+  #110  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[1]  (18 ↔ 18)   | lo=0 hi=4 p=34 lt=1 i=1 gt=3
+        mảng: 31 18 22 34 38 45 54 55 70 74 85 90
+  #111  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  22 < 34  →  ĐÚNG   | lo=0 hi=4 p=34 lt=2 i=2 gt=3
+  #112  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[2]  (22 ↔ 22)   | lo=0 hi=4 p=34 lt=2 i=2 gt=3
+        mảng: 31 18 22 34 38 45 54 55 70 74 85 90
+  #113  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  34 < 34  →  SAI   | lo=0 hi=4 p=34 lt=3 i=3 gt=3
+  #114  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  34 > 34  →  SAI   | lo=0 hi=4 p=34 lt=3 i=3 gt=3
+  #115  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=4 p=34 lt=3 i=4 gt=3
+  #116  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  3 < 1  →  SAI   | lo=0 hi=4 p=34 lt=3 i=4 gt=3
+  #117  [leetcode.hpp dòng 24]  Gọi qs(4, 4)
+  #118  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 4  →  SAI   | lo=4 hi=4
+  #119  [leetcode.hpp dòng 24]  Xong qs(4, 4) — quay về nơi gọi
+  #120  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=2 p=34 lt=3 i=4 gt=3
+  #121  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 2  →  ĐÚNG   | lo=0 hi=2
+  #122  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=2 p=22 lt=0 i=0 gt=2
+  #123  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  31 < 22  →  SAI   | lo=0 hi=2 p=22 lt=0 i=0 gt=2
+  #124  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  31 > 22  →  ĐÚNG   | lo=0 hi=2 p=22 lt=0 i=0 gt=2
+  #125  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[2]  (31 ↔ 22)   | lo=0 hi=2 p=22 lt=0 i=0 gt=2
+        mảng: 22 18 31 34 38 45 54 55 70 74 85 90
+  #126  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  22 < 22  →  SAI   | lo=0 hi=2 p=22 lt=0 i=0 gt=1
+  #127  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  22 > 22  →  SAI   | lo=0 hi=2 p=22 lt=0 i=0 gt=1
+  #128  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=2 p=22 lt=0 i=1 gt=1
+  #129  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  18 < 22  →  ĐÚNG   | lo=0 hi=2 p=22 lt=0 i=1 gt=1
+  #130  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[1]  (22 ↔ 18)   | lo=0 hi=2 p=22 lt=0 i=1 gt=1
+        mảng: 18 22 31 34 38 45 54 55 70 74 85 90
+  #131  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 1  →  SAI   | lo=0 hi=2 p=22 lt=1 i=2 gt=1
+  #132  [leetcode.hpp dòng 24]  Gọi qs(2, 2)
+  #133  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 2  →  SAI   | lo=2 hi=2
+  #134  [leetcode.hpp dòng 24]  Xong qs(2, 2) — quay về nơi gọi
+  #135  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=0 p=22 lt=1 i=2 gt=1
+  #136  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 0  →  SAI   | lo=0 hi=0
+  #137  [leetcode.hpp dòng 24]  Xong qs(0, 11) — quay về nơi gọi
+  #138  Kết thúc. Kết quả: 18 22 31 34 38 45 54 55 70 74 85 90
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 3  [ngau_nhien_3]
+Đầu vào : 27 -12 19 -46 20 10 4 -15 -7 38 0 -49
+Đầu ra  : -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+Đáp án  : -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+Kết luận: ĐÚNG
+So sánh = 63 ; Ghi mảng = 58 ; Lời gọi đệ quy = 8 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 24]  Gọi qs(0, 11)
+  #2  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 11  →  ĐÚNG   | lo=0 hi=11
+  #3  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=11 p=-12 lt=0 i=0 gt=11
+  #4  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  27 < -12  →  SAI   | lo=0 hi=11 p=-12 lt=0 i=0 gt=11
+  #5  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  27 > -12  →  ĐÚNG   | lo=0 hi=11 p=-12 lt=0 i=0 gt=11
+  #6  [leetcode.hpp dòng 32]  Đổi chỗ a[0] ↔ a[11]  (27 ↔ -49)   | lo=0 hi=11 p=-12 lt=0 i=0 gt=11
+        mảng: -49 -12 19 -46 20 10 4 -15 -7 38 0 27
+  #7  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -49 < -12  →  ĐÚNG   | lo=0 hi=11 p=-12 lt=0 i=0 gt=10
+  #8  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (-49 ↔ -49)   | lo=0 hi=11 p=-12 lt=0 i=0 gt=10
+        mảng: -49 -12 19 -46 20 10 4 -15 -7 38 0 27
+  #9  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -12 < -12  →  SAI   | lo=0 hi=11 p=-12 lt=1 i=1 gt=10
+  #10  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -12 > -12  →  SAI   | lo=0 hi=11 p=-12 lt=1 i=1 gt=10
+  #11  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=11 p=-12 lt=1 i=2 gt=10
+  #12  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  19 < -12  →  SAI   | lo=0 hi=11 p=-12 lt=1 i=2 gt=10
+  #13  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  19 > -12  →  ĐÚNG   | lo=0 hi=11 p=-12 lt=1 i=2 gt=10
+  #14  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[10]  (19 ↔ 0)   | lo=0 hi=11 p=-12 lt=1 i=2 gt=10
+        mảng: -49 -12 0 -46 20 10 4 -15 -7 38 19 27
+  #15  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  0 < -12  →  SAI   | lo=0 hi=11 p=-12 lt=1 i=2 gt=9
+  #16  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  0 > -12  →  ĐÚNG   | lo=0 hi=11 p=-12 lt=1 i=2 gt=9
+  #17  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[9]  (0 ↔ 38)   | lo=0 hi=11 p=-12 lt=1 i=2 gt=9
+        mảng: -49 -12 38 -46 20 10 4 -15 -7 0 19 27
+  #18  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  38 < -12  →  SAI   | lo=0 hi=11 p=-12 lt=1 i=2 gt=8
+  #19  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  38 > -12  →  ĐÚNG   | lo=0 hi=11 p=-12 lt=1 i=2 gt=8
+  #20  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[8]  (38 ↔ -7)   | lo=0 hi=11 p=-12 lt=1 i=2 gt=8
+        mảng: -49 -12 -7 -46 20 10 4 -15 38 0 19 27
+  #21  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -7 < -12  →  SAI   | lo=0 hi=11 p=-12 lt=1 i=2 gt=7
+  #22  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -7 > -12  →  ĐÚNG   | lo=0 hi=11 p=-12 lt=1 i=2 gt=7
+  #23  [leetcode.hpp dòng 32]  Đổi chỗ a[2] ↔ a[7]  (-7 ↔ -15)   | lo=0 hi=11 p=-12 lt=1 i=2 gt=7
+        mảng: -49 -12 -15 -46 20 10 4 -7 38 0 19 27
+  #24  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -15 < -12  →  ĐÚNG   | lo=0 hi=11 p=-12 lt=1 i=2 gt=6
+  #25  [leetcode.hpp dòng 31]  Đổi chỗ a[1] ↔ a[2]  (-12 ↔ -15)   | lo=0 hi=11 p=-12 lt=1 i=2 gt=6
+        mảng: -49 -15 -12 -46 20 10 4 -7 38 0 19 27
+  #26  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -46 < -12  →  ĐÚNG   | lo=0 hi=11 p=-12 lt=2 i=3 gt=6
+  #27  [leetcode.hpp dòng 31]  Đổi chỗ a[2] ↔ a[3]  (-12 ↔ -46)   | lo=0 hi=11 p=-12 lt=2 i=3 gt=6
+        mảng: -49 -15 -46 -12 20 10 4 -7 38 0 19 27
+  #28  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  20 < -12  →  SAI   | lo=0 hi=11 p=-12 lt=3 i=4 gt=6
+  #29  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  20 > -12  →  ĐÚNG   | lo=0 hi=11 p=-12 lt=3 i=4 gt=6
+  #30  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[6]  (20 ↔ 4)   | lo=0 hi=11 p=-12 lt=3 i=4 gt=6
+        mảng: -49 -15 -46 -12 4 10 20 -7 38 0 19 27
+  #31  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < -12  →  SAI   | lo=0 hi=11 p=-12 lt=3 i=4 gt=5
+  #32  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > -12  →  ĐÚNG   | lo=0 hi=11 p=-12 lt=3 i=4 gt=5
+  #33  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[5]  (4 ↔ 10)   | lo=0 hi=11 p=-12 lt=3 i=4 gt=5
+        mảng: -49 -15 -46 -12 10 4 20 -7 38 0 19 27
+  #34  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < -12  →  SAI   | lo=0 hi=11 p=-12 lt=3 i=4 gt=4
+  #35  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  10 > -12  →  ĐÚNG   | lo=0 hi=11 p=-12 lt=3 i=4 gt=4
+  #36  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[4]  (10 ↔ 10)   | lo=0 hi=11 p=-12 lt=3 i=4 gt=4
+        mảng: -49 -15 -46 -12 10 4 20 -7 38 0 19 27
+  #37  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  3 < 8  →  ĐÚNG   | lo=0 hi=11 p=-12 lt=3 i=4 gt=3
+  #38  [leetcode.hpp dòng 24]  Gọi qs(0, 2)
+  #39  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 2  →  ĐÚNG   | lo=0 hi=2
+  #40  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=0 hi=2 p=-46 lt=0 i=0 gt=2
+  #41  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -49 < -46  →  ĐÚNG   | lo=0 hi=2 p=-46 lt=0 i=0 gt=2
+  #42  [leetcode.hpp dòng 31]  Đổi chỗ a[0] ↔ a[0]  (-49 ↔ -49)   | lo=0 hi=2 p=-46 lt=0 i=0 gt=2
+        mảng: -49 -15 -46 -12 10 4 20 -7 38 0 19 27
+  #43  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -15 < -46  →  SAI   | lo=0 hi=2 p=-46 lt=1 i=1 gt=2
+  #44  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -15 > -46  →  ĐÚNG   | lo=0 hi=2 p=-46 lt=1 i=1 gt=2
+  #45  [leetcode.hpp dòng 32]  Đổi chỗ a[1] ↔ a[2]  (-15 ↔ -46)   | lo=0 hi=2 p=-46 lt=1 i=1 gt=2
+        mảng: -49 -46 -15 -12 10 4 20 -7 38 0 19 27
+  #46  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -46 < -46  →  SAI   | lo=0 hi=2 p=-46 lt=1 i=1 gt=1
+  #47  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -46 > -46  →  SAI   | lo=0 hi=2 p=-46 lt=1 i=1 gt=1
+  #48  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=0 hi=2 p=-46 lt=1 i=2 gt=1
+  #49  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 1  →  SAI   | lo=0 hi=2 p=-46 lt=1 i=2 gt=1
+  #50  [leetcode.hpp dòng 24]  Gọi qs(2, 2)
+  #51  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  2 < 2  →  SAI   | lo=2 hi=2
+  #52  [leetcode.hpp dòng 24]  Xong qs(2, 2) — quay về nơi gọi
+  #53  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=0 hi=0 p=-46 lt=1 i=2 gt=1
+  #54  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  0 < 0  →  SAI   | lo=0 hi=0
+  #55  [leetcode.hpp dòng 24]  Xong qs(0, 2) — quay về nơi gọi
+  #56  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=4 hi=11 p=-12 lt=3 i=4 gt=3
+  #57  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 11  →  ĐÚNG   | lo=4 hi=11
+  #58  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=4 hi=11 p=4 lt=4 i=4 gt=11
+  #59  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 4  →  SAI   | lo=4 hi=11 p=4 lt=4 i=4 gt=11
+  #60  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  10 > 4  →  ĐÚNG   | lo=4 hi=11 p=4 lt=4 i=4 gt=11
+  #61  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[11]  (10 ↔ 27)   | lo=4 hi=11 p=4 lt=4 i=4 gt=11
+        mảng: -49 -46 -15 -12 27 4 20 -7 38 0 19 10
+  #62  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  27 < 4  →  SAI   | lo=4 hi=11 p=4 lt=4 i=4 gt=10
+  #63  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  27 > 4  →  ĐÚNG   | lo=4 hi=11 p=4 lt=4 i=4 gt=10
+  #64  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[10]  (27 ↔ 19)   | lo=4 hi=11 p=4 lt=4 i=4 gt=10
+        mảng: -49 -46 -15 -12 19 4 20 -7 38 0 27 10
+  #65  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  19 < 4  →  SAI   | lo=4 hi=11 p=4 lt=4 i=4 gt=9
+  #66  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  19 > 4  →  ĐÚNG   | lo=4 hi=11 p=4 lt=4 i=4 gt=9
+  #67  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[9]  (19 ↔ 0)   | lo=4 hi=11 p=4 lt=4 i=4 gt=9
+        mảng: -49 -46 -15 -12 0 4 20 -7 38 19 27 10
+  #68  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  0 < 4  →  ĐÚNG   | lo=4 hi=11 p=4 lt=4 i=4 gt=8
+  #69  [leetcode.hpp dòng 31]  Đổi chỗ a[4] ↔ a[4]  (0 ↔ 0)   | lo=4 hi=11 p=4 lt=4 i=4 gt=8
+        mảng: -49 -46 -15 -12 0 4 20 -7 38 19 27 10
+  #70  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  4 < 4  →  SAI   | lo=4 hi=11 p=4 lt=5 i=5 gt=8
+  #71  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  4 > 4  →  SAI   | lo=4 hi=11 p=4 lt=5 i=5 gt=8
+  #72  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=4 hi=11 p=4 lt=5 i=6 gt=8
+  #73  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  20 < 4  →  SAI   | lo=4 hi=11 p=4 lt=5 i=6 gt=8
+  #74  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  20 > 4  →  ĐÚNG   | lo=4 hi=11 p=4 lt=5 i=6 gt=8
+  #75  [leetcode.hpp dòng 32]  Đổi chỗ a[6] ↔ a[8]  (20 ↔ 38)   | lo=4 hi=11 p=4 lt=5 i=6 gt=8
+        mảng: -49 -46 -15 -12 0 4 38 -7 20 19 27 10
+  #76  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  38 < 4  →  SAI   | lo=4 hi=11 p=4 lt=5 i=6 gt=7
+  #77  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  38 > 4  →  ĐÚNG   | lo=4 hi=11 p=4 lt=5 i=6 gt=7
+  #78  [leetcode.hpp dòng 32]  Đổi chỗ a[6] ↔ a[7]  (38 ↔ -7)   | lo=4 hi=11 p=4 lt=5 i=6 gt=7
+        mảng: -49 -46 -15 -12 0 4 -7 38 20 19 27 10
+  #79  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -7 < 4  →  ĐÚNG   | lo=4 hi=11 p=4 lt=5 i=6 gt=6
+  #80  [leetcode.hpp dòng 31]  Đổi chỗ a[5] ↔ a[6]  (4 ↔ -7)   | lo=4 hi=11 p=4 lt=5 i=6 gt=6
+        mảng: -49 -46 -15 -12 0 -7 4 38 20 19 27 10
+  #81  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  2 < 5  →  ĐÚNG   | lo=4 hi=11 p=4 lt=6 i=7 gt=6
+  #82  [leetcode.hpp dòng 24]  Gọi qs(4, 5)
+  #83  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 5  →  ĐÚNG   | lo=4 hi=5
+  #84  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=4 hi=5 p=-7 lt=4 i=4 gt=5
+  #85  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  0 < -7  →  SAI   | lo=4 hi=5 p=-7 lt=4 i=4 gt=5
+  #86  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  0 > -7  →  ĐÚNG   | lo=4 hi=5 p=-7 lt=4 i=4 gt=5
+  #87  [leetcode.hpp dòng 32]  Đổi chỗ a[4] ↔ a[5]  (0 ↔ -7)   | lo=4 hi=5 p=-7 lt=4 i=4 gt=5
+        mảng: -49 -46 -15 -12 -7 0 4 38 20 19 27 10
+  #88  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  -7 < -7  →  SAI   | lo=4 hi=5 p=-7 lt=4 i=4 gt=4
+  #89  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  -7 > -7  →  SAI   | lo=4 hi=5 p=-7 lt=4 i=4 gt=4
+  #90  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=4 hi=5 p=-7 lt=4 i=5 gt=4
+  #91  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 1  →  ĐÚNG   | lo=4 hi=5 p=-7 lt=4 i=5 gt=4
+  #92  [leetcode.hpp dòng 24]  Gọi qs(4, 3)
+  #93  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  4 < 3  →  SAI   | lo=4 hi=3
+  #94  [leetcode.hpp dòng 24]  Xong qs(4, 3) — quay về nơi gọi
+  #95  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=5 hi=5 p=-7 lt=4 i=5 gt=4
+  #96  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  5 < 5  →  SAI   | lo=5 hi=5
+  #97  [leetcode.hpp dòng 24]  Xong qs(4, 5) — quay về nơi gọi
+  #98  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=7 hi=11 p=4 lt=6 i=7 gt=6
+  #99  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  7 < 11  →  ĐÚNG   | lo=7 hi=11
+  #100  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=7 hi=11 p=10 lt=7 i=7 gt=11
+  #101  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  38 < 10  →  SAI   | lo=7 hi=11 p=10 lt=7 i=7 gt=11
+  #102  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  38 > 10  →  ĐÚNG   | lo=7 hi=11 p=10 lt=7 i=7 gt=11
+  #103  [leetcode.hpp dòng 32]  Đổi chỗ a[7] ↔ a[11]  (38 ↔ 10)   | lo=7 hi=11 p=10 lt=7 i=7 gt=11
+        mảng: -49 -46 -15 -12 -7 0 4 10 20 19 27 38
+  #104  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  10 < 10  →  SAI   | lo=7 hi=11 p=10 lt=7 i=7 gt=10
+  #105  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  10 > 10  →  SAI   | lo=7 hi=11 p=10 lt=7 i=7 gt=10
+  #106  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=7 hi=11 p=10 lt=7 i=8 gt=10
+  #107  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  20 < 10  →  SAI   | lo=7 hi=11 p=10 lt=7 i=8 gt=10
+  #108  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  20 > 10  →  ĐÚNG   | lo=7 hi=11 p=10 lt=7 i=8 gt=10
+  #109  [leetcode.hpp dòng 32]  Đổi chỗ a[8] ↔ a[10]  (20 ↔ 27)   | lo=7 hi=11 p=10 lt=7 i=8 gt=10
+        mảng: -49 -46 -15 -12 -7 0 4 10 27 19 20 38
+  #110  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  27 < 10  →  SAI   | lo=7 hi=11 p=10 lt=7 i=8 gt=9
+  #111  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  27 > 10  →  ĐÚNG   | lo=7 hi=11 p=10 lt=7 i=8 gt=9
+  #112  [leetcode.hpp dòng 32]  Đổi chỗ a[8] ↔ a[9]  (27 ↔ 19)   | lo=7 hi=11 p=10 lt=7 i=8 gt=9
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 27 20 38
+  #113  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  19 < 10  →  SAI   | lo=7 hi=11 p=10 lt=7 i=8 gt=8
+  #114  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  19 > 10  →  ĐÚNG   | lo=7 hi=11 p=10 lt=7 i=8 gt=8
+  #115  [leetcode.hpp dòng 32]  Đổi chỗ a[8] ↔ a[8]  (19 ↔ 19)   | lo=7 hi=11 p=10 lt=7 i=8 gt=8
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 27 20 38
+  #116  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  0 < 4  →  ĐÚNG   | lo=7 hi=11 p=10 lt=7 i=8 gt=7
+  #117  [leetcode.hpp dòng 24]  Gọi qs(7, 6)
+  #118  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  7 < 6  →  SAI   | lo=7 hi=6
+  #119  [leetcode.hpp dòng 24]  Xong qs(7, 6) — quay về nơi gọi
+  #120  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=8 hi=11 p=10 lt=7 i=8 gt=7
+  #121  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  8 < 11  →  ĐÚNG   | lo=8 hi=11
+  #122  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=8 hi=11 p=27 lt=8 i=8 gt=11
+  #123  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  19 < 27  →  ĐÚNG   | lo=8 hi=11 p=27 lt=8 i=8 gt=11
+  #124  [leetcode.hpp dòng 31]  Đổi chỗ a[8] ↔ a[8]  (19 ↔ 19)   | lo=8 hi=11 p=27 lt=8 i=8 gt=11
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 27 20 38
+  #125  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  27 < 27  →  SAI   | lo=8 hi=11 p=27 lt=9 i=9 gt=11
+  #126  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  27 > 27  →  SAI   | lo=8 hi=11 p=27 lt=9 i=9 gt=11
+  #127  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=8 hi=11 p=27 lt=9 i=10 gt=11
+  #128  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  20 < 27  →  ĐÚNG   | lo=8 hi=11 p=27 lt=9 i=10 gt=11
+  #129  [leetcode.hpp dòng 31]  Đổi chỗ a[9] ↔ a[10]  (27 ↔ 20)   | lo=8 hi=11 p=27 lt=9 i=10 gt=11
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+  #130  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  38 < 27  →  SAI   | lo=8 hi=11 p=27 lt=10 i=11 gt=11
+  #131  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  38 > 27  →  ĐÚNG   | lo=8 hi=11 p=27 lt=10 i=11 gt=11
+  #132  [leetcode.hpp dòng 32]  Đổi chỗ a[11] ↔ a[11]  (38 ↔ 38)   | lo=8 hi=11 p=27 lt=10 i=11 gt=11
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+  #133  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  2 < 1  →  SAI   | lo=8 hi=11 p=27 lt=10 i=11 gt=10
+  #134  [leetcode.hpp dòng 24]  Gọi qs(11, 11)
+  #135  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  11 < 11  →  SAI   | lo=11 hi=11
+  #136  [leetcode.hpp dòng 24]  Xong qs(11, 11) — quay về nơi gọi
+  #137  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=8 hi=9 p=27 lt=10 i=11 gt=10
+  #138  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  8 < 9  →  ĐÚNG   | lo=8 hi=9
+  #139  [leetcode.hpp dòng 29]  Cập nhật biến   | lo=8 hi=9 p=20 lt=8 i=8 gt=9
+  #140  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  19 < 20  →  ĐÚNG   | lo=8 hi=9 p=20 lt=8 i=8 gt=9
+  #141  [leetcode.hpp dòng 31]  Đổi chỗ a[8] ↔ a[8]  (19 ↔ 19)   | lo=8 hi=9 p=20 lt=8 i=8 gt=9
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+  #142  [leetcode.hpp dòng 31]  So sánh a[i] < p  →  20 < 20  →  SAI   | lo=8 hi=9 p=20 lt=9 i=9 gt=9
+  #143  [leetcode.hpp dòng 32]  So sánh a[i] > p  →  20 > 20  →  SAI   | lo=8 hi=9 p=20 lt=9 i=9 gt=9
+  #144  [leetcode.hpp dòng 33]  Cập nhật biến   | lo=8 hi=9 p=20 lt=9 i=10 gt=9
+  #145  [leetcode.hpp dòng 35]  Kiểm tra lt - lo < hi - gt  →  1 < 0  →  SAI   | lo=8 hi=9 p=20 lt=9 i=10 gt=9
+  #146  [leetcode.hpp dòng 24]  Gọi qs(10, 9)
+  #147  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  10 < 9  →  SAI   | lo=10 hi=9
+  #148  [leetcode.hpp dòng 24]  Xong qs(10, 9) — quay về nơi gọi
+  #149  [leetcode.hpp dòng 37]  Cập nhật biến   | lo=8 hi=8 p=20 lt=9 i=10 gt=9
+  #150  [leetcode.hpp dòng 26]  Kiểm tra lo < hi  →  8 < 8  →  SAI   | lo=8 hi=8
+  #151  [leetcode.hpp dòng 24]  Xong qs(0, 11) — quay về nơi gọi
+  #152  Kết thúc. Kết quả: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+------------------------------------------------------------------------
+Trường hợp: Lớn: 1000 số ngẫu nhiên  [lon_ngau_nhien]
+Đầu vào : 81476 507140 765508 906444 977972 950503 159353 498707 412512 981061 ... 466308 444368 469101 412266 537439 487572 479451 564807 900611 470175   (n = 1000)
+Đầu ra  : 367 974 1168 1414 4263 4559 5518 5812 6718 7192 ... 983439 984845 985133 985520 989363 994472 995032 996122 998853 999859   (n = 1000)
+Đáp án  : 367 974 1168 1414 4263 4559 5518 5812 6718 7192 ... 983439 984845 985133 985520 989363 994472 995032 996122 998853 999859   (n = 1000)
+Kết luận: ĐÚNG
+So sánh = 18229 ; Ghi mảng = 22502 ; Lời gọi đệ quy = 665 ; Độ sâu lớn nhất = 6
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số đã sắp xếp  [lon_da_sap]
+Đầu vào : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đáp án  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 110734 ; Ghi mảng = 141050 ; Lời gọi đệ quy = 3337 ; Độ sâu lớn nhất = 9
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số sắp ngược  [lon_sap_nguoc]
+Đầu vào : 5000 4999 4998 4997 4996 4995 4994 4993 4992 4991 ... 10 9 8 7 6 5 4 3 2 1   (n = 5000)
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đáp án  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 111391 ; Ghi mảng = 136474 ; Lời gọi đệ quy = 3360 ; Độ sâu lớn nhất = 10
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số, chỉ 10 giá trị  [lon_trung]
+Đầu vào : 5 9 7 5 1 9 3 9 1 7 ... 9 3 6 0 1 3 8 2 0 7   (n = 5000)
+Đầu ra  : 0 0 0 0 0 0 0 0 0 0 ... 9 9 9 9 9 9 9 9 9 9   (n = 5000)
+Đáp án  : 0 0 0 0 0 0 0 0 0 0 ... 9 9 9 9 9 9 9 9 9 9   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 25978 ; Ghi mảng = 21024 ; Lời gọi đệ quy = 11 ; Độ sâu lớn nhất = 3
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
