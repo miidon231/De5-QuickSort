@@ -8,6 +8,7 @@ Thành viên: Bành Quốc Hiếu, Nguyễn Trịnh Long, Hoàng Ngọc Quân.
 |---|---|
 | 🌐 **Xem giao diện chạy từng bước** | https://miidon231.github.io/De5-QuickSort/ |
 | 📄 **Báo cáo** | [docs/BaoCao-De5.pdf](docs/BaoCao-De5.pdf) (bản Word: [docs/BaoCao-De5.docx](docs/BaoCao-De5.docx)) |
+| 🎞️ **Slide thuyết trình** | [docs/Slide-De5-Nhom17.pdf](docs/Slide-De5-Nhom17.pdf) |
 | 💾 **Tải mã nguồn** | Nút **Code → Download ZIP** ở trên, giải nén rồi nhấp đúp `build.bat` |
 
 ![Giao diện trình bày thuật toán](charts/ui/ui1.png)
@@ -43,7 +44,7 @@ Mở giao diện: vào link GitHub Pages ở đầu trang, hoặc nhấp đúp `
 | `src/` | `sorts.hpp`, `leetcode.hpp`, `memo.hpp`, `cases.hpp` (đọc input), `trace.hpp`, `run_all.cpp`, `bench.cpp` |
 | `output/` | Kết quả từng trường hợp (.txt), `00_TONG_HOP.txt` |
 | `web/` | Giao diện trình bày (tự đưa lên GitHub Pages mỗi lần cập nhật) |
-| `docs/` | Báo cáo (PDF, Word) |
+| `docs/` | Báo cáo (PDF, Word) và slide thuyết trình (PDF) |
 | `tests/` | 32 bộ dữ liệu, `gen_data.cpp`, `MANIFEST.sha256` |
 | `results/`, `charts/` | Số đo, cấu hình máy, đồ thị |
 

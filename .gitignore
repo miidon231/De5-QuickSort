@@ -9,6 +9,7 @@ KE_HOACH.md
 docs/*
 !docs/BaoCao-De5.pdf
 !docs/BaoCao-De5.docx
+!docs/Slide-De5-Nhom17.pdf
 out/
 .vs/
 CMakeSettings.json
