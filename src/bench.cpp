@@ -5,6 +5,8 @@
 // lại cũng nhận cùng một bộ test. Mỗi cấu hình chạy 5 lượt.
 //
 // Biên dịch hai bản riêng (bộ đếm không làm sai thời gian đo):
+//   MODE_TIME  đo thời gian trên code thuần src/sap_xep.hpp
+//   MODE_COUNT đếm phép toán trên bản ghi bước src/ghi_buoc/sap_xep.hpp (khớp từng dòng)
 //   g++ -O2 -std=c++17 -DMODE_TIME  bench.cpp -o bench_time
 //   g++ -O2 -std=c++17 -DMODE_COUNT bench.cpp -o bench_count
 // Cần ngăn xếp lớn cho trường hợp suy biến: thêm -Wl,--stack,536870912 (Windows)
@@ -24,30 +26,27 @@
 #include <string>
 #include <vector>
 
-#include "sorts.hpp"
-
-using std::vector;
+#include "ghi_buoc/trace.hpp"
+#ifdef MODE_COUNT
+#include "ghi_buoc/sap_xep.hpp"
+#else
+#include "sap_xep.hpp"
+#endif
 
 static const char* DATA[] = {"random", "sorted", "reversed", "duplicates"};
 static const int SIZES[] = {1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000};
 static const int RUNS = 5;
 static const int FIXED_LIMIT = 50000;
 
-struct Algo { const char* name; void (*fn)(int*, int); };
+struct Algo { const char* name; void (*fn)(vector<int>&); };
 
-static void fixedRun(int* a, int n)  { quickSortFixed(a, 0, n - 1); }
-static void randomRun(int* a, int n) { quickSortRandom(a, 0, n - 1); }
-static void med3Run(int* a, int n)   { quickSortMedian3(a, 0, n - 1); }
-static void hoareRun(int* a, int n)  { quickSortHoare(a, 0, n - 1); }
-static void way3Run(int* a, int n)   { quickSort3Way(a, 0, n - 1); }
-static void mergeRun(int* a, int n)  { mergeSortRec(a, 0, n); }
-static void heapRun(int* a, int n)   { heapSort(a, n); }
+static void mergeRun(vector<int>& a) { mergeSort(a, 0, (int)a.size()); }   // mảng phụ cấp sẵn ngoài vùng đo
 
 static const Algo ALGOS[] = {
-    {"QS_co_dinh_Lomuto", fixedRun}, {"QS_ngau_nhien", randomRun},
-    {"QS_median_of_3", med3Run},     {"QS_Hoare", hoareRun},
-    {"QS_3_nhanh", way3Run},         {"MergeSort", mergeRun},
-    {"HeapSort", heapRun},
+    {"QS_co_dinh_Lomuto", sapChotCuoi}, {"QS_ngau_nhien", sapNgauNhien},
+    {"QS_median_of_3", sapTrungVi3},    {"QS_Hoare", sapHoare},
+    {"QS_3_nhanh", sap3Nhanh},          {"MergeSort", mergeRun},
+    {"HeapSort", sapHeap},
 };
 
 // Kiểm tra kết quả mà không dùng hàm sắp xếp có sẵn:
@@ -110,14 +109,15 @@ int main(int argc, char** argv) {
                 load(dir + "/" + DATA[dt] + "_n" + std::to_string(n) + ".txt", n);
             const DauVan vao = dauVan(input);
             for (const Algo& al : ALGOS) {
-                bool quadratic = al.fn == fixedRun && (dt == 1 || dt == 2);
+                bool quadratic = al.fn == sapChotCuoi && (dt == 1 || dt == 2);
                 if (quadratic && n > FIXED_LIMIT) continue;
                 for (int run = 1; run <= RUNS; run++) {
                     vector<int> a = input;
-                    g_aux.assign(n, 0);                    // cấp phát ngoài vùng đo
-                    tr::resetCounters(202605u + run);      // chốt ngẫu nhiên khác nhau mỗi lượt
+                    mangPhu.assign(n, 0);                  // cấp phát ngoài vùng đo
+                    tr::resetCounters();
+                    hatGiong = 202605u + run;              // chốt ngẫu nhiên khác nhau mỗi lượt
                     auto t0 = std::chrono::steady_clock::now();
-                    al.fn(a.data(), n);
+                    al.fn(a);
                     auto t1 = std::chrono::steady_clock::now();
                     if (!dungKetQua(a, vao)) {            // kiểm tra ngoài vùng đo
                         std::fprintf(stderr, "SAI: %s %s n=%d\n", al.name, DATA[dt], n);

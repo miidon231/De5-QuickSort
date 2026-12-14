@@ -38,16 +38,14 @@ function expand(events) {
 
 /* ---------------- mã nguồn ------------------------------------------------ */
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const KEYWORDS = new Set(['inline', 'int', 'void', 'double', 'long', 'bool', 'if', 'else', 'for', 'while', 'do', 'return',
-  'class', 'public', 'static', 'const', 'true', 'false']);
-const MACROS = new Set(['CMP', 'IF', 'SWAP', 'PUT', 'CALL', 'CALLN', 'WATCH', 'STEP']);
+const KEYWORDS = new Set(['int', 'void', 'double', 'long', 'unsigned', 'bool', 'if', 'else', 'for', 'while', 'do',
+  'return', 'class', 'public', 'static', 'const', 'true', 'false', 'using', 'namespace']);
 
 function paint(line) {
   return line.replace(/(\/\/.*$)|([A-Za-z_]\w*)|(\b\d+(?:\.\d+)?\b)|([<>&])/g, (m, com, word, num, sym) => {
     if (com) return `<span class="tk-com">${esc(com)}</span>`;
     if (word) {
       if (KEYWORDS.has(word)) return `<span class="tk-kw">${word}</span>`;
-      if (MACROS.has(word)) return `<span class="tk-mac">${word}</span>`;
       return word;
     }
     if (num) return `<span class="tk-num">${num}</span>`;
@@ -57,7 +55,7 @@ function paint(line) {
 
 /* Đoạn dòng [đầu, cuối] của một hàm/lớp, kèm khối chú thích phía trên */
 function blockOf(lines, name) {
-  const head = new RegExp(`^(inline\\s[^(]*\\b${name}\\s*\\(|class\\s+${name}\\b)`);
+  const head = new RegExp(`^([A-Za-z][\\w<>:&*, ]*\\s[&*]?${name}\\s*\\(|class\\s+${name}\\b)`);
   const start = lines.findIndex(l => head.test(l));
   if (start < 0) return null;
   let depth = 0, opened = false, end = start;

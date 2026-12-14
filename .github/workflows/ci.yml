@@ -1,12 +1,14 @@
 name: kiem-thu
 on: [push, pull_request]
 jobs:
-  run_all:
+  chay_het:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Kiem tra bo du lieu
         run: cd tests && sha256sum -c MANIFEST.sha256
+      - name: Ban ghi buoc khop tung dong voi code thuan
+        run: python3 src/ghi_buoc/kiem_tra_khop.py
       - name: Bien dich va chay moi truong hop
         run: make run
       - name: Bien dich chuong trinh do

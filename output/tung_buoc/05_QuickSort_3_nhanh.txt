@@ -1,0 +1,2179 @@
+﻿QuickSort — phân hoạch 3 nhánh
+26 trường hợp có sẵn
+------------------------------------------------------------------------
+Trường hợp: Bộ mẫu 10 phần tử  [de_bai]
+Đầu vào : 29 10 14 37 14 3 29 18 12 16
+Đầu ra  : 3 10 12 14 14 16 18 29 29 37
+Đáp án  : 3 10 12 14 14 16 18 29 29 37
+Kết luận: ĐÚNG
+So sánh = 33 ; Ghi mảng = 28 ; Lời gọi đệ quy = 9 ; Độ sâu lớn nhất = 4
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 9)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 9  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=14 trai=0 i=0 phai=9
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  29 < 14  →  SAI   | chot=14 trai=0 i=0 phai=9
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  29 > 14  →  ĐÚNG   | chot=14 trai=0 i=0 phai=9
+  #6  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[9]  (29 ↔ 16)   | chot=14 trai=0 i=0 phai=9
+        mảng: 16 10 14 37 14 3 29 18 12 29
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  16 < 14  →  SAI   | chot=14 trai=0 i=0 phai=8
+  #8  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  16 > 14  →  ĐÚNG   | chot=14 trai=0 i=0 phai=8
+  #9  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[8]  (16 ↔ 12)   | chot=14 trai=0 i=0 phai=8
+        mảng: 12 10 14 37 14 3 29 18 16 29
+  #10  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  12 < 14  →  ĐÚNG   | chot=14 trai=0 i=0 phai=7
+  #11  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (12 ↔ 12)   | chot=14 trai=0 i=0 phai=7
+        mảng: 12 10 14 37 14 3 29 18 16 29
+  #12  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 14  →  ĐÚNG   | chot=14 trai=1 i=1 phai=7
+  #13  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[1]  (10 ↔ 10)   | chot=14 trai=1 i=1 phai=7
+        mảng: 12 10 14 37 14 3 29 18 16 29
+  #14  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  14 < 14  →  SAI   | chot=14 trai=2 i=2 phai=7
+  #15  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  14 > 14  →  SAI   | chot=14 trai=2 i=2 phai=7
+  #16  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=14 trai=2 i=3 phai=7
+  #17  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  37 < 14  →  SAI   | chot=14 trai=2 i=3 phai=7
+  #18  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  37 > 14  →  ĐÚNG   | chot=14 trai=2 i=3 phai=7
+  #19  [sap_xep.hpp dòng 121]  Đổi chỗ a[3] ↔ a[7]  (37 ↔ 18)   | chot=14 trai=2 i=3 phai=7
+        mảng: 12 10 14 18 14 3 29 37 16 29
+  #20  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  18 < 14  →  SAI   | chot=14 trai=2 i=3 phai=6
+  #21  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  18 > 14  →  ĐÚNG   | chot=14 trai=2 i=3 phai=6
+  #22  [sap_xep.hpp dòng 121]  Đổi chỗ a[3] ↔ a[6]  (18 ↔ 29)   | chot=14 trai=2 i=3 phai=6
+        mảng: 12 10 14 29 14 3 18 37 16 29
+  #23  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  29 < 14  →  SAI   | chot=14 trai=2 i=3 phai=5
+  #24  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  29 > 14  →  ĐÚNG   | chot=14 trai=2 i=3 phai=5
+  #25  [sap_xep.hpp dòng 121]  Đổi chỗ a[3] ↔ a[5]  (29 ↔ 3)   | chot=14 trai=2 i=3 phai=5
+        mảng: 12 10 14 3 14 29 18 37 16 29
+  #26  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 14  →  ĐÚNG   | chot=14 trai=2 i=3 phai=4
+  #27  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[3]  (14 ↔ 3)   | chot=14 trai=2 i=3 phai=4
+        mảng: 12 10 3 14 14 29 18 37 16 29
+  #28  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  14 < 14  →  SAI   | chot=14 trai=3 i=4 phai=4
+  #29  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  14 > 14  →  SAI   | chot=14 trai=3 i=4 phai=4
+  #30  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=14 trai=3 i=5 phai=4
+  #31  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 2)
+  #32  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 2  →  ĐÚNG
+  #33  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=10 trai=0 i=0 phai=2
+  #34  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  12 < 10  →  SAI   | chot=10 trai=0 i=0 phai=2
+  #35  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  12 > 10  →  ĐÚNG   | chot=10 trai=0 i=0 phai=2
+  #36  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[2]  (12 ↔ 3)   | chot=10 trai=0 i=0 phai=2
+        mảng: 3 10 12 14 14 29 18 37 16 29
+  #37  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 10  →  ĐÚNG   | chot=10 trai=0 i=0 phai=1
+  #38  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (3 ↔ 3)   | chot=10 trai=0 i=0 phai=1
+        mảng: 3 10 12 14 14 29 18 37 16 29
+  #39  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 10  →  SAI   | chot=10 trai=1 i=1 phai=1
+  #40  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  10 > 10  →  SAI   | chot=10 trai=1 i=1 phai=1
+  #41  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=10 trai=1 i=2 phai=1
+  #42  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 0)
+  #43  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #44  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 0) — quay về nơi gọi
+  #45  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 2)
+  #46  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 2  →  SAI
+  #47  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 2) — quay về nơi gọi
+  #48  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 2) — quay về nơi gọi
+  #49  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 9)
+  #50  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 9  →  ĐÚNG
+  #51  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=29 trai=5 i=5 phai=9
+  #52  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  29 < 29  →  SAI   | chot=29 trai=5 i=5 phai=9
+  #53  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  29 > 29  →  SAI   | chot=29 trai=5 i=5 phai=9
+  #54  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=29 trai=5 i=6 phai=9
+  #55  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  18 < 29  →  ĐÚNG   | chot=29 trai=5 i=6 phai=9
+  #56  [sap_xep.hpp dòng 120]  Đổi chỗ a[5] ↔ a[6]  (29 ↔ 18)   | chot=29 trai=5 i=6 phai=9
+        mảng: 3 10 12 14 14 18 29 37 16 29
+  #57  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  37 < 29  →  SAI   | chot=29 trai=6 i=7 phai=9
+  #58  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  37 > 29  →  ĐÚNG   | chot=29 trai=6 i=7 phai=9
+  #59  [sap_xep.hpp dòng 121]  Đổi chỗ a[7] ↔ a[9]  (37 ↔ 29)   | chot=29 trai=6 i=7 phai=9
+        mảng: 3 10 12 14 14 18 29 29 16 37
+  #60  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  29 < 29  →  SAI   | chot=29 trai=6 i=7 phai=8
+  #61  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  29 > 29  →  SAI   | chot=29 trai=6 i=7 phai=8
+  #62  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=29 trai=6 i=8 phai=8
+  #63  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  16 < 29  →  ĐÚNG   | chot=29 trai=6 i=8 phai=8
+  #64  [sap_xep.hpp dòng 120]  Đổi chỗ a[6] ↔ a[8]  (29 ↔ 16)   | chot=29 trai=6 i=8 phai=8
+        mảng: 3 10 12 14 14 18 16 29 29 37
+  #65  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 6)
+  #66  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 6  →  ĐÚNG
+  #67  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=18 trai=5 i=5 phai=6
+  #68  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  18 < 18  →  SAI   | chot=18 trai=5 i=5 phai=6
+  #69  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  18 > 18  →  SAI   | chot=18 trai=5 i=5 phai=6
+  #70  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=18 trai=5 i=6 phai=6
+  #71  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  16 < 18  →  ĐÚNG   | chot=18 trai=5 i=6 phai=6
+  #72  [sap_xep.hpp dòng 120]  Đổi chỗ a[5] ↔ a[6]  (18 ↔ 16)   | chot=18 trai=5 i=6 phai=6
+        mảng: 3 10 12 14 14 16 18 29 29 37
+  #73  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 5)
+  #74  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 5  →  SAI
+  #75  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 5) — quay về nơi gọi
+  #76  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(7, 6)
+  #77  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  7 < 6  →  SAI
+  #78  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(7, 6) — quay về nơi gọi
+  #79  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 6) — quay về nơi gọi
+  #80  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(9, 9)
+  #81  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  9 < 9  →  SAI
+  #82  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(9, 9) — quay về nơi gọi
+  #83  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 9) — quay về nơi gọi
+  #84  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 9) — quay về nơi gọi
+  #85  Kết thúc. Kết quả: 3 10 12 14 14 16 18 29 29 37
+------------------------------------------------------------------------
+Trường hợp: Mảng rỗng  [rong]
+Đầu vào : (rỗng)
+Đầu ra  : (rỗng)
+Đáp án  : (rỗng)
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, -1)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #3  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, -1) — quay về nơi gọi
+  #4  Kết thúc. Kết quả: (rỗng)
+------------------------------------------------------------------------
+Trường hợp: 1 phần tử  [mot]
+Đầu vào : 42
+Đầu ra  : 42
+Đáp án  : 42
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 0)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #3  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 0) — quay về nơi gọi
+  #4  Kết thúc. Kết quả: 42
+------------------------------------------------------------------------
+Trường hợp: 2 phần tử đã đúng thứ tự  [hai_tang]
+Đầu vào : 1 2
+Đầu ra  : 1 2
+Đáp án  : 1 2
+Kết luận: ĐÚNG
+So sánh = 4 ; Ghi mảng = 2 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 1)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 1  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=1 trai=0 i=0 phai=1
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 1  →  SAI   | chot=1 trai=0 i=0 phai=1
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  1 > 1  →  SAI   | chot=1 trai=0 i=0 phai=1
+  #6  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=1 trai=0 i=1 phai=1
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 1  →  SAI   | chot=1 trai=0 i=1 phai=1
+  #8  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  2 > 1  →  ĐÚNG   | chot=1 trai=0 i=1 phai=1
+  #9  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | chot=1 trai=0 i=1 phai=1
+        mảng: 1 2
+  #10  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, -1)
+  #11  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #12  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, -1) — quay về nơi gọi
+  #13  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 1)
+  #14  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 1  →  SAI
+  #15  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 1) — quay về nơi gọi
+  #16  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 1) — quay về nơi gọi
+  #17  Kết thúc. Kết quả: 1 2
+------------------------------------------------------------------------
+Trường hợp: 2 phần tử sai thứ tự  [hai_giam]
+Đầu vào : 2 1
+Đầu ra  : 1 2
+Đáp án  : 1 2
+Kết luận: ĐÚNG
+So sánh = 3 ; Ghi mảng = 2 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 1)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 1  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=2 trai=0 i=0 phai=1
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 2  →  SAI   | chot=2 trai=0 i=0 phai=1
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  2 > 2  →  SAI   | chot=2 trai=0 i=0 phai=1
+  #6  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=2 trai=0 i=1 phai=1
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 2  →  ĐÚNG   | chot=2 trai=0 i=1 phai=1
+  #8  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)   | chot=2 trai=0 i=1 phai=1
+        mảng: 1 2
+  #9  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 0)
+  #10  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #11  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 0) — quay về nơi gọi
+  #12  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 1)
+  #13  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 1  →  SAI
+  #14  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 1) — quay về nơi gọi
+  #15  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 1) — quay về nơi gọi
+  #16  Kết thúc. Kết quả: 1 2
+------------------------------------------------------------------------
+Trường hợp: 3 phần tử  [ba]
+Đầu vào : 3 1 2
+Đầu ra  : 1 2 3
+Đáp án  : 1 2 3
+Kết luận: ĐÚNG
+So sánh = 5 ; Ghi mảng = 4 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 2)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 2  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=2 trai=0 i=0 phai=2
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 2  →  SAI   | chot=2 trai=0 i=0 phai=2
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  3 > 2  →  ĐÚNG   | chot=2 trai=0 i=0 phai=2
+  #6  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[2]  (3 ↔ 2)   | chot=2 trai=0 i=0 phai=2
+        mảng: 2 1 3
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 2  →  SAI   | chot=2 trai=0 i=0 phai=1
+  #8  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  2 > 2  →  SAI   | chot=2 trai=0 i=0 phai=1
+  #9  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=2 trai=0 i=1 phai=1
+  #10  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 2  →  ĐÚNG   | chot=2 trai=0 i=1 phai=1
+  #11  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)   | chot=2 trai=0 i=1 phai=1
+        mảng: 1 2 3
+  #12  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 0)
+  #13  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #14  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 0) — quay về nơi gọi
+  #15  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 2)
+  #16  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 2  →  SAI
+  #17  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 2) — quay về nơi gọi
+  #18  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 2) — quay về nơi gọi
+  #19  Kết thúc. Kết quả: 1 2 3
+------------------------------------------------------------------------
+Trường hợp: Đã sắp xếp  [da_sap]
+Đầu vào : 1 2 3 4 5 6 7 8 9 10
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 45 ; Ghi mảng = 42 ; Lời gọi đệ quy = 15 ; Độ sâu lớn nhất = 5
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 9)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 9  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=5 trai=0 i=0 phai=9
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 5  →  ĐÚNG   | chot=5 trai=0 i=0 phai=9
+  #5  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | chot=5 trai=0 i=0 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #6  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 5  →  ĐÚNG   | chot=5 trai=1 i=1 phai=9
+  #7  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | chot=5 trai=1 i=1 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #8  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 5  →  ĐÚNG   | chot=5 trai=2 i=2 phai=9
+  #9  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | chot=5 trai=2 i=2 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #10  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 5  →  ĐÚNG   | chot=5 trai=3 i=3 phai=9
+  #11  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | chot=5 trai=3 i=3 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #12  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 5  →  SAI   | chot=5 trai=4 i=4 phai=9
+  #13  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  5 > 5  →  SAI   | chot=5 trai=4 i=4 phai=9
+  #14  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=5 trai=4 i=5 phai=9
+  #15  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 5  →  SAI   | chot=5 trai=4 i=5 phai=9
+  #16  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  6 > 5  →  ĐÚNG   | chot=5 trai=4 i=5 phai=9
+  #17  [sap_xep.hpp dòng 121]  Đổi chỗ a[5] ↔ a[9]  (6 ↔ 10)   | chot=5 trai=4 i=5 phai=9
+        mảng: 1 2 3 4 5 10 7 8 9 6
+  #18  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 5  →  SAI   | chot=5 trai=4 i=5 phai=8
+  #19  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  10 > 5  →  ĐÚNG   | chot=5 trai=4 i=5 phai=8
+  #20  [sap_xep.hpp dòng 121]  Đổi chỗ a[5] ↔ a[8]  (10 ↔ 9)   | chot=5 trai=4 i=5 phai=8
+        mảng: 1 2 3 4 5 9 7 8 10 6
+  #21  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  9 < 5  →  SAI   | chot=5 trai=4 i=5 phai=7
+  #22  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  9 > 5  →  ĐÚNG   | chot=5 trai=4 i=5 phai=7
+  #23  [sap_xep.hpp dòng 121]  Đổi chỗ a[5] ↔ a[7]  (9 ↔ 8)   | chot=5 trai=4 i=5 phai=7
+        mảng: 1 2 3 4 5 8 7 9 10 6
+  #24  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 5  →  SAI   | chot=5 trai=4 i=5 phai=6
+  #25  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 5  →  ĐÚNG   | chot=5 trai=4 i=5 phai=6
+  #26  [sap_xep.hpp dòng 121]  Đổi chỗ a[5] ↔ a[6]  (8 ↔ 7)   | chot=5 trai=4 i=5 phai=6
+        mảng: 1 2 3 4 5 7 8 9 10 6
+  #27  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 5  →  SAI   | chot=5 trai=4 i=5 phai=5
+  #28  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 5  →  ĐÚNG   | chot=5 trai=4 i=5 phai=5
+  #29  [sap_xep.hpp dòng 121]  Đổi chỗ a[5] ↔ a[5]  (7 ↔ 7)   | chot=5 trai=4 i=5 phai=5
+        mảng: 1 2 3 4 5 7 8 9 10 6
+  #30  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 3)
+  #31  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 3  →  ĐÚNG
+  #32  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=1 trai=0 i=0 phai=3
+  #33  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 1  →  SAI   | chot=1 trai=0 i=0 phai=3
+  #34  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  1 > 1  →  SAI   | chot=1 trai=0 i=0 phai=3
+  #35  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=1 trai=0 i=1 phai=3
+  #36  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 1  →  SAI   | chot=1 trai=0 i=1 phai=3
+  #37  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  2 > 1  →  ĐÚNG   | chot=1 trai=0 i=1 phai=3
+  #38  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[3]  (2 ↔ 4)   | chot=1 trai=0 i=1 phai=3
+        mảng: 1 4 3 2 5 7 8 9 10 6
+  #39  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 1  →  SAI   | chot=1 trai=0 i=1 phai=2
+  #40  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 1  →  ĐÚNG   | chot=1 trai=0 i=1 phai=2
+  #41  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[2]  (4 ↔ 3)   | chot=1 trai=0 i=1 phai=2
+        mảng: 1 3 4 2 5 7 8 9 10 6
+  #42  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 1  →  SAI   | chot=1 trai=0 i=1 phai=1
+  #43  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  3 > 1  →  ĐÚNG   | chot=1 trai=0 i=1 phai=1
+  #44  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[1]  (3 ↔ 3)   | chot=1 trai=0 i=1 phai=1
+        mảng: 1 3 4 2 5 7 8 9 10 6
+  #45  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, -1)
+  #46  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #47  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, -1) — quay về nơi gọi
+  #48  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 3)
+  #49  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 3  →  ĐÚNG
+  #50  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=4 trai=1 i=1 phai=3
+  #51  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 4  →  ĐÚNG   | chot=4 trai=1 i=1 phai=3
+  #52  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[1]  (3 ↔ 3)   | chot=4 trai=1 i=1 phai=3
+        mảng: 1 3 4 2 5 7 8 9 10 6
+  #53  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 4  →  SAI   | chot=4 trai=2 i=2 phai=3
+  #54  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 4  →  SAI   | chot=4 trai=2 i=2 phai=3
+  #55  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=4 trai=2 i=3 phai=3
+  #56  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 4  →  ĐÚNG   | chot=4 trai=2 i=3 phai=3
+  #57  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[3]  (4 ↔ 2)   | chot=4 trai=2 i=3 phai=3
+        mảng: 1 3 2 4 5 7 8 9 10 6
+  #58  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 2)
+  #59  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 2  →  ĐÚNG
+  #60  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=3 trai=1 i=1 phai=2
+  #61  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 3  →  SAI   | chot=3 trai=1 i=1 phai=2
+  #62  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  3 > 3  →  SAI   | chot=3 trai=1 i=1 phai=2
+  #63  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=3 trai=1 i=2 phai=2
+  #64  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 3  →  ĐÚNG   | chot=3 trai=1 i=2 phai=2
+  #65  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[2]  (3 ↔ 2)   | chot=3 trai=1 i=2 phai=2
+        mảng: 1 2 3 4 5 7 8 9 10 6
+  #66  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 1)
+  #67  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 1  →  SAI
+  #68  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 1) — quay về nơi gọi
+  #69  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 2)
+  #70  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 2  →  SAI
+  #71  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 2) — quay về nơi gọi
+  #72  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 2) — quay về nơi gọi
+  #73  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(4, 3)
+  #74  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  4 < 3  →  SAI
+  #75  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(4, 3) — quay về nơi gọi
+  #76  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 3) — quay về nơi gọi
+  #77  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 3) — quay về nơi gọi
+  #78  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 9)
+  #79  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 9  →  ĐÚNG
+  #80  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=8 trai=5 i=5 phai=9
+  #81  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 8  →  ĐÚNG   | chot=8 trai=5 i=5 phai=9
+  #82  [sap_xep.hpp dòng 120]  Đổi chỗ a[5] ↔ a[5]  (7 ↔ 7)   | chot=8 trai=5 i=5 phai=9
+        mảng: 1 2 3 4 5 7 8 9 10 6
+  #83  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 8  →  SAI   | chot=8 trai=6 i=6 phai=9
+  #84  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 8  →  SAI   | chot=8 trai=6 i=6 phai=9
+  #85  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=8 trai=6 i=7 phai=9
+  #86  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  9 < 8  →  SAI   | chot=8 trai=6 i=7 phai=9
+  #87  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  9 > 8  →  ĐÚNG   | chot=8 trai=6 i=7 phai=9
+  #88  [sap_xep.hpp dòng 121]  Đổi chỗ a[7] ↔ a[9]  (9 ↔ 6)   | chot=8 trai=6 i=7 phai=9
+        mảng: 1 2 3 4 5 7 8 6 10 9
+  #89  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 8  →  ĐÚNG   | chot=8 trai=6 i=7 phai=8
+  #90  [sap_xep.hpp dòng 120]  Đổi chỗ a[6] ↔ a[7]  (8 ↔ 6)   | chot=8 trai=6 i=7 phai=8
+        mảng: 1 2 3 4 5 7 6 8 10 9
+  #91  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 8  →  SAI   | chot=8 trai=7 i=8 phai=8
+  #92  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  10 > 8  →  ĐÚNG   | chot=8 trai=7 i=8 phai=8
+  #93  [sap_xep.hpp dòng 121]  Đổi chỗ a[8] ↔ a[8]  (10 ↔ 10)   | chot=8 trai=7 i=8 phai=8
+        mảng: 1 2 3 4 5 7 6 8 10 9
+  #94  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 6)
+  #95  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 6  →  ĐÚNG
+  #96  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=7 trai=5 i=5 phai=6
+  #97  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 7  →  SAI   | chot=7 trai=5 i=5 phai=6
+  #98  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 7  →  SAI   | chot=7 trai=5 i=5 phai=6
+  #99  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=7 trai=5 i=6 phai=6
+  #100  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 7  →  ĐÚNG   | chot=7 trai=5 i=6 phai=6
+  #101  [sap_xep.hpp dòng 120]  Đổi chỗ a[5] ↔ a[6]  (7 ↔ 6)   | chot=7 trai=5 i=6 phai=6
+        mảng: 1 2 3 4 5 6 7 8 10 9
+  #102  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 5)
+  #103  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 5  →  SAI
+  #104  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 5) — quay về nơi gọi
+  #105  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(7, 6)
+  #106  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  7 < 6  →  SAI
+  #107  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(7, 6) — quay về nơi gọi
+  #108  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 6) — quay về nơi gọi
+  #109  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(8, 9)
+  #110  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  8 < 9  →  ĐÚNG
+  #111  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=10 trai=8 i=8 phai=9
+  #112  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 10  →  SAI   | chot=10 trai=8 i=8 phai=9
+  #113  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  10 > 10  →  SAI   | chot=10 trai=8 i=8 phai=9
+  #114  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=10 trai=8 i=9 phai=9
+  #115  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  9 < 10  →  ĐÚNG   | chot=10 trai=8 i=9 phai=9
+  #116  [sap_xep.hpp dòng 120]  Đổi chỗ a[8] ↔ a[9]  (10 ↔ 9)   | chot=10 trai=8 i=9 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #117  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(8, 8)
+  #118  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  8 < 8  →  SAI
+  #119  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(8, 8) — quay về nơi gọi
+  #120  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(10, 9)
+  #121  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  10 < 9  →  SAI
+  #122  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(10, 9) — quay về nơi gọi
+  #123  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(8, 9) — quay về nơi gọi
+  #124  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 9) — quay về nơi gọi
+  #125  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 9) — quay về nơi gọi
+  #126  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Sắp xếp ngược  [sap_nguoc]
+Đầu vào : 10 9 8 7 6 5 4 3 2 1
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 44 ; Ghi mảng = 44 ; Lời gọi đệ quy = 13 ; Độ sâu lớn nhất = 5
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 9)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 9  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=6 trai=0 i=0 phai=9
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 6  →  SAI   | chot=6 trai=0 i=0 phai=9
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  10 > 6  →  ĐÚNG   | chot=6 trai=0 i=0 phai=9
+  #6  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[9]  (10 ↔ 1)   | chot=6 trai=0 i=0 phai=9
+        mảng: 1 9 8 7 6 5 4 3 2 10
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 6  →  ĐÚNG   | chot=6 trai=0 i=0 phai=8
+  #8  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | chot=6 trai=0 i=0 phai=8
+        mảng: 1 9 8 7 6 5 4 3 2 10
+  #9  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  9 < 6  →  SAI   | chot=6 trai=1 i=1 phai=8
+  #10  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  9 > 6  →  ĐÚNG   | chot=6 trai=1 i=1 phai=8
+  #11  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[8]  (9 ↔ 2)   | chot=6 trai=1 i=1 phai=8
+        mảng: 1 2 8 7 6 5 4 3 9 10
+  #12  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 6  →  ĐÚNG   | chot=6 trai=1 i=1 phai=7
+  #13  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | chot=6 trai=1 i=1 phai=7
+        mảng: 1 2 8 7 6 5 4 3 9 10
+  #14  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 6  →  SAI   | chot=6 trai=2 i=2 phai=7
+  #15  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 6  →  ĐÚNG   | chot=6 trai=2 i=2 phai=7
+  #16  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[7]  (8 ↔ 3)   | chot=6 trai=2 i=2 phai=7
+        mảng: 1 2 3 7 6 5 4 8 9 10
+  #17  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 6  →  ĐÚNG   | chot=6 trai=2 i=2 phai=6
+  #18  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | chot=6 trai=2 i=2 phai=6
+        mảng: 1 2 3 7 6 5 4 8 9 10
+  #19  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 6  →  SAI   | chot=6 trai=3 i=3 phai=6
+  #20  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 6  →  ĐÚNG   | chot=6 trai=3 i=3 phai=6
+  #21  [sap_xep.hpp dòng 121]  Đổi chỗ a[3] ↔ a[6]  (7 ↔ 4)   | chot=6 trai=3 i=3 phai=6
+        mảng: 1 2 3 4 6 5 7 8 9 10
+  #22  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 6  →  ĐÚNG   | chot=6 trai=3 i=3 phai=5
+  #23  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | chot=6 trai=3 i=3 phai=5
+        mảng: 1 2 3 4 6 5 7 8 9 10
+  #24  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 6  →  SAI   | chot=6 trai=4 i=4 phai=5
+  #25  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  6 > 6  →  SAI   | chot=6 trai=4 i=4 phai=5
+  #26  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=6 trai=4 i=5 phai=5
+  #27  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 6  →  ĐÚNG   | chot=6 trai=4 i=5 phai=5
+  #28  [sap_xep.hpp dòng 120]  Đổi chỗ a[4] ↔ a[5]  (6 ↔ 5)   | chot=6 trai=4 i=5 phai=5
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #29  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 4)
+  #30  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 4  →  ĐÚNG
+  #31  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=5 trai=0 i=0 phai=4
+  #32  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 5  →  ĐÚNG   | chot=5 trai=0 i=0 phai=4
+  #33  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | chot=5 trai=0 i=0 phai=4
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #34  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 5  →  ĐÚNG   | chot=5 trai=1 i=1 phai=4
+  #35  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | chot=5 trai=1 i=1 phai=4
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #36  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 5  →  ĐÚNG   | chot=5 trai=2 i=2 phai=4
+  #37  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | chot=5 trai=2 i=2 phai=4
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #38  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 5  →  ĐÚNG   | chot=5 trai=3 i=3 phai=4
+  #39  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | chot=5 trai=3 i=3 phai=4
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #40  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 5  →  SAI   | chot=5 trai=4 i=4 phai=4
+  #41  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  5 > 5  →  SAI   | chot=5 trai=4 i=4 phai=4
+  #42  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=5 trai=4 i=5 phai=4
+  #43  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 3)
+  #44  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 3  →  ĐÚNG
+  #45  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=1 trai=0 i=0 phai=3
+  #46  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 1  →  SAI   | chot=1 trai=0 i=0 phai=3
+  #47  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  1 > 1  →  SAI   | chot=1 trai=0 i=0 phai=3
+  #48  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=1 trai=0 i=1 phai=3
+  #49  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 1  →  SAI   | chot=1 trai=0 i=1 phai=3
+  #50  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  2 > 1  →  ĐÚNG   | chot=1 trai=0 i=1 phai=3
+  #51  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[3]  (2 ↔ 4)   | chot=1 trai=0 i=1 phai=3
+        mảng: 1 4 3 2 5 6 7 8 9 10
+  #52  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 1  →  SAI   | chot=1 trai=0 i=1 phai=2
+  #53  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 1  →  ĐÚNG   | chot=1 trai=0 i=1 phai=2
+  #54  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[2]  (4 ↔ 3)   | chot=1 trai=0 i=1 phai=2
+        mảng: 1 3 4 2 5 6 7 8 9 10
+  #55  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 1  →  SAI   | chot=1 trai=0 i=1 phai=1
+  #56  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  3 > 1  →  ĐÚNG   | chot=1 trai=0 i=1 phai=1
+  #57  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[1]  (3 ↔ 3)   | chot=1 trai=0 i=1 phai=1
+        mảng: 1 3 4 2 5 6 7 8 9 10
+  #58  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, -1)
+  #59  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #60  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, -1) — quay về nơi gọi
+  #61  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 3)
+  #62  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 3  →  ĐÚNG
+  #63  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=3 trai=1 i=1 phai=3
+  #64  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 3  →  SAI   | chot=3 trai=1 i=1 phai=3
+  #65  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  3 > 3  →  SAI   | chot=3 trai=1 i=1 phai=3
+  #66  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=3 trai=1 i=2 phai=3
+  #67  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 3  →  SAI   | chot=3 trai=1 i=2 phai=3
+  #68  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 3  →  ĐÚNG   | chot=3 trai=1 i=2 phai=3
+  #69  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[3]  (4 ↔ 2)   | chot=3 trai=1 i=2 phai=3
+        mảng: 1 3 2 4 5 6 7 8 9 10
+  #70  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 3  →  ĐÚNG   | chot=3 trai=1 i=2 phai=2
+  #71  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[2]  (3 ↔ 2)   | chot=3 trai=1 i=2 phai=2
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #72  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 1)
+  #73  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 1  →  SAI
+  #74  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 1) — quay về nơi gọi
+  #75  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 3)
+  #76  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 3  →  SAI
+  #77  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 3) — quay về nơi gọi
+  #78  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 3) — quay về nơi gọi
+  #79  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 3) — quay về nơi gọi
+  #80  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 4)
+  #81  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 4  →  SAI
+  #82  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 4) — quay về nơi gọi
+  #83  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 4) — quay về nơi gọi
+  #84  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(6, 9)
+  #85  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  6 < 9  →  ĐÚNG
+  #86  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=9 trai=6 i=6 phai=9
+  #87  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 9  →  ĐÚNG   | chot=9 trai=6 i=6 phai=9
+  #88  [sap_xep.hpp dòng 120]  Đổi chỗ a[6] ↔ a[6]  (7 ↔ 7)   | chot=9 trai=6 i=6 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #89  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 9  →  ĐÚNG   | chot=9 trai=7 i=7 phai=9
+  #90  [sap_xep.hpp dòng 120]  Đổi chỗ a[7] ↔ a[7]  (8 ↔ 8)   | chot=9 trai=7 i=7 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #91  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  9 < 9  →  SAI   | chot=9 trai=8 i=8 phai=9
+  #92  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  9 > 9  →  SAI   | chot=9 trai=8 i=8 phai=9
+  #93  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=9 trai=8 i=9 phai=9
+  #94  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 9  →  SAI   | chot=9 trai=8 i=9 phai=9
+  #95  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  10 > 9  →  ĐÚNG   | chot=9 trai=8 i=9 phai=9
+  #96  [sap_xep.hpp dòng 121]  Đổi chỗ a[9] ↔ a[9]  (10 ↔ 10)   | chot=9 trai=8 i=9 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #97  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(6, 7)
+  #98  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  6 < 7  →  ĐÚNG
+  #99  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=7 trai=6 i=6 phai=7
+  #100  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 7  →  SAI   | chot=7 trai=6 i=6 phai=7
+  #101  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 7  →  SAI   | chot=7 trai=6 i=6 phai=7
+  #102  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=7 trai=6 i=7 phai=7
+  #103  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 7  →  SAI   | chot=7 trai=6 i=7 phai=7
+  #104  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 7  →  ĐÚNG   | chot=7 trai=6 i=7 phai=7
+  #105  [sap_xep.hpp dòng 121]  Đổi chỗ a[7] ↔ a[7]  (8 ↔ 8)   | chot=7 trai=6 i=7 phai=7
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #106  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(6, 5)
+  #107  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  6 < 5  →  SAI
+  #108  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(6, 5) — quay về nơi gọi
+  #109  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(7, 7)
+  #110  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  7 < 7  →  SAI
+  #111  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(7, 7) — quay về nơi gọi
+  #112  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(6, 7) — quay về nơi gọi
+  #113  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(9, 9)
+  #114  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  9 < 9  →  SAI
+  #115  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(9, 9) — quay về nơi gọi
+  #116  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(6, 9) — quay về nơi gọi
+  #117  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 9) — quay về nơi gọi
+  #118  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Toàn bằng nhau  [toan_bang]
+Đầu vào : 7 7 7 7 7 7 7 7
+Đầu ra  : 7 7 7 7 7 7 7 7
+Đáp án  : 7 7 7 7 7 7 7 7
+Kết luận: ĐÚNG
+So sánh = 16 ; Ghi mảng = 0 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 7)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 7  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=7 trai=0 i=0 phai=7
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 7  →  SAI   | chot=7 trai=0 i=0 phai=7
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 7  →  SAI   | chot=7 trai=0 i=0 phai=7
+  #6  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=7 trai=0 i=1 phai=7
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 7  →  SAI   | chot=7 trai=0 i=1 phai=7
+  #8  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 7  →  SAI   | chot=7 trai=0 i=1 phai=7
+  #9  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=7 trai=0 i=2 phai=7
+  #10  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 7  →  SAI   | chot=7 trai=0 i=2 phai=7
+  #11  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 7  →  SAI   | chot=7 trai=0 i=2 phai=7
+  #12  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=7 trai=0 i=3 phai=7
+  #13  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 7  →  SAI   | chot=7 trai=0 i=3 phai=7
+  #14  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 7  →  SAI   | chot=7 trai=0 i=3 phai=7
+  #15  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=7 trai=0 i=4 phai=7
+  #16  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 7  →  SAI   | chot=7 trai=0 i=4 phai=7
+  #17  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 7  →  SAI   | chot=7 trai=0 i=4 phai=7
+  #18  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=7 trai=0 i=5 phai=7
+  #19  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 7  →  SAI   | chot=7 trai=0 i=5 phai=7
+  #20  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 7  →  SAI   | chot=7 trai=0 i=5 phai=7
+  #21  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=7 trai=0 i=6 phai=7
+  #22  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 7  →  SAI   | chot=7 trai=0 i=6 phai=7
+  #23  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 7  →  SAI   | chot=7 trai=0 i=6 phai=7
+  #24  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=7 trai=0 i=7 phai=7
+  #25  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 7  →  SAI   | chot=7 trai=0 i=7 phai=7
+  #26  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 7  →  SAI   | chot=7 trai=0 i=7 phai=7
+  #27  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=7 trai=0 i=8 phai=7
+  #28  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, -1)
+  #29  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #30  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, -1) — quay về nơi gọi
+  #31  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(8, 7)
+  #32  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  8 < 7  →  SAI
+  #33  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(8, 7) — quay về nơi gọi
+  #34  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 7) — quay về nơi gọi
+  #35  Kết thúc. Kết quả: 7 7 7 7 7 7 7 7
+------------------------------------------------------------------------
+Trường hợp: Chỉ có 2 giá trị  [hai_gia_tri]
+Đầu vào : 1 0 1 0 1 0 1 0
+Đầu ra  : 0 0 0 0 1 1 1 1
+Đáp án  : 0 0 0 0 1 1 1 1
+Kết luận: ĐÚNG
+So sánh = 20 ; Ghi mảng = 8 ; Lời gọi đệ quy = 5 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 7)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 7  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=1 trai=0 i=0 phai=7
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 1  →  SAI   | chot=1 trai=0 i=0 phai=7
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  1 > 1  →  SAI   | chot=1 trai=0 i=0 phai=7
+  #6  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=1 trai=0 i=1 phai=7
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < 1  →  ĐÚNG   | chot=1 trai=0 i=1 phai=7
+  #8  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[1]  (1 ↔ 0)   | chot=1 trai=0 i=1 phai=7
+        mảng: 0 1 1 0 1 0 1 0
+  #9  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 1  →  SAI   | chot=1 trai=1 i=2 phai=7
+  #10  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  1 > 1  →  SAI   | chot=1 trai=1 i=2 phai=7
+  #11  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=1 trai=1 i=3 phai=7
+  #12  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < 1  →  ĐÚNG   | chot=1 trai=1 i=3 phai=7
+  #13  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[3]  (1 ↔ 0)   | chot=1 trai=1 i=3 phai=7
+        mảng: 0 0 1 1 1 0 1 0
+  #14  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 1  →  SAI   | chot=1 trai=2 i=4 phai=7
+  #15  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  1 > 1  →  SAI   | chot=1 trai=2 i=4 phai=7
+  #16  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=1 trai=2 i=5 phai=7
+  #17  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < 1  →  ĐÚNG   | chot=1 trai=2 i=5 phai=7
+  #18  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[5]  (1 ↔ 0)   | chot=1 trai=2 i=5 phai=7
+        mảng: 0 0 0 1 1 1 1 0
+  #19  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 1  →  SAI   | chot=1 trai=3 i=6 phai=7
+  #20  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  1 > 1  →  SAI   | chot=1 trai=3 i=6 phai=7
+  #21  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=1 trai=3 i=7 phai=7
+  #22  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < 1  →  ĐÚNG   | chot=1 trai=3 i=7 phai=7
+  #23  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[7]  (1 ↔ 0)   | chot=1 trai=3 i=7 phai=7
+        mảng: 0 0 0 0 1 1 1 1
+  #24  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 3)
+  #25  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 3  →  ĐÚNG
+  #26  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=0 trai=0 i=0 phai=3
+  #27  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < 0  →  SAI   | chot=0 trai=0 i=0 phai=3
+  #28  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  0 > 0  →  SAI   | chot=0 trai=0 i=0 phai=3
+  #29  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=0 trai=0 i=1 phai=3
+  #30  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < 0  →  SAI   | chot=0 trai=0 i=1 phai=3
+  #31  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  0 > 0  →  SAI   | chot=0 trai=0 i=1 phai=3
+  #32  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=0 trai=0 i=2 phai=3
+  #33  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < 0  →  SAI   | chot=0 trai=0 i=2 phai=3
+  #34  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  0 > 0  →  SAI   | chot=0 trai=0 i=2 phai=3
+  #35  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=0 trai=0 i=3 phai=3
+  #36  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < 0  →  SAI   | chot=0 trai=0 i=3 phai=3
+  #37  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  0 > 0  →  SAI   | chot=0 trai=0 i=3 phai=3
+  #38  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=0 trai=0 i=4 phai=3
+  #39  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, -1)
+  #40  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #41  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, -1) — quay về nơi gọi
+  #42  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(4, 3)
+  #43  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  4 < 3  →  SAI
+  #44  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(4, 3) — quay về nơi gọi
+  #45  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 3) — quay về nơi gọi
+  #46  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(8, 7)
+  #47  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  8 < 7  →  SAI
+  #48  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(8, 7) — quay về nơi gọi
+  #49  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 7) — quay về nơi gọi
+  #50  Kết thúc. Kết quả: 0 0 0 0 1 1 1 1
+------------------------------------------------------------------------
+Trường hợp: Nhiều giá trị trùng  [nhieu_trung]
+Đầu vào : 4 2 4 1 4 3 4
+Đầu ra  : 1 2 3 4 4 4 4
+Đáp án  : 1 2 3 4 4 4 4
+Kết luận: ĐÚNG
+So sánh = 20 ; Ghi mảng = 12 ; Lời gọi đệ quy = 7 ; Độ sâu lớn nhất = 4
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 6)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 6  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=4 trai=0 i=0 phai=6
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 4  →  SAI   | chot=4 trai=0 i=0 phai=6
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 4  →  SAI   | chot=4 trai=0 i=0 phai=6
+  #6  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=4 trai=0 i=1 phai=6
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 4  →  ĐÚNG   | chot=4 trai=0 i=1 phai=6
+  #8  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[1]  (4 ↔ 2)   | chot=4 trai=0 i=1 phai=6
+        mảng: 2 4 4 1 4 3 4
+  #9  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 4  →  SAI   | chot=4 trai=1 i=2 phai=6
+  #10  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 4  →  SAI   | chot=4 trai=1 i=2 phai=6
+  #11  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=4 trai=1 i=3 phai=6
+  #12  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 4  →  ĐÚNG   | chot=4 trai=1 i=3 phai=6
+  #13  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[3]  (4 ↔ 1)   | chot=4 trai=1 i=3 phai=6
+        mảng: 2 1 4 4 4 3 4
+  #14  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 4  →  SAI   | chot=4 trai=2 i=4 phai=6
+  #15  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 4  →  SAI   | chot=4 trai=2 i=4 phai=6
+  #16  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=4 trai=2 i=5 phai=6
+  #17  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 4  →  ĐÚNG   | chot=4 trai=2 i=5 phai=6
+  #18  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[5]  (4 ↔ 3)   | chot=4 trai=2 i=5 phai=6
+        mảng: 2 1 3 4 4 4 4
+  #19  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 4  →  SAI   | chot=4 trai=3 i=6 phai=6
+  #20  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 4  →  SAI   | chot=4 trai=3 i=6 phai=6
+  #21  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=4 trai=3 i=7 phai=6
+  #22  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 2)
+  #23  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 2  →  ĐÚNG
+  #24  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=1 trai=0 i=0 phai=2
+  #25  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 1  →  SAI   | chot=1 trai=0 i=0 phai=2
+  #26  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  2 > 1  →  ĐÚNG   | chot=1 trai=0 i=0 phai=2
+  #27  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[2]  (2 ↔ 3)   | chot=1 trai=0 i=0 phai=2
+        mảng: 3 1 2 4 4 4 4
+  #28  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 1  →  SAI   | chot=1 trai=0 i=0 phai=1
+  #29  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  3 > 1  →  ĐÚNG   | chot=1 trai=0 i=0 phai=1
+  #30  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[1]  (3 ↔ 1)   | chot=1 trai=0 i=0 phai=1
+        mảng: 1 3 2 4 4 4 4
+  #31  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 1  →  SAI   | chot=1 trai=0 i=0 phai=0
+  #32  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  1 > 1  →  SAI   | chot=1 trai=0 i=0 phai=0
+  #33  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=1 trai=0 i=1 phai=0
+  #34  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, -1)
+  #35  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #36  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, -1) — quay về nơi gọi
+  #37  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 2)
+  #38  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 2  →  ĐÚNG
+  #39  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=3 trai=1 i=1 phai=2
+  #40  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 3  →  SAI   | chot=3 trai=1 i=1 phai=2
+  #41  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  3 > 3  →  SAI   | chot=3 trai=1 i=1 phai=2
+  #42  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=3 trai=1 i=2 phai=2
+  #43  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 3  →  ĐÚNG   | chot=3 trai=1 i=2 phai=2
+  #44  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[2]  (3 ↔ 2)   | chot=3 trai=1 i=2 phai=2
+        mảng: 1 2 3 4 4 4 4
+  #45  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 1)
+  #46  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 1  →  SAI
+  #47  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 1) — quay về nơi gọi
+  #48  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 2)
+  #49  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 2  →  SAI
+  #50  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 2) — quay về nơi gọi
+  #51  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 2) — quay về nơi gọi
+  #52  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 2) — quay về nơi gọi
+  #53  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(7, 6)
+  #54  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  7 < 6  →  SAI
+  #55  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(7, 6) — quay về nơi gọi
+  #56  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 6) — quay về nơi gọi
+  #57  Kết thúc. Kết quả: 1 2 3 4 4 4 4
+------------------------------------------------------------------------
+Trường hợp: Toàn số âm  [so_am]
+Đầu vào : -5 -1 -9 -3 -7 -2
+Đầu ra  : -9 -7 -5 -3 -2 -1
+Đáp án  : -9 -7 -5 -3 -2 -1
+Kết luận: ĐÚNG
+So sánh = 30 ; Ghi mảng = 24 ; Lời gọi đệ quy = 9 ; Độ sâu lớn nhất = 5
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 5)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 5  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=-9 trai=0 i=0 phai=5
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -5 < -9  →  SAI   | chot=-9 trai=0 i=0 phai=5
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -5 > -9  →  ĐÚNG   | chot=-9 trai=0 i=0 phai=5
+  #6  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[5]  (-5 ↔ -2)   | chot=-9 trai=0 i=0 phai=5
+        mảng: -2 -1 -9 -3 -7 -5
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -2 < -9  →  SAI   | chot=-9 trai=0 i=0 phai=4
+  #8  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -2 > -9  →  ĐÚNG   | chot=-9 trai=0 i=0 phai=4
+  #9  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[4]  (-2 ↔ -7)   | chot=-9 trai=0 i=0 phai=4
+        mảng: -7 -1 -9 -3 -2 -5
+  #10  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -7 < -9  →  SAI   | chot=-9 trai=0 i=0 phai=3
+  #11  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -7 > -9  →  ĐÚNG   | chot=-9 trai=0 i=0 phai=3
+  #12  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[3]  (-7 ↔ -3)   | chot=-9 trai=0 i=0 phai=3
+        mảng: -3 -1 -9 -7 -2 -5
+  #13  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -3 < -9  →  SAI   | chot=-9 trai=0 i=0 phai=2
+  #14  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -3 > -9  →  ĐÚNG   | chot=-9 trai=0 i=0 phai=2
+  #15  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[2]  (-3 ↔ -9)   | chot=-9 trai=0 i=0 phai=2
+        mảng: -9 -1 -3 -7 -2 -5
+  #16  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -9 < -9  →  SAI   | chot=-9 trai=0 i=0 phai=1
+  #17  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -9 > -9  →  SAI   | chot=-9 trai=0 i=0 phai=1
+  #18  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=-9 trai=0 i=1 phai=1
+  #19  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -1 < -9  →  SAI   | chot=-9 trai=0 i=1 phai=1
+  #20  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -1 > -9  →  ĐÚNG   | chot=-9 trai=0 i=1 phai=1
+  #21  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[1]  (-1 ↔ -1)   | chot=-9 trai=0 i=1 phai=1
+        mảng: -9 -1 -3 -7 -2 -5
+  #22  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, -1)
+  #23  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #24  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, -1) — quay về nơi gọi
+  #25  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 5)
+  #26  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 5  →  ĐÚNG
+  #27  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=-5 trai=1 i=1 phai=5
+  #28  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -1 < -5  →  SAI   | chot=-5 trai=1 i=1 phai=5
+  #29  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -1 > -5  →  ĐÚNG   | chot=-5 trai=1 i=1 phai=5
+  #30  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[5]  (-1 ↔ -5)   | chot=-5 trai=1 i=1 phai=5
+        mảng: -9 -5 -3 -7 -2 -1
+  #31  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -5 < -5  →  SAI   | chot=-5 trai=1 i=1 phai=4
+  #32  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -5 > -5  →  SAI   | chot=-5 trai=1 i=1 phai=4
+  #33  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=-5 trai=1 i=2 phai=4
+  #34  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -3 < -5  →  SAI   | chot=-5 trai=1 i=2 phai=4
+  #35  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -3 > -5  →  ĐÚNG   | chot=-5 trai=1 i=2 phai=4
+  #36  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[4]  (-3 ↔ -2)   | chot=-5 trai=1 i=2 phai=4
+        mảng: -9 -5 -2 -7 -3 -1
+  #37  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -2 < -5  →  SAI   | chot=-5 trai=1 i=2 phai=3
+  #38  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -2 > -5  →  ĐÚNG   | chot=-5 trai=1 i=2 phai=3
+  #39  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[3]  (-2 ↔ -7)   | chot=-5 trai=1 i=2 phai=3
+        mảng: -9 -5 -7 -2 -3 -1
+  #40  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -7 < -5  →  ĐÚNG   | chot=-5 trai=1 i=2 phai=2
+  #41  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[2]  (-5 ↔ -7)   | chot=-5 trai=1 i=2 phai=2
+        mảng: -9 -7 -5 -2 -3 -1
+  #42  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 1)
+  #43  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 1  →  SAI
+  #44  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 1) — quay về nơi gọi
+  #45  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 5)
+  #46  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 5  →  ĐÚNG
+  #47  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=-3 trai=3 i=3 phai=5
+  #48  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -2 < -3  →  SAI   | chot=-3 trai=3 i=3 phai=5
+  #49  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -2 > -3  →  ĐÚNG   | chot=-3 trai=3 i=3 phai=5
+  #50  [sap_xep.hpp dòng 121]  Đổi chỗ a[3] ↔ a[5]  (-2 ↔ -1)   | chot=-3 trai=3 i=3 phai=5
+        mảng: -9 -7 -5 -1 -3 -2
+  #51  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -1 < -3  →  SAI   | chot=-3 trai=3 i=3 phai=4
+  #52  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -1 > -3  →  ĐÚNG   | chot=-3 trai=3 i=3 phai=4
+  #53  [sap_xep.hpp dòng 121]  Đổi chỗ a[3] ↔ a[4]  (-1 ↔ -3)   | chot=-3 trai=3 i=3 phai=4
+        mảng: -9 -7 -5 -3 -1 -2
+  #54  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -3 < -3  →  SAI   | chot=-3 trai=3 i=3 phai=3
+  #55  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -3 > -3  →  SAI   | chot=-3 trai=3 i=3 phai=3
+  #56  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=-3 trai=3 i=4 phai=3
+  #57  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 2)
+  #58  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 2  →  SAI
+  #59  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 2) — quay về nơi gọi
+  #60  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(4, 5)
+  #61  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  4 < 5  →  ĐÚNG
+  #62  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=-1 trai=4 i=4 phai=5
+  #63  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -1 < -1  →  SAI   | chot=-1 trai=4 i=4 phai=5
+  #64  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -1 > -1  →  SAI   | chot=-1 trai=4 i=4 phai=5
+  #65  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=-1 trai=4 i=5 phai=5
+  #66  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -2 < -1  →  ĐÚNG   | chot=-1 trai=4 i=5 phai=5
+  #67  [sap_xep.hpp dòng 120]  Đổi chỗ a[4] ↔ a[5]  (-1 ↔ -2)   | chot=-1 trai=4 i=5 phai=5
+        mảng: -9 -7 -5 -3 -2 -1
+  #68  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(4, 4)
+  #69  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  4 < 4  →  SAI
+  #70  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(4, 4) — quay về nơi gọi
+  #71  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(6, 5)
+  #72  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  6 < 5  →  SAI
+  #73  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(6, 5) — quay về nơi gọi
+  #74  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(4, 5) — quay về nơi gọi
+  #75  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 5) — quay về nơi gọi
+  #76  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 5) — quay về nơi gọi
+  #77  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 5) — quay về nơi gọi
+  #78  Kết thúc. Kết quả: -9 -7 -5 -3 -2 -1
+------------------------------------------------------------------------
+Trường hợp: Số âm, số 0, số dương  [am_duong]
+Đầu vào : 3 -2 0 -7 5 0 -1 8
+Đầu ra  : -7 -2 -1 0 0 3 5 8
+Đáp án  : -7 -2 -1 0 0 3 5 8
+Kết luận: ĐÚNG
+So sánh = 25 ; Ghi mảng = 22 ; Lời gọi đệ quy = 9 ; Độ sâu lớn nhất = 4
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 7)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 7  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=0 trai=0 i=0 phai=7
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 0  →  SAI   | chot=0 trai=0 i=0 phai=7
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  3 > 0  →  ĐÚNG   | chot=0 trai=0 i=0 phai=7
+  #6  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[7]  (3 ↔ 8)   | chot=0 trai=0 i=0 phai=7
+        mảng: 8 -2 0 -7 5 0 -1 3
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 0  →  SAI   | chot=0 trai=0 i=0 phai=6
+  #8  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 0  →  ĐÚNG   | chot=0 trai=0 i=0 phai=6
+  #9  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[6]  (8 ↔ -1)   | chot=0 trai=0 i=0 phai=6
+        mảng: -1 -2 0 -7 5 0 8 3
+  #10  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -1 < 0  →  ĐÚNG   | chot=0 trai=0 i=0 phai=5
+  #11  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (-1 ↔ -1)   | chot=0 trai=0 i=0 phai=5
+        mảng: -1 -2 0 -7 5 0 8 3
+  #12  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -2 < 0  →  ĐÚNG   | chot=0 trai=1 i=1 phai=5
+  #13  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[1]  (-2 ↔ -2)   | chot=0 trai=1 i=1 phai=5
+        mảng: -1 -2 0 -7 5 0 8 3
+  #14  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < 0  →  SAI   | chot=0 trai=2 i=2 phai=5
+  #15  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  0 > 0  →  SAI   | chot=0 trai=2 i=2 phai=5
+  #16  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=0 trai=2 i=3 phai=5
+  #17  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -7 < 0  →  ĐÚNG   | chot=0 trai=2 i=3 phai=5
+  #18  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[3]  (0 ↔ -7)   | chot=0 trai=2 i=3 phai=5
+        mảng: -1 -2 -7 0 5 0 8 3
+  #19  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 0  →  SAI   | chot=0 trai=3 i=4 phai=5
+  #20  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  5 > 0  →  ĐÚNG   | chot=0 trai=3 i=4 phai=5
+  #21  [sap_xep.hpp dòng 121]  Đổi chỗ a[4] ↔ a[5]  (5 ↔ 0)   | chot=0 trai=3 i=4 phai=5
+        mảng: -1 -2 -7 0 0 5 8 3
+  #22  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < 0  →  SAI   | chot=0 trai=3 i=4 phai=4
+  #23  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  0 > 0  →  SAI   | chot=0 trai=3 i=4 phai=4
+  #24  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=0 trai=3 i=5 phai=4
+  #25  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 2)
+  #26  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 2  →  ĐÚNG
+  #27  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=-2 trai=0 i=0 phai=2
+  #28  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -1 < -2  →  SAI   | chot=-2 trai=0 i=0 phai=2
+  #29  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -1 > -2  →  ĐÚNG   | chot=-2 trai=0 i=0 phai=2
+  #30  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[2]  (-1 ↔ -7)   | chot=-2 trai=0 i=0 phai=2
+        mảng: -7 -2 -1 0 0 5 8 3
+  #31  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -7 < -2  →  ĐÚNG   | chot=-2 trai=0 i=0 phai=1
+  #32  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (-7 ↔ -7)   | chot=-2 trai=0 i=0 phai=1
+        mảng: -7 -2 -1 0 0 5 8 3
+  #33  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -2 < -2  →  SAI   | chot=-2 trai=1 i=1 phai=1
+  #34  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -2 > -2  →  SAI   | chot=-2 trai=1 i=1 phai=1
+  #35  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=-2 trai=1 i=2 phai=1
+  #36  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 0)
+  #37  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #38  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 0) — quay về nơi gọi
+  #39  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 2)
+  #40  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 2  →  SAI
+  #41  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 2) — quay về nơi gọi
+  #42  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 2) — quay về nơi gọi
+  #43  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 7)
+  #44  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 7  →  ĐÚNG
+  #45  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=8 trai=5 i=5 phai=7
+  #46  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 8  →  ĐÚNG   | chot=8 trai=5 i=5 phai=7
+  #47  [sap_xep.hpp dòng 120]  Đổi chỗ a[5] ↔ a[5]  (5 ↔ 5)   | chot=8 trai=5 i=5 phai=7
+        mảng: -7 -2 -1 0 0 5 8 3
+  #48  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 8  →  SAI   | chot=8 trai=6 i=6 phai=7
+  #49  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 8  →  SAI   | chot=8 trai=6 i=6 phai=7
+  #50  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=8 trai=6 i=7 phai=7
+  #51  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 8  →  ĐÚNG   | chot=8 trai=6 i=7 phai=7
+  #52  [sap_xep.hpp dòng 120]  Đổi chỗ a[6] ↔ a[7]  (8 ↔ 3)   | chot=8 trai=6 i=7 phai=7
+        mảng: -7 -2 -1 0 0 5 3 8
+  #53  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 6)
+  #54  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 6  →  ĐÚNG
+  #55  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=5 trai=5 i=5 phai=6
+  #56  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 5  →  SAI   | chot=5 trai=5 i=5 phai=6
+  #57  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  5 > 5  →  SAI   | chot=5 trai=5 i=5 phai=6
+  #58  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=5 trai=5 i=6 phai=6
+  #59  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 5  →  ĐÚNG   | chot=5 trai=5 i=6 phai=6
+  #60  [sap_xep.hpp dòng 120]  Đổi chỗ a[5] ↔ a[6]  (5 ↔ 3)   | chot=5 trai=5 i=6 phai=6
+        mảng: -7 -2 -1 0 0 3 5 8
+  #61  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 5)
+  #62  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 5  →  SAI
+  #63  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 5) — quay về nơi gọi
+  #64  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(7, 6)
+  #65  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  7 < 6  →  SAI
+  #66  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(7, 6) — quay về nơi gọi
+  #67  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 6) — quay về nơi gọi
+  #68  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(8, 7)
+  #69  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  8 < 7  →  SAI
+  #70  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(8, 7) — quay về nơi gọi
+  #71  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 7) — quay về nơi gọi
+  #72  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 7) — quay về nơi gọi
+  #73  Kết thúc. Kết quả: -7 -2 -1 0 0 3 5 8
+------------------------------------------------------------------------
+Trường hợp: Giá trị biên của kiểu int  [bien_int]
+Đầu vào : 2147483647 -2147483648 0 -1 1 2147483647 -2147483648
+Đầu ra  : -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+Đáp án  : -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+Kết luận: ĐÚNG
+So sánh = 29 ; Ghi mảng = 22 ; Lời gọi đệ quy = 9 ; Độ sâu lớn nhất = 5
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 6)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 6  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=2147483647 trai=0 i=0 phai=6
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2147483647 < 2147483647  →  SAI   | chot=2147483647 trai=0 i=0 phai=6
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  2147483647 > 2147483647  →  SAI   | chot=2147483647 trai=0 i=0 phai=6
+  #6  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=2147483647 trai=0 i=1 phai=6
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -2147483648 < 2147483647  →  ĐÚNG   | chot=2147483647 trai=0 i=1 phai=6
+  #8  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[1]  (2147483647 ↔ -2147483648)   | chot=2147483647 trai=0 i=1 phai=6
+        mảng: -2147483648 2147483647 0 -1 1 2147483647 -2147483648
+  #9  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < 2147483647  →  ĐÚNG   | chot=2147483647 trai=1 i=2 phai=6
+  #10  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[2]  (2147483647 ↔ 0)   | chot=2147483647 trai=1 i=2 phai=6
+        mảng: -2147483648 0 2147483647 -1 1 2147483647 -2147483648
+  #11  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -1 < 2147483647  →  ĐÚNG   | chot=2147483647 trai=2 i=3 phai=6
+  #12  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[3]  (2147483647 ↔ -1)   | chot=2147483647 trai=2 i=3 phai=6
+        mảng: -2147483648 0 -1 2147483647 1 2147483647 -2147483648
+  #13  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 2147483647  →  ĐÚNG   | chot=2147483647 trai=3 i=4 phai=6
+  #14  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[4]  (2147483647 ↔ 1)   | chot=2147483647 trai=3 i=4 phai=6
+        mảng: -2147483648 0 -1 1 2147483647 2147483647 -2147483648
+  #15  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2147483647 < 2147483647  →  SAI   | chot=2147483647 trai=4 i=5 phai=6
+  #16  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  2147483647 > 2147483647  →  SAI   | chot=2147483647 trai=4 i=5 phai=6
+  #17  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=2147483647 trai=4 i=6 phai=6
+  #18  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -2147483648 < 2147483647  →  ĐÚNG   | chot=2147483647 trai=4 i=6 phai=6
+  #19  [sap_xep.hpp dòng 120]  Đổi chỗ a[4] ↔ a[6]  (2147483647 ↔ -2147483648)   | chot=2147483647 trai=4 i=6 phai=6
+        mảng: -2147483648 0 -1 1 -2147483648 2147483647 2147483647
+  #20  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 4)
+  #21  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 4  →  ĐÚNG
+  #22  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=-2147483648 trai=0 i=0 phai=4
+  #23  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -2147483648 < -2147483648  →  SAI   | chot=-2147483648 trai=0 i=0 phai=4
+  #24  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -2147483648 > -2147483648  →  SAI   | chot=-2147483648 trai=0 i=0 phai=4
+  #25  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=-2147483648 trai=0 i=1 phai=4
+  #26  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < -2147483648  →  SAI   | chot=-2147483648 trai=0 i=1 phai=4
+  #27  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  0 > -2147483648  →  ĐÚNG   | chot=-2147483648 trai=0 i=1 phai=4
+  #28  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[4]  (0 ↔ -2147483648)   | chot=-2147483648 trai=0 i=1 phai=4
+        mảng: -2147483648 -2147483648 -1 1 0 2147483647 2147483647
+  #29  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -2147483648 < -2147483648  →  SAI   | chot=-2147483648 trai=0 i=1 phai=3
+  #30  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -2147483648 > -2147483648  →  SAI   | chot=-2147483648 trai=0 i=1 phai=3
+  #31  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=-2147483648 trai=0 i=2 phai=3
+  #32  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -1 < -2147483648  →  SAI   | chot=-2147483648 trai=0 i=2 phai=3
+  #33  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -1 > -2147483648  →  ĐÚNG   | chot=-2147483648 trai=0 i=2 phai=3
+  #34  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[3]  (-1 ↔ 1)   | chot=-2147483648 trai=0 i=2 phai=3
+        mảng: -2147483648 -2147483648 1 -1 0 2147483647 2147483647
+  #35  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < -2147483648  →  SAI   | chot=-2147483648 trai=0 i=2 phai=2
+  #36  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  1 > -2147483648  →  ĐÚNG   | chot=-2147483648 trai=0 i=2 phai=2
+  #37  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[2]  (1 ↔ 1)   | chot=-2147483648 trai=0 i=2 phai=2
+        mảng: -2147483648 -2147483648 1 -1 0 2147483647 2147483647
+  #38  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, -1)
+  #39  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #40  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, -1) — quay về nơi gọi
+  #41  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 4)
+  #42  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 4  →  ĐÚNG
+  #43  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=-1 trai=2 i=2 phai=4
+  #44  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < -1  →  SAI   | chot=-1 trai=2 i=2 phai=4
+  #45  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  1 > -1  →  ĐÚNG   | chot=-1 trai=2 i=2 phai=4
+  #46  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[4]  (1 ↔ 0)   | chot=-1 trai=2 i=2 phai=4
+        mảng: -2147483648 -2147483648 0 -1 1 2147483647 2147483647
+  #47  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < -1  →  SAI   | chot=-1 trai=2 i=2 phai=3
+  #48  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  0 > -1  →  ĐÚNG   | chot=-1 trai=2 i=2 phai=3
+  #49  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[3]  (0 ↔ -1)   | chot=-1 trai=2 i=2 phai=3
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #50  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -1 < -1  →  SAI   | chot=-1 trai=2 i=2 phai=2
+  #51  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -1 > -1  →  SAI   | chot=-1 trai=2 i=2 phai=2
+  #52  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=-1 trai=2 i=3 phai=2
+  #53  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 1)
+  #54  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 1  →  SAI
+  #55  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 1) — quay về nơi gọi
+  #56  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 4)
+  #57  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 4  →  ĐÚNG
+  #58  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=0 trai=3 i=3 phai=4
+  #59  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < 0  →  SAI   | chot=0 trai=3 i=3 phai=4
+  #60  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  0 > 0  →  SAI   | chot=0 trai=3 i=3 phai=4
+  #61  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=0 trai=3 i=4 phai=4
+  #62  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 0  →  SAI   | chot=0 trai=3 i=4 phai=4
+  #63  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  1 > 0  →  ĐÚNG   | chot=0 trai=3 i=4 phai=4
+  #64  [sap_xep.hpp dòng 121]  Đổi chỗ a[4] ↔ a[4]  (1 ↔ 1)   | chot=0 trai=3 i=4 phai=4
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #65  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 2)
+  #66  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 2  →  SAI
+  #67  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 2) — quay về nơi gọi
+  #68  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(4, 4)
+  #69  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  4 < 4  →  SAI
+  #70  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(4, 4) — quay về nơi gọi
+  #71  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 4) — quay về nơi gọi
+  #72  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 4) — quay về nơi gọi
+  #73  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 4) — quay về nơi gọi
+  #74  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(7, 6)
+  #75  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  7 < 6  →  SAI
+  #76  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(7, 6) — quay về nơi gọi
+  #77  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 6) — quay về nơi gọi
+  #78  Kết thúc. Kết quả: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+------------------------------------------------------------------------
+Trường hợp: Gần như đã sắp xếp  [gan_sap]
+Đầu vào : 1 2 3 4 10 6 7 8 9 5
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 49 ; Ghi mảng = 54 ; Lời gọi đệ quy = 11 ; Độ sâu lớn nhất = 5
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 9)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 9  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=10 trai=0 i=0 phai=9
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 10  →  ĐÚNG   | chot=10 trai=0 i=0 phai=9
+  #5  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | chot=10 trai=0 i=0 phai=9
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #6  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 10  →  ĐÚNG   | chot=10 trai=1 i=1 phai=9
+  #7  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | chot=10 trai=1 i=1 phai=9
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #8  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 10  →  ĐÚNG   | chot=10 trai=2 i=2 phai=9
+  #9  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | chot=10 trai=2 i=2 phai=9
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #10  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 10  →  ĐÚNG   | chot=10 trai=3 i=3 phai=9
+  #11  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | chot=10 trai=3 i=3 phai=9
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #12  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 10  →  SAI   | chot=10 trai=4 i=4 phai=9
+  #13  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  10 > 10  →  SAI   | chot=10 trai=4 i=4 phai=9
+  #14  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=10 trai=4 i=5 phai=9
+  #15  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 10  →  ĐÚNG   | chot=10 trai=4 i=5 phai=9
+  #16  [sap_xep.hpp dòng 120]  Đổi chỗ a[4] ↔ a[5]  (10 ↔ 6)   | chot=10 trai=4 i=5 phai=9
+        mảng: 1 2 3 4 6 10 7 8 9 5
+  #17  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 10  →  ĐÚNG   | chot=10 trai=5 i=6 phai=9
+  #18  [sap_xep.hpp dòng 120]  Đổi chỗ a[5] ↔ a[6]  (10 ↔ 7)   | chot=10 trai=5 i=6 phai=9
+        mảng: 1 2 3 4 6 7 10 8 9 5
+  #19  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 10  →  ĐÚNG   | chot=10 trai=6 i=7 phai=9
+  #20  [sap_xep.hpp dòng 120]  Đổi chỗ a[6] ↔ a[7]  (10 ↔ 8)   | chot=10 trai=6 i=7 phai=9
+        mảng: 1 2 3 4 6 7 8 10 9 5
+  #21  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  9 < 10  →  ĐÚNG   | chot=10 trai=7 i=8 phai=9
+  #22  [sap_xep.hpp dòng 120]  Đổi chỗ a[7] ↔ a[8]  (10 ↔ 9)   | chot=10 trai=7 i=8 phai=9
+        mảng: 1 2 3 4 6 7 8 9 10 5
+  #23  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 10  →  ĐÚNG   | chot=10 trai=8 i=9 phai=9
+  #24  [sap_xep.hpp dòng 120]  Đổi chỗ a[8] ↔ a[9]  (10 ↔ 5)   | chot=10 trai=8 i=9 phai=9
+        mảng: 1 2 3 4 6 7 8 9 5 10
+  #25  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 8)
+  #26  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 8  →  ĐÚNG
+  #27  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=2 trai=0 i=0 phai=8
+  #28  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 2  →  ĐÚNG   | chot=2 trai=0 i=0 phai=8
+  #29  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | chot=2 trai=0 i=0 phai=8
+        mảng: 1 2 3 4 6 7 8 9 5 10
+  #30  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 2  →  SAI   | chot=2 trai=1 i=1 phai=8
+  #31  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  2 > 2  →  SAI   | chot=2 trai=1 i=1 phai=8
+  #32  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=2 trai=1 i=2 phai=8
+  #33  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 2  →  SAI   | chot=2 trai=1 i=2 phai=8
+  #34  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  3 > 2  →  ĐÚNG   | chot=2 trai=1 i=2 phai=8
+  #35  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[8]  (3 ↔ 5)   | chot=2 trai=1 i=2 phai=8
+        mảng: 1 2 5 4 6 7 8 9 3 10
+  #36  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 2  →  SAI   | chot=2 trai=1 i=2 phai=7
+  #37  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  5 > 2  →  ĐÚNG   | chot=2 trai=1 i=2 phai=7
+  #38  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[7]  (5 ↔ 9)   | chot=2 trai=1 i=2 phai=7
+        mảng: 1 2 9 4 6 7 8 5 3 10
+  #39  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  9 < 2  →  SAI   | chot=2 trai=1 i=2 phai=6
+  #40  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  9 > 2  →  ĐÚNG   | chot=2 trai=1 i=2 phai=6
+  #41  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[6]  (9 ↔ 8)   | chot=2 trai=1 i=2 phai=6
+        mảng: 1 2 8 4 6 7 9 5 3 10
+  #42  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 2  →  SAI   | chot=2 trai=1 i=2 phai=5
+  #43  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 2  →  ĐÚNG   | chot=2 trai=1 i=2 phai=5
+  #44  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[5]  (8 ↔ 7)   | chot=2 trai=1 i=2 phai=5
+        mảng: 1 2 7 4 6 8 9 5 3 10
+  #45  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 2  →  SAI   | chot=2 trai=1 i=2 phai=4
+  #46  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 2  →  ĐÚNG   | chot=2 trai=1 i=2 phai=4
+  #47  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[4]  (7 ↔ 6)   | chot=2 trai=1 i=2 phai=4
+        mảng: 1 2 6 4 7 8 9 5 3 10
+  #48  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 2  →  SAI   | chot=2 trai=1 i=2 phai=3
+  #49  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  6 > 2  →  ĐÚNG   | chot=2 trai=1 i=2 phai=3
+  #50  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[3]  (6 ↔ 4)   | chot=2 trai=1 i=2 phai=3
+        mảng: 1 2 4 6 7 8 9 5 3 10
+  #51  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 2  →  SAI   | chot=2 trai=1 i=2 phai=2
+  #52  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 2  →  ĐÚNG   | chot=2 trai=1 i=2 phai=2
+  #53  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[2]  (4 ↔ 4)   | chot=2 trai=1 i=2 phai=2
+        mảng: 1 2 4 6 7 8 9 5 3 10
+  #54  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 0)
+  #55  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #56  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 0) — quay về nơi gọi
+  #57  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 8)
+  #58  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 8  →  ĐÚNG
+  #59  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=6 trai=2 i=2 phai=8
+  #60  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 6  →  ĐÚNG   | chot=6 trai=2 i=2 phai=8
+  #61  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[2]  (4 ↔ 4)   | chot=6 trai=2 i=2 phai=8
+        mảng: 1 2 4 6 7 8 9 5 3 10
+  #62  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 6  →  SAI   | chot=6 trai=3 i=3 phai=8
+  #63  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  6 > 6  →  SAI   | chot=6 trai=3 i=3 phai=8
+  #64  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=6 trai=3 i=4 phai=8
+  #65  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 6  →  SAI   | chot=6 trai=3 i=4 phai=8
+  #66  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 6  →  ĐÚNG   | chot=6 trai=3 i=4 phai=8
+  #67  [sap_xep.hpp dòng 121]  Đổi chỗ a[4] ↔ a[8]  (7 ↔ 3)   | chot=6 trai=3 i=4 phai=8
+        mảng: 1 2 4 6 3 8 9 5 7 10
+  #68  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 6  →  ĐÚNG   | chot=6 trai=3 i=4 phai=7
+  #69  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[4]  (6 ↔ 3)   | chot=6 trai=3 i=4 phai=7
+        mảng: 1 2 4 3 6 8 9 5 7 10
+  #70  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 6  →  SAI   | chot=6 trai=4 i=5 phai=7
+  #71  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 6  →  ĐÚNG   | chot=6 trai=4 i=5 phai=7
+  #72  [sap_xep.hpp dòng 121]  Đổi chỗ a[5] ↔ a[7]  (8 ↔ 5)   | chot=6 trai=4 i=5 phai=7
+        mảng: 1 2 4 3 6 5 9 8 7 10
+  #73  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 6  →  ĐÚNG   | chot=6 trai=4 i=5 phai=6
+  #74  [sap_xep.hpp dòng 120]  Đổi chỗ a[4] ↔ a[5]  (6 ↔ 5)   | chot=6 trai=4 i=5 phai=6
+        mảng: 1 2 4 3 5 6 9 8 7 10
+  #75  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  9 < 6  →  SAI   | chot=6 trai=5 i=6 phai=6
+  #76  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  9 > 6  →  ĐÚNG   | chot=6 trai=5 i=6 phai=6
+  #77  [sap_xep.hpp dòng 121]  Đổi chỗ a[6] ↔ a[6]  (9 ↔ 9)   | chot=6 trai=5 i=6 phai=6
+        mảng: 1 2 4 3 5 6 9 8 7 10
+  #78  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 4)
+  #79  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 4  →  ĐÚNG
+  #80  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=4 trai=2 i=2 phai=4
+  #81  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 4  →  SAI   | chot=4 trai=2 i=2 phai=4
+  #82  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 4  →  SAI   | chot=4 trai=2 i=2 phai=4
+  #83  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=4 trai=2 i=3 phai=4
+  #84  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 4  →  ĐÚNG   | chot=4 trai=2 i=3 phai=4
+  #85  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[3]  (4 ↔ 3)   | chot=4 trai=2 i=3 phai=4
+        mảng: 1 2 3 4 5 6 9 8 7 10
+  #86  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 4  →  SAI   | chot=4 trai=3 i=4 phai=4
+  #87  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  5 > 4  →  ĐÚNG   | chot=4 trai=3 i=4 phai=4
+  #88  [sap_xep.hpp dòng 121]  Đổi chỗ a[4] ↔ a[4]  (5 ↔ 5)   | chot=4 trai=3 i=4 phai=4
+        mảng: 1 2 3 4 5 6 9 8 7 10
+  #89  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 2)
+  #90  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 2  →  SAI
+  #91  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 2) — quay về nơi gọi
+  #92  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(4, 4)
+  #93  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  4 < 4  →  SAI
+  #94  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(4, 4) — quay về nơi gọi
+  #95  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 4) — quay về nơi gọi
+  #96  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(6, 8)
+  #97  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  6 < 8  →  ĐÚNG
+  #98  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=8 trai=6 i=6 phai=8
+  #99  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  9 < 8  →  SAI   | chot=8 trai=6 i=6 phai=8
+  #100  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  9 > 8  →  ĐÚNG   | chot=8 trai=6 i=6 phai=8
+  #101  [sap_xep.hpp dòng 121]  Đổi chỗ a[6] ↔ a[8]  (9 ↔ 7)   | chot=8 trai=6 i=6 phai=8
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #102  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 8  →  ĐÚNG   | chot=8 trai=6 i=6 phai=7
+  #103  [sap_xep.hpp dòng 120]  Đổi chỗ a[6] ↔ a[6]  (7 ↔ 7)   | chot=8 trai=6 i=6 phai=7
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #104  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 8  →  SAI   | chot=8 trai=7 i=7 phai=7
+  #105  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 8  →  SAI   | chot=8 trai=7 i=7 phai=7
+  #106  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=8 trai=7 i=8 phai=7
+  #107  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(6, 6)
+  #108  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  6 < 6  →  SAI
+  #109  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(6, 6) — quay về nơi gọi
+  #110  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(8, 8)
+  #111  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  8 < 8  →  SAI
+  #112  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(8, 8) — quay về nơi gọi
+  #113  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(6, 8) — quay về nơi gọi
+  #114  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 8) — quay về nơi gọi
+  #115  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 8) — quay về nơi gọi
+  #116  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(10, 9)
+  #117  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  10 < 9  →  SAI
+  #118  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(10, 9) — quay về nơi gọi
+  #119  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 9) — quay về nơi gọi
+  #120  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Tăng rồi giảm  [hinh_nui]
+Đầu vào : 1 3 5 7 9 8 6 4 2
+Đầu ra  : 1 2 3 4 5 6 7 8 9
+Đáp án  : 1 2 3 4 5 6 7 8 9
+Kết luận: ĐÚNG
+So sánh = 47 ; Ghi mảng = 46 ; Lời gọi đệ quy = 13 ; Độ sâu lớn nhất = 6
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 8)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 8  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=2 trai=0 i=0 phai=8
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 2  →  ĐÚNG   | chot=2 trai=0 i=0 phai=8
+  #5  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | chot=2 trai=0 i=0 phai=8
+        mảng: 1 3 5 7 9 8 6 4 2
+  #6  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 2  →  SAI   | chot=2 trai=1 i=1 phai=8
+  #7  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  3 > 2  →  ĐÚNG   | chot=2 trai=1 i=1 phai=8
+  #8  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[8]  (3 ↔ 2)   | chot=2 trai=1 i=1 phai=8
+        mảng: 1 2 5 7 9 8 6 4 3
+  #9  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 2  →  SAI   | chot=2 trai=1 i=1 phai=7
+  #10  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  2 > 2  →  SAI   | chot=2 trai=1 i=1 phai=7
+  #11  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=2 trai=1 i=2 phai=7
+  #12  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 2  →  SAI   | chot=2 trai=1 i=2 phai=7
+  #13  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  5 > 2  →  ĐÚNG   | chot=2 trai=1 i=2 phai=7
+  #14  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[7]  (5 ↔ 4)   | chot=2 trai=1 i=2 phai=7
+        mảng: 1 2 4 7 9 8 6 5 3
+  #15  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 2  →  SAI   | chot=2 trai=1 i=2 phai=6
+  #16  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 2  →  ĐÚNG   | chot=2 trai=1 i=2 phai=6
+  #17  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[6]  (4 ↔ 6)   | chot=2 trai=1 i=2 phai=6
+        mảng: 1 2 6 7 9 8 4 5 3
+  #18  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 2  →  SAI   | chot=2 trai=1 i=2 phai=5
+  #19  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  6 > 2  →  ĐÚNG   | chot=2 trai=1 i=2 phai=5
+  #20  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[5]  (6 ↔ 8)   | chot=2 trai=1 i=2 phai=5
+        mảng: 1 2 8 7 9 6 4 5 3
+  #21  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 2  →  SAI   | chot=2 trai=1 i=2 phai=4
+  #22  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 2  →  ĐÚNG   | chot=2 trai=1 i=2 phai=4
+  #23  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[4]  (8 ↔ 9)   | chot=2 trai=1 i=2 phai=4
+        mảng: 1 2 9 7 8 6 4 5 3
+  #24  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  9 < 2  →  SAI   | chot=2 trai=1 i=2 phai=3
+  #25  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  9 > 2  →  ĐÚNG   | chot=2 trai=1 i=2 phai=3
+  #26  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[3]  (9 ↔ 7)   | chot=2 trai=1 i=2 phai=3
+        mảng: 1 2 7 9 8 6 4 5 3
+  #27  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 2  →  SAI   | chot=2 trai=1 i=2 phai=2
+  #28  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 2  →  ĐÚNG   | chot=2 trai=1 i=2 phai=2
+  #29  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[2]  (7 ↔ 7)   | chot=2 trai=1 i=2 phai=2
+        mảng: 1 2 7 9 8 6 4 5 3
+  #30  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 0)
+  #31  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #32  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 0) — quay về nơi gọi
+  #33  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 8)
+  #34  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 8  →  ĐÚNG
+  #35  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=9 trai=2 i=2 phai=8
+  #36  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 9  →  ĐÚNG   | chot=9 trai=2 i=2 phai=8
+  #37  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[2]  (7 ↔ 7)   | chot=9 trai=2 i=2 phai=8
+        mảng: 1 2 7 9 8 6 4 5 3
+  #38  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  9 < 9  →  SAI   | chot=9 trai=3 i=3 phai=8
+  #39  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  9 > 9  →  SAI   | chot=9 trai=3 i=3 phai=8
+  #40  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=9 trai=3 i=4 phai=8
+  #41  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 9  →  ĐÚNG   | chot=9 trai=3 i=4 phai=8
+  #42  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[4]  (9 ↔ 8)   | chot=9 trai=3 i=4 phai=8
+        mảng: 1 2 7 8 9 6 4 5 3
+  #43  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 9  →  ĐÚNG   | chot=9 trai=4 i=5 phai=8
+  #44  [sap_xep.hpp dòng 120]  Đổi chỗ a[4] ↔ a[5]  (9 ↔ 6)   | chot=9 trai=4 i=5 phai=8
+        mảng: 1 2 7 8 6 9 4 5 3
+  #45  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 9  →  ĐÚNG   | chot=9 trai=5 i=6 phai=8
+  #46  [sap_xep.hpp dòng 120]  Đổi chỗ a[5] ↔ a[6]  (9 ↔ 4)   | chot=9 trai=5 i=6 phai=8
+        mảng: 1 2 7 8 6 4 9 5 3
+  #47  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 9  →  ĐÚNG   | chot=9 trai=6 i=7 phai=8
+  #48  [sap_xep.hpp dòng 120]  Đổi chỗ a[6] ↔ a[7]  (9 ↔ 5)   | chot=9 trai=6 i=7 phai=8
+        mảng: 1 2 7 8 6 4 5 9 3
+  #49  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 9  →  ĐÚNG   | chot=9 trai=7 i=8 phai=8
+  #50  [sap_xep.hpp dòng 120]  Đổi chỗ a[7] ↔ a[8]  (9 ↔ 3)   | chot=9 trai=7 i=8 phai=8
+        mảng: 1 2 7 8 6 4 5 3 9
+  #51  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 7)
+  #52  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 7  →  ĐÚNG
+  #53  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=5 trai=2 i=2 phai=7
+  #54  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 5  →  SAI   | chot=5 trai=2 i=2 phai=7
+  #55  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 5  →  ĐÚNG   | chot=5 trai=2 i=2 phai=7
+  #56  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[7]  (7 ↔ 3)   | chot=5 trai=2 i=2 phai=7
+        mảng: 1 2 3 8 6 4 5 7 9
+  #57  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 5  →  ĐÚNG   | chot=5 trai=2 i=2 phai=6
+  #58  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | chot=5 trai=2 i=2 phai=6
+        mảng: 1 2 3 8 6 4 5 7 9
+  #59  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 5  →  SAI   | chot=5 trai=3 i=3 phai=6
+  #60  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 5  →  ĐÚNG   | chot=5 trai=3 i=3 phai=6
+  #61  [sap_xep.hpp dòng 121]  Đổi chỗ a[3] ↔ a[6]  (8 ↔ 5)   | chot=5 trai=3 i=3 phai=6
+        mảng: 1 2 3 5 6 4 8 7 9
+  #62  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 5  →  SAI   | chot=5 trai=3 i=3 phai=5
+  #63  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  5 > 5  →  SAI   | chot=5 trai=3 i=3 phai=5
+  #64  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=5 trai=3 i=4 phai=5
+  #65  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 5  →  SAI   | chot=5 trai=3 i=4 phai=5
+  #66  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  6 > 5  →  ĐÚNG   | chot=5 trai=3 i=4 phai=5
+  #67  [sap_xep.hpp dòng 121]  Đổi chỗ a[4] ↔ a[5]  (6 ↔ 4)   | chot=5 trai=3 i=4 phai=5
+        mảng: 1 2 3 5 4 6 8 7 9
+  #68  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 5  →  ĐÚNG   | chot=5 trai=3 i=4 phai=4
+  #69  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[4]  (5 ↔ 4)   | chot=5 trai=3 i=4 phai=4
+        mảng: 1 2 3 4 5 6 8 7 9
+  #70  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 3)
+  #71  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 3  →  ĐÚNG
+  #72  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=3 trai=2 i=2 phai=3
+  #73  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 3  →  SAI   | chot=3 trai=2 i=2 phai=3
+  #74  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  3 > 3  →  SAI   | chot=3 trai=2 i=2 phai=3
+  #75  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=3 trai=2 i=3 phai=3
+  #76  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 3  →  SAI   | chot=3 trai=2 i=3 phai=3
+  #77  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 3  →  ĐÚNG   | chot=3 trai=2 i=3 phai=3
+  #78  [sap_xep.hpp dòng 121]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | chot=3 trai=2 i=3 phai=3
+        mảng: 1 2 3 4 5 6 8 7 9
+  #79  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 1)
+  #80  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 1  →  SAI
+  #81  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 1) — quay về nơi gọi
+  #82  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 3)
+  #83  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 3  →  SAI
+  #84  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 3) — quay về nơi gọi
+  #85  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 3) — quay về nơi gọi
+  #86  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 7)
+  #87  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 7  →  ĐÚNG
+  #88  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=8 trai=5 i=5 phai=7
+  #89  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 8  →  ĐÚNG   | chot=8 trai=5 i=5 phai=7
+  #90  [sap_xep.hpp dòng 120]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | chot=8 trai=5 i=5 phai=7
+        mảng: 1 2 3 4 5 6 8 7 9
+  #91  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 8  →  SAI   | chot=8 trai=6 i=6 phai=7
+  #92  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 8  →  SAI   | chot=8 trai=6 i=6 phai=7
+  #93  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=8 trai=6 i=7 phai=7
+  #94  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 8  →  ĐÚNG   | chot=8 trai=6 i=7 phai=7
+  #95  [sap_xep.hpp dòng 120]  Đổi chỗ a[6] ↔ a[7]  (8 ↔ 7)   | chot=8 trai=6 i=7 phai=7
+        mảng: 1 2 3 4 5 6 7 8 9
+  #96  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 6)
+  #97  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 6  →  ĐÚNG
+  #98  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=6 trai=5 i=5 phai=6
+  #99  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 6  →  SAI   | chot=6 trai=5 i=5 phai=6
+  #100  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  6 > 6  →  SAI   | chot=6 trai=5 i=5 phai=6
+  #101  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=6 trai=5 i=6 phai=6
+  #102  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 6  →  SAI   | chot=6 trai=5 i=6 phai=6
+  #103  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 6  →  ĐÚNG   | chot=6 trai=5 i=6 phai=6
+  #104  [sap_xep.hpp dòng 121]  Đổi chỗ a[6] ↔ a[6]  (7 ↔ 7)   | chot=6 trai=5 i=6 phai=6
+        mảng: 1 2 3 4 5 6 7 8 9
+  #105  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 4)
+  #106  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 4  →  SAI
+  #107  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 4) — quay về nơi gọi
+  #108  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(6, 6)
+  #109  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  6 < 6  →  SAI
+  #110  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(6, 6) — quay về nơi gọi
+  #111  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 6) — quay về nơi gọi
+  #112  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(8, 7)
+  #113  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  8 < 7  →  SAI
+  #114  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(8, 7) — quay về nơi gọi
+  #115  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 7) — quay về nơi gọi
+  #116  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 7) — quay về nơi gọi
+  #117  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(9, 8)
+  #118  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  9 < 8  →  SAI
+  #119  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(9, 8) — quay về nơi gọi
+  #120  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 8) — quay về nơi gọi
+  #121  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 8) — quay về nơi gọi
+  #122  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9
+------------------------------------------------------------------------
+Trường hợp: Răng cưa  [rang_cua]
+Đầu vào : 1 5 2 6 3 7 4 8
+Đầu ra  : 1 2 3 4 5 6 7 8
+Đáp án  : 1 2 3 4 5 6 7 8
+Kết luận: ĐÚNG
+So sánh = 37 ; Ghi mảng = 36 ; Lời gọi đệ quy = 11 ; Độ sâu lớn nhất = 5
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 7)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 7  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=2 trai=0 i=0 phai=7
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 2  →  ĐÚNG   | chot=2 trai=0 i=0 phai=7
+  #5  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | chot=2 trai=0 i=0 phai=7
+        mảng: 1 5 2 6 3 7 4 8
+  #6  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 2  →  SAI   | chot=2 trai=1 i=1 phai=7
+  #7  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  5 > 2  →  ĐÚNG   | chot=2 trai=1 i=1 phai=7
+  #8  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[7]  (5 ↔ 8)   | chot=2 trai=1 i=1 phai=7
+        mảng: 1 8 2 6 3 7 4 5
+  #9  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 2  →  SAI   | chot=2 trai=1 i=1 phai=6
+  #10  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 2  →  ĐÚNG   | chot=2 trai=1 i=1 phai=6
+  #11  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[6]  (8 ↔ 4)   | chot=2 trai=1 i=1 phai=6
+        mảng: 1 4 2 6 3 7 8 5
+  #12  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 2  →  SAI   | chot=2 trai=1 i=1 phai=5
+  #13  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 2  →  ĐÚNG   | chot=2 trai=1 i=1 phai=5
+  #14  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[5]  (4 ↔ 7)   | chot=2 trai=1 i=1 phai=5
+        mảng: 1 7 2 6 3 4 8 5
+  #15  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 2  →  SAI   | chot=2 trai=1 i=1 phai=4
+  #16  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 2  →  ĐÚNG   | chot=2 trai=1 i=1 phai=4
+  #17  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[4]  (7 ↔ 3)   | chot=2 trai=1 i=1 phai=4
+        mảng: 1 3 2 6 7 4 8 5
+  #18  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 2  →  SAI   | chot=2 trai=1 i=1 phai=3
+  #19  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  3 > 2  →  ĐÚNG   | chot=2 trai=1 i=1 phai=3
+  #20  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[3]  (3 ↔ 6)   | chot=2 trai=1 i=1 phai=3
+        mảng: 1 6 2 3 7 4 8 5
+  #21  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 2  →  SAI   | chot=2 trai=1 i=1 phai=2
+  #22  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  6 > 2  →  ĐÚNG   | chot=2 trai=1 i=1 phai=2
+  #23  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[2]  (6 ↔ 2)   | chot=2 trai=1 i=1 phai=2
+        mảng: 1 2 6 3 7 4 8 5
+  #24  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 2  →  SAI   | chot=2 trai=1 i=1 phai=1
+  #25  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  2 > 2  →  SAI   | chot=2 trai=1 i=1 phai=1
+  #26  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=2 trai=1 i=2 phai=1
+  #27  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 0)
+  #28  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #29  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 0) — quay về nơi gọi
+  #30  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 7)
+  #31  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 7  →  ĐÚNG
+  #32  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=8 trai=2 i=2 phai=7
+  #33  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 8  →  ĐÚNG   | chot=8 trai=2 i=2 phai=7
+  #34  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[2]  (6 ↔ 6)   | chot=8 trai=2 i=2 phai=7
+        mảng: 1 2 6 3 7 4 8 5
+  #35  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 8  →  ĐÚNG   | chot=8 trai=3 i=3 phai=7
+  #36  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[3]  (3 ↔ 3)   | chot=8 trai=3 i=3 phai=7
+        mảng: 1 2 6 3 7 4 8 5
+  #37  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 8  →  ĐÚNG   | chot=8 trai=4 i=4 phai=7
+  #38  [sap_xep.hpp dòng 120]  Đổi chỗ a[4] ↔ a[4]  (7 ↔ 7)   | chot=8 trai=4 i=4 phai=7
+        mảng: 1 2 6 3 7 4 8 5
+  #39  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 8  →  ĐÚNG   | chot=8 trai=5 i=5 phai=7
+  #40  [sap_xep.hpp dòng 120]  Đổi chỗ a[5] ↔ a[5]  (4 ↔ 4)   | chot=8 trai=5 i=5 phai=7
+        mảng: 1 2 6 3 7 4 8 5
+  #41  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 8  →  SAI   | chot=8 trai=6 i=6 phai=7
+  #42  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 8  →  SAI   | chot=8 trai=6 i=6 phai=7
+  #43  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=8 trai=6 i=7 phai=7
+  #44  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 8  →  ĐÚNG   | chot=8 trai=6 i=7 phai=7
+  #45  [sap_xep.hpp dòng 120]  Đổi chỗ a[6] ↔ a[7]  (8 ↔ 5)   | chot=8 trai=6 i=7 phai=7
+        mảng: 1 2 6 3 7 4 5 8
+  #46  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 6)
+  #47  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 6  →  ĐÚNG
+  #48  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=5 trai=2 i=2 phai=6
+  #49  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 5  →  SAI   | chot=5 trai=2 i=2 phai=6
+  #50  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  6 > 5  →  ĐÚNG   | chot=5 trai=2 i=2 phai=6
+  #51  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[6]  (6 ↔ 5)   | chot=5 trai=2 i=2 phai=6
+        mảng: 1 2 5 3 7 4 6 8
+  #52  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 5  →  SAI   | chot=5 trai=2 i=2 phai=5
+  #53  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  5 > 5  →  SAI   | chot=5 trai=2 i=2 phai=5
+  #54  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=5 trai=2 i=3 phai=5
+  #55  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 5  →  ĐÚNG   | chot=5 trai=2 i=3 phai=5
+  #56  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[3]  (5 ↔ 3)   | chot=5 trai=2 i=3 phai=5
+        mảng: 1 2 3 5 7 4 6 8
+  #57  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 5  →  SAI   | chot=5 trai=3 i=4 phai=5
+  #58  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 5  →  ĐÚNG   | chot=5 trai=3 i=4 phai=5
+  #59  [sap_xep.hpp dòng 121]  Đổi chỗ a[4] ↔ a[5]  (7 ↔ 4)   | chot=5 trai=3 i=4 phai=5
+        mảng: 1 2 3 5 4 7 6 8
+  #60  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 5  →  ĐÚNG   | chot=5 trai=3 i=4 phai=4
+  #61  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[4]  (5 ↔ 4)   | chot=5 trai=3 i=4 phai=4
+        mảng: 1 2 3 4 5 7 6 8
+  #62  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 3)
+  #63  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 3  →  ĐÚNG
+  #64  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=3 trai=2 i=2 phai=3
+  #65  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 3  →  SAI   | chot=3 trai=2 i=2 phai=3
+  #66  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  3 > 3  →  SAI   | chot=3 trai=2 i=2 phai=3
+  #67  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=3 trai=2 i=3 phai=3
+  #68  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 3  →  SAI   | chot=3 trai=2 i=3 phai=3
+  #69  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 3  →  ĐÚNG   | chot=3 trai=2 i=3 phai=3
+  #70  [sap_xep.hpp dòng 121]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | chot=3 trai=2 i=3 phai=3
+        mảng: 1 2 3 4 5 7 6 8
+  #71  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 1)
+  #72  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 1  →  SAI
+  #73  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 1) — quay về nơi gọi
+  #74  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 3)
+  #75  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 3  →  SAI
+  #76  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 3) — quay về nơi gọi
+  #77  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 3) — quay về nơi gọi
+  #78  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 6)
+  #79  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 6  →  ĐÚNG
+  #80  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=7 trai=5 i=5 phai=6
+  #81  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 7  →  SAI   | chot=7 trai=5 i=5 phai=6
+  #82  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 7  →  SAI   | chot=7 trai=5 i=5 phai=6
+  #83  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=7 trai=5 i=6 phai=6
+  #84  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  6 < 7  →  ĐÚNG   | chot=7 trai=5 i=6 phai=6
+  #85  [sap_xep.hpp dòng 120]  Đổi chỗ a[5] ↔ a[6]  (7 ↔ 6)   | chot=7 trai=5 i=6 phai=6
+        mảng: 1 2 3 4 5 6 7 8
+  #86  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 5)
+  #87  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 5  →  SAI
+  #88  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 5) — quay về nơi gọi
+  #89  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(7, 6)
+  #90  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  7 < 6  →  SAI
+  #91  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(7, 6) — quay về nơi gọi
+  #92  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 6) — quay về nơi gọi
+  #93  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 6) — quay về nơi gọi
+  #94  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(8, 7)
+  #95  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  8 < 7  →  SAI
+  #96  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(8, 7) — quay về nơi gọi
+  #97  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 7) — quay về nơi gọi
+  #98  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 7) — quay về nơi gọi
+  #99  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8
+------------------------------------------------------------------------
+Trường hợp: Ví dụ Hoare trong báo cáo  [hoare_mau]
+Đầu vào : 8 3 5 1 9 2 7
+Đầu ra  : 1 2 3 5 7 8 9
+Đáp án  : 1 2 3 5 7 8 9
+Kết luận: ĐÚNG
+So sánh = 23 ; Ghi mảng = 24 ; Lời gọi đệ quy = 7 ; Độ sâu lớn nhất = 4
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 6)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 6  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=8 trai=0 i=0 phai=6
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  8 < 8  →  SAI   | chot=8 trai=0 i=0 phai=6
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  8 > 8  →  SAI   | chot=8 trai=0 i=0 phai=6
+  #6  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=8 trai=0 i=1 phai=6
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 8  →  ĐÚNG   | chot=8 trai=0 i=1 phai=6
+  #8  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[1]  (8 ↔ 3)   | chot=8 trai=0 i=1 phai=6
+        mảng: 3 8 5 1 9 2 7
+  #9  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 8  →  ĐÚNG   | chot=8 trai=1 i=2 phai=6
+  #10  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[2]  (8 ↔ 5)   | chot=8 trai=1 i=2 phai=6
+        mảng: 3 5 8 1 9 2 7
+  #11  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 8  →  ĐÚNG   | chot=8 trai=2 i=3 phai=6
+  #12  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[3]  (8 ↔ 1)   | chot=8 trai=2 i=3 phai=6
+        mảng: 3 5 1 8 9 2 7
+  #13  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  9 < 8  →  SAI   | chot=8 trai=3 i=4 phai=6
+  #14  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  9 > 8  →  ĐÚNG   | chot=8 trai=3 i=4 phai=6
+  #15  [sap_xep.hpp dòng 121]  Đổi chỗ a[4] ↔ a[6]  (9 ↔ 7)   | chot=8 trai=3 i=4 phai=6
+        mảng: 3 5 1 8 7 2 9
+  #16  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 8  →  ĐÚNG   | chot=8 trai=3 i=4 phai=5
+  #17  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[4]  (8 ↔ 7)   | chot=8 trai=3 i=4 phai=5
+        mảng: 3 5 1 7 8 2 9
+  #18  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 8  →  ĐÚNG   | chot=8 trai=4 i=5 phai=5
+  #19  [sap_xep.hpp dòng 120]  Đổi chỗ a[4] ↔ a[5]  (8 ↔ 2)   | chot=8 trai=4 i=5 phai=5
+        mảng: 3 5 1 7 2 8 9
+  #20  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 4)
+  #21  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 4  →  ĐÚNG
+  #22  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=2 trai=0 i=0 phai=4
+  #23  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 2  →  SAI   | chot=2 trai=0 i=0 phai=4
+  #24  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  3 > 2  →  ĐÚNG   | chot=2 trai=0 i=0 phai=4
+  #25  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[4]  (3 ↔ 2)   | chot=2 trai=0 i=0 phai=4
+        mảng: 2 5 1 7 3 8 9
+  #26  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 2  →  SAI   | chot=2 trai=0 i=0 phai=3
+  #27  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  2 > 2  →  SAI   | chot=2 trai=0 i=0 phai=3
+  #28  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=2 trai=0 i=1 phai=3
+  #29  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 2  →  SAI   | chot=2 trai=0 i=1 phai=3
+  #30  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  5 > 2  →  ĐÚNG   | chot=2 trai=0 i=1 phai=3
+  #31  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[3]  (5 ↔ 7)   | chot=2 trai=0 i=1 phai=3
+        mảng: 2 7 1 5 3 8 9
+  #32  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 2  →  SAI   | chot=2 trai=0 i=1 phai=2
+  #33  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 2  →  ĐÚNG   | chot=2 trai=0 i=1 phai=2
+  #34  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[2]  (7 ↔ 1)   | chot=2 trai=0 i=1 phai=2
+        mảng: 2 1 7 5 3 8 9
+  #35  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 2  →  ĐÚNG   | chot=2 trai=0 i=1 phai=1
+  #36  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)   | chot=2 trai=0 i=1 phai=1
+        mảng: 1 2 7 5 3 8 9
+  #37  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 0)
+  #38  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #39  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 0) — quay về nơi gọi
+  #40  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 4)
+  #41  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 4  →  ĐÚNG
+  #42  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=5 trai=2 i=2 phai=4
+  #43  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  7 < 5  →  SAI   | chot=5 trai=2 i=2 phai=4
+  #44  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  7 > 5  →  ĐÚNG   | chot=5 trai=2 i=2 phai=4
+  #45  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[4]  (7 ↔ 3)   | chot=5 trai=2 i=2 phai=4
+        mảng: 1 2 3 5 7 8 9
+  #46  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  3 < 5  →  ĐÚNG   | chot=5 trai=2 i=2 phai=3
+  #47  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | chot=5 trai=2 i=2 phai=3
+        mảng: 1 2 3 5 7 8 9
+  #48  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 5  →  SAI   | chot=5 trai=3 i=3 phai=3
+  #49  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  5 > 5  →  SAI   | chot=5 trai=3 i=3 phai=3
+  #50  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=5 trai=3 i=4 phai=3
+  #51  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 2)
+  #52  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 2  →  SAI
+  #53  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 2) — quay về nơi gọi
+  #54  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(4, 4)
+  #55  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  4 < 4  →  SAI
+  #56  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(4, 4) — quay về nơi gọi
+  #57  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 4) — quay về nơi gọi
+  #58  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 4) — quay về nơi gọi
+  #59  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(6, 6)
+  #60  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  6 < 6  →  SAI
+  #61  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(6, 6) — quay về nơi gọi
+  #62  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 6) — quay về nơi gọi
+  #63  Kết thúc. Kết quả: 1 2 3 5 7 8 9
+------------------------------------------------------------------------
+Trường hợp: Ví dụ MergeSort / HeapSort  [mau_4]
+Đầu vào : 5 2 4 1
+Đầu ra  : 1 2 4 5
+Đáp án  : 1 2 4 5
+Kết luận: ĐÚNG
+So sánh = 10 ; Ghi mảng = 8 ; Lời gọi đệ quy = 5 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 3)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 3  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=4 trai=0 i=0 phai=3
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  5 < 4  →  SAI   | chot=4 trai=0 i=0 phai=3
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  5 > 4  →  ĐÚNG   | chot=4 trai=0 i=0 phai=3
+  #6  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[3]  (5 ↔ 1)   | chot=4 trai=0 i=0 phai=3
+        mảng: 1 2 4 5
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 4  →  ĐÚNG   | chot=4 trai=0 i=0 phai=2
+  #8  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | chot=4 trai=0 i=0 phai=2
+        mảng: 1 2 4 5
+  #9  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 4  →  ĐÚNG   | chot=4 trai=1 i=1 phai=2
+  #10  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | chot=4 trai=1 i=1 phai=2
+        mảng: 1 2 4 5
+  #11  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 4  →  SAI   | chot=4 trai=2 i=2 phai=2
+  #12  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 4  →  SAI   | chot=4 trai=2 i=2 phai=2
+  #13  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=4 trai=2 i=3 phai=2
+  #14  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 1)
+  #15  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 1  →  ĐÚNG
+  #16  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=1 trai=0 i=0 phai=1
+  #17  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  1 < 1  →  SAI   | chot=1 trai=0 i=0 phai=1
+  #18  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  1 > 1  →  SAI   | chot=1 trai=0 i=0 phai=1
+  #19  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=1 trai=0 i=1 phai=1
+  #20  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  2 < 1  →  SAI   | chot=1 trai=0 i=1 phai=1
+  #21  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  2 > 1  →  ĐÚNG   | chot=1 trai=0 i=1 phai=1
+  #22  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | chot=1 trai=0 i=1 phai=1
+        mảng: 1 2 4 5
+  #23  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, -1)
+  #24  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #25  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, -1) — quay về nơi gọi
+  #26  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 1)
+  #27  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 1  →  SAI
+  #28  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 1) — quay về nơi gọi
+  #29  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 1) — quay về nơi gọi
+  #30  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 3)
+  #31  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 3  →  SAI
+  #32  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 3) — quay về nơi gọi
+  #33  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 3) — quay về nơi gọi
+  #34  Kết thúc. Kết quả: 1 2 4 5
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 1  [ngau_nhien_1]
+Đầu vào : 69 89 61 95 33 4 82 10 29 32 99 43
+Đầu ra  : 4 10 29 32 33 43 61 69 82 89 95 99
+Đáp án  : 4 10 29 32 33 43 61 69 82 89 95 99
+Kết luận: ĐÚNG
+So sánh = 66 ; Ghi mảng = 64 ; Lời gọi đệ quy = 17 ; Độ sâu lớn nhất = 6
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 11)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 11  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=61 trai=0 i=0 phai=11
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  69 < 61  →  SAI   | chot=61 trai=0 i=0 phai=11
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  69 > 61  →  ĐÚNG   | chot=61 trai=0 i=0 phai=11
+  #6  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[11]  (69 ↔ 43)   | chot=61 trai=0 i=0 phai=11
+        mảng: 43 89 61 95 33 4 82 10 29 32 99 69
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  43 < 61  →  ĐÚNG   | chot=61 trai=0 i=0 phai=10
+  #8  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (43 ↔ 43)   | chot=61 trai=0 i=0 phai=10
+        mảng: 43 89 61 95 33 4 82 10 29 32 99 69
+  #9  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  89 < 61  →  SAI   | chot=61 trai=1 i=1 phai=10
+  #10  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  89 > 61  →  ĐÚNG   | chot=61 trai=1 i=1 phai=10
+  #11  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[10]  (89 ↔ 99)   | chot=61 trai=1 i=1 phai=10
+        mảng: 43 99 61 95 33 4 82 10 29 32 89 69
+  #12  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  99 < 61  →  SAI   | chot=61 trai=1 i=1 phai=9
+  #13  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  99 > 61  →  ĐÚNG   | chot=61 trai=1 i=1 phai=9
+  #14  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[9]  (99 ↔ 32)   | chot=61 trai=1 i=1 phai=9
+        mảng: 43 32 61 95 33 4 82 10 29 99 89 69
+  #15  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  32 < 61  →  ĐÚNG   | chot=61 trai=1 i=1 phai=8
+  #16  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[1]  (32 ↔ 32)   | chot=61 trai=1 i=1 phai=8
+        mảng: 43 32 61 95 33 4 82 10 29 99 89 69
+  #17  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  61 < 61  →  SAI   | chot=61 trai=2 i=2 phai=8
+  #18  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  61 > 61  →  SAI   | chot=61 trai=2 i=2 phai=8
+  #19  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=61 trai=2 i=3 phai=8
+  #20  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  95 < 61  →  SAI   | chot=61 trai=2 i=3 phai=8
+  #21  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  95 > 61  →  ĐÚNG   | chot=61 trai=2 i=3 phai=8
+  #22  [sap_xep.hpp dòng 121]  Đổi chỗ a[3] ↔ a[8]  (95 ↔ 29)   | chot=61 trai=2 i=3 phai=8
+        mảng: 43 32 61 29 33 4 82 10 95 99 89 69
+  #23  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  29 < 61  →  ĐÚNG   | chot=61 trai=2 i=3 phai=7
+  #24  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[3]  (61 ↔ 29)   | chot=61 trai=2 i=3 phai=7
+        mảng: 43 32 29 61 33 4 82 10 95 99 89 69
+  #25  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  33 < 61  →  ĐÚNG   | chot=61 trai=3 i=4 phai=7
+  #26  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[4]  (61 ↔ 33)   | chot=61 trai=3 i=4 phai=7
+        mảng: 43 32 29 33 61 4 82 10 95 99 89 69
+  #27  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 61  →  ĐÚNG   | chot=61 trai=4 i=5 phai=7
+  #28  [sap_xep.hpp dòng 120]  Đổi chỗ a[4] ↔ a[5]  (61 ↔ 4)   | chot=61 trai=4 i=5 phai=7
+        mảng: 43 32 29 33 4 61 82 10 95 99 89 69
+  #29  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  82 < 61  →  SAI   | chot=61 trai=5 i=6 phai=7
+  #30  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  82 > 61  →  ĐÚNG   | chot=61 trai=5 i=6 phai=7
+  #31  [sap_xep.hpp dòng 121]  Đổi chỗ a[6] ↔ a[7]  (82 ↔ 10)   | chot=61 trai=5 i=6 phai=7
+        mảng: 43 32 29 33 4 61 10 82 95 99 89 69
+  #32  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 61  →  ĐÚNG   | chot=61 trai=5 i=6 phai=6
+  #33  [sap_xep.hpp dòng 120]  Đổi chỗ a[5] ↔ a[6]  (61 ↔ 10)   | chot=61 trai=5 i=6 phai=6
+        mảng: 43 32 29 33 4 10 61 82 95 99 89 69
+  #34  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 5)
+  #35  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 5  →  ĐÚNG
+  #36  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=4 trai=0 i=0 phai=5
+  #37  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  43 < 4  →  SAI   | chot=4 trai=0 i=0 phai=5
+  #38  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  43 > 4  →  ĐÚNG   | chot=4 trai=0 i=0 phai=5
+  #39  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[5]  (43 ↔ 10)   | chot=4 trai=0 i=0 phai=5
+        mảng: 10 32 29 33 4 43 61 82 95 99 89 69
+  #40  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 4  →  SAI   | chot=4 trai=0 i=0 phai=4
+  #41  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  10 > 4  →  ĐÚNG   | chot=4 trai=0 i=0 phai=4
+  #42  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[4]  (10 ↔ 4)   | chot=4 trai=0 i=0 phai=4
+        mảng: 4 32 29 33 10 43 61 82 95 99 89 69
+  #43  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 4  →  SAI   | chot=4 trai=0 i=0 phai=3
+  #44  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 4  →  SAI   | chot=4 trai=0 i=0 phai=3
+  #45  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=4 trai=0 i=1 phai=3
+  #46  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  32 < 4  →  SAI   | chot=4 trai=0 i=1 phai=3
+  #47  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  32 > 4  →  ĐÚNG   | chot=4 trai=0 i=1 phai=3
+  #48  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[3]  (32 ↔ 33)   | chot=4 trai=0 i=1 phai=3
+        mảng: 4 33 29 32 10 43 61 82 95 99 89 69
+  #49  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  33 < 4  →  SAI   | chot=4 trai=0 i=1 phai=2
+  #50  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  33 > 4  →  ĐÚNG   | chot=4 trai=0 i=1 phai=2
+  #51  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[2]  (33 ↔ 29)   | chot=4 trai=0 i=1 phai=2
+        mảng: 4 29 33 32 10 43 61 82 95 99 89 69
+  #52  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  29 < 4  →  SAI   | chot=4 trai=0 i=1 phai=1
+  #53  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  29 > 4  →  ĐÚNG   | chot=4 trai=0 i=1 phai=1
+  #54  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[1]  (29 ↔ 29)   | chot=4 trai=0 i=1 phai=1
+        mảng: 4 29 33 32 10 43 61 82 95 99 89 69
+  #55  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, -1)
+  #56  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #57  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, -1) — quay về nơi gọi
+  #58  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 5)
+  #59  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 5  →  ĐÚNG
+  #60  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=43 trai=1 i=1 phai=5
+  #61  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  29 < 43  →  ĐÚNG   | chot=43 trai=1 i=1 phai=5
+  #62  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[1]  (29 ↔ 29)   | chot=43 trai=1 i=1 phai=5
+        mảng: 4 29 33 32 10 43 61 82 95 99 89 69
+  #63  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  33 < 43  →  ĐÚNG   | chot=43 trai=2 i=2 phai=5
+  #64  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[2]  (33 ↔ 33)   | chot=43 trai=2 i=2 phai=5
+        mảng: 4 29 33 32 10 43 61 82 95 99 89 69
+  #65  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  32 < 43  →  ĐÚNG   | chot=43 trai=3 i=3 phai=5
+  #66  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[3]  (32 ↔ 32)   | chot=43 trai=3 i=3 phai=5
+        mảng: 4 29 33 32 10 43 61 82 95 99 89 69
+  #67  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 43  →  ĐÚNG   | chot=43 trai=4 i=4 phai=5
+  #68  [sap_xep.hpp dòng 120]  Đổi chỗ a[4] ↔ a[4]  (10 ↔ 10)   | chot=43 trai=4 i=4 phai=5
+        mảng: 4 29 33 32 10 43 61 82 95 99 89 69
+  #69  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  43 < 43  →  SAI   | chot=43 trai=5 i=5 phai=5
+  #70  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  43 > 43  →  SAI   | chot=43 trai=5 i=5 phai=5
+  #71  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=43 trai=5 i=6 phai=5
+  #72  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 4)
+  #73  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 4  →  ĐÚNG
+  #74  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=29 trai=1 i=1 phai=4
+  #75  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  29 < 29  →  SAI   | chot=29 trai=1 i=1 phai=4
+  #76  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  29 > 29  →  SAI   | chot=29 trai=1 i=1 phai=4
+  #77  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=29 trai=1 i=2 phai=4
+  #78  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  33 < 29  →  SAI   | chot=29 trai=1 i=2 phai=4
+  #79  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  33 > 29  →  ĐÚNG   | chot=29 trai=1 i=2 phai=4
+  #80  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[4]  (33 ↔ 10)   | chot=29 trai=1 i=2 phai=4
+        mảng: 4 29 10 32 33 43 61 82 95 99 89 69
+  #81  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 29  →  ĐÚNG   | chot=29 trai=1 i=2 phai=3
+  #82  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[2]  (29 ↔ 10)   | chot=29 trai=1 i=2 phai=3
+        mảng: 4 10 29 32 33 43 61 82 95 99 89 69
+  #83  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  32 < 29  →  SAI   | chot=29 trai=2 i=3 phai=3
+  #84  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  32 > 29  →  ĐÚNG   | chot=29 trai=2 i=3 phai=3
+  #85  [sap_xep.hpp dòng 121]  Đổi chỗ a[3] ↔ a[3]  (32 ↔ 32)   | chot=29 trai=2 i=3 phai=3
+        mảng: 4 10 29 32 33 43 61 82 95 99 89 69
+  #86  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 1)
+  #87  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 1  →  SAI
+  #88  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 1) — quay về nơi gọi
+  #89  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 4)
+  #90  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 4  →  ĐÚNG
+  #91  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=32 trai=3 i=3 phai=4
+  #92  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  32 < 32  →  SAI   | chot=32 trai=3 i=3 phai=4
+  #93  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  32 > 32  →  SAI   | chot=32 trai=3 i=3 phai=4
+  #94  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=32 trai=3 i=4 phai=4
+  #95  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  33 < 32  →  SAI   | chot=32 trai=3 i=4 phai=4
+  #96  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  33 > 32  →  ĐÚNG   | chot=32 trai=3 i=4 phai=4
+  #97  [sap_xep.hpp dòng 121]  Đổi chỗ a[4] ↔ a[4]  (33 ↔ 33)   | chot=32 trai=3 i=4 phai=4
+        mảng: 4 10 29 32 33 43 61 82 95 99 89 69
+  #98  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 2)
+  #99  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 2  →  SAI
+  #100  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 2) — quay về nơi gọi
+  #101  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(4, 4)
+  #102  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  4 < 4  →  SAI
+  #103  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(4, 4) — quay về nơi gọi
+  #104  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 4) — quay về nơi gọi
+  #105  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 4) — quay về nơi gọi
+  #106  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(6, 5)
+  #107  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  6 < 5  →  SAI
+  #108  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(6, 5) — quay về nơi gọi
+  #109  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 5) — quay về nơi gọi
+  #110  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 5) — quay về nơi gọi
+  #111  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(7, 11)
+  #112  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  7 < 11  →  ĐÚNG
+  #113  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=69 trai=7 i=7 phai=11
+  #114  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  82 < 69  →  SAI   | chot=69 trai=7 i=7 phai=11
+  #115  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  82 > 69  →  ĐÚNG   | chot=69 trai=7 i=7 phai=11
+  #116  [sap_xep.hpp dòng 121]  Đổi chỗ a[7] ↔ a[11]  (82 ↔ 69)   | chot=69 trai=7 i=7 phai=11
+        mảng: 4 10 29 32 33 43 61 69 95 99 89 82
+  #117  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  69 < 69  →  SAI   | chot=69 trai=7 i=7 phai=10
+  #118  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  69 > 69  →  SAI   | chot=69 trai=7 i=7 phai=10
+  #119  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=69 trai=7 i=8 phai=10
+  #120  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  95 < 69  →  SAI   | chot=69 trai=7 i=8 phai=10
+  #121  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  95 > 69  →  ĐÚNG   | chot=69 trai=7 i=8 phai=10
+  #122  [sap_xep.hpp dòng 121]  Đổi chỗ a[8] ↔ a[10]  (95 ↔ 89)   | chot=69 trai=7 i=8 phai=10
+        mảng: 4 10 29 32 33 43 61 69 89 99 95 82
+  #123  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  89 < 69  →  SAI   | chot=69 trai=7 i=8 phai=9
+  #124  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  89 > 69  →  ĐÚNG   | chot=69 trai=7 i=8 phai=9
+  #125  [sap_xep.hpp dòng 121]  Đổi chỗ a[8] ↔ a[9]  (89 ↔ 99)   | chot=69 trai=7 i=8 phai=9
+        mảng: 4 10 29 32 33 43 61 69 99 89 95 82
+  #126  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  99 < 69  →  SAI   | chot=69 trai=7 i=8 phai=8
+  #127  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  99 > 69  →  ĐÚNG   | chot=69 trai=7 i=8 phai=8
+  #128  [sap_xep.hpp dòng 121]  Đổi chỗ a[8] ↔ a[8]  (99 ↔ 99)   | chot=69 trai=7 i=8 phai=8
+        mảng: 4 10 29 32 33 43 61 69 99 89 95 82
+  #129  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(7, 6)
+  #130  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  7 < 6  →  SAI
+  #131  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(7, 6) — quay về nơi gọi
+  #132  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(8, 11)
+  #133  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  8 < 11  →  ĐÚNG
+  #134  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=95 trai=8 i=8 phai=11
+  #135  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  99 < 95  →  SAI   | chot=95 trai=8 i=8 phai=11
+  #136  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  99 > 95  →  ĐÚNG   | chot=95 trai=8 i=8 phai=11
+  #137  [sap_xep.hpp dòng 121]  Đổi chỗ a[8] ↔ a[11]  (99 ↔ 82)   | chot=95 trai=8 i=8 phai=11
+        mảng: 4 10 29 32 33 43 61 69 82 89 95 99
+  #138  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  82 < 95  →  ĐÚNG   | chot=95 trai=8 i=8 phai=10
+  #139  [sap_xep.hpp dòng 120]  Đổi chỗ a[8] ↔ a[8]  (82 ↔ 82)   | chot=95 trai=8 i=8 phai=10
+        mảng: 4 10 29 32 33 43 61 69 82 89 95 99
+  #140  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  89 < 95  →  ĐÚNG   | chot=95 trai=9 i=9 phai=10
+  #141  [sap_xep.hpp dòng 120]  Đổi chỗ a[9] ↔ a[9]  (89 ↔ 89)   | chot=95 trai=9 i=9 phai=10
+        mảng: 4 10 29 32 33 43 61 69 82 89 95 99
+  #142  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  95 < 95  →  SAI   | chot=95 trai=10 i=10 phai=10
+  #143  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  95 > 95  →  SAI   | chot=95 trai=10 i=10 phai=10
+  #144  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=95 trai=10 i=11 phai=10
+  #145  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(8, 9)
+  #146  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  8 < 9  →  ĐÚNG
+  #147  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=89 trai=8 i=8 phai=9
+  #148  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  82 < 89  →  ĐÚNG   | chot=89 trai=8 i=8 phai=9
+  #149  [sap_xep.hpp dòng 120]  Đổi chỗ a[8] ↔ a[8]  (82 ↔ 82)   | chot=89 trai=8 i=8 phai=9
+        mảng: 4 10 29 32 33 43 61 69 82 89 95 99
+  #150  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  89 < 89  →  SAI   | chot=89 trai=9 i=9 phai=9
+  #151  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  89 > 89  →  SAI   | chot=89 trai=9 i=9 phai=9
+  #152  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=89 trai=9 i=10 phai=9
+  #153  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(8, 8)
+  #154  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  8 < 8  →  SAI
+  #155  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(8, 8) — quay về nơi gọi
+  #156  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(10, 9)
+  #157  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  10 < 9  →  SAI
+  #158  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(10, 9) — quay về nơi gọi
+  #159  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(8, 9) — quay về nơi gọi
+  #160  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(11, 11)
+  #161  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  11 < 11  →  SAI
+  #162  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(11, 11) — quay về nơi gọi
+  #163  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(8, 11) — quay về nơi gọi
+  #164  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(7, 11) — quay về nơi gọi
+  #165  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 11) — quay về nơi gọi
+  #166  Kết thúc. Kết quả: 4 10 29 32 33 43 61 69 82 89 95 99
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 2  [ngau_nhien_2]
+Đầu vào : 38 70 54 22 34 31 45 90 74 55 18 85
+Đầu ra  : 18 22 31 34 38 45 54 55 70 74 85 90
+Đáp án  : 18 22 31 34 38 45 54 55 70 74 85 90
+Kết luận: ĐÚNG
+So sánh = 59 ; Ghi mảng = 54 ; Lời gọi đệ quy = 17 ; Độ sâu lớn nhất = 5
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 11)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 11  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=54 trai=0 i=0 phai=11
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  38 < 54  →  ĐÚNG   | chot=54 trai=0 i=0 phai=11
+  #5  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (38 ↔ 38)   | chot=54 trai=0 i=0 phai=11
+        mảng: 38 70 54 22 34 31 45 90 74 55 18 85
+  #6  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  70 < 54  →  SAI   | chot=54 trai=1 i=1 phai=11
+  #7  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  70 > 54  →  ĐÚNG   | chot=54 trai=1 i=1 phai=11
+  #8  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[11]  (70 ↔ 85)   | chot=54 trai=1 i=1 phai=11
+        mảng: 38 85 54 22 34 31 45 90 74 55 18 70
+  #9  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  85 < 54  →  SAI   | chot=54 trai=1 i=1 phai=10
+  #10  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  85 > 54  →  ĐÚNG   | chot=54 trai=1 i=1 phai=10
+  #11  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[10]  (85 ↔ 18)   | chot=54 trai=1 i=1 phai=10
+        mảng: 38 18 54 22 34 31 45 90 74 55 85 70
+  #12  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  18 < 54  →  ĐÚNG   | chot=54 trai=1 i=1 phai=9
+  #13  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[1]  (18 ↔ 18)   | chot=54 trai=1 i=1 phai=9
+        mảng: 38 18 54 22 34 31 45 90 74 55 85 70
+  #14  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  54 < 54  →  SAI   | chot=54 trai=2 i=2 phai=9
+  #15  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  54 > 54  →  SAI   | chot=54 trai=2 i=2 phai=9
+  #16  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=54 trai=2 i=3 phai=9
+  #17  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  22 < 54  →  ĐÚNG   | chot=54 trai=2 i=3 phai=9
+  #18  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[3]  (54 ↔ 22)   | chot=54 trai=2 i=3 phai=9
+        mảng: 38 18 22 54 34 31 45 90 74 55 85 70
+  #19  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  34 < 54  →  ĐÚNG   | chot=54 trai=3 i=4 phai=9
+  #20  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[4]  (54 ↔ 34)   | chot=54 trai=3 i=4 phai=9
+        mảng: 38 18 22 34 54 31 45 90 74 55 85 70
+  #21  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  31 < 54  →  ĐÚNG   | chot=54 trai=4 i=5 phai=9
+  #22  [sap_xep.hpp dòng 120]  Đổi chỗ a[4] ↔ a[5]  (54 ↔ 31)   | chot=54 trai=4 i=5 phai=9
+        mảng: 38 18 22 34 31 54 45 90 74 55 85 70
+  #23  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  45 < 54  →  ĐÚNG   | chot=54 trai=5 i=6 phai=9
+  #24  [sap_xep.hpp dòng 120]  Đổi chỗ a[5] ↔ a[6]  (54 ↔ 45)   | chot=54 trai=5 i=6 phai=9
+        mảng: 38 18 22 34 31 45 54 90 74 55 85 70
+  #25  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  90 < 54  →  SAI   | chot=54 trai=6 i=7 phai=9
+  #26  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  90 > 54  →  ĐÚNG   | chot=54 trai=6 i=7 phai=9
+  #27  [sap_xep.hpp dòng 121]  Đổi chỗ a[7] ↔ a[9]  (90 ↔ 55)   | chot=54 trai=6 i=7 phai=9
+        mảng: 38 18 22 34 31 45 54 55 74 90 85 70
+  #28  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  55 < 54  →  SAI   | chot=54 trai=6 i=7 phai=8
+  #29  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  55 > 54  →  ĐÚNG   | chot=54 trai=6 i=7 phai=8
+  #30  [sap_xep.hpp dòng 121]  Đổi chỗ a[7] ↔ a[8]  (55 ↔ 74)   | chot=54 trai=6 i=7 phai=8
+        mảng: 38 18 22 34 31 45 54 74 55 90 85 70
+  #31  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  74 < 54  →  SAI   | chot=54 trai=6 i=7 phai=7
+  #32  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  74 > 54  →  ĐÚNG   | chot=54 trai=6 i=7 phai=7
+  #33  [sap_xep.hpp dòng 121]  Đổi chỗ a[7] ↔ a[7]  (74 ↔ 74)   | chot=54 trai=6 i=7 phai=7
+        mảng: 38 18 22 34 31 45 54 74 55 90 85 70
+  #34  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 5)
+  #35  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 5  →  ĐÚNG
+  #36  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=31 trai=0 i=0 phai=5
+  #37  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  38 < 31  →  SAI   | chot=31 trai=0 i=0 phai=5
+  #38  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  38 > 31  →  ĐÚNG   | chot=31 trai=0 i=0 phai=5
+  #39  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[5]  (38 ↔ 45)   | chot=31 trai=0 i=0 phai=5
+        mảng: 45 18 22 34 31 38 54 74 55 90 85 70
+  #40  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  45 < 31  →  SAI   | chot=31 trai=0 i=0 phai=4
+  #41  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  45 > 31  →  ĐÚNG   | chot=31 trai=0 i=0 phai=4
+  #42  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[4]  (45 ↔ 31)   | chot=31 trai=0 i=0 phai=4
+        mảng: 31 18 22 34 45 38 54 74 55 90 85 70
+  #43  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  31 < 31  →  SAI   | chot=31 trai=0 i=0 phai=3
+  #44  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  31 > 31  →  SAI   | chot=31 trai=0 i=0 phai=3
+  #45  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=31 trai=0 i=1 phai=3
+  #46  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  18 < 31  →  ĐÚNG   | chot=31 trai=0 i=1 phai=3
+  #47  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[1]  (31 ↔ 18)   | chot=31 trai=0 i=1 phai=3
+        mảng: 18 31 22 34 45 38 54 74 55 90 85 70
+  #48  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  22 < 31  →  ĐÚNG   | chot=31 trai=1 i=2 phai=3
+  #49  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[2]  (31 ↔ 22)   | chot=31 trai=1 i=2 phai=3
+        mảng: 18 22 31 34 45 38 54 74 55 90 85 70
+  #50  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  34 < 31  →  SAI   | chot=31 trai=2 i=3 phai=3
+  #51  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  34 > 31  →  ĐÚNG   | chot=31 trai=2 i=3 phai=3
+  #52  [sap_xep.hpp dòng 121]  Đổi chỗ a[3] ↔ a[3]  (34 ↔ 34)   | chot=31 trai=2 i=3 phai=3
+        mảng: 18 22 31 34 45 38 54 74 55 90 85 70
+  #53  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 1)
+  #54  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 1  →  ĐÚNG
+  #55  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=18 trai=0 i=0 phai=1
+  #56  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  18 < 18  →  SAI   | chot=18 trai=0 i=0 phai=1
+  #57  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  18 > 18  →  SAI   | chot=18 trai=0 i=0 phai=1
+  #58  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=18 trai=0 i=1 phai=1
+  #59  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  22 < 18  →  SAI   | chot=18 trai=0 i=1 phai=1
+  #60  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  22 > 18  →  ĐÚNG   | chot=18 trai=0 i=1 phai=1
+  #61  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[1]  (22 ↔ 22)   | chot=18 trai=0 i=1 phai=1
+        mảng: 18 22 31 34 45 38 54 74 55 90 85 70
+  #62  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, -1)
+  #63  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #64  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, -1) — quay về nơi gọi
+  #65  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 1)
+  #66  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 1  →  SAI
+  #67  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 1) — quay về nơi gọi
+  #68  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 1) — quay về nơi gọi
+  #69  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 5)
+  #70  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 5  →  ĐÚNG
+  #71  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=34 trai=3 i=3 phai=5
+  #72  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  34 < 34  →  SAI   | chot=34 trai=3 i=3 phai=5
+  #73  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  34 > 34  →  SAI   | chot=34 trai=3 i=3 phai=5
+  #74  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=34 trai=3 i=4 phai=5
+  #75  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  45 < 34  →  SAI   | chot=34 trai=3 i=4 phai=5
+  #76  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  45 > 34  →  ĐÚNG   | chot=34 trai=3 i=4 phai=5
+  #77  [sap_xep.hpp dòng 121]  Đổi chỗ a[4] ↔ a[5]  (45 ↔ 38)   | chot=34 trai=3 i=4 phai=5
+        mảng: 18 22 31 34 38 45 54 74 55 90 85 70
+  #78  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  38 < 34  →  SAI   | chot=34 trai=3 i=4 phai=4
+  #79  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  38 > 34  →  ĐÚNG   | chot=34 trai=3 i=4 phai=4
+  #80  [sap_xep.hpp dòng 121]  Đổi chỗ a[4] ↔ a[4]  (38 ↔ 38)   | chot=34 trai=3 i=4 phai=4
+        mảng: 18 22 31 34 38 45 54 74 55 90 85 70
+  #81  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 2)
+  #82  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 2  →  SAI
+  #83  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 2) — quay về nơi gọi
+  #84  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(4, 5)
+  #85  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  4 < 5  →  ĐÚNG
+  #86  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=38 trai=4 i=4 phai=5
+  #87  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  38 < 38  →  SAI   | chot=38 trai=4 i=4 phai=5
+  #88  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  38 > 38  →  SAI   | chot=38 trai=4 i=4 phai=5
+  #89  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=38 trai=4 i=5 phai=5
+  #90  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  45 < 38  →  SAI   | chot=38 trai=4 i=5 phai=5
+  #91  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  45 > 38  →  ĐÚNG   | chot=38 trai=4 i=5 phai=5
+  #92  [sap_xep.hpp dòng 121]  Đổi chỗ a[5] ↔ a[5]  (45 ↔ 45)   | chot=38 trai=4 i=5 phai=5
+        mảng: 18 22 31 34 38 45 54 74 55 90 85 70
+  #93  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(4, 3)
+  #94  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  4 < 3  →  SAI
+  #95  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(4, 3) — quay về nơi gọi
+  #96  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(5, 5)
+  #97  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  5 < 5  →  SAI
+  #98  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(5, 5) — quay về nơi gọi
+  #99  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(4, 5) — quay về nơi gọi
+  #100  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 5) — quay về nơi gọi
+  #101  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 5) — quay về nơi gọi
+  #102  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(7, 11)
+  #103  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  7 < 11  →  ĐÚNG
+  #104  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=70 trai=7 i=7 phai=11
+  #105  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  74 < 70  →  SAI   | chot=70 trai=7 i=7 phai=11
+  #106  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  74 > 70  →  ĐÚNG   | chot=70 trai=7 i=7 phai=11
+  #107  [sap_xep.hpp dòng 121]  Đổi chỗ a[7] ↔ a[11]  (74 ↔ 70)   | chot=70 trai=7 i=7 phai=11
+        mảng: 18 22 31 34 38 45 54 70 55 90 85 74
+  #108  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  70 < 70  →  SAI   | chot=70 trai=7 i=7 phai=10
+  #109  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  70 > 70  →  SAI   | chot=70 trai=7 i=7 phai=10
+  #110  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=70 trai=7 i=8 phai=10
+  #111  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  55 < 70  →  ĐÚNG   | chot=70 trai=7 i=8 phai=10
+  #112  [sap_xep.hpp dòng 120]  Đổi chỗ a[7] ↔ a[8]  (70 ↔ 55)   | chot=70 trai=7 i=8 phai=10
+        mảng: 18 22 31 34 38 45 54 55 70 90 85 74
+  #113  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  90 < 70  →  SAI   | chot=70 trai=8 i=9 phai=10
+  #114  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  90 > 70  →  ĐÚNG   | chot=70 trai=8 i=9 phai=10
+  #115  [sap_xep.hpp dòng 121]  Đổi chỗ a[9] ↔ a[10]  (90 ↔ 85)   | chot=70 trai=8 i=9 phai=10
+        mảng: 18 22 31 34 38 45 54 55 70 85 90 74
+  #116  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  85 < 70  →  SAI   | chot=70 trai=8 i=9 phai=9
+  #117  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  85 > 70  →  ĐÚNG   | chot=70 trai=8 i=9 phai=9
+  #118  [sap_xep.hpp dòng 121]  Đổi chỗ a[9] ↔ a[9]  (85 ↔ 85)   | chot=70 trai=8 i=9 phai=9
+        mảng: 18 22 31 34 38 45 54 55 70 85 90 74
+  #119  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(7, 7)
+  #120  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  7 < 7  →  SAI
+  #121  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(7, 7) — quay về nơi gọi
+  #122  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(9, 11)
+  #123  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  9 < 11  →  ĐÚNG
+  #124  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=90 trai=9 i=9 phai=11
+  #125  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  85 < 90  →  ĐÚNG   | chot=90 trai=9 i=9 phai=11
+  #126  [sap_xep.hpp dòng 120]  Đổi chỗ a[9] ↔ a[9]  (85 ↔ 85)   | chot=90 trai=9 i=9 phai=11
+        mảng: 18 22 31 34 38 45 54 55 70 85 90 74
+  #127  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  90 < 90  →  SAI   | chot=90 trai=10 i=10 phai=11
+  #128  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  90 > 90  →  SAI   | chot=90 trai=10 i=10 phai=11
+  #129  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=90 trai=10 i=11 phai=11
+  #130  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  74 < 90  →  ĐÚNG   | chot=90 trai=10 i=11 phai=11
+  #131  [sap_xep.hpp dòng 120]  Đổi chỗ a[10] ↔ a[11]  (90 ↔ 74)   | chot=90 trai=10 i=11 phai=11
+        mảng: 18 22 31 34 38 45 54 55 70 85 74 90
+  #132  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(9, 10)
+  #133  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  9 < 10  →  ĐÚNG
+  #134  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=74 trai=9 i=9 phai=10
+  #135  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  85 < 74  →  SAI   | chot=74 trai=9 i=9 phai=10
+  #136  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  85 > 74  →  ĐÚNG   | chot=74 trai=9 i=9 phai=10
+  #137  [sap_xep.hpp dòng 121]  Đổi chỗ a[9] ↔ a[10]  (85 ↔ 74)   | chot=74 trai=9 i=9 phai=10
+        mảng: 18 22 31 34 38 45 54 55 70 74 85 90
+  #138  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  74 < 74  →  SAI   | chot=74 trai=9 i=9 phai=9
+  #139  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  74 > 74  →  SAI   | chot=74 trai=9 i=9 phai=9
+  #140  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=74 trai=9 i=10 phai=9
+  #141  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(9, 8)
+  #142  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  9 < 8  →  SAI
+  #143  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(9, 8) — quay về nơi gọi
+  #144  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(10, 10)
+  #145  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  10 < 10  →  SAI
+  #146  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(10, 10) — quay về nơi gọi
+  #147  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(9, 10) — quay về nơi gọi
+  #148  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(12, 11)
+  #149  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  12 < 11  →  SAI
+  #150  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(12, 11) — quay về nơi gọi
+  #151  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(9, 11) — quay về nơi gọi
+  #152  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(7, 11) — quay về nơi gọi
+  #153  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 11) — quay về nơi gọi
+  #154  Kết thúc. Kết quả: 18 22 31 34 38 45 54 55 70 74 85 90
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 3  [ngau_nhien_3]
+Đầu vào : 27 -12 19 -46 20 10 4 -15 -7 38 0 -49
+Đầu ra  : -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+Đáp án  : -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+Kết luận: ĐÚNG
+So sánh = 69 ; Ghi mảng = 66 ; Lời gọi đệ quy = 17 ; Độ sâu lớn nhất = 7
+Từng bước:
+  #1  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 11)
+  #2  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 11  →  ĐÚNG
+  #3  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=19 trai=0 i=0 phai=11
+  #4  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  27 < 19  →  SAI   | chot=19 trai=0 i=0 phai=11
+  #5  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  27 > 19  →  ĐÚNG   | chot=19 trai=0 i=0 phai=11
+  #6  [sap_xep.hpp dòng 121]  Đổi chỗ a[0] ↔ a[11]  (27 ↔ -49)   | chot=19 trai=0 i=0 phai=11
+        mảng: -49 -12 19 -46 20 10 4 -15 -7 38 0 27
+  #7  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -49 < 19  →  ĐÚNG   | chot=19 trai=0 i=0 phai=10
+  #8  [sap_xep.hpp dòng 120]  Đổi chỗ a[0] ↔ a[0]  (-49 ↔ -49)   | chot=19 trai=0 i=0 phai=10
+        mảng: -49 -12 19 -46 20 10 4 -15 -7 38 0 27
+  #9  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -12 < 19  →  ĐÚNG   | chot=19 trai=1 i=1 phai=10
+  #10  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[1]  (-12 ↔ -12)   | chot=19 trai=1 i=1 phai=10
+        mảng: -49 -12 19 -46 20 10 4 -15 -7 38 0 27
+  #11  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  19 < 19  →  SAI   | chot=19 trai=2 i=2 phai=10
+  #12  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  19 > 19  →  SAI   | chot=19 trai=2 i=2 phai=10
+  #13  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=19 trai=2 i=3 phai=10
+  #14  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -46 < 19  →  ĐÚNG   | chot=19 trai=2 i=3 phai=10
+  #15  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[3]  (19 ↔ -46)   | chot=19 trai=2 i=3 phai=10
+        mảng: -49 -12 -46 19 20 10 4 -15 -7 38 0 27
+  #16  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  20 < 19  →  SAI   | chot=19 trai=3 i=4 phai=10
+  #17  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  20 > 19  →  ĐÚNG   | chot=19 trai=3 i=4 phai=10
+  #18  [sap_xep.hpp dòng 121]  Đổi chỗ a[4] ↔ a[10]  (20 ↔ 0)   | chot=19 trai=3 i=4 phai=10
+        mảng: -49 -12 -46 19 0 10 4 -15 -7 38 20 27
+  #19  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < 19  →  ĐÚNG   | chot=19 trai=3 i=4 phai=9
+  #20  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[4]  (19 ↔ 0)   | chot=19 trai=3 i=4 phai=9
+        mảng: -49 -12 -46 0 19 10 4 -15 -7 38 20 27
+  #21  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 19  →  ĐÚNG   | chot=19 trai=4 i=5 phai=9
+  #22  [sap_xep.hpp dòng 120]  Đổi chỗ a[4] ↔ a[5]  (19 ↔ 10)   | chot=19 trai=4 i=5 phai=9
+        mảng: -49 -12 -46 0 10 19 4 -15 -7 38 20 27
+  #23  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 19  →  ĐÚNG   | chot=19 trai=5 i=6 phai=9
+  #24  [sap_xep.hpp dòng 120]  Đổi chỗ a[5] ↔ a[6]  (19 ↔ 4)   | chot=19 trai=5 i=6 phai=9
+        mảng: -49 -12 -46 0 10 4 19 -15 -7 38 20 27
+  #25  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -15 < 19  →  ĐÚNG   | chot=19 trai=6 i=7 phai=9
+  #26  [sap_xep.hpp dòng 120]  Đổi chỗ a[6] ↔ a[7]  (19 ↔ -15)   | chot=19 trai=6 i=7 phai=9
+        mảng: -49 -12 -46 0 10 4 -15 19 -7 38 20 27
+  #27  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -7 < 19  →  ĐÚNG   | chot=19 trai=7 i=8 phai=9
+  #28  [sap_xep.hpp dòng 120]  Đổi chỗ a[7] ↔ a[8]  (19 ↔ -7)   | chot=19 trai=7 i=8 phai=9
+        mảng: -49 -12 -46 0 10 4 -15 -7 19 38 20 27
+  #29  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  38 < 19  →  SAI   | chot=19 trai=8 i=9 phai=9
+  #30  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  38 > 19  →  ĐÚNG   | chot=19 trai=8 i=9 phai=9
+  #31  [sap_xep.hpp dòng 121]  Đổi chỗ a[9] ↔ a[9]  (38 ↔ 38)   | chot=19 trai=8 i=9 phai=9
+        mảng: -49 -12 -46 0 10 4 -15 -7 19 38 20 27
+  #32  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, 7)
+  #33  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < 7  →  ĐÚNG
+  #34  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=-49 trai=0 i=0 phai=7
+  #35  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -49 < -49  →  SAI   | chot=-49 trai=0 i=0 phai=7
+  #36  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -49 > -49  →  SAI   | chot=-49 trai=0 i=0 phai=7
+  #37  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=-49 trai=0 i=1 phai=7
+  #38  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -12 < -49  →  SAI   | chot=-49 trai=0 i=1 phai=7
+  #39  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -12 > -49  →  ĐÚNG   | chot=-49 trai=0 i=1 phai=7
+  #40  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[7]  (-12 ↔ -7)   | chot=-49 trai=0 i=1 phai=7
+        mảng: -49 -7 -46 0 10 4 -15 -12 19 38 20 27
+  #41  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -7 < -49  →  SAI   | chot=-49 trai=0 i=1 phai=6
+  #42  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -7 > -49  →  ĐÚNG   | chot=-49 trai=0 i=1 phai=6
+  #43  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[6]  (-7 ↔ -15)   | chot=-49 trai=0 i=1 phai=6
+        mảng: -49 -15 -46 0 10 4 -7 -12 19 38 20 27
+  #44  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -15 < -49  →  SAI   | chot=-49 trai=0 i=1 phai=5
+  #45  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -15 > -49  →  ĐÚNG   | chot=-49 trai=0 i=1 phai=5
+  #46  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[5]  (-15 ↔ 4)   | chot=-49 trai=0 i=1 phai=5
+        mảng: -49 4 -46 0 10 -15 -7 -12 19 38 20 27
+  #47  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < -49  →  SAI   | chot=-49 trai=0 i=1 phai=4
+  #48  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > -49  →  ĐÚNG   | chot=-49 trai=0 i=1 phai=4
+  #49  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[4]  (4 ↔ 10)   | chot=-49 trai=0 i=1 phai=4
+        mảng: -49 10 -46 0 4 -15 -7 -12 19 38 20 27
+  #50  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < -49  →  SAI   | chot=-49 trai=0 i=1 phai=3
+  #51  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  10 > -49  →  ĐÚNG   | chot=-49 trai=0 i=1 phai=3
+  #52  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[3]  (10 ↔ 0)   | chot=-49 trai=0 i=1 phai=3
+        mảng: -49 0 -46 10 4 -15 -7 -12 19 38 20 27
+  #53  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < -49  →  SAI   | chot=-49 trai=0 i=1 phai=2
+  #54  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  0 > -49  →  ĐÚNG   | chot=-49 trai=0 i=1 phai=2
+  #55  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[2]  (0 ↔ -46)   | chot=-49 trai=0 i=1 phai=2
+        mảng: -49 -46 0 10 4 -15 -7 -12 19 38 20 27
+  #56  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -46 < -49  →  SAI   | chot=-49 trai=0 i=1 phai=1
+  #57  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -46 > -49  →  ĐÚNG   | chot=-49 trai=0 i=1 phai=1
+  #58  [sap_xep.hpp dòng 121]  Đổi chỗ a[1] ↔ a[1]  (-46 ↔ -46)   | chot=-49 trai=0 i=1 phai=1
+        mảng: -49 -46 0 10 4 -15 -7 -12 19 38 20 27
+  #59  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(0, -1)
+  #60  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #61  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, -1) — quay về nơi gọi
+  #62  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 7)
+  #63  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 7  →  ĐÚNG
+  #64  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=0 trai=1 i=1 phai=7
+  #65  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -46 < 0  →  ĐÚNG   | chot=0 trai=1 i=1 phai=7
+  #66  [sap_xep.hpp dòng 120]  Đổi chỗ a[1] ↔ a[1]  (-46 ↔ -46)   | chot=0 trai=1 i=1 phai=7
+        mảng: -49 -46 0 10 4 -15 -7 -12 19 38 20 27
+  #67  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  0 < 0  →  SAI   | chot=0 trai=2 i=2 phai=7
+  #68  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  0 > 0  →  SAI   | chot=0 trai=2 i=2 phai=7
+  #69  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=0 trai=2 i=3 phai=7
+  #70  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 0  →  SAI   | chot=0 trai=2 i=3 phai=7
+  #71  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  10 > 0  →  ĐÚNG   | chot=0 trai=2 i=3 phai=7
+  #72  [sap_xep.hpp dòng 121]  Đổi chỗ a[3] ↔ a[7]  (10 ↔ -12)   | chot=0 trai=2 i=3 phai=7
+        mảng: -49 -46 0 -12 4 -15 -7 10 19 38 20 27
+  #73  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -12 < 0  →  ĐÚNG   | chot=0 trai=2 i=3 phai=6
+  #74  [sap_xep.hpp dòng 120]  Đổi chỗ a[2] ↔ a[3]  (0 ↔ -12)   | chot=0 trai=2 i=3 phai=6
+        mảng: -49 -46 -12 0 4 -15 -7 10 19 38 20 27
+  #75  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 0  →  SAI   | chot=0 trai=3 i=4 phai=6
+  #76  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 0  →  ĐÚNG   | chot=0 trai=3 i=4 phai=6
+  #77  [sap_xep.hpp dòng 121]  Đổi chỗ a[4] ↔ a[6]  (4 ↔ -7)   | chot=0 trai=3 i=4 phai=6
+        mảng: -49 -46 -12 0 -7 -15 4 10 19 38 20 27
+  #78  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -7 < 0  →  ĐÚNG   | chot=0 trai=3 i=4 phai=5
+  #79  [sap_xep.hpp dòng 120]  Đổi chỗ a[3] ↔ a[4]  (0 ↔ -7)   | chot=0 trai=3 i=4 phai=5
+        mảng: -49 -46 -12 -7 0 -15 4 10 19 38 20 27
+  #80  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -15 < 0  →  ĐÚNG   | chot=0 trai=4 i=5 phai=5
+  #81  [sap_xep.hpp dòng 120]  Đổi chỗ a[4] ↔ a[5]  (0 ↔ -15)   | chot=0 trai=4 i=5 phai=5
+        mảng: -49 -46 -12 -7 -15 0 4 10 19 38 20 27
+  #82  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 4)
+  #83  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 4  →  ĐÚNG
+  #84  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=-46 trai=1 i=1 phai=4
+  #85  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -46 < -46  →  SAI   | chot=-46 trai=1 i=1 phai=4
+  #86  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -46 > -46  →  SAI   | chot=-46 trai=1 i=1 phai=4
+  #87  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=-46 trai=1 i=2 phai=4
+  #88  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -12 < -46  →  SAI   | chot=-46 trai=1 i=2 phai=4
+  #89  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -12 > -46  →  ĐÚNG   | chot=-46 trai=1 i=2 phai=4
+  #90  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[4]  (-12 ↔ -15)   | chot=-46 trai=1 i=2 phai=4
+        mảng: -49 -46 -15 -7 -12 0 4 10 19 38 20 27
+  #91  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -15 < -46  →  SAI   | chot=-46 trai=1 i=2 phai=3
+  #92  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -15 > -46  →  ĐÚNG   | chot=-46 trai=1 i=2 phai=3
+  #93  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[3]  (-15 ↔ -7)   | chot=-46 trai=1 i=2 phai=3
+        mảng: -49 -46 -7 -15 -12 0 4 10 19 38 20 27
+  #94  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -7 < -46  →  SAI   | chot=-46 trai=1 i=2 phai=2
+  #95  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -7 > -46  →  ĐÚNG   | chot=-46 trai=1 i=2 phai=2
+  #96  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[2]  (-7 ↔ -7)   | chot=-46 trai=1 i=2 phai=2
+        mảng: -49 -46 -7 -15 -12 0 4 10 19 38 20 27
+  #97  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(1, 0)
+  #98  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  1 < 0  →  SAI
+  #99  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 0) — quay về nơi gọi
+  #100  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 4)
+  #101  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 4  →  ĐÚNG
+  #102  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=-15 trai=2 i=2 phai=4
+  #103  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -7 < -15  →  SAI   | chot=-15 trai=2 i=2 phai=4
+  #104  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -7 > -15  →  ĐÚNG   | chot=-15 trai=2 i=2 phai=4
+  #105  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[4]  (-7 ↔ -12)   | chot=-15 trai=2 i=2 phai=4
+        mảng: -49 -46 -12 -15 -7 0 4 10 19 38 20 27
+  #106  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -12 < -15  →  SAI   | chot=-15 trai=2 i=2 phai=3
+  #107  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -12 > -15  →  ĐÚNG   | chot=-15 trai=2 i=2 phai=3
+  #108  [sap_xep.hpp dòng 121]  Đổi chỗ a[2] ↔ a[3]  (-12 ↔ -15)   | chot=-15 trai=2 i=2 phai=3
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 38 20 27
+  #109  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -15 < -15  →  SAI   | chot=-15 trai=2 i=2 phai=2
+  #110  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -15 > -15  →  SAI   | chot=-15 trai=2 i=2 phai=2
+  #111  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=-15 trai=2 i=3 phai=2
+  #112  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(2, 1)
+  #113  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  2 < 1  →  SAI
+  #114  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 1) — quay về nơi gọi
+  #115  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 4)
+  #116  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 4  →  ĐÚNG
+  #117  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=-12 trai=3 i=3 phai=4
+  #118  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -12 < -12  →  SAI   | chot=-12 trai=3 i=3 phai=4
+  #119  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -12 > -12  →  SAI   | chot=-12 trai=3 i=3 phai=4
+  #120  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=-12 trai=3 i=4 phai=4
+  #121  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  -7 < -12  →  SAI   | chot=-12 trai=3 i=4 phai=4
+  #122  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  -7 > -12  →  ĐÚNG   | chot=-12 trai=3 i=4 phai=4
+  #123  [sap_xep.hpp dòng 121]  Đổi chỗ a[4] ↔ a[4]  (-7 ↔ -7)   | chot=-12 trai=3 i=4 phai=4
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 38 20 27
+  #124  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(3, 2)
+  #125  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  3 < 2  →  SAI
+  #126  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 2) — quay về nơi gọi
+  #127  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(4, 4)
+  #128  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  4 < 4  →  SAI
+  #129  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(4, 4) — quay về nơi gọi
+  #130  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(3, 4) — quay về nơi gọi
+  #131  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(2, 4) — quay về nơi gọi
+  #132  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 4) — quay về nơi gọi
+  #133  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(6, 7)
+  #134  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  6 < 7  →  ĐÚNG
+  #135  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=4 trai=6 i=6 phai=7
+  #136  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  4 < 4  →  SAI   | chot=4 trai=6 i=6 phai=7
+  #137  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  4 > 4  →  SAI   | chot=4 trai=6 i=6 phai=7
+  #138  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=4 trai=6 i=7 phai=7
+  #139  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  10 < 4  →  SAI   | chot=4 trai=6 i=7 phai=7
+  #140  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  10 > 4  →  ĐÚNG   | chot=4 trai=6 i=7 phai=7
+  #141  [sap_xep.hpp dòng 121]  Đổi chỗ a[7] ↔ a[7]  (10 ↔ 10)   | chot=4 trai=6 i=7 phai=7
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 38 20 27
+  #142  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(6, 5)
+  #143  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  6 < 5  →  SAI
+  #144  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(6, 5) — quay về nơi gọi
+  #145  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(7, 7)
+  #146  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  7 < 7  →  SAI
+  #147  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(7, 7) — quay về nơi gọi
+  #148  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(6, 7) — quay về nơi gọi
+  #149  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(1, 7) — quay về nơi gọi
+  #150  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 7) — quay về nơi gọi
+  #151  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(9, 11)
+  #152  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  9 < 11  →  ĐÚNG
+  #153  [sap_xep.hpp dòng 118]  Cập nhật biến   | chot=27 trai=9 i=9 phai=11
+  #154  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  38 < 27  →  SAI   | chot=27 trai=9 i=9 phai=11
+  #155  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  38 > 27  →  ĐÚNG   | chot=27 trai=9 i=9 phai=11
+  #156  [sap_xep.hpp dòng 121]  Đổi chỗ a[9] ↔ a[11]  (38 ↔ 27)   | chot=27 trai=9 i=9 phai=11
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 27 20 38
+  #157  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  27 < 27  →  SAI   | chot=27 trai=9 i=9 phai=10
+  #158  [sap_xep.hpp dòng 121]  So sánh a[i] > chot  →  27 > 27  →  SAI   | chot=27 trai=9 i=9 phai=10
+  #159  [sap_xep.hpp dòng 122]  Cập nhật biến   | chot=27 trai=9 i=10 phai=10
+  #160  [sap_xep.hpp dòng 120]  So sánh a[i] < chot  →  20 < 27  →  ĐÚNG   | chot=27 trai=9 i=10 phai=10
+  #161  [sap_xep.hpp dòng 120]  Đổi chỗ a[9] ↔ a[10]  (27 ↔ 20)   | chot=27 trai=9 i=10 phai=10
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+  #162  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(9, 9)
+  #163  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  9 < 9  →  SAI
+  #164  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(9, 9) — quay về nơi gọi
+  #165  [sap_xep.hpp dòng 115]  Gọi quickSort3Nhanh(11, 11)
+  #166  [sap_xep.hpp dòng 116]  Kiểm tra dau < cuoi  →  11 < 11  →  SAI
+  #167  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(11, 11) — quay về nơi gọi
+  #168  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(9, 11) — quay về nơi gọi
+  #169  [sap_xep.hpp dòng 115]  Xong quickSort3Nhanh(0, 11) — quay về nơi gọi
+  #170  Kết thúc. Kết quả: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+------------------------------------------------------------------------
+Trường hợp: Lớn: 1000 số ngẫu nhiên  [lon_ngau_nhien]
+Đầu vào : 81476 507140 765508 906444 977972 950503 159353 498707 412512 981061 ... 466308 444368 469101 412266 537439 487572 479451 564807 900611 470175   (n = 1000)
+Đầu ra  : 367 974 1168 1414 4263 4559 5518 5812 6718 7192 ... 983439 984845 985133 985520 989363 994472 995032 996122 998853 999859   (n = 1000)
+Đáp án  : 367 974 1168 1414 4263 4559 5518 5812 6718 7192 ... 983439 984845 985133 985520 989363 994472 995032 996122 998853 999859   (n = 1000)
+Kết luận: ĐÚNG
+So sánh = 17635 ; Ghi mảng = 20878 ; Lời gọi đệ quy = 1339 ; Độ sâu lớn nhất = 23
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số đã sắp xếp  [lon_da_sap]
+Đầu vào : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đáp án  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 120231 ; Ghi mảng = 147352 ; Lời gọi đệ quy = 6679 ; Độ sâu lớn nhất = 32
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số sắp ngược  [lon_sap_nguoc]
+Đầu vào : 5000 4999 4998 4997 4996 4995 4994 4993 4992 4991 ... 10 9 8 7 6 5 4 3 2 1   (n = 5000)
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đáp án  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 121604 ; Ghi mảng = 152224 ; Lời gọi đệ quy = 6667 ; Độ sâu lớn nhất = 29
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số, chỉ 10 giá trị  [lon_trung]
+Đầu vào : 5 9 7 5 1 9 3 9 1 7 ... 9 3 6 0 1 3 8 2 0 7   (n = 5000)
+Đầu ra  : 0 0 0 0 0 0 0 0 0 0 ... 9 9 9 9 9 9 9 9 9 9   (n = 5000)
+Đáp án  : 0 0 0 0 0 0 0 0 0 0 ... 9 9 9 9 9 9 9 9 9 9   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 27927 ; Ghi mảng = 21910 ; Lời gọi đệ quy = 21 ; Độ sâu lớn nhất = 6
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)

@@ -1,24 +1,20 @@
 // ============================================================================
-// trace.hpp — Đếm phép toán và ghi lại từng bước chạy của thuật toán.
+// trace.hpp — Đếm phép toán và ghi lại từng bước chạy (CHỈ cho bản ghi bước).
 //
-// Cùng một mã thuật toán (sorts.hpp, leetcode.hpp) được biên dịch theo 3 chế độ:
-//   -DMODE_TIME   : chỉ chạy thuật toán, không thêm chi phí nào (đo thời gian).
-//   -DMODE_COUNT  : đếm số so sánh khóa, số lần ghi mảng, số lời gọi đệ quy.
-//   (mặc định)    : TRACE — đếm và ghi lại TỪNG BƯỚC để in ra file .txt và
-//                   để giao diện web phát lại.
-//
-// Các macro dùng trong mã thuật toán:
+// Code thuần nằm ở src/*.hpp. Bản ghi bước src/ghi_buoc/*.hpp giống code thuần
+// TỪNG DÒNG, chỉ gắn thêm các lệnh dưới đây (kiểm tra: kiem_tra_khop.py):
 //   CMP(điều kiện)   so sánh khóa (được đếm vào "số phép so sánh")
-//   IF(điều kiện)    kiểm tra điều khiển, ví dụ lo >= hi (không đếm)
-//   SWAP(a, i, j)    đổi chỗ a[i] và a[j] (tính 2 lần ghi)
-//   PUT(a, k, v)     ghi a[k] = v (tính 1 lần ghi)
-//   CALL(lo, hi)     đặt đầu hàm đệ quy: tính 1 lời gọi
-//   CALL1(n)         như CALL, cho hàm đệ quy theo một số n
-//   WATCH(x, y, ..)  khai báo biến muốn hiện giá trị trên giao diện
+//   IF(điều kiện)    kiểm tra điều khiển, ví dụ dau < cuoi (không đếm)
+//   SWAP(a, i, j)    = hoanVi(a[i], a[j]) (tính 2 lần ghi)
+//   PUT(a, k, v)     = a[k] = v (tính 1 lần ghi)
+//   CALL(dau, cuoi)  đặt đầu hàm đệ quy: tính 1 lời gọi
+//   CALL1(n), CALLN() như CALL, cho hàm theo một số n / không theo số nào
+//   WATCH(x, y, ..)  biến muốn hiện giá trị trên giao diện
 //   STEP             đánh dấu "vừa chạy xong dòng này"
 //
-// Không dùng hàm có sẵn: đổi chỗ (hoanVi) và sinh số ngẫu nhiên (XorShift)
-// đều tự viết ở dưới.
+// Biên dịch theo 2 chế độ:
+//   -DMODE_COUNT : chỉ đếm (bench.cpp)
+//   (mặc định)   : đếm và ghi TỪNG BƯỚC để in ra file .txt và cho web phát lại
 // ============================================================================
 #pragma once
 

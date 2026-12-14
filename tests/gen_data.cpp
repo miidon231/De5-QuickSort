@@ -48,7 +48,7 @@ static const char* DATA_DESC[] = {
 };
 
 // ---- công thức sinh từng loại dữ liệu -----------------------------
-// Sinh số giả ngẫu nhiên tự viết (xorshift 32 bit), giống src/trace.hpp
+// Sinh số giả ngẫu nhiên tự viết (xorshift 32 bit), giống ngauNhien trong src/sap_xep.hpp
 struct XorShift {
     unsigned x;
     explicit XorShift(unsigned seed) : x(seed ? seed : 1) {}

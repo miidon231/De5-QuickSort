@@ -1,0 +1,677 @@
+﻿LeetCode 50 — Pow(x, n)
+13 trường hợp có sẵn
+------------------------------------------------------------------------
+Trường hợp: Ví dụ 1 của LeetCode  [mau_1]
+Đầu vào : x = 2 ; n = 10
+Đầu ra  : 1024
+Đáp án  : 1024
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 117]  Gọi myPow()
+  #2  [leetcode.hpp dòng 119]  Cập nhật biến   | x=2 soMu=10 kq=1
+  #3  [leetcode.hpp dòng 120]  Kiểm tra soMu < 0  →  10 < 0  →  SAI   | x=2 soMu=10 kq=1
+  #4  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  10 > 0  →  ĐÚNG   | x=2 soMu=10 kq=1
+  #5  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=2 soMu=10 kq=1
+  #6  [leetcode.hpp dòng 124]  Cập nhật biến   | x=4 soMu=5 kq=1
+  #7  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  5 > 0  →  ĐÚNG   | x=4 soMu=5 kq=1
+  #8  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=4 soMu=5 kq=1
+  #9  [leetcode.hpp dòng 124]  Cập nhật biến   | x=16 soMu=2 kq=4
+  #10  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2 > 0  →  ĐÚNG   | x=16 soMu=2 kq=4
+  #11  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=16 soMu=2 kq=4
+  #12  [leetcode.hpp dòng 124]  Cập nhật biến   | x=256 soMu=1 kq=4
+  #13  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1 > 0  →  ĐÚNG   | x=256 soMu=1 kq=4
+  #14  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=256 soMu=1 kq=4
+  #15  [leetcode.hpp dòng 124]  Cập nhật biến   | x=65536 soMu=0 kq=1024
+  #16  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  0 > 0  →  SAI   | x=65536 soMu=0 kq=1024
+  #17  [leetcode.hpp dòng 117]  Xong myPow() — quay về nơi gọi
+  #18  Kết thúc. Kết quả: 1024
+------------------------------------------------------------------------
+Trường hợp: Ví dụ 2 của LeetCode  [mau_2]
+Đầu vào : x = 2.1 ; n = 3
+Đầu ra  : 9.261
+Đáp án  : 9.261
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 117]  Gọi myPow()
+  #2  [leetcode.hpp dòng 119]  Cập nhật biến   | x=2.1 soMu=3 kq=1
+  #3  [leetcode.hpp dòng 120]  Kiểm tra soMu < 0  →  3 < 0  →  SAI   | x=2.1 soMu=3 kq=1
+  #4  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  3 > 0  →  ĐÚNG   | x=2.1 soMu=3 kq=1
+  #5  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=2.1 soMu=3 kq=1
+  #6  [leetcode.hpp dòng 124]  Cập nhật biến   | x=4.41 soMu=1 kq=2.1
+  #7  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1 > 0  →  ĐÚNG   | x=4.41 soMu=1 kq=2.1
+  #8  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=4.41 soMu=1 kq=2.1
+  #9  [leetcode.hpp dòng 124]  Cập nhật biến   | x=19.4481 soMu=0 kq=9.261
+  #10  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  0 > 0  →  SAI   | x=19.4481 soMu=0 kq=9.261
+  #11  [leetcode.hpp dòng 117]  Xong myPow() — quay về nơi gọi
+  #12  Kết thúc. Kết quả: 9.261
+------------------------------------------------------------------------
+Trường hợp: Số mũ âm  [mau_3]
+Đầu vào : x = 2 ; n = -2
+Đầu ra  : 0.25
+Đáp án  : 0.25
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 117]  Gọi myPow()
+  #2  [leetcode.hpp dòng 119]  Cập nhật biến   | x=2 soMu=-2 kq=1
+  #3  [leetcode.hpp dòng 120]  Kiểm tra soMu < 0  →  -2 < 0  →  ĐÚNG   | x=2 soMu=-2 kq=1
+  #4  [leetcode.hpp dòng 120]  Cập nhật biến   | x=0.5 soMu=2 kq=1
+  #5  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2 > 0  →  ĐÚNG   | x=0.5 soMu=2 kq=1
+  #6  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0.5 soMu=2 kq=1
+  #7  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0.25 soMu=1 kq=1
+  #8  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1 > 0  →  ĐÚNG   | x=0.25 soMu=1 kq=1
+  #9  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=0.25 soMu=1 kq=1
+  #10  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0.0625 soMu=0 kq=0.25
+  #11  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  0 > 0  →  SAI   | x=0.0625 soMu=0 kq=0.25
+  #12  [leetcode.hpp dòng 117]  Xong myPow() — quay về nơi gọi
+  #13  Kết thúc. Kết quả: 0.25
+------------------------------------------------------------------------
+Trường hợp: Số mũ bằng 0  [mu_0]
+Đầu vào : x = 5 ; n = 0
+Đầu ra  : 1
+Đáp án  : 1
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 117]  Gọi myPow()
+  #2  [leetcode.hpp dòng 119]  Cập nhật biến   | x=5 soMu=0 kq=1
+  #3  [leetcode.hpp dòng 120]  Kiểm tra soMu < 0  →  0 < 0  →  SAI   | x=5 soMu=0 kq=1
+  #4  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  0 > 0  →  SAI   | x=5 soMu=0 kq=1
+  #5  [leetcode.hpp dòng 117]  Xong myPow() — quay về nơi gọi
+  #6  Kết thúc. Kết quả: 1
+------------------------------------------------------------------------
+Trường hợp: Cơ số bằng 0  [co_so_0]
+Đầu vào : x = 0 ; n = 5
+Đầu ra  : 0
+Đáp án  : 0
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 117]  Gọi myPow()
+  #2  [leetcode.hpp dòng 119]  Cập nhật biến   | x=0 soMu=5 kq=1
+  #3  [leetcode.hpp dòng 120]  Kiểm tra soMu < 0  →  5 < 0  →  SAI   | x=0 soMu=5 kq=1
+  #4  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  5 > 0  →  ĐÚNG   | x=0 soMu=5 kq=1
+  #5  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=0 soMu=5 kq=1
+  #6  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=2 kq=0
+  #7  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2 > 0  →  ĐÚNG   | x=0 soMu=2 kq=0
+  #8  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=2 kq=0
+  #9  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=1 kq=0
+  #10  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1 > 0  →  ĐÚNG   | x=0 soMu=1 kq=0
+  #11  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=0 soMu=1 kq=0
+  #12  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=0 kq=0
+  #13  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  0 > 0  →  SAI   | x=0 soMu=0 kq=0
+  #14  [leetcode.hpp dòng 117]  Xong myPow() — quay về nơi gọi
+  #15  Kết thúc. Kết quả: 0
+------------------------------------------------------------------------
+Trường hợp: x = 1, n = INT_MIN  [mot_min]
+Đầu vào : x = 1 ; n = -2147483648
+Đầu ra  : 1
+Đáp án  : 1
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 117]  Gọi myPow()
+  #2  [leetcode.hpp dòng 119]  Cập nhật biến   | x=1 soMu=-2147483648 kq=1
+  #3  [leetcode.hpp dòng 120]  Kiểm tra soMu < 0  →  -2147483648 < 0  →  ĐÚNG   | x=1 soMu=-2147483648 kq=1
+  #4  [leetcode.hpp dòng 120]  Cập nhật biến   | x=1 soMu=2147483648 kq=1
+  #5  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2147483648 > 0  →  ĐÚNG   | x=1 soMu=2147483648 kq=1
+  #6  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=2147483648 kq=1
+  #7  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=1073741824 kq=1
+  #8  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1073741824 > 0  →  ĐÚNG   | x=1 soMu=1073741824 kq=1
+  #9  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=1073741824 kq=1
+  #10  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=536870912 kq=1
+  #11  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  536870912 > 0  →  ĐÚNG   | x=1 soMu=536870912 kq=1
+  #12  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=536870912 kq=1
+  #13  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=268435456 kq=1
+  #14  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  268435456 > 0  →  ĐÚNG   | x=1 soMu=268435456 kq=1
+  #15  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=268435456 kq=1
+  #16  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=134217728 kq=1
+  #17  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  134217728 > 0  →  ĐÚNG   | x=1 soMu=134217728 kq=1
+  #18  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=134217728 kq=1
+  #19  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=67108864 kq=1
+  #20  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  67108864 > 0  →  ĐÚNG   | x=1 soMu=67108864 kq=1
+  #21  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=67108864 kq=1
+  #22  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=33554432 kq=1
+  #23  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  33554432 > 0  →  ĐÚNG   | x=1 soMu=33554432 kq=1
+  #24  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=33554432 kq=1
+  #25  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=16777216 kq=1
+  #26  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  16777216 > 0  →  ĐÚNG   | x=1 soMu=16777216 kq=1
+  #27  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=16777216 kq=1
+  #28  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=8388608 kq=1
+  #29  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  8388608 > 0  →  ĐÚNG   | x=1 soMu=8388608 kq=1
+  #30  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=8388608 kq=1
+  #31  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=4194304 kq=1
+  #32  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  4194304 > 0  →  ĐÚNG   | x=1 soMu=4194304 kq=1
+  #33  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=4194304 kq=1
+  #34  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=2097152 kq=1
+  #35  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2097152 > 0  →  ĐÚNG   | x=1 soMu=2097152 kq=1
+  #36  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=2097152 kq=1
+  #37  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=1048576 kq=1
+  #38  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1048576 > 0  →  ĐÚNG   | x=1 soMu=1048576 kq=1
+  #39  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=1048576 kq=1
+  #40  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=524288 kq=1
+  #41  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  524288 > 0  →  ĐÚNG   | x=1 soMu=524288 kq=1
+  #42  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=524288 kq=1
+  #43  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=262144 kq=1
+  #44  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  262144 > 0  →  ĐÚNG   | x=1 soMu=262144 kq=1
+  #45  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=262144 kq=1
+  #46  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=131072 kq=1
+  #47  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  131072 > 0  →  ĐÚNG   | x=1 soMu=131072 kq=1
+  #48  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=131072 kq=1
+  #49  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=65536 kq=1
+  #50  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  65536 > 0  →  ĐÚNG   | x=1 soMu=65536 kq=1
+  #51  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=65536 kq=1
+  #52  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=32768 kq=1
+  #53  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  32768 > 0  →  ĐÚNG   | x=1 soMu=32768 kq=1
+  #54  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=32768 kq=1
+  #55  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=16384 kq=1
+  #56  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  16384 > 0  →  ĐÚNG   | x=1 soMu=16384 kq=1
+  #57  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=16384 kq=1
+  #58  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=8192 kq=1
+  #59  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  8192 > 0  →  ĐÚNG   | x=1 soMu=8192 kq=1
+  #60  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=8192 kq=1
+  #61  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=4096 kq=1
+  #62  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  4096 > 0  →  ĐÚNG   | x=1 soMu=4096 kq=1
+  #63  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=4096 kq=1
+  #64  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=2048 kq=1
+  #65  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2048 > 0  →  ĐÚNG   | x=1 soMu=2048 kq=1
+  #66  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=2048 kq=1
+  #67  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=1024 kq=1
+  #68  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1024 > 0  →  ĐÚNG   | x=1 soMu=1024 kq=1
+  #69  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=1024 kq=1
+  #70  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=512 kq=1
+  #71  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  512 > 0  →  ĐÚNG   | x=1 soMu=512 kq=1
+  #72  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=512 kq=1
+  #73  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=256 kq=1
+  #74  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  256 > 0  →  ĐÚNG   | x=1 soMu=256 kq=1
+  #75  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=256 kq=1
+  #76  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=128 kq=1
+  #77  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  128 > 0  →  ĐÚNG   | x=1 soMu=128 kq=1
+  #78  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=128 kq=1
+  #79  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=64 kq=1
+  #80  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  64 > 0  →  ĐÚNG   | x=1 soMu=64 kq=1
+  #81  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=64 kq=1
+  #82  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=32 kq=1
+  #83  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  32 > 0  →  ĐÚNG   | x=1 soMu=32 kq=1
+  #84  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=32 kq=1
+  #85  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=16 kq=1
+  #86  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  16 > 0  →  ĐÚNG   | x=1 soMu=16 kq=1
+  #87  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=16 kq=1
+  #88  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=8 kq=1
+  #89  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  8 > 0  →  ĐÚNG   | x=1 soMu=8 kq=1
+  #90  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=8 kq=1
+  #91  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=4 kq=1
+  #92  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  4 > 0  →  ĐÚNG   | x=1 soMu=4 kq=1
+  #93  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=4 kq=1
+  #94  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=2 kq=1
+  #95  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2 > 0  →  ĐÚNG   | x=1 soMu=2 kq=1
+  #96  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=2 kq=1
+  #97  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=1 kq=1
+  #98  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1 > 0  →  ĐÚNG   | x=1 soMu=1 kq=1
+  #99  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=1 kq=1
+  #100  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=0 kq=1
+  #101  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  0 > 0  →  SAI   | x=1 soMu=0 kq=1
+  #102  [leetcode.hpp dòng 117]  Xong myPow() — quay về nơi gọi
+  #103  Kết thúc. Kết quả: 1
+------------------------------------------------------------------------
+Trường hợp: x = -1, n = INT_MIN  [am1_min]
+Đầu vào : x = -1 ; n = -2147483648
+Đầu ra  : 1
+Đáp án  : 1
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 117]  Gọi myPow()
+  #2  [leetcode.hpp dòng 119]  Cập nhật biến   | x=-1 soMu=-2147483648 kq=1
+  #3  [leetcode.hpp dòng 120]  Kiểm tra soMu < 0  →  -2147483648 < 0  →  ĐÚNG   | x=-1 soMu=-2147483648 kq=1
+  #4  [leetcode.hpp dòng 120]  Cập nhật biến   | x=-1 soMu=2147483648 kq=1
+  #5  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2147483648 > 0  →  ĐÚNG   | x=-1 soMu=2147483648 kq=1
+  #6  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=-1 soMu=2147483648 kq=1
+  #7  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=1073741824 kq=1
+  #8  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1073741824 > 0  →  ĐÚNG   | x=1 soMu=1073741824 kq=1
+  #9  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=1073741824 kq=1
+  #10  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=536870912 kq=1
+  #11  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  536870912 > 0  →  ĐÚNG   | x=1 soMu=536870912 kq=1
+  #12  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=536870912 kq=1
+  #13  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=268435456 kq=1
+  #14  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  268435456 > 0  →  ĐÚNG   | x=1 soMu=268435456 kq=1
+  #15  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=268435456 kq=1
+  #16  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=134217728 kq=1
+  #17  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  134217728 > 0  →  ĐÚNG   | x=1 soMu=134217728 kq=1
+  #18  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=134217728 kq=1
+  #19  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=67108864 kq=1
+  #20  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  67108864 > 0  →  ĐÚNG   | x=1 soMu=67108864 kq=1
+  #21  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=67108864 kq=1
+  #22  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=33554432 kq=1
+  #23  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  33554432 > 0  →  ĐÚNG   | x=1 soMu=33554432 kq=1
+  #24  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=33554432 kq=1
+  #25  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=16777216 kq=1
+  #26  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  16777216 > 0  →  ĐÚNG   | x=1 soMu=16777216 kq=1
+  #27  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=16777216 kq=1
+  #28  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=8388608 kq=1
+  #29  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  8388608 > 0  →  ĐÚNG   | x=1 soMu=8388608 kq=1
+  #30  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=8388608 kq=1
+  #31  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=4194304 kq=1
+  #32  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  4194304 > 0  →  ĐÚNG   | x=1 soMu=4194304 kq=1
+  #33  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=4194304 kq=1
+  #34  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=2097152 kq=1
+  #35  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2097152 > 0  →  ĐÚNG   | x=1 soMu=2097152 kq=1
+  #36  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=2097152 kq=1
+  #37  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=1048576 kq=1
+  #38  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1048576 > 0  →  ĐÚNG   | x=1 soMu=1048576 kq=1
+  #39  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=1048576 kq=1
+  #40  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=524288 kq=1
+  #41  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  524288 > 0  →  ĐÚNG   | x=1 soMu=524288 kq=1
+  #42  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=524288 kq=1
+  #43  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=262144 kq=1
+  #44  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  262144 > 0  →  ĐÚNG   | x=1 soMu=262144 kq=1
+  #45  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=262144 kq=1
+  #46  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=131072 kq=1
+  #47  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  131072 > 0  →  ĐÚNG   | x=1 soMu=131072 kq=1
+  #48  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=131072 kq=1
+  #49  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=65536 kq=1
+  #50  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  65536 > 0  →  ĐÚNG   | x=1 soMu=65536 kq=1
+  #51  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=65536 kq=1
+  #52  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=32768 kq=1
+  #53  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  32768 > 0  →  ĐÚNG   | x=1 soMu=32768 kq=1
+  #54  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=32768 kq=1
+  #55  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=16384 kq=1
+  #56  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  16384 > 0  →  ĐÚNG   | x=1 soMu=16384 kq=1
+  #57  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=16384 kq=1
+  #58  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=8192 kq=1
+  #59  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  8192 > 0  →  ĐÚNG   | x=1 soMu=8192 kq=1
+  #60  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=8192 kq=1
+  #61  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=4096 kq=1
+  #62  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  4096 > 0  →  ĐÚNG   | x=1 soMu=4096 kq=1
+  #63  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=4096 kq=1
+  #64  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=2048 kq=1
+  #65  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2048 > 0  →  ĐÚNG   | x=1 soMu=2048 kq=1
+  #66  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=2048 kq=1
+  #67  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=1024 kq=1
+  #68  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1024 > 0  →  ĐÚNG   | x=1 soMu=1024 kq=1
+  #69  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=1024 kq=1
+  #70  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=512 kq=1
+  #71  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  512 > 0  →  ĐÚNG   | x=1 soMu=512 kq=1
+  #72  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=512 kq=1
+  #73  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=256 kq=1
+  #74  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  256 > 0  →  ĐÚNG   | x=1 soMu=256 kq=1
+  #75  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=256 kq=1
+  #76  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=128 kq=1
+  #77  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  128 > 0  →  ĐÚNG   | x=1 soMu=128 kq=1
+  #78  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=128 kq=1
+  #79  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=64 kq=1
+  #80  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  64 > 0  →  ĐÚNG   | x=1 soMu=64 kq=1
+  #81  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=64 kq=1
+  #82  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=32 kq=1
+  #83  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  32 > 0  →  ĐÚNG   | x=1 soMu=32 kq=1
+  #84  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=32 kq=1
+  #85  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=16 kq=1
+  #86  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  16 > 0  →  ĐÚNG   | x=1 soMu=16 kq=1
+  #87  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=16 kq=1
+  #88  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=8 kq=1
+  #89  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  8 > 0  →  ĐÚNG   | x=1 soMu=8 kq=1
+  #90  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=8 kq=1
+  #91  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=4 kq=1
+  #92  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  4 > 0  →  ĐÚNG   | x=1 soMu=4 kq=1
+  #93  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=4 kq=1
+  #94  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=2 kq=1
+  #95  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2 > 0  →  ĐÚNG   | x=1 soMu=2 kq=1
+  #96  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1 soMu=2 kq=1
+  #97  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=1 kq=1
+  #98  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1 > 0  →  ĐÚNG   | x=1 soMu=1 kq=1
+  #99  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=1 kq=1
+  #100  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=0 kq=1
+  #101  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  0 > 0  →  SAI   | x=1 soMu=0 kq=1
+  #102  [leetcode.hpp dòng 117]  Xong myPow() — quay về nơi gọi
+  #103  Kết thúc. Kết quả: 1
+------------------------------------------------------------------------
+Trường hợp: x = -1, n = INT_MAX  [am1_max]
+Đầu vào : x = -1 ; n = 2147483647
+Đầu ra  : -1
+Đáp án  : -1
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 117]  Gọi myPow()
+  #2  [leetcode.hpp dòng 119]  Cập nhật biến   | x=-1 soMu=2147483647 kq=1
+  #3  [leetcode.hpp dòng 120]  Kiểm tra soMu < 0  →  2147483647 < 0  →  SAI   | x=-1 soMu=2147483647 kq=1
+  #4  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2147483647 > 0  →  ĐÚNG   | x=-1 soMu=2147483647 kq=1
+  #5  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=-1 soMu=2147483647 kq=1
+  #6  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=1073741823 kq=-1
+  #7  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1073741823 > 0  →  ĐÚNG   | x=1 soMu=1073741823 kq=-1
+  #8  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=1073741823 kq=-1
+  #9  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=536870911 kq=-1
+  #10  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  536870911 > 0  →  ĐÚNG   | x=1 soMu=536870911 kq=-1
+  #11  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=536870911 kq=-1
+  #12  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=268435455 kq=-1
+  #13  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  268435455 > 0  →  ĐÚNG   | x=1 soMu=268435455 kq=-1
+  #14  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=268435455 kq=-1
+  #15  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=134217727 kq=-1
+  #16  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  134217727 > 0  →  ĐÚNG   | x=1 soMu=134217727 kq=-1
+  #17  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=134217727 kq=-1
+  #18  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=67108863 kq=-1
+  #19  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  67108863 > 0  →  ĐÚNG   | x=1 soMu=67108863 kq=-1
+  #20  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=67108863 kq=-1
+  #21  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=33554431 kq=-1
+  #22  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  33554431 > 0  →  ĐÚNG   | x=1 soMu=33554431 kq=-1
+  #23  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=33554431 kq=-1
+  #24  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=16777215 kq=-1
+  #25  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  16777215 > 0  →  ĐÚNG   | x=1 soMu=16777215 kq=-1
+  #26  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=16777215 kq=-1
+  #27  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=8388607 kq=-1
+  #28  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  8388607 > 0  →  ĐÚNG   | x=1 soMu=8388607 kq=-1
+  #29  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=8388607 kq=-1
+  #30  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=4194303 kq=-1
+  #31  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  4194303 > 0  →  ĐÚNG   | x=1 soMu=4194303 kq=-1
+  #32  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=4194303 kq=-1
+  #33  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=2097151 kq=-1
+  #34  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2097151 > 0  →  ĐÚNG   | x=1 soMu=2097151 kq=-1
+  #35  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=2097151 kq=-1
+  #36  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=1048575 kq=-1
+  #37  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1048575 > 0  →  ĐÚNG   | x=1 soMu=1048575 kq=-1
+  #38  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=1048575 kq=-1
+  #39  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=524287 kq=-1
+  #40  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  524287 > 0  →  ĐÚNG   | x=1 soMu=524287 kq=-1
+  #41  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=524287 kq=-1
+  #42  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=262143 kq=-1
+  #43  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  262143 > 0  →  ĐÚNG   | x=1 soMu=262143 kq=-1
+  #44  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=262143 kq=-1
+  #45  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=131071 kq=-1
+  #46  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  131071 > 0  →  ĐÚNG   | x=1 soMu=131071 kq=-1
+  #47  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=131071 kq=-1
+  #48  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=65535 kq=-1
+  #49  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  65535 > 0  →  ĐÚNG   | x=1 soMu=65535 kq=-1
+  #50  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=65535 kq=-1
+  #51  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=32767 kq=-1
+  #52  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  32767 > 0  →  ĐÚNG   | x=1 soMu=32767 kq=-1
+  #53  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=32767 kq=-1
+  #54  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=16383 kq=-1
+  #55  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  16383 > 0  →  ĐÚNG   | x=1 soMu=16383 kq=-1
+  #56  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=16383 kq=-1
+  #57  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=8191 kq=-1
+  #58  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  8191 > 0  →  ĐÚNG   | x=1 soMu=8191 kq=-1
+  #59  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=8191 kq=-1
+  #60  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=4095 kq=-1
+  #61  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  4095 > 0  →  ĐÚNG   | x=1 soMu=4095 kq=-1
+  #62  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=4095 kq=-1
+  #63  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=2047 kq=-1
+  #64  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2047 > 0  →  ĐÚNG   | x=1 soMu=2047 kq=-1
+  #65  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=2047 kq=-1
+  #66  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=1023 kq=-1
+  #67  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1023 > 0  →  ĐÚNG   | x=1 soMu=1023 kq=-1
+  #68  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=1023 kq=-1
+  #69  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=511 kq=-1
+  #70  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  511 > 0  →  ĐÚNG   | x=1 soMu=511 kq=-1
+  #71  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=511 kq=-1
+  #72  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=255 kq=-1
+  #73  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  255 > 0  →  ĐÚNG   | x=1 soMu=255 kq=-1
+  #74  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=255 kq=-1
+  #75  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=127 kq=-1
+  #76  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  127 > 0  →  ĐÚNG   | x=1 soMu=127 kq=-1
+  #77  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=127 kq=-1
+  #78  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=63 kq=-1
+  #79  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  63 > 0  →  ĐÚNG   | x=1 soMu=63 kq=-1
+  #80  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=63 kq=-1
+  #81  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=31 kq=-1
+  #82  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  31 > 0  →  ĐÚNG   | x=1 soMu=31 kq=-1
+  #83  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=31 kq=-1
+  #84  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=15 kq=-1
+  #85  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  15 > 0  →  ĐÚNG   | x=1 soMu=15 kq=-1
+  #86  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=15 kq=-1
+  #87  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=7 kq=-1
+  #88  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  7 > 0  →  ĐÚNG   | x=1 soMu=7 kq=-1
+  #89  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=7 kq=-1
+  #90  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=3 kq=-1
+  #91  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  3 > 0  →  ĐÚNG   | x=1 soMu=3 kq=-1
+  #92  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=3 kq=-1
+  #93  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=1 kq=-1
+  #94  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1 > 0  →  ĐÚNG   | x=1 soMu=1 kq=-1
+  #95  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1 soMu=1 kq=-1
+  #96  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1 soMu=0 kq=-1
+  #97  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  0 > 0  →  SAI   | x=1 soMu=0 kq=-1
+  #98  [leetcode.hpp dòng 117]  Xong myPow() — quay về nơi gọi
+  #99  Kết thúc. Kết quả: -1
+------------------------------------------------------------------------
+Trường hợp: x = 2, n = INT_MIN  [hai_min]
+Đầu vào : x = 2 ; n = -2147483648
+Đầu ra  : 0
+Đáp án  : 0
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 117]  Gọi myPow()
+  #2  [leetcode.hpp dòng 119]  Cập nhật biến   | x=2 soMu=-2147483648 kq=1
+  #3  [leetcode.hpp dòng 120]  Kiểm tra soMu < 0  →  -2147483648 < 0  →  ĐÚNG   | x=2 soMu=-2147483648 kq=1
+  #4  [leetcode.hpp dòng 120]  Cập nhật biến   | x=0.5 soMu=2147483648 kq=1
+  #5  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2147483648 > 0  →  ĐÚNG   | x=0.5 soMu=2147483648 kq=1
+  #6  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0.5 soMu=2147483648 kq=1
+  #7  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0.25 soMu=1073741824 kq=1
+  #8  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1073741824 > 0  →  ĐÚNG   | x=0.25 soMu=1073741824 kq=1
+  #9  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0.25 soMu=1073741824 kq=1
+  #10  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0.0625 soMu=536870912 kq=1
+  #11  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  536870912 > 0  →  ĐÚNG   | x=0.0625 soMu=536870912 kq=1
+  #12  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0.0625 soMu=536870912 kq=1
+  #13  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0.00390625 soMu=268435456 kq=1
+  #14  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  268435456 > 0  →  ĐÚNG   | x=0.00390625 soMu=268435456 kq=1
+  #15  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0.00390625 soMu=268435456 kq=1
+  #16  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.525878906e-05 soMu=134217728 kq=1
+  #17  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  134217728 > 0  →  ĐÚNG   | x=1.525878906e-05 soMu=134217728 kq=1
+  #18  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1.525878906e-05 soMu=134217728 kq=1
+  #19  [leetcode.hpp dòng 124]  Cập nhật biến   | x=2.328306437e-10 soMu=67108864 kq=1
+  #20  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  67108864 > 0  →  ĐÚNG   | x=2.328306437e-10 soMu=67108864 kq=1
+  #21  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=2.328306437e-10 soMu=67108864 kq=1
+  #22  [leetcode.hpp dòng 124]  Cập nhật biến   | x=5.421010862e-20 soMu=33554432 kq=1
+  #23  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  33554432 > 0  →  ĐÚNG   | x=5.421010862e-20 soMu=33554432 kq=1
+  #24  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=5.421010862e-20 soMu=33554432 kq=1
+  #25  [leetcode.hpp dòng 124]  Cập nhật biến   | x=2.938735877e-39 soMu=16777216 kq=1
+  #26  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  16777216 > 0  →  ĐÚNG   | x=2.938735877e-39 soMu=16777216 kq=1
+  #27  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=2.938735877e-39 soMu=16777216 kq=1
+  #28  [leetcode.hpp dòng 124]  Cập nhật biến   | x=8.636168555e-78 soMu=8388608 kq=1
+  #29  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  8388608 > 0  →  ĐÚNG   | x=8.636168555e-78 soMu=8388608 kq=1
+  #30  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=8.636168555e-78 soMu=8388608 kq=1
+  #31  [leetcode.hpp dòng 124]  Cập nhật biến   | x=7.458340731e-155 soMu=4194304 kq=1
+  #32  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  4194304 > 0  →  ĐÚNG   | x=7.458340731e-155 soMu=4194304 kq=1
+  #33  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=7.458340731e-155 soMu=4194304 kq=1
+  #34  [leetcode.hpp dòng 124]  Cập nhật biến   | x=5.562684646e-309 soMu=2097152 kq=1
+  #35  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2097152 > 0  →  ĐÚNG   | x=5.562684646e-309 soMu=2097152 kq=1
+  #36  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=5.562684646e-309 soMu=2097152 kq=1
+  #37  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=1048576 kq=1
+  #38  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1048576 > 0  →  ĐÚNG   | x=0 soMu=1048576 kq=1
+  #39  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=1048576 kq=1
+  #40  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=524288 kq=1
+  #41  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  524288 > 0  →  ĐÚNG   | x=0 soMu=524288 kq=1
+  #42  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=524288 kq=1
+  #43  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=262144 kq=1
+  #44  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  262144 > 0  →  ĐÚNG   | x=0 soMu=262144 kq=1
+  #45  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=262144 kq=1
+  #46  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=131072 kq=1
+  #47  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  131072 > 0  →  ĐÚNG   | x=0 soMu=131072 kq=1
+  #48  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=131072 kq=1
+  #49  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=65536 kq=1
+  #50  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  65536 > 0  →  ĐÚNG   | x=0 soMu=65536 kq=1
+  #51  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=65536 kq=1
+  #52  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=32768 kq=1
+  #53  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  32768 > 0  →  ĐÚNG   | x=0 soMu=32768 kq=1
+  #54  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=32768 kq=1
+  #55  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=16384 kq=1
+  #56  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  16384 > 0  →  ĐÚNG   | x=0 soMu=16384 kq=1
+  #57  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=16384 kq=1
+  #58  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=8192 kq=1
+  #59  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  8192 > 0  →  ĐÚNG   | x=0 soMu=8192 kq=1
+  #60  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=8192 kq=1
+  #61  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=4096 kq=1
+  #62  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  4096 > 0  →  ĐÚNG   | x=0 soMu=4096 kq=1
+  #63  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=4096 kq=1
+  #64  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=2048 kq=1
+  #65  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2048 > 0  →  ĐÚNG   | x=0 soMu=2048 kq=1
+  #66  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=2048 kq=1
+  #67  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=1024 kq=1
+  #68  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1024 > 0  →  ĐÚNG   | x=0 soMu=1024 kq=1
+  #69  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=1024 kq=1
+  #70  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=512 kq=1
+  #71  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  512 > 0  →  ĐÚNG   | x=0 soMu=512 kq=1
+  #72  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=512 kq=1
+  #73  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=256 kq=1
+  #74  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  256 > 0  →  ĐÚNG   | x=0 soMu=256 kq=1
+  #75  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=256 kq=1
+  #76  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=128 kq=1
+  #77  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  128 > 0  →  ĐÚNG   | x=0 soMu=128 kq=1
+  #78  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=128 kq=1
+  #79  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=64 kq=1
+  #80  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  64 > 0  →  ĐÚNG   | x=0 soMu=64 kq=1
+  #81  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=64 kq=1
+  #82  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=32 kq=1
+  #83  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  32 > 0  →  ĐÚNG   | x=0 soMu=32 kq=1
+  #84  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=32 kq=1
+  #85  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=16 kq=1
+  #86  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  16 > 0  →  ĐÚNG   | x=0 soMu=16 kq=1
+  #87  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=16 kq=1
+  #88  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=8 kq=1
+  #89  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  8 > 0  →  ĐÚNG   | x=0 soMu=8 kq=1
+  #90  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=8 kq=1
+  #91  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=4 kq=1
+  #92  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  4 > 0  →  ĐÚNG   | x=0 soMu=4 kq=1
+  #93  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=4 kq=1
+  #94  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=2 kq=1
+  #95  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2 > 0  →  ĐÚNG   | x=0 soMu=2 kq=1
+  #96  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0 soMu=2 kq=1
+  #97  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=1 kq=1
+  #98  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1 > 0  →  ĐÚNG   | x=0 soMu=1 kq=1
+  #99  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=0 soMu=1 kq=1
+  #100  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0 soMu=0 kq=0
+  #101  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  0 > 0  →  SAI   | x=0 soMu=0 kq=0
+  #102  [leetcode.hpp dòng 117]  Xong myPow() — quay về nơi gọi
+  #103  Kết thúc. Kết quả: 0
+------------------------------------------------------------------------
+Trường hợp: Cơ số nhỏ hơn 1  [phan_so]
+Đầu vào : x = 0.5 ; n = 4
+Đầu ra  : 0.0625
+Đáp án  : 0.0625
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 117]  Gọi myPow()
+  #2  [leetcode.hpp dòng 119]  Cập nhật biến   | x=0.5 soMu=4 kq=1
+  #3  [leetcode.hpp dòng 120]  Kiểm tra soMu < 0  →  4 < 0  →  SAI   | x=0.5 soMu=4 kq=1
+  #4  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  4 > 0  →  ĐÚNG   | x=0.5 soMu=4 kq=1
+  #5  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0.5 soMu=4 kq=1
+  #6  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0.25 soMu=2 kq=1
+  #7  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2 > 0  →  ĐÚNG   | x=0.25 soMu=2 kq=1
+  #8  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=0.25 soMu=2 kq=1
+  #9  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0.0625 soMu=1 kq=1
+  #10  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1 > 0  →  ĐÚNG   | x=0.0625 soMu=1 kq=1
+  #11  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=0.0625 soMu=1 kq=1
+  #12  [leetcode.hpp dòng 124]  Cập nhật biến   | x=0.00390625 soMu=0 kq=0.0625
+  #13  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  0 > 0  →  SAI   | x=0.00390625 soMu=0 kq=0.0625
+  #14  [leetcode.hpp dòng 117]  Xong myPow() — quay về nơi gọi
+  #15  Kết thúc. Kết quả: 0.0625
+------------------------------------------------------------------------
+Trường hợp: Cơ số âm, mũ lẻ  [am_le]
+Đầu vào : x = -2 ; n = 3
+Đầu ra  : -8
+Đáp án  : -8
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 117]  Gọi myPow()
+  #2  [leetcode.hpp dòng 119]  Cập nhật biến   | x=-2 soMu=3 kq=1
+  #3  [leetcode.hpp dòng 120]  Kiểm tra soMu < 0  →  3 < 0  →  SAI   | x=-2 soMu=3 kq=1
+  #4  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  3 > 0  →  ĐÚNG   | x=-2 soMu=3 kq=1
+  #5  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=-2 soMu=3 kq=1
+  #6  [leetcode.hpp dòng 124]  Cập nhật biến   | x=4 soMu=1 kq=-2
+  #7  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1 > 0  →  ĐÚNG   | x=4 soMu=1 kq=-2
+  #8  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=4 soMu=1 kq=-2
+  #9  [leetcode.hpp dòng 124]  Cập nhật biến   | x=16 soMu=0 kq=-8
+  #10  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  0 > 0  →  SAI   | x=16 soMu=0 kq=-8
+  #11  [leetcode.hpp dòng 117]  Xong myPow() — quay về nơi gọi
+  #12  Kết thúc. Kết quả: -8
+------------------------------------------------------------------------
+Trường hợp: Cơ số âm, mũ chẵn  [am_chan]
+Đầu vào : x = -2 ; n = 4
+Đầu ra  : 16
+Đáp án  : 16
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 117]  Gọi myPow()
+  #2  [leetcode.hpp dòng 119]  Cập nhật biến   | x=-2 soMu=4 kq=1
+  #3  [leetcode.hpp dòng 120]  Kiểm tra soMu < 0  →  4 < 0  →  SAI   | x=-2 soMu=4 kq=1
+  #4  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  4 > 0  →  ĐÚNG   | x=-2 soMu=4 kq=1
+  #5  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=-2 soMu=4 kq=1
+  #6  [leetcode.hpp dòng 124]  Cập nhật biến   | x=4 soMu=2 kq=1
+  #7  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  2 > 0  →  ĐÚNG   | x=4 soMu=2 kq=1
+  #8  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=4 soMu=2 kq=1
+  #9  [leetcode.hpp dòng 124]  Cập nhật biến   | x=16 soMu=1 kq=1
+  #10  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1 > 0  →  ĐÚNG   | x=16 soMu=1 kq=1
+  #11  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=16 soMu=1 kq=1
+  #12  [leetcode.hpp dòng 124]  Cập nhật biến   | x=256 soMu=0 kq=16
+  #13  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  0 > 0  →  SAI   | x=256 soMu=0 kq=16
+  #14  [leetcode.hpp dòng 117]  Xong myPow() — quay về nơi gọi
+  #15  Kết thúc. Kết quả: 16
+------------------------------------------------------------------------
+Trường hợp: Số mũ lớn  [mu_lon]
+Đầu vào : x = 1.00001 ; n = 123456
+Đầu ra  : 3.436844752
+Đáp án  : 3.436844752
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 117]  Gọi myPow()
+  #2  [leetcode.hpp dòng 119]  Cập nhật biến   | x=1.00001 soMu=123456 kq=1
+  #3  [leetcode.hpp dòng 120]  Kiểm tra soMu < 0  →  123456 < 0  →  SAI   | x=1.00001 soMu=123456 kq=1
+  #4  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  123456 > 0  →  ĐÚNG   | x=1.00001 soMu=123456 kq=1
+  #5  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1.00001 soMu=123456 kq=1
+  #6  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.00002 soMu=61728 kq=1
+  #7  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  61728 > 0  →  ĐÚNG   | x=1.00002 soMu=61728 kq=1
+  #8  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1.00002 soMu=61728 kq=1
+  #9  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.000040001 soMu=30864 kq=1
+  #10  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  30864 > 0  →  ĐÚNG   | x=1.000040001 soMu=30864 kq=1
+  #11  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1.000040001 soMu=30864 kq=1
+  #12  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.000080003 soMu=15432 kq=1
+  #13  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  15432 > 0  →  ĐÚNG   | x=1.000080003 soMu=15432 kq=1
+  #14  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1.000080003 soMu=15432 kq=1
+  #15  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.000160012 soMu=7716 kq=1
+  #16  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  7716 > 0  →  ĐÚNG   | x=1.000160012 soMu=7716 kq=1
+  #17  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1.000160012 soMu=7716 kq=1
+  #18  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.00032005 soMu=3858 kq=1
+  #19  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  3858 > 0  →  ĐÚNG   | x=1.00032005 soMu=3858 kq=1
+  #20  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1.00032005 soMu=3858 kq=1
+  #21  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.000640202 soMu=1929 kq=1
+  #22  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1929 > 0  →  ĐÚNG   | x=1.000640202 soMu=1929 kq=1
+  #23  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1.000640202 soMu=1929 kq=1
+  #24  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.001280813 soMu=964 kq=1.000640202
+  #25  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  964 > 0  →  ĐÚNG   | x=1.001280813 soMu=964 kq=1.000640202
+  #26  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1.001280813 soMu=964 kq=1.000640202
+  #27  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.002563267 soMu=482 kq=1.000640202
+  #28  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  482 > 0  →  ĐÚNG   | x=1.002563267 soMu=482 kq=1.000640202
+  #29  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1.002563267 soMu=482 kq=1.000640202
+  #30  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.005133104 soMu=241 kq=1.000640202
+  #31  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  241 > 0  →  ĐÚNG   | x=1.005133104 soMu=241 kq=1.000640202
+  #32  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1.005133104 soMu=241 kq=1.000640202
+  #33  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.010292556 soMu=120 kq=1.005776592
+  #34  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  120 > 0  →  ĐÚNG   | x=1.010292556 soMu=120 kq=1.005776592
+  #35  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1.010292556 soMu=120 kq=1.005776592
+  #36  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.02069105 soMu=60 kq=1.005776592
+  #37  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  60 > 0  →  ĐÚNG   | x=1.02069105 soMu=60 kq=1.005776592
+  #38  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1.02069105 soMu=60 kq=1.005776592
+  #39  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.041810219 soMu=30 kq=1.005776592
+  #40  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  30 > 0  →  ĐÚNG   | x=1.041810219 soMu=30 kq=1.005776592
+  #41  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  0 == 1  →  SAI   | x=1.041810219 soMu=30 kq=1.005776592
+  #42  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.085368532 soMu=15 kq=1.005776592
+  #43  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  15 > 0  →  ĐÚNG   | x=1.085368532 soMu=15 kq=1.005776592
+  #44  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1.085368532 soMu=15 kq=1.005776592
+  #45  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.178024851 soMu=7 kq=1.091638263
+  #46  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  7 > 0  →  ĐÚNG   | x=1.178024851 soMu=7 kq=1.091638263
+  #47  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1.178024851 soMu=7 kq=1.091638263
+  #48  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.387742549 soMu=3 kq=1.285977002
+  #49  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  3 > 0  →  ĐÚNG   | x=1.387742549 soMu=3 kq=1.285977002
+  #50  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1.387742549 soMu=3 kq=1.285977002
+  #51  [leetcode.hpp dòng 124]  Cập nhật biến   | x=1.925829383 soMu=1 kq=1.784605003
+  #52  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  1 > 0  →  ĐÚNG   | x=1.925829383 soMu=1 kq=1.784605003
+  #53  [leetcode.hpp dòng 122]  Kiểm tra soMu % 2 == 1  →  1 == 1  →  ĐÚNG   | x=1.925829383 soMu=1 kq=1.784605003
+  #54  [leetcode.hpp dòng 124]  Cập nhật biến   | x=3.708818812 soMu=0 kq=3.436844752
+  #55  [leetcode.hpp dòng 121]  Kiểm tra soMu > 0  →  0 > 0  →  SAI   | x=3.708818812 soMu=0 kq=3.436844752
+  #56  [leetcode.hpp dòng 117]  Xong myPow() — quay về nơi gọi
+  #57  Kết thúc. Kết quả: 3.436844752

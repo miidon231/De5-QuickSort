@@ -16,8 +16,8 @@ Thành viên: Bành Quốc Hiếu, Nguyễn Trịnh Long, Hoàng Ngọc Quân.
 [![Bấm vào ảnh để mở web](charts/ui/ui1.png)](https://miidon231.github.io/De5-QuickSort/)
 
 ## Có gì trong dự án
-- 7 thuật toán sắp xếp bằng C++17: QuickSort (chốt cố định, ngẫu nhiên, median-of-three; phân hoạch Lomuto, Hoare, 3 nhánh), MergeSort, HeapSort.
-- LeetCode 912, 215, 75, 50.
+- 7 thuật toán sắp xếp viết bằng **C++ thuần** (`using namespace std;`, `vector`, hàm `hoanVi` dùng biến tạm): QuickSort (chốt cố định, ngẫu nhiên, median-of-three; phân hoạch Lomuto, Hoare, 3 nhánh), MergeSort, HeapSort.
+- LeetCode 912, 215, 75, 50, viết đúng khung `class Solution` của LeetCode.
 - Đệ quy có nhớ và quy hoạch động: Fibonacci (3 cách), lũy thừa (2 cách).
 - **288 trường hợp kiểm thử có sẵn**, chạy một lệnh, không nhập từ bàn phím.
 - **Không dùng hàm có sẵn**: đổi chỗ, sinh số ngẫu nhiên (xorshift), đáp án kiểm thử đều tự viết.
@@ -29,22 +29,23 @@ Cần g++ (ví dụ [WinLibs](https://winlibs.com)).
 
 | Lệnh | Tác dụng |
 |---|---|
-| `build.bat` | Biên dịch, đọc `input/*.txt`, chạy mọi trường hợp → ghi `output/*.txt` và dữ liệu web |
-| `build.bat hoare da_sap` | In từng bước một trường hợp |
-| `build\run_all.exe --list` | Liệt kê mã thuật toán và trường hợp |
+| `build.bat` | Biên dịch `src/main.cpp`, đọc `input/*.txt`, chạy mọi trường hợp → ghi `output/*.txt` (và cập nhật dữ liệu web) |
+| `build.bat hoare da_sap` | In từng bước một trường hợp (có số phép so sánh, ghi mảng, lời gọi) |
+| `build\ghi_buoc.exe --list` | Liệt kê mã thuật toán và trường hợp |
 | `bench.bat` | Đo lại và vẽ đồ thị (cần Python + matplotlib) |
 
 Linux/macOS: `make` và `make bench`.
 
-**Visual Studio 2022:** *File → Open → Folder…* chọn thư mục dự án (có `CMakeLists.txt`), đợi CMake cấu hình xong, chọn mục khởi chạy **run_all.exe** rồi bấm ▶. Chương trình tự tìm thư mục `input/` nên chạy từ đâu cũng được.
+**Visual Studio 2022:** *File → Open → Folder…* chọn thư mục dự án (có `CMakeLists.txt`), đợi CMake cấu hình xong, chọn mục khởi chạy **main.exe** rồi bấm ▶. Chương trình tự tìm thư mục `input/` nên chạy từ đâu cũng được.
 Mở giao diện: vào link GitHub Pages ở đầu trang, hoặc nhấp đúp `web/index.html` (chạy được khi không có mạng).
 
 ## Cấu trúc
 | Thư mục | Nội dung |
 |---|---|
 | `input/` | **Các trường hợp có sẵn** (mỗi dòng một trường hợp) — chương trình đọc từ đây |
-| `src/` | `sorts.hpp`, `leetcode.hpp`, `memo.hpp`, `cases.hpp` (đọc input), `trace.hpp`, `run_all.cpp`, `bench.cpp` |
-| `output/` | Kết quả từng trường hợp (.txt), `00_TONG_HOP.txt` |
+| `src/` | **Code C++ thuần**: `main.cpp` (chương trình chính), `sap_xep.hpp` (7 thuật toán), `leetcode.hpp`, `de_quy_co_nho.hpp`; `bench.cpp` (đo thời gian) |
+| `src/ghi_buoc/` | Công cụ phụ làm dữ liệu cho web: bản ghi bước giống code thuần **từng dòng**, chỉ gắn thêm lệnh ghi lại từng bước (`kiem_tra_khop.py` kiểm tra hai bản khớp nhau) |
+| `output/` | Kết quả từng trường hợp (.txt), `00_TONG_HOP.txt`; `output/tung_buoc/`: số phép toán và từng bước |
 | `web/` | Giao diện trình bày (tự đưa lên GitHub Pages mỗi lần cập nhật) |
 | `docs/` | Báo cáo (PDF, Word) và slide thuyết trình (PDF) |
 | `tests/` | 32 bộ dữ liệu, `gen_data.cpp`, `MANIFEST.sha256` |

@@ -1,0 +1,234 @@
+﻿Fibonacci — đệ quy thuần (không nhớ)
+9 trường hợp có sẵn
+------------------------------------------------------------------------
+Trường hợp: F(0)  [f0]
+Đầu vào : n = 0
+Đầu ra  : 0
+Đáp án  : 0
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(0)
+  #2  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #3  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(0) — quay về nơi gọi
+  #4  Kết thúc. Kết quả: 0
+------------------------------------------------------------------------
+Trường hợp: F(1)  [f1]
+Đầu vào : n = 1
+Đầu ra  : 1
+Đáp án  : 1
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #2  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #3  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #4  Kết thúc. Kết quả: 1
+------------------------------------------------------------------------
+Trường hợp: F(2)  [f2]
+Đầu vào : n = 2
+Đầu ra  : 1
+Đáp án  : 1
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(2)
+  #2  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #3  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #4  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #5  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #6  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(0)
+  #7  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #8  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(0) — quay về nơi gọi
+  #9  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=2 kq=1
+  #10  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(2) — quay về nơi gọi
+  #11  Kết thúc. Kết quả: 1
+------------------------------------------------------------------------
+Trường hợp: F(5)  [f5]
+Đầu vào : n = 5
+Đầu ra  : 5
+Đáp án  : 5
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 15 ; Độ sâu lớn nhất = 5
+Từng bước:
+  #1  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(5)
+  #2  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  5 <= 1  →  SAI
+  #3  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(4)
+  #4  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  4 <= 1  →  SAI
+  #5  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(3)
+  #6  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
+  #7  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(2)
+  #8  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #9  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #10  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #11  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #12  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(0)
+  #13  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #14  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(0) — quay về nơi gọi
+  #15  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=2 kq=1
+  #16  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(2) — quay về nơi gọi
+  #17  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #18  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #19  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #20  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=3 kq=2
+  #21  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(3) — quay về nơi gọi
+  #22  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(2)
+  #23  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #24  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #25  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #26  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #27  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(0)
+  #28  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #29  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(0) — quay về nơi gọi
+  #30  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=2 kq=1
+  #31  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(2) — quay về nơi gọi
+  #32  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=4 kq=3
+  #33  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(4) — quay về nơi gọi
+  #34  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(3)
+  #35  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
+  #36  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(2)
+  #37  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #38  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #39  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #40  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #41  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(0)
+  #42  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #43  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(0) — quay về nơi gọi
+  #44  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=2 kq=1
+  #45  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(2) — quay về nơi gọi
+  #46  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #47  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #48  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #49  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=3 kq=2
+  #50  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(3) — quay về nơi gọi
+  #51  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=5 kq=5
+  #52  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(5) — quay về nơi gọi
+  #53  Kết thúc. Kết quả: 5
+------------------------------------------------------------------------
+Trường hợp: F(6)  [f6]
+Đầu vào : n = 6
+Đầu ra  : 8
+Đáp án  : 8
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 25 ; Độ sâu lớn nhất = 6
+Từng bước:
+  #1  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(6)
+  #2  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  6 <= 1  →  SAI
+  #3  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(5)
+  #4  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  5 <= 1  →  SAI
+  #5  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(4)
+  #6  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  4 <= 1  →  SAI
+  #7  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(3)
+  #8  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
+  #9  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(2)
+  #10  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #11  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #12  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #13  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #14  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(0)
+  #15  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #16  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(0) — quay về nơi gọi
+  #17  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=2 kq=1
+  #18  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(2) — quay về nơi gọi
+  #19  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #20  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #21  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #22  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=3 kq=2
+  #23  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(3) — quay về nơi gọi
+  #24  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(2)
+  #25  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #26  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #27  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #28  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #29  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(0)
+  #30  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #31  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(0) — quay về nơi gọi
+  #32  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=2 kq=1
+  #33  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(2) — quay về nơi gọi
+  #34  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=4 kq=3
+  #35  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(4) — quay về nơi gọi
+  #36  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(3)
+  #37  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
+  #38  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(2)
+  #39  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #40  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #41  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #42  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #43  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(0)
+  #44  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #45  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(0) — quay về nơi gọi
+  #46  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=2 kq=1
+  #47  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(2) — quay về nơi gọi
+  #48  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #49  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #50  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #51  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=3 kq=2
+  #52  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(3) — quay về nơi gọi
+  #53  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=5 kq=5
+  #54  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(5) — quay về nơi gọi
+  #55  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(4)
+  #56  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  4 <= 1  →  SAI
+  #57  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(3)
+  #58  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
+  #59  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(2)
+  #60  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #61  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #62  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #63  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #64  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(0)
+  #65  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #66  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(0) — quay về nơi gọi
+  #67  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=2 kq=1
+  #68  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(2) — quay về nơi gọi
+  #69  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #70  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #71  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #72  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=3 kq=2
+  #73  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(3) — quay về nơi gọi
+  #74  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(2)
+  #75  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #76  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(1)
+  #77  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #78  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(1) — quay về nơi gọi
+  #79  [de_quy_co_nho.hpp dòng 24]  Gọi fibDeQuy(0)
+  #80  [de_quy_co_nho.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #81  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(0) — quay về nơi gọi
+  #82  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=2 kq=1
+  #83  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(2) — quay về nơi gọi
+  #84  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=4 kq=3
+  #85  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(4) — quay về nơi gọi
+  #86  [de_quy_co_nho.hpp dòng 29]  Cập nhật biến   | n=6 kq=8
+  #87  [de_quy_co_nho.hpp dòng 24]  Xong fibDeQuy(6) — quay về nơi gọi
+  #88  Kết thúc. Kết quả: 8
+------------------------------------------------------------------------
+Trường hợp: F(10)  [f10]
+Đầu vào : n = 10
+Đầu ra  : 55
+Đáp án  : 55
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 177 ; Độ sâu lớn nhất = 10
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: F(20)  [f20]
+Đầu vào : n = 20
+Đầu ra  : 6765
+Đáp án  : 6765
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 21891 ; Độ sâu lớn nhất = 20
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: F(25)  [f25]
+Đầu vào : n = 25
+Đầu ra  : 75025
+Đáp án  : 75025
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 242785 ; Độ sâu lớn nhất = 25
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: F(30)  [f30]
+Đầu vào : n = 30
+Đầu ra  : 832040
+Đáp án  : 832040
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 2692537 ; Độ sâu lớn nhất = 30
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)

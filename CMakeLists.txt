@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 if(MSVC)
-    add_compile_options(/utf-8 /W3)
+    add_compile_options(/utf-8 /W3 /wd4267 /wd4244)   # bỏ cảnh báo đổi size_t -> int
     set(BIG_STACK /STACK:536870912)      # đệ quy sâu (chốt cố định trên dãy đã sắp)
 else()
     set(BIG_STACK -Wl,--stack,536870912)
@@ -17,8 +17,11 @@ else()
 endif()
 
 # Chương trình chính: đọc input/*.txt, chạy mọi trường hợp, ghi output/*.txt
-add_executable(run_all src/run_all.cpp)
-target_link_options(run_all PRIVATE ${BIG_STACK})
+add_executable(main src/main.cpp)
+
+# Công cụ phụ: ghi từng bước cho giao diện web (web/data) và output/tung_buoc/
+add_executable(ghi_buoc src/ghi_buoc/ghi_buoc.cpp)
+target_link_options(ghi_buoc PRIVATE ${BIG_STACK})
 
 # Đo thời gian và đếm phép toán (đọc tests/*.txt)
 add_executable(bench_time src/bench.cpp)

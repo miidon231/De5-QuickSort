@@ -1,116 +1,128 @@
 // ============================================================================
-// leetcode.hpp — Lời giải 4 bài LeetCode của Đề 5 (912, 215, 75, 50)
-// Giữ đúng dạng class Solution như trên LeetCode, không dùng hàm có sẵn.
-// Khi nộp bài: bỏ các dòng CALL / WATCH / STEP, thay CMP(x), IF(x) bằng x,
-// và thay SWAP(a, i, j) bằng 3 lệnh đổi chỗ: t = a[i]; a[i] = a[j]; a[j] = t;
+// leetcode.hpp — Lời giải 4 bài LeetCode của Đề 5: 912, 215, 75, 50
+// Viết đúng khung LeetCode: class Solution, hàm public đúng tên và tham số của đề.
+// Nộp lên LeetCode: chép cả class, đổi tên Solution912 (215, 75, 50) thành Solution.
+// Không dùng hàm có sẵn: đổi chỗ và sinh số ngẫu nhiên tự viết trong class.
 // ============================================================================
 #pragma once
-
 #include <vector>
-#include "trace.hpp"
+using namespace std;
 
 // ---------------------------------------------------------------------------
 // LC 912 — Sort an Array
-// QuickSort 3 nhánh + chốt ngẫu nhiên; đệ quy nhánh NHỎ trước, lặp trên nhánh
-// lớn (khử đệ quy đuôi) => ngăn xếp sâu nhất O(log n).
+// QuickSort 3 nhánh, chốt ngẫu nhiên. Đệ quy bên NHỎ hơn, bên lớn hơn thì lặp
+// tiếp, nên ngăn xếp đệ quy sâu nhiều nhất khoảng log n tầng.
 // ---------------------------------------------------------------------------
 class Solution912 {
-    unsigned seed = 912;                       // sinh số ngẫu nhiên tự viết (xorshift)
-    int randomIndex(int lo, int hi) {
-        seed ^= seed << 13; seed ^= seed >> 17; seed ^= seed << 5;
-        return lo + (int)(seed % (unsigned)(hi - lo + 1));
-    }
-    void qs(std::vector<int>& a, int lo, int hi) {
-        CALL(lo, hi);
-        WATCH(lo, hi);
-        while (IF(lo < hi)) {
-            int p = a[randomIndex(lo, hi)];              // chốt ngẫu nhiên
-            int lt = lo, i = lo, gt = hi;
-            WATCH(p, lt, i, gt); STEP;
-            while (i <= gt) {                            // phân hoạch 3 nhánh
-                if (CMP(a[i] < p))      { SWAP(a, lt, i); lt++; i++; }
-                else if (CMP(a[i] > p)) { SWAP(a, i, gt); gt--; }
-                else                    { i++; STEP; }
-            }
-            if (IF(lt - lo < hi - gt)) { qs(a, lo, lt - 1); lo = gt + 1; }
-            else                       { qs(a, gt + 1, hi); hi = lt - 1; }
-            STEP;
-        }
-    }
 public:
-    std::vector<int> sortArray(std::vector<int>& nums) {
-        qs(nums, 0, (int)nums.size() - 1);
+    vector<int> sortArray(vector<int>& nums) {
+        quickSort(nums, 0, nums.size() - 1);
         return nums;
     }
-};
 
-// ---------------------------------------------------------------------------
-// LC 215 — Kth Largest Element (QuickSelect 3 nhánh)
-// Chỉ đi tiếp vào ĐÚNG một nhánh chứa vị trí target = n - k. Kỳ vọng O(n).
-// ---------------------------------------------------------------------------
-class Solution215 {
-    unsigned seed = 215;
-    int randomIndex(int lo, int hi) {
-        seed ^= seed << 13; seed ^= seed >> 17; seed ^= seed << 5;
-        return lo + (int)(seed % (unsigned)(hi - lo + 1));
+private:
+    unsigned int hatGiong = 912;
+    int ngauNhien(int dau, int cuoi) {           // số ngẫu nhiên trong [dau, cuoi] (xorshift)
+        hatGiong ^= hatGiong << 13;
+        hatGiong ^= hatGiong >> 17;
+        hatGiong ^= hatGiong << 5;
+        return dau + hatGiong % (cuoi - dau + 1);
     }
-public:
-    int findKthLargest(std::vector<int>& nums, int k) {
-        CALL(0, (int)nums.size() - 1);
-        int lo = 0, hi = (int)nums.size() - 1;
-        int target = (int)nums.size() - k;       // vị trí trong mảng TĂNG dần
-        WATCH(k, target, lo, hi); STEP;
-        while (true) {
-            int p = nums[randomIndex(lo, hi)];
-            int lt = lo, i = lo, gt = hi;
-            WATCH(p, lt, i, gt); STEP;
-            while (i <= gt) {
-                if (CMP(nums[i] < p))      { SWAP(nums, lt, i); lt++; i++; }
-                else if (CMP(nums[i] > p)) { SWAP(nums, i, gt); gt--; }
-                else                       { i++; STEP; }
+    void hoanVi(int &x, int &y) {
+        int tam = x;
+        x = y;
+        y = tam;
+    }
+    void quickSort(vector<int>& a, int dau, int cuoi) {
+        while (dau < cuoi) {
+            int chot = a[ngauNhien(dau, cuoi)];
+            int trai = dau, i = dau, phai = cuoi;
+            while (i <= phai) {                          // phân hoạch 3 nhánh
+                if (a[i] < chot)      { hoanVi(a[trai], a[i]); trai++; i++; }
+                else if (a[i] > chot) { hoanVi(a[i], a[phai]); phai--; }
+                else                  { i++; }
             }
-            if (IF(target < lt))      hi = lt - 1;   // đáp án ở nhánh trái
-            else if (IF(target > gt)) lo = gt + 1;   // đáp án ở nhánh phải
-            else return nums[target];                // nằm trong nhóm == chốt
-            STEP;
+            if (trai - dau < cuoi - phai) { quickSort(a, dau, trai - 1); dau = phai + 1; }
+            else                          { quickSort(a, phai + 1, cuoi); cuoi = trai - 1; }
         }
     }
 };
 
 // ---------------------------------------------------------------------------
-// LC 75 — Sort Colors (cờ Hà Lan): phân hoạch 3 nhánh với chốt = 1
+// LC 215 — Kth Largest Element in an Array (QuickSelect 3 nhánh)
+// Chỉ đi tiếp vào MỘT bên chứa đáp án, nên trung bình chỉ O(n).
+// ---------------------------------------------------------------------------
+class Solution215 {
+public:
+    int findKthLargest(vector<int>& nums, int k) {
+        int dau = 0, cuoi = nums.size() - 1;
+        int viTri = nums.size() - k;                     // vị trí đáp án khi mảng tăng dần
+        while (true) {
+            int chot = nums[ngauNhien(dau, cuoi)];
+            int trai = dau, i = dau, phai = cuoi;
+            while (i <= phai) {
+                if (nums[i] < chot)      { hoanVi(nums[trai], nums[i]); trai++; i++; }
+                else if (nums[i] > chot) { hoanVi(nums[i], nums[phai]); phai--; }
+                else                     { i++; }
+            }
+            if (viTri < trai)      cuoi = trai - 1;      // đáp án ở bên trái
+            else if (viTri > phai) dau = phai + 1;       // đáp án ở bên phải
+            else return nums[viTri];                     // đáp án bằng chốt
+        }
+    }
+
+private:
+    unsigned int hatGiong = 215;
+    int ngauNhien(int dau, int cuoi) {
+        hatGiong ^= hatGiong << 13;
+        hatGiong ^= hatGiong >> 17;
+        hatGiong ^= hatGiong << 5;
+        return dau + hatGiong % (cuoi - dau + 1);
+    }
+    void hoanVi(int &x, int &y) {
+        int tam = x;
+        x = y;
+        y = tam;
+    }
+};
+
+// ---------------------------------------------------------------------------
+// LC 75 — Sort Colors (cờ Hà Lan): một lượt, 0 về đầu, 2 về cuối, 1 ở giữa
 // ---------------------------------------------------------------------------
 class Solution75 {
 public:
-    void sortColors(std::vector<int>& nums) {
-        CALL(0, (int)nums.size() - 1);
-        int low = 0, i = 0, gt = (int)nums.size() - 1;
-        WATCH(low, i, gt); STEP;
-        while (i <= gt) {
-            if (CMP(nums[i] == 0))      { SWAP(nums, low, i); low++; i++; }   // 0 về đầu
-            else if (CMP(nums[i] == 2)) { SWAP(nums, i, gt); gt--; }          // 2 về cuối, giữ i
-            else                        { i++; STEP; }                        // 1 ở giữa
+    void sortColors(vector<int>& nums) {
+        int dau = 0, i = 0, cuoi = nums.size() - 1;
+        while (i <= cuoi) {
+            if (nums[i] == 0)      { hoanVi(nums[dau], nums[i]); dau++; i++; }   // 0 về đầu
+            else if (nums[i] == 2) { hoanVi(nums[i], nums[cuoi]); cuoi--; }      // 2 về cuối, giữ i
+            else                   { i++; }                                      // 1 để giữa
         }
+    }
+
+private:
+    void hoanVi(int &x, int &y) {
+        int tam = x;
+        x = y;
+        y = tam;
     }
 };
 
 // ---------------------------------------------------------------------------
 // LC 50 — Pow(x, n): bình phương liên tiếp, T(n) = T(n/2) + 1 => O(log n)
-// Bẫy: n = -2^31 thì -n tràn kiểu int => ép sang long long TRƯỚC.
+// Bẫy: n = -2^31 thì -n bị tràn kiểu int, nên đổi sang long long TRƯỚC.
 // ---------------------------------------------------------------------------
 class Solution50 {
 public:
     double myPow(double x, int n) {
-        CALLN();
-        long long e = n;                          // ép kiểu ngay từ đầu
-        double r = 1.0;
-        WATCH(x, e, r); STEP;
-        if (IF(e < 0)) { x = 1.0 / x; e = -e; STEP; }   // x^(-n) = (1/x)^n
-        while (IF(e > 0)) {
-            if (IF(e & 1)) { r *= x; STEP; }      // bit cuối là 1: nhân thêm x
-            x *= x;                               // x, x^2, x^4, x^8 ...
-            e >>= 1; STEP;
+        long long soMu = n;                  // đổi sang long long ngay từ đầu
+        double kq = 1;
+        if (soMu < 0) { x = 1 / x; soMu = -soMu; }       // x^(-n) = (1/x)^n
+        while (soMu > 0) {
+            if (soMu % 2 == 1) kq = kq * x;  // số mũ lẻ: nhân thêm x
+            x = x * x;                       // x, x^2, x^4, x^8, ...
+            soMu = soMu / 2;
         }
-        return r;
+        return kq;
     }
 };

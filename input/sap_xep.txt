@@ -1,7 +1,7 @@
 ﻿# Trường hợp cho 7 thuật toán sắp xếp và LeetCode 912
 # Mỗi dòng:  mã | tên | các số cách nhau bằng dấu cách (để trống = mảng rỗng)
 # Dòng bắt đầu bằng # là chú thích. Thêm dòng mới rồi chạy lại build.bat.
-de_bai | Bộ mẫu 10 phần tử | 29 10 14 37 14 3 29 18 9 14
+de_bai | Bộ mẫu 10 phần tử | 29 10 14 37 14 3 29 18 12 16
 rong | Mảng rỗng | 
 mot | 1 phần tử | 42
 hai_tang | 2 phần tử đã đúng thứ tự | 1 2

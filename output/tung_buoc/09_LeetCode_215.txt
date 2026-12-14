@@ -1,0 +1,512 @@
+﻿LeetCode 215 — Phần tử lớn thứ k
+10 trường hợp có sẵn
+------------------------------------------------------------------------
+Trường hợp: Ví dụ 1 của LeetCode  [mau_1]
+Đầu vào : 3 2 1 5 6 4 ; k = 2
+Đầu ra  : 5
+Đáp án  : 5
+Kết luận: ĐÚNG
+So sánh = 30 ; Ghi mảng = 26 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 57]  Gọi findKthLargest(0, 5)
+  #2  [leetcode.hpp dòng 59]  Cập nhật biến   | k=2 viTri=4 dau=0 cuoi=5
+  #3  [leetcode.hpp dòng 62]  Cập nhật biến   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=0 i=0 phai=5
+  #4  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  3 < 6  →  ĐÚNG   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=0 i=0 phai=5
+  #5  [leetcode.hpp dòng 64]  Đổi chỗ nums[0] ↔ nums[0]  (3 ↔ 3)   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=0 i=0 phai=5
+        mảng: 3 2 1 5 6 4
+  #6  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  2 < 6  →  ĐÚNG   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=1 i=1 phai=5
+  #7  [leetcode.hpp dòng 64]  Đổi chỗ nums[1] ↔ nums[1]  (2 ↔ 2)   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=1 i=1 phai=5
+        mảng: 3 2 1 5 6 4
+  #8  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  1 < 6  →  ĐÚNG   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=2 i=2 phai=5
+  #9  [leetcode.hpp dòng 64]  Đổi chỗ nums[2] ↔ nums[2]  (1 ↔ 1)   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=2 i=2 phai=5
+        mảng: 3 2 1 5 6 4
+  #10  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  5 < 6  →  ĐÚNG   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=3 i=3 phai=5
+  #11  [leetcode.hpp dòng 64]  Đổi chỗ nums[3] ↔ nums[3]  (5 ↔ 5)   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=3 i=3 phai=5
+        mảng: 3 2 1 5 6 4
+  #12  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  6 < 6  →  SAI   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=4 i=4 phai=5
+  #13  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  6 > 6  →  SAI   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=4 i=4 phai=5
+  #14  [leetcode.hpp dòng 66]  Cập nhật biến   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=4 i=5 phai=5
+  #15  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  4 < 6  →  ĐÚNG   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=4 i=5 phai=5
+  #16  [leetcode.hpp dòng 64]  Đổi chỗ nums[4] ↔ nums[5]  (6 ↔ 4)   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=4 i=5 phai=5
+        mảng: 3 2 1 5 4 6
+  #17  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  4 < 5  →  ĐÚNG   | k=2 viTri=4 dau=0 cuoi=5 chot=6 trai=5 i=6 phai=5
+  #18  [leetcode.hpp dòng 62]  Cập nhật biến   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=0 phai=4
+  #19  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  3 < 1  →  SAI   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=0 phai=4
+  #20  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  3 > 1  →  ĐÚNG   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=0 phai=4
+  #21  [leetcode.hpp dòng 65]  Đổi chỗ nums[0] ↔ nums[4]  (3 ↔ 4)   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=0 phai=4
+        mảng: 4 2 1 5 3 6
+  #22  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  4 < 1  →  SAI   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=0 phai=3
+  #23  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  4 > 1  →  ĐÚNG   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=0 phai=3
+  #24  [leetcode.hpp dòng 65]  Đổi chỗ nums[0] ↔ nums[3]  (4 ↔ 5)   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=0 phai=3
+        mảng: 5 2 1 4 3 6
+  #25  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  5 < 1  →  SAI   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=0 phai=2
+  #26  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  5 > 1  →  ĐÚNG   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=0 phai=2
+  #27  [leetcode.hpp dòng 65]  Đổi chỗ nums[0] ↔ nums[2]  (5 ↔ 1)   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=0 phai=2
+        mảng: 1 2 5 4 3 6
+  #28  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  1 < 1  →  SAI   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=0 phai=1
+  #29  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  1 > 1  →  SAI   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=0 phai=1
+  #30  [leetcode.hpp dòng 66]  Cập nhật biến   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=1 phai=1
+  #31  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  2 < 1  →  SAI   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=1 phai=1
+  #32  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  2 > 1  →  ĐÚNG   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=1 phai=1
+  #33  [leetcode.hpp dòng 65]  Đổi chỗ nums[1] ↔ nums[1]  (2 ↔ 2)   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=1 phai=1
+        mảng: 1 2 5 4 3 6
+  #34  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  4 < 0  →  SAI   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=1 phai=0
+  #35  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  4 > 0  →  ĐÚNG   | k=2 viTri=4 dau=0 cuoi=4 chot=1 trai=0 i=1 phai=0
+  #36  [leetcode.hpp dòng 62]  Cập nhật biến   | k=2 viTri=4 dau=1 cuoi=4 chot=3 trai=1 i=1 phai=4
+  #37  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  2 < 3  →  ĐÚNG   | k=2 viTri=4 dau=1 cuoi=4 chot=3 trai=1 i=1 phai=4
+  #38  [leetcode.hpp dòng 64]  Đổi chỗ nums[1] ↔ nums[1]  (2 ↔ 2)   | k=2 viTri=4 dau=1 cuoi=4 chot=3 trai=1 i=1 phai=4
+        mảng: 1 2 5 4 3 6
+  #39  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  5 < 3  →  SAI   | k=2 viTri=4 dau=1 cuoi=4 chot=3 trai=2 i=2 phai=4
+  #40  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  5 > 3  →  ĐÚNG   | k=2 viTri=4 dau=1 cuoi=4 chot=3 trai=2 i=2 phai=4
+  #41  [leetcode.hpp dòng 65]  Đổi chỗ nums[2] ↔ nums[4]  (5 ↔ 3)   | k=2 viTri=4 dau=1 cuoi=4 chot=3 trai=2 i=2 phai=4
+        mảng: 1 2 3 4 5 6
+  #42  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  3 < 3  →  SAI   | k=2 viTri=4 dau=1 cuoi=4 chot=3 trai=2 i=2 phai=3
+  #43  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  3 > 3  →  SAI   | k=2 viTri=4 dau=1 cuoi=4 chot=3 trai=2 i=2 phai=3
+  #44  [leetcode.hpp dòng 66]  Cập nhật biến   | k=2 viTri=4 dau=1 cuoi=4 chot=3 trai=2 i=3 phai=3
+  #45  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  4 < 3  →  SAI   | k=2 viTri=4 dau=1 cuoi=4 chot=3 trai=2 i=3 phai=3
+  #46  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  4 > 3  →  ĐÚNG   | k=2 viTri=4 dau=1 cuoi=4 chot=3 trai=2 i=3 phai=3
+  #47  [leetcode.hpp dòng 65]  Đổi chỗ nums[3] ↔ nums[3]  (4 ↔ 4)   | k=2 viTri=4 dau=1 cuoi=4 chot=3 trai=2 i=3 phai=3
+        mảng: 1 2 3 4 5 6
+  #48  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  4 < 2  →  SAI   | k=2 viTri=4 dau=1 cuoi=4 chot=3 trai=2 i=3 phai=2
+  #49  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  4 > 2  →  ĐÚNG   | k=2 viTri=4 dau=1 cuoi=4 chot=3 trai=2 i=3 phai=2
+  #50  [leetcode.hpp dòng 62]  Cập nhật biến   | k=2 viTri=4 dau=3 cuoi=4 chot=4 trai=3 i=3 phai=4
+  #51  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  4 < 4  →  SAI   | k=2 viTri=4 dau=3 cuoi=4 chot=4 trai=3 i=3 phai=4
+  #52  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  4 > 4  →  SAI   | k=2 viTri=4 dau=3 cuoi=4 chot=4 trai=3 i=3 phai=4
+  #53  [leetcode.hpp dòng 66]  Cập nhật biến   | k=2 viTri=4 dau=3 cuoi=4 chot=4 trai=3 i=4 phai=4
+  #54  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  5 < 4  →  SAI   | k=2 viTri=4 dau=3 cuoi=4 chot=4 trai=3 i=4 phai=4
+  #55  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  5 > 4  →  ĐÚNG   | k=2 viTri=4 dau=3 cuoi=4 chot=4 trai=3 i=4 phai=4
+  #56  [leetcode.hpp dòng 65]  Đổi chỗ nums[4] ↔ nums[4]  (5 ↔ 5)   | k=2 viTri=4 dau=3 cuoi=4 chot=4 trai=3 i=4 phai=4
+        mảng: 1 2 3 4 5 6
+  #57  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  4 < 3  →  SAI   | k=2 viTri=4 dau=3 cuoi=4 chot=4 trai=3 i=4 phai=3
+  #58  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  4 > 3  →  ĐÚNG   | k=2 viTri=4 dau=3 cuoi=4 chot=4 trai=3 i=4 phai=3
+  #59  [leetcode.hpp dòng 62]  Cập nhật biến   | k=2 viTri=4 dau=4 cuoi=4 chot=5 trai=4 i=4 phai=4
+  #60  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  5 < 5  →  SAI   | k=2 viTri=4 dau=4 cuoi=4 chot=5 trai=4 i=4 phai=4
+  #61  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  5 > 5  →  SAI   | k=2 viTri=4 dau=4 cuoi=4 chot=5 trai=4 i=4 phai=4
+  #62  [leetcode.hpp dòng 66]  Cập nhật biến   | k=2 viTri=4 dau=4 cuoi=4 chot=5 trai=4 i=5 phai=4
+  #63  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  4 < 4  →  SAI   | k=2 viTri=4 dau=4 cuoi=4 chot=5 trai=4 i=5 phai=4
+  #64  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  4 > 4  →  SAI   | k=2 viTri=4 dau=4 cuoi=4 chot=5 trai=4 i=5 phai=4
+  #65  [leetcode.hpp dòng 57]  Xong findKthLargest(0, 5) — quay về nơi gọi
+  #66  Kết thúc. Kết quả: 5
+------------------------------------------------------------------------
+Trường hợp: Ví dụ 2 của LeetCode  [mau_2]
+Đầu vào : 3 2 3 1 2 4 5 5 6 ; k = 4
+Đầu ra  : 4
+Đáp án  : 4
+Kết luận: ĐÚNG
+So sánh = 37 ; Ghi mảng = 28 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 57]  Gọi findKthLargest(0, 8)
+  #2  [leetcode.hpp dòng 59]  Cập nhật biến   | k=4 viTri=5 dau=0 cuoi=8
+  #3  [leetcode.hpp dòng 62]  Cập nhật biến   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=8
+  #4  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  3 < 2  →  SAI   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=8
+  #5  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  3 > 2  →  ĐÚNG   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=8
+  #6  [leetcode.hpp dòng 65]  Đổi chỗ nums[0] ↔ nums[8]  (3 ↔ 6)   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=8
+        mảng: 6 2 3 1 2 4 5 5 3
+  #7  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  6 < 2  →  SAI   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=7
+  #8  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  6 > 2  →  ĐÚNG   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=7
+  #9  [leetcode.hpp dòng 65]  Đổi chỗ nums[0] ↔ nums[7]  (6 ↔ 5)   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=7
+        mảng: 5 2 3 1 2 4 5 6 3
+  #10  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  5 < 2  →  SAI   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=6
+  #11  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  5 > 2  →  ĐÚNG   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=6
+  #12  [leetcode.hpp dòng 65]  Đổi chỗ nums[0] ↔ nums[6]  (5 ↔ 5)   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=6
+        mảng: 5 2 3 1 2 4 5 6 3
+  #13  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  5 < 2  →  SAI   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=5
+  #14  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  5 > 2  →  ĐÚNG   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=5
+  #15  [leetcode.hpp dòng 65]  Đổi chỗ nums[0] ↔ nums[5]  (5 ↔ 4)   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=5
+        mảng: 4 2 3 1 2 5 5 6 3
+  #16  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  4 < 2  →  SAI   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=4
+  #17  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  4 > 2  →  ĐÚNG   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=4
+  #18  [leetcode.hpp dòng 65]  Đổi chỗ nums[0] ↔ nums[4]  (4 ↔ 2)   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=4
+        mảng: 2 2 3 1 4 5 5 6 3
+  #19  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  2 < 2  →  SAI   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=3
+  #20  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  2 > 2  →  SAI   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=0 phai=3
+  #21  [leetcode.hpp dòng 66]  Cập nhật biến   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=1 phai=3
+  #22  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  2 < 2  →  SAI   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=1 phai=3
+  #23  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  2 > 2  →  SAI   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=1 phai=3
+  #24  [leetcode.hpp dòng 66]  Cập nhật biến   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=2 phai=3
+  #25  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  3 < 2  →  SAI   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=2 phai=3
+  #26  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  3 > 2  →  ĐÚNG   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=2 phai=3
+  #27  [leetcode.hpp dòng 65]  Đổi chỗ nums[2] ↔ nums[3]  (3 ↔ 1)   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=2 phai=3
+        mảng: 2 2 1 3 4 5 5 6 3
+  #28  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  1 < 2  →  ĐÚNG   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=2 phai=2
+  #29  [leetcode.hpp dòng 64]  Đổi chỗ nums[0] ↔ nums[2]  (2 ↔ 1)   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=0 i=2 phai=2
+        mảng: 1 2 2 3 4 5 5 6 3
+  #30  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  5 < 1  →  SAI   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=1 i=3 phai=2
+  #31  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  5 > 2  →  ĐÚNG   | k=4 viTri=5 dau=0 cuoi=8 chot=2 trai=1 i=3 phai=2
+  #32  [leetcode.hpp dòng 62]  Cập nhật biến   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=3 phai=8
+  #33  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  3 < 3  →  SAI   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=3 phai=8
+  #34  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  3 > 3  →  SAI   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=3 phai=8
+  #35  [leetcode.hpp dòng 66]  Cập nhật biến   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=4 phai=8
+  #36  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  4 < 3  →  SAI   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=4 phai=8
+  #37  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  4 > 3  →  ĐÚNG   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=4 phai=8
+  #38  [leetcode.hpp dòng 65]  Đổi chỗ nums[4] ↔ nums[8]  (4 ↔ 3)   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=4 phai=8
+        mảng: 1 2 2 3 3 5 5 6 4
+  #39  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  3 < 3  →  SAI   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=4 phai=7
+  #40  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  3 > 3  →  SAI   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=4 phai=7
+  #41  [leetcode.hpp dòng 66]  Cập nhật biến   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=5 phai=7
+  #42  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  5 < 3  →  SAI   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=5 phai=7
+  #43  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  5 > 3  →  ĐÚNG   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=5 phai=7
+  #44  [leetcode.hpp dòng 65]  Đổi chỗ nums[5] ↔ nums[7]  (5 ↔ 6)   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=5 phai=7
+        mảng: 1 2 2 3 3 6 5 5 4
+  #45  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  6 < 3  →  SAI   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=5 phai=6
+  #46  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  6 > 3  →  ĐÚNG   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=5 phai=6
+  #47  [leetcode.hpp dòng 65]  Đổi chỗ nums[5] ↔ nums[6]  (6 ↔ 5)   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=5 phai=6
+        mảng: 1 2 2 3 3 5 6 5 4
+  #48  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  5 < 3  →  SAI   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=5 phai=5
+  #49  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  5 > 3  →  ĐÚNG   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=5 phai=5
+  #50  [leetcode.hpp dòng 65]  Đổi chỗ nums[5] ↔ nums[5]  (5 ↔ 5)   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=5 phai=5
+        mảng: 1 2 2 3 3 5 6 5 4
+  #51  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  5 < 3  →  SAI   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=5 phai=4
+  #52  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  5 > 4  →  ĐÚNG   | k=4 viTri=5 dau=3 cuoi=8 chot=3 trai=3 i=5 phai=4
+  #53  [leetcode.hpp dòng 62]  Cập nhật biến   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=5 phai=8
+  #54  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  5 < 4  →  SAI   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=5 phai=8
+  #55  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  5 > 4  →  ĐÚNG   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=5 phai=8
+  #56  [leetcode.hpp dòng 65]  Đổi chỗ nums[5] ↔ nums[8]  (5 ↔ 4)   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=5 phai=8
+        mảng: 1 2 2 3 3 4 6 5 5
+  #57  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  4 < 4  →  SAI   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=5 phai=7
+  #58  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  4 > 4  →  SAI   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=5 phai=7
+  #59  [leetcode.hpp dòng 66]  Cập nhật biến   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=6 phai=7
+  #60  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  6 < 4  →  SAI   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=6 phai=7
+  #61  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  6 > 4  →  ĐÚNG   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=6 phai=7
+  #62  [leetcode.hpp dòng 65]  Đổi chỗ nums[6] ↔ nums[7]  (6 ↔ 5)   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=6 phai=7
+        mảng: 1 2 2 3 3 4 5 6 5
+  #63  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  5 < 4  →  SAI   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=6 phai=6
+  #64  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  5 > 4  →  ĐÚNG   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=6 phai=6
+  #65  [leetcode.hpp dòng 65]  Đổi chỗ nums[6] ↔ nums[6]  (5 ↔ 5)   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=6 phai=6
+        mảng: 1 2 2 3 3 4 5 6 5
+  #66  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  5 < 5  →  SAI   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=6 phai=5
+  #67  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  5 > 5  →  SAI   | k=4 viTri=5 dau=5 cuoi=8 chot=4 trai=5 i=6 phai=5
+  #68  [leetcode.hpp dòng 57]  Xong findKthLargest(0, 8) — quay về nơi gọi
+  #69  Kết thúc. Kết quả: 4
+------------------------------------------------------------------------
+Trường hợp: 1 phần tử  [mot]
+Đầu vào : 1 ; k = 1
+Đầu ra  : 1
+Đáp án  : 1
+Kết luận: ĐÚNG
+So sánh = 2 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 57]  Gọi findKthLargest(0, 0)
+  #2  [leetcode.hpp dòng 59]  Cập nhật biến   | k=1 viTri=0 dau=0 cuoi=0
+  #3  [leetcode.hpp dòng 62]  Cập nhật biến   | k=1 viTri=0 dau=0 cuoi=0 chot=1 trai=0 i=0 phai=0
+  #4  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  1 < 1  →  SAI   | k=1 viTri=0 dau=0 cuoi=0 chot=1 trai=0 i=0 phai=0
+  #5  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  1 > 1  →  SAI   | k=1 viTri=0 dau=0 cuoi=0 chot=1 trai=0 i=0 phai=0
+  #6  [leetcode.hpp dòng 66]  Cập nhật biến   | k=1 viTri=0 dau=0 cuoi=0 chot=1 trai=0 i=1 phai=0
+  #7  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  0 < 0  →  SAI   | k=1 viTri=0 dau=0 cuoi=0 chot=1 trai=0 i=1 phai=0
+  #8  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  0 > 0  →  SAI   | k=1 viTri=0 dau=0 cuoi=0 chot=1 trai=0 i=1 phai=0
+  #9  [leetcode.hpp dòng 57]  Xong findKthLargest(0, 0) — quay về nơi gọi
+  #10  Kết thúc. Kết quả: 1
+------------------------------------------------------------------------
+Trường hợp: Toàn bằng nhau  [toan_bang]
+Đầu vào : 7 7 7 7 ; k = 2
+Đầu ra  : 7
+Đáp án  : 7
+Kết luận: ĐÚNG
+So sánh = 8 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 57]  Gọi findKthLargest(0, 3)
+  #2  [leetcode.hpp dòng 59]  Cập nhật biến   | k=2 viTri=2 dau=0 cuoi=3
+  #3  [leetcode.hpp dòng 62]  Cập nhật biến   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=0 phai=3
+  #4  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  7 < 7  →  SAI   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=0 phai=3
+  #5  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  7 > 7  →  SAI   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=0 phai=3
+  #6  [leetcode.hpp dòng 66]  Cập nhật biến   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=1 phai=3
+  #7  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  7 < 7  →  SAI   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=1 phai=3
+  #8  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  7 > 7  →  SAI   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=1 phai=3
+  #9  [leetcode.hpp dòng 66]  Cập nhật biến   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=2 phai=3
+  #10  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  7 < 7  →  SAI   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=2 phai=3
+  #11  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  7 > 7  →  SAI   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=2 phai=3
+  #12  [leetcode.hpp dòng 66]  Cập nhật biến   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=3 phai=3
+  #13  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  7 < 7  →  SAI   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=3 phai=3
+  #14  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  7 > 7  →  SAI   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=3 phai=3
+  #15  [leetcode.hpp dòng 66]  Cập nhật biến   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=4 phai=3
+  #16  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  2 < 0  →  SAI   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=4 phai=3
+  #17  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  2 > 3  →  SAI   | k=2 viTri=2 dau=0 cuoi=3 chot=7 trai=0 i=4 phai=3
+  #18  [leetcode.hpp dòng 57]  Xong findKthLargest(0, 3) — quay về nơi gọi
+  #19  Kết thúc. Kết quả: 7
+------------------------------------------------------------------------
+Trường hợp: Toàn số âm  [so_am]
+Đầu vào : -1 -5 -3 ; k = 1
+Đầu ra  : -1
+Đáp án  : -1
+Kết luận: ĐÚNG
+So sánh = 12 ; Ghi mảng = 6 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 57]  Gọi findKthLargest(0, 2)
+  #2  [leetcode.hpp dòng 59]  Cập nhật biến   | k=1 viTri=2 dau=0 cuoi=2
+  #3  [leetcode.hpp dòng 62]  Cập nhật biến   | k=1 viTri=2 dau=0 cuoi=2 chot=-5 trai=0 i=0 phai=2
+  #4  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  -1 < -5  →  SAI   | k=1 viTri=2 dau=0 cuoi=2 chot=-5 trai=0 i=0 phai=2
+  #5  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  -1 > -5  →  ĐÚNG   | k=1 viTri=2 dau=0 cuoi=2 chot=-5 trai=0 i=0 phai=2
+  #6  [leetcode.hpp dòng 65]  Đổi chỗ nums[0] ↔ nums[2]  (-1 ↔ -3)   | k=1 viTri=2 dau=0 cuoi=2 chot=-5 trai=0 i=0 phai=2
+        mảng: -3 -5 -1
+  #7  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  -3 < -5  →  SAI   | k=1 viTri=2 dau=0 cuoi=2 chot=-5 trai=0 i=0 phai=1
+  #8  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  -3 > -5  →  ĐÚNG   | k=1 viTri=2 dau=0 cuoi=2 chot=-5 trai=0 i=0 phai=1
+  #9  [leetcode.hpp dòng 65]  Đổi chỗ nums[0] ↔ nums[1]  (-3 ↔ -5)   | k=1 viTri=2 dau=0 cuoi=2 chot=-5 trai=0 i=0 phai=1
+        mảng: -5 -3 -1
+  #10  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  -5 < -5  →  SAI   | k=1 viTri=2 dau=0 cuoi=2 chot=-5 trai=0 i=0 phai=0
+  #11  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  -5 > -5  →  SAI   | k=1 viTri=2 dau=0 cuoi=2 chot=-5 trai=0 i=0 phai=0
+  #12  [leetcode.hpp dòng 66]  Cập nhật biến   | k=1 viTri=2 dau=0 cuoi=2 chot=-5 trai=0 i=1 phai=0
+  #13  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  2 < 0  →  SAI   | k=1 viTri=2 dau=0 cuoi=2 chot=-5 trai=0 i=1 phai=0
+  #14  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  2 > 0  →  ĐÚNG   | k=1 viTri=2 dau=0 cuoi=2 chot=-5 trai=0 i=1 phai=0
+  #15  [leetcode.hpp dòng 62]  Cập nhật biến   | k=1 viTri=2 dau=1 cuoi=2 chot=-3 trai=1 i=1 phai=2
+  #16  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  -3 < -3  →  SAI   | k=1 viTri=2 dau=1 cuoi=2 chot=-3 trai=1 i=1 phai=2
+  #17  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  -3 > -3  →  SAI   | k=1 viTri=2 dau=1 cuoi=2 chot=-3 trai=1 i=1 phai=2
+  #18  [leetcode.hpp dòng 66]  Cập nhật biến   | k=1 viTri=2 dau=1 cuoi=2 chot=-3 trai=1 i=2 phai=2
+  #19  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  -1 < -3  →  SAI   | k=1 viTri=2 dau=1 cuoi=2 chot=-3 trai=1 i=2 phai=2
+  #20  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  -1 > -3  →  ĐÚNG   | k=1 viTri=2 dau=1 cuoi=2 chot=-3 trai=1 i=2 phai=2
+  #21  [leetcode.hpp dòng 65]  Đổi chỗ nums[2] ↔ nums[2]  (-1 ↔ -1)   | k=1 viTri=2 dau=1 cuoi=2 chot=-3 trai=1 i=2 phai=2
+        mảng: -5 -3 -1
+  #22  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  2 < 1  →  SAI   | k=1 viTri=2 dau=1 cuoi=2 chot=-3 trai=1 i=2 phai=1
+  #23  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  2 > 1  →  ĐÚNG   | k=1 viTri=2 dau=1 cuoi=2 chot=-3 trai=1 i=2 phai=1
+  #24  [leetcode.hpp dòng 62]  Cập nhật biến   | k=1 viTri=2 dau=2 cuoi=2 chot=-1 trai=2 i=2 phai=2
+  #25  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  -1 < -1  →  SAI   | k=1 viTri=2 dau=2 cuoi=2 chot=-1 trai=2 i=2 phai=2
+  #26  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  -1 > -1  →  SAI   | k=1 viTri=2 dau=2 cuoi=2 chot=-1 trai=2 i=2 phai=2
+  #27  [leetcode.hpp dòng 66]  Cập nhật biến   | k=1 viTri=2 dau=2 cuoi=2 chot=-1 trai=2 i=3 phai=2
+  #28  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  2 < 2  →  SAI   | k=1 viTri=2 dau=2 cuoi=2 chot=-1 trai=2 i=3 phai=2
+  #29  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  2 > 2  →  SAI   | k=1 viTri=2 dau=2 cuoi=2 chot=-1 trai=2 i=3 phai=2
+  #30  [leetcode.hpp dòng 57]  Xong findKthLargest(0, 2) — quay về nơi gọi
+  #31  Kết thúc. Kết quả: -1
+------------------------------------------------------------------------
+Trường hợp: k = n (phần tử nhỏ nhất)  [k_bang_n]
+Đầu vào : 9 8 7 6 5 4 3 2 1 ; k = 9
+Đầu ra  : 1
+Đáp án  : 1
+Kết luận: ĐÚNG
+So sánh = 22 ; Ghi mảng = 22 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 57]  Gọi findKthLargest(0, 8)
+  #2  [leetcode.hpp dòng 59]  Cập nhật biến   | k=9 viTri=0 dau=0 cuoi=8
+  #3  [leetcode.hpp dòng 62]  Cập nhật biến   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=0 i=0 phai=8
+  #4  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  9 < 5  →  SAI   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=0 i=0 phai=8
+  #5  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  9 > 5  →  ĐÚNG   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=0 i=0 phai=8
+  #6  [leetcode.hpp dòng 65]  Đổi chỗ nums[0] ↔ nums[8]  (9 ↔ 1)   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=0 i=0 phai=8
+        mảng: 1 8 7 6 5 4 3 2 9
+  #7  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  1 < 5  →  ĐÚNG   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=0 i=0 phai=7
+  #8  [leetcode.hpp dòng 64]  Đổi chỗ nums[0] ↔ nums[0]  (1 ↔ 1)   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=0 i=0 phai=7
+        mảng: 1 8 7 6 5 4 3 2 9
+  #9  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  8 < 5  →  SAI   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=1 i=1 phai=7
+  #10  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  8 > 5  →  ĐÚNG   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=1 i=1 phai=7
+  #11  [leetcode.hpp dòng 65]  Đổi chỗ nums[1] ↔ nums[7]  (8 ↔ 2)   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=1 i=1 phai=7
+        mảng: 1 2 7 6 5 4 3 8 9
+  #12  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  2 < 5  →  ĐÚNG   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=1 i=1 phai=6
+  #13  [leetcode.hpp dòng 64]  Đổi chỗ nums[1] ↔ nums[1]  (2 ↔ 2)   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=1 i=1 phai=6
+        mảng: 1 2 7 6 5 4 3 8 9
+  #14  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  7 < 5  →  SAI   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=2 i=2 phai=6
+  #15  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  7 > 5  →  ĐÚNG   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=2 i=2 phai=6
+  #16  [leetcode.hpp dòng 65]  Đổi chỗ nums[2] ↔ nums[6]  (7 ↔ 3)   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=2 i=2 phai=6
+        mảng: 1 2 3 6 5 4 7 8 9
+  #17  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  3 < 5  →  ĐÚNG   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=2 i=2 phai=5
+  #18  [leetcode.hpp dòng 64]  Đổi chỗ nums[2] ↔ nums[2]  (3 ↔ 3)   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=2 i=2 phai=5
+        mảng: 1 2 3 6 5 4 7 8 9
+  #19  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  6 < 5  →  SAI   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=3 i=3 phai=5
+  #20  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  6 > 5  →  ĐÚNG   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=3 i=3 phai=5
+  #21  [leetcode.hpp dòng 65]  Đổi chỗ nums[3] ↔ nums[5]  (6 ↔ 4)   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=3 i=3 phai=5
+        mảng: 1 2 3 4 5 6 7 8 9
+  #22  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  4 < 5  →  ĐÚNG   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=3 i=3 phai=4
+  #23  [leetcode.hpp dòng 64]  Đổi chỗ nums[3] ↔ nums[3]  (4 ↔ 4)   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=3 i=3 phai=4
+        mảng: 1 2 3 4 5 6 7 8 9
+  #24  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  5 < 5  →  SAI   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=4 i=4 phai=4
+  #25  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  5 > 5  →  SAI   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=4 i=4 phai=4
+  #26  [leetcode.hpp dòng 66]  Cập nhật biến   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=4 i=5 phai=4
+  #27  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  0 < 4  →  ĐÚNG   | k=9 viTri=0 dau=0 cuoi=8 chot=5 trai=4 i=5 phai=4
+  #28  [leetcode.hpp dòng 62]  Cập nhật biến   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=0 phai=3
+  #29  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  1 < 1  →  SAI   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=0 phai=3
+  #30  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  1 > 1  →  SAI   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=0 phai=3
+  #31  [leetcode.hpp dòng 66]  Cập nhật biến   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=1 phai=3
+  #32  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  2 < 1  →  SAI   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=1 phai=3
+  #33  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  2 > 1  →  ĐÚNG   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=1 phai=3
+  #34  [leetcode.hpp dòng 65]  Đổi chỗ nums[1] ↔ nums[3]  (2 ↔ 4)   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=1 phai=3
+        mảng: 1 4 3 2 5 6 7 8 9
+  #35  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  4 < 1  →  SAI   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=1 phai=2
+  #36  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  4 > 1  →  ĐÚNG   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=1 phai=2
+  #37  [leetcode.hpp dòng 65]  Đổi chỗ nums[1] ↔ nums[2]  (4 ↔ 3)   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=1 phai=2
+        mảng: 1 3 4 2 5 6 7 8 9
+  #38  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  3 < 1  →  SAI   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=1 phai=1
+  #39  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  3 > 1  →  ĐÚNG   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=1 phai=1
+  #40  [leetcode.hpp dòng 65]  Đổi chỗ nums[1] ↔ nums[1]  (3 ↔ 3)   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=1 phai=1
+        mảng: 1 3 4 2 5 6 7 8 9
+  #41  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  0 < 0  →  SAI   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=1 phai=0
+  #42  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  0 > 0  →  SAI   | k=9 viTri=0 dau=0 cuoi=3 chot=1 trai=0 i=1 phai=0
+  #43  [leetcode.hpp dòng 57]  Xong findKthLargest(0, 8) — quay về nơi gọi
+  #44  Kết thúc. Kết quả: 1
+------------------------------------------------------------------------
+Trường hợp: k = 1 (phần tử lớn nhất)  [k_bang_1]
+Đầu vào : 1 2 3 4 5 6 7 8 9 10 ; k = 1
+Đầu ra  : 10
+Đáp án  : 10
+Kết luận: ĐÚNG
+So sánh = 14 ; Ghi mảng = 18 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 57]  Gọi findKthLargest(0, 9)
+  #2  [leetcode.hpp dòng 59]  Cập nhật biến   | k=1 viTri=9 dau=0 cuoi=9
+  #3  [leetcode.hpp dòng 62]  Cập nhật biến   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=0 i=0 phai=9
+  #4  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  1 < 9  →  ĐÚNG   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=0 i=0 phai=9
+  #5  [leetcode.hpp dòng 64]  Đổi chỗ nums[0] ↔ nums[0]  (1 ↔ 1)   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=0 i=0 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #6  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  2 < 9  →  ĐÚNG   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=1 i=1 phai=9
+  #7  [leetcode.hpp dòng 64]  Đổi chỗ nums[1] ↔ nums[1]  (2 ↔ 2)   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=1 i=1 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #8  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  3 < 9  →  ĐÚNG   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=2 i=2 phai=9
+  #9  [leetcode.hpp dòng 64]  Đổi chỗ nums[2] ↔ nums[2]  (3 ↔ 3)   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=2 i=2 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #10  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  4 < 9  →  ĐÚNG   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=3 i=3 phai=9
+  #11  [leetcode.hpp dòng 64]  Đổi chỗ nums[3] ↔ nums[3]  (4 ↔ 4)   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=3 i=3 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #12  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  5 < 9  →  ĐÚNG   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=4 i=4 phai=9
+  #13  [leetcode.hpp dòng 64]  Đổi chỗ nums[4] ↔ nums[4]  (5 ↔ 5)   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=4 i=4 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #14  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  6 < 9  →  ĐÚNG   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=5 i=5 phai=9
+  #15  [leetcode.hpp dòng 64]  Đổi chỗ nums[5] ↔ nums[5]  (6 ↔ 6)   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=5 i=5 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #16  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  7 < 9  →  ĐÚNG   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=6 i=6 phai=9
+  #17  [leetcode.hpp dòng 64]  Đổi chỗ nums[6] ↔ nums[6]  (7 ↔ 7)   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=6 i=6 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #18  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  8 < 9  →  ĐÚNG   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=7 i=7 phai=9
+  #19  [leetcode.hpp dòng 64]  Đổi chỗ nums[7] ↔ nums[7]  (8 ↔ 8)   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=7 i=7 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #20  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  9 < 9  →  SAI   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=8 i=8 phai=9
+  #21  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  9 > 9  →  SAI   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=8 i=8 phai=9
+  #22  [leetcode.hpp dòng 66]  Cập nhật biến   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=8 i=9 phai=9
+  #23  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  10 < 9  →  SAI   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=8 i=9 phai=9
+  #24  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  10 > 9  →  ĐÚNG   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=8 i=9 phai=9
+  #25  [leetcode.hpp dòng 65]  Đổi chỗ nums[9] ↔ nums[9]  (10 ↔ 10)   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=8 i=9 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #26  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  9 < 8  →  SAI   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=8 i=9 phai=8
+  #27  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  9 > 8  →  ĐÚNG   | k=1 viTri=9 dau=0 cuoi=9 chot=9 trai=8 i=9 phai=8
+  #28  [leetcode.hpp dòng 62]  Cập nhật biến   | k=1 viTri=9 dau=9 cuoi=9 chot=10 trai=9 i=9 phai=9
+  #29  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  10 < 10  →  SAI   | k=1 viTri=9 dau=9 cuoi=9 chot=10 trai=9 i=9 phai=9
+  #30  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  10 > 10  →  SAI   | k=1 viTri=9 dau=9 cuoi=9 chot=10 trai=9 i=9 phai=9
+  #31  [leetcode.hpp dòng 66]  Cập nhật biến   | k=1 viTri=9 dau=9 cuoi=9 chot=10 trai=9 i=10 phai=9
+  #32  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  9 < 9  →  SAI   | k=1 viTri=9 dau=9 cuoi=9 chot=10 trai=9 i=10 phai=9
+  #33  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  9 > 9  →  SAI   | k=1 viTri=9 dau=9 cuoi=9 chot=10 trai=9 i=10 phai=9
+  #34  [leetcode.hpp dòng 57]  Xong findKthLargest(0, 9) — quay về nơi gọi
+  #35  Kết thúc. Kết quả: 10
+------------------------------------------------------------------------
+Trường hợp: Bộ mẫu 10 phần tử, k = 3  [de_bai]
+Đầu vào : 29 10 14 37 14 3 29 18 9 14 ; k = 3
+Đầu ra  : 29
+Đáp án  : 29
+Kết luận: ĐÚNG
+So sánh = 42 ; Ghi mảng = 44 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 57]  Gọi findKthLargest(0, 9)
+  #2  [leetcode.hpp dòng 59]  Cập nhật biến   | k=3 viTri=7 dau=0 cuoi=9
+  #3  [leetcode.hpp dòng 62]  Cập nhật biến   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=0 phai=9
+  #4  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  29 < 9  →  SAI   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=0 phai=9
+  #5  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  29 > 9  →  ĐÚNG   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=0 phai=9
+  #6  [leetcode.hpp dòng 65]  Đổi chỗ nums[0] ↔ nums[9]  (29 ↔ 14)   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=0 phai=9
+        mảng: 14 10 14 37 14 3 29 18 9 29
+  #7  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  14 < 9  →  SAI   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=0 phai=8
+  #8  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  14 > 9  →  ĐÚNG   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=0 phai=8
+  #9  [leetcode.hpp dòng 65]  Đổi chỗ nums[0] ↔ nums[8]  (14 ↔ 9)   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=0 phai=8
+        mảng: 9 10 14 37 14 3 29 18 14 29
+  #10  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  9 < 9  →  SAI   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=0 phai=7
+  #11  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  9 > 9  →  SAI   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=0 phai=7
+  #12  [leetcode.hpp dòng 66]  Cập nhật biến   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=1 phai=7
+  #13  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  10 < 9  →  SAI   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=1 phai=7
+  #14  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  10 > 9  →  ĐÚNG   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=1 phai=7
+  #15  [leetcode.hpp dòng 65]  Đổi chỗ nums[1] ↔ nums[7]  (10 ↔ 18)   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=1 phai=7
+        mảng: 9 18 14 37 14 3 29 10 14 29
+  #16  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  18 < 9  →  SAI   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=1 phai=6
+  #17  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  18 > 9  →  ĐÚNG   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=1 phai=6
+  #18  [leetcode.hpp dòng 65]  Đổi chỗ nums[1] ↔ nums[6]  (18 ↔ 29)   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=1 phai=6
+        mảng: 9 29 14 37 14 3 18 10 14 29
+  #19  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  29 < 9  →  SAI   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=1 phai=5
+  #20  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  29 > 9  →  ĐÚNG   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=1 phai=5
+  #21  [leetcode.hpp dòng 65]  Đổi chỗ nums[1] ↔ nums[5]  (29 ↔ 3)   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=1 phai=5
+        mảng: 9 3 14 37 14 29 18 10 14 29
+  #22  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  3 < 9  →  ĐÚNG   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=1 phai=4
+  #23  [leetcode.hpp dòng 64]  Đổi chỗ nums[0] ↔ nums[1]  (9 ↔ 3)   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=0 i=1 phai=4
+        mảng: 3 9 14 37 14 29 18 10 14 29
+  #24  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  14 < 9  →  SAI   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=1 i=2 phai=4
+  #25  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  14 > 9  →  ĐÚNG   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=1 i=2 phai=4
+  #26  [leetcode.hpp dòng 65]  Đổi chỗ nums[2] ↔ nums[4]  (14 ↔ 14)   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=1 i=2 phai=4
+        mảng: 3 9 14 37 14 29 18 10 14 29
+  #27  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  14 < 9  →  SAI   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=1 i=2 phai=3
+  #28  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  14 > 9  →  ĐÚNG   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=1 i=2 phai=3
+  #29  [leetcode.hpp dòng 65]  Đổi chỗ nums[2] ↔ nums[3]  (14 ↔ 37)   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=1 i=2 phai=3
+        mảng: 3 9 37 14 14 29 18 10 14 29
+  #30  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  37 < 9  →  SAI   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=1 i=2 phai=2
+  #31  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  37 > 9  →  ĐÚNG   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=1 i=2 phai=2
+  #32  [leetcode.hpp dòng 65]  Đổi chỗ nums[2] ↔ nums[2]  (37 ↔ 37)   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=1 i=2 phai=2
+        mảng: 3 9 37 14 14 29 18 10 14 29
+  #33  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  7 < 1  →  SAI   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=1 i=2 phai=1
+  #34  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  7 > 1  →  ĐÚNG   | k=3 viTri=7 dau=0 cuoi=9 chot=9 trai=1 i=2 phai=1
+  #35  [leetcode.hpp dòng 62]  Cập nhật biến   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=2 i=2 phai=9
+  #36  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  37 < 37  →  SAI   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=2 i=2 phai=9
+  #37  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  37 > 37  →  SAI   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=2 i=2 phai=9
+  #38  [leetcode.hpp dòng 66]  Cập nhật biến   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=2 i=3 phai=9
+  #39  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  14 < 37  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=2 i=3 phai=9
+  #40  [leetcode.hpp dòng 64]  Đổi chỗ nums[2] ↔ nums[3]  (37 ↔ 14)   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=2 i=3 phai=9
+        mảng: 3 9 14 37 14 29 18 10 14 29
+  #41  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  14 < 37  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=3 i=4 phai=9
+  #42  [leetcode.hpp dòng 64]  Đổi chỗ nums[3] ↔ nums[4]  (37 ↔ 14)   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=3 i=4 phai=9
+        mảng: 3 9 14 14 37 29 18 10 14 29
+  #43  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  29 < 37  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=4 i=5 phai=9
+  #44  [leetcode.hpp dòng 64]  Đổi chỗ nums[4] ↔ nums[5]  (37 ↔ 29)   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=4 i=5 phai=9
+        mảng: 3 9 14 14 29 37 18 10 14 29
+  #45  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  18 < 37  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=5 i=6 phai=9
+  #46  [leetcode.hpp dòng 64]  Đổi chỗ nums[5] ↔ nums[6]  (37 ↔ 18)   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=5 i=6 phai=9
+        mảng: 3 9 14 14 29 18 37 10 14 29
+  #47  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  10 < 37  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=6 i=7 phai=9
+  #48  [leetcode.hpp dòng 64]  Đổi chỗ nums[6] ↔ nums[7]  (37 ↔ 10)   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=6 i=7 phai=9
+        mảng: 3 9 14 14 29 18 10 37 14 29
+  #49  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  14 < 37  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=7 i=8 phai=9
+  #50  [leetcode.hpp dòng 64]  Đổi chỗ nums[7] ↔ nums[8]  (37 ↔ 14)   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=7 i=8 phai=9
+        mảng: 3 9 14 14 29 18 10 14 37 29
+  #51  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  29 < 37  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=8 i=9 phai=9
+  #52  [leetcode.hpp dòng 64]  Đổi chỗ nums[8] ↔ nums[9]  (37 ↔ 29)   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=8 i=9 phai=9
+        mảng: 3 9 14 14 29 18 10 14 29 37
+  #53  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  7 < 9  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=9 chot=37 trai=9 i=10 phai=9
+  #54  [leetcode.hpp dòng 62]  Cập nhật biến   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=2 i=2 phai=8
+  #55  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  14 < 18  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=2 i=2 phai=8
+  #56  [leetcode.hpp dòng 64]  Đổi chỗ nums[2] ↔ nums[2]  (14 ↔ 14)   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=2 i=2 phai=8
+        mảng: 3 9 14 14 29 18 10 14 29 37
+  #57  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  14 < 18  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=3 i=3 phai=8
+  #58  [leetcode.hpp dòng 64]  Đổi chỗ nums[3] ↔ nums[3]  (14 ↔ 14)   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=3 i=3 phai=8
+        mảng: 3 9 14 14 29 18 10 14 29 37
+  #59  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  29 < 18  →  SAI   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=4 i=4 phai=8
+  #60  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  29 > 18  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=4 i=4 phai=8
+  #61  [leetcode.hpp dòng 65]  Đổi chỗ nums[4] ↔ nums[8]  (29 ↔ 29)   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=4 i=4 phai=8
+        mảng: 3 9 14 14 29 18 10 14 29 37
+  #62  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  29 < 18  →  SAI   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=4 i=4 phai=7
+  #63  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  29 > 18  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=4 i=4 phai=7
+  #64  [leetcode.hpp dòng 65]  Đổi chỗ nums[4] ↔ nums[7]  (29 ↔ 14)   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=4 i=4 phai=7
+        mảng: 3 9 14 14 14 18 10 29 29 37
+  #65  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  14 < 18  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=4 i=4 phai=6
+  #66  [leetcode.hpp dòng 64]  Đổi chỗ nums[4] ↔ nums[4]  (14 ↔ 14)   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=4 i=4 phai=6
+        mảng: 3 9 14 14 14 18 10 29 29 37
+  #67  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  18 < 18  →  SAI   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=5 i=5 phai=6
+  #68  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  18 > 18  →  SAI   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=5 i=5 phai=6
+  #69  [leetcode.hpp dòng 66]  Cập nhật biến   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=5 i=6 phai=6
+  #70  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  10 < 18  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=5 i=6 phai=6
+  #71  [leetcode.hpp dòng 64]  Đổi chỗ nums[5] ↔ nums[6]  (18 ↔ 10)   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=5 i=6 phai=6
+        mảng: 3 9 14 14 14 10 18 29 29 37
+  #72  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  7 < 6  →  SAI   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=6 i=7 phai=6
+  #73  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  7 > 6  →  ĐÚNG   | k=3 viTri=7 dau=2 cuoi=8 chot=18 trai=6 i=7 phai=6
+  #74  [leetcode.hpp dòng 62]  Cập nhật biến   | k=3 viTri=7 dau=7 cuoi=8 chot=29 trai=7 i=7 phai=8
+  #75  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  29 < 29  →  SAI   | k=3 viTri=7 dau=7 cuoi=8 chot=29 trai=7 i=7 phai=8
+  #76  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  29 > 29  →  SAI   | k=3 viTri=7 dau=7 cuoi=8 chot=29 trai=7 i=7 phai=8
+  #77  [leetcode.hpp dòng 66]  Cập nhật biến   | k=3 viTri=7 dau=7 cuoi=8 chot=29 trai=7 i=8 phai=8
+  #78  [leetcode.hpp dòng 64]  So sánh nums[i] < chot  →  29 < 29  →  SAI   | k=3 viTri=7 dau=7 cuoi=8 chot=29 trai=7 i=8 phai=8
+  #79  [leetcode.hpp dòng 65]  So sánh nums[i] > chot  →  29 > 29  →  SAI   | k=3 viTri=7 dau=7 cuoi=8 chot=29 trai=7 i=8 phai=8
+  #80  [leetcode.hpp dòng 66]  Cập nhật biến   | k=3 viTri=7 dau=7 cuoi=8 chot=29 trai=7 i=9 phai=8
+  #81  [leetcode.hpp dòng 68]  Kiểm tra viTri < trai  →  7 < 7  →  SAI   | k=3 viTri=7 dau=7 cuoi=8 chot=29 trai=7 i=9 phai=8
+  #82  [leetcode.hpp dòng 69]  Kiểm tra viTri > phai  →  7 > 8  →  SAI   | k=3 viTri=7 dau=7 cuoi=8 chot=29 trai=7 i=9 phai=8
+  #83  [leetcode.hpp dòng 57]  Xong findKthLargest(0, 9) — quay về nơi gọi
+  #84  Kết thúc. Kết quả: 29
+------------------------------------------------------------------------
+Trường hợp: Lớn: 10000 số ngẫu nhiên  [lon]
+Đầu vào : -77794 54601 12661 77174 -61058 -55430 -35596 -75106 -14839 95969 ... -65151 50219 36692 33889 19683 -32361 -33159 54270 -86000 74577   (n = 10000) ; k = 500
+Đầu ra  : 90473
+Đáp án  : 90473
+Kết luận: ĐÚNG
+So sánh = 12387 ; Ghi mảng = 22320 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 10000 số toàn bằng  [lon_bang]
+Đầu vào : 5 5 5 5 5 5 5 5 5 5 ... 5 5 5 5 5 5 5 5 5 5   (n = 10000) ; k = 5000
+Đầu ra  : 5
+Đáp án  : 5
+Kết luận: ĐÚNG
+So sánh = 20000 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)

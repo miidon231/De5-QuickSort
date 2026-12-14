@@ -1,167 +1,50 @@
 ﻿Lũy thừa — nhớ bài con (nhanh)
-7 trường hợp có sẵn
 ------------------------------------------------------------------------
 Trường hợp: x = 2, n = 0  [mu_0]
 Đầu vào : x = 2 ; n = 0
 Đầu ra  : 1
 Đáp án  : 1
 Kết luận: ĐÚNG
-So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
-Từng bước:
-  #1  [memo.hpp dòng 80]  Gọi luyThuaNhanh(0)
-  #2  [memo.hpp dòng 81]  Kiểm tra n == 0  →  0 == 0  →  ĐÚNG
-  #3  [memo.hpp dòng 80]  Xong luyThuaNhanh(0) — quay về nơi gọi
-  #4  Kết thúc. Kết quả: 1
+Số lần gọi hàm: 1
 ------------------------------------------------------------------------
 Trường hợp: x = 7, n = 1  [mu_1]
 Đầu vào : x = 7 ; n = 1
 Đầu ra  : 7
 Đáp án  : 7
 Kết luận: ĐÚNG
-So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 2 ; Độ sâu lớn nhất = 2
-Từng bước:
-  #1  [memo.hpp dòng 80]  Gọi luyThuaNhanh(1)
-  #2  [memo.hpp dòng 81]  Kiểm tra n == 0  →  1 == 0  →  SAI
-  #3  [memo.hpp dòng 80]  Gọi luyThuaNhanh(0)
-  #4  [memo.hpp dòng 81]  Kiểm tra n == 0  →  0 == 0  →  ĐÚNG
-  #5  [memo.hpp dòng 80]  Xong luyThuaNhanh(0) — quay về nơi gọi
-  #6  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  1 == 1  →  ĐÚNG
-  #7  [memo.hpp dòng 85]  Cập nhật biến   | x=7 n=1 nua=1 kq=7
-  #8  [memo.hpp dòng 80]  Xong luyThuaNhanh(1) — quay về nơi gọi
-  #9  Kết thúc. Kết quả: 7
+Số lần gọi hàm: 2
 ------------------------------------------------------------------------
 Trường hợp: x = 3, n = 5  [mu_5]
 Đầu vào : x = 3 ; n = 5
 Đầu ra  : 243
 Đáp án  : 243
 Kết luận: ĐÚNG
-So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 4 ; Độ sâu lớn nhất = 4
-Từng bước:
-  #1  [memo.hpp dòng 80]  Gọi luyThuaNhanh(5)
-  #2  [memo.hpp dòng 81]  Kiểm tra n == 0  →  5 == 0  →  SAI
-  #3  [memo.hpp dòng 80]  Gọi luyThuaNhanh(2)
-  #4  [memo.hpp dòng 81]  Kiểm tra n == 0  →  2 == 0  →  SAI
-  #5  [memo.hpp dòng 80]  Gọi luyThuaNhanh(1)
-  #6  [memo.hpp dòng 81]  Kiểm tra n == 0  →  1 == 0  →  SAI
-  #7  [memo.hpp dòng 80]  Gọi luyThuaNhanh(0)
-  #8  [memo.hpp dòng 81]  Kiểm tra n == 0  →  0 == 0  →  ĐÚNG
-  #9  [memo.hpp dòng 80]  Xong luyThuaNhanh(0) — quay về nơi gọi
-  #10  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  1 == 1  →  ĐÚNG
-  #11  [memo.hpp dòng 85]  Cập nhật biến   | x=3 n=1 nua=1 kq=3
-  #12  [memo.hpp dòng 80]  Xong luyThuaNhanh(1) — quay về nơi gọi
-  #13  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  0 == 1  →  SAI
-  #14  [memo.hpp dòng 85]  Cập nhật biến   | x=3 n=2 nua=3 kq=9
-  #15  [memo.hpp dòng 80]  Xong luyThuaNhanh(2) — quay về nơi gọi
-  #16  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  1 == 1  →  ĐÚNG
-  #17  [memo.hpp dòng 85]  Cập nhật biến   | x=3 n=5 nua=9 kq=243
-  #18  [memo.hpp dòng 80]  Xong luyThuaNhanh(5) — quay về nơi gọi
-  #19  Kết thúc. Kết quả: 243
+Số lần gọi hàm: 4
 ------------------------------------------------------------------------
 Trường hợp: x = 2, n = 10  [mu_10]
 Đầu vào : x = 2 ; n = 10
 Đầu ra  : 1024
 Đáp án  : 1024
 Kết luận: ĐÚNG
-So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 5 ; Độ sâu lớn nhất = 5
-Từng bước:
-  #1  [memo.hpp dòng 80]  Gọi luyThuaNhanh(10)
-  #2  [memo.hpp dòng 81]  Kiểm tra n == 0  →  10 == 0  →  SAI
-  #3  [memo.hpp dòng 80]  Gọi luyThuaNhanh(5)
-  #4  [memo.hpp dòng 81]  Kiểm tra n == 0  →  5 == 0  →  SAI
-  #5  [memo.hpp dòng 80]  Gọi luyThuaNhanh(2)
-  #6  [memo.hpp dòng 81]  Kiểm tra n == 0  →  2 == 0  →  SAI
-  #7  [memo.hpp dòng 80]  Gọi luyThuaNhanh(1)
-  #8  [memo.hpp dòng 81]  Kiểm tra n == 0  →  1 == 0  →  SAI
-  #9  [memo.hpp dòng 80]  Gọi luyThuaNhanh(0)
-  #10  [memo.hpp dòng 81]  Kiểm tra n == 0  →  0 == 0  →  ĐÚNG
-  #11  [memo.hpp dòng 80]  Xong luyThuaNhanh(0) — quay về nơi gọi
-  #12  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  1 == 1  →  ĐÚNG
-  #13  [memo.hpp dòng 85]  Cập nhật biến   | x=2 n=1 nua=1 kq=2
-  #14  [memo.hpp dòng 80]  Xong luyThuaNhanh(1) — quay về nơi gọi
-  #15  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  0 == 1  →  SAI
-  #16  [memo.hpp dòng 85]  Cập nhật biến   | x=2 n=2 nua=2 kq=4
-  #17  [memo.hpp dòng 80]  Xong luyThuaNhanh(2) — quay về nơi gọi
-  #18  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  1 == 1  →  ĐÚNG
-  #19  [memo.hpp dòng 85]  Cập nhật biến   | x=2 n=5 nua=4 kq=32
-  #20  [memo.hpp dòng 80]  Xong luyThuaNhanh(5) — quay về nơi gọi
-  #21  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  0 == 1  →  SAI
-  #22  [memo.hpp dòng 85]  Cập nhật biến   | x=2 n=10 nua=32 kq=1024
-  #23  [memo.hpp dòng 80]  Xong luyThuaNhanh(10) — quay về nơi gọi
-  #24  Kết thúc. Kết quả: 1024
+Số lần gọi hàm: 5
 ------------------------------------------------------------------------
 Trường hợp: x = 1,5, n = 13  [mu_13]
 Đầu vào : x = 1.5 ; n = 13
-Đầu ra  : 194.6195068
-Đáp án  : 194.6195068
+Đầu ra  : 194.619506836
+Đáp án  : 194.619506836
 Kết luận: ĐÚNG
-So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 5 ; Độ sâu lớn nhất = 5
-Từng bước:
-  #1  [memo.hpp dòng 80]  Gọi luyThuaNhanh(13)
-  #2  [memo.hpp dòng 81]  Kiểm tra n == 0  →  13 == 0  →  SAI
-  #3  [memo.hpp dòng 80]  Gọi luyThuaNhanh(6)
-  #4  [memo.hpp dòng 81]  Kiểm tra n == 0  →  6 == 0  →  SAI
-  #5  [memo.hpp dòng 80]  Gọi luyThuaNhanh(3)
-  #6  [memo.hpp dòng 81]  Kiểm tra n == 0  →  3 == 0  →  SAI
-  #7  [memo.hpp dòng 80]  Gọi luyThuaNhanh(1)
-  #8  [memo.hpp dòng 81]  Kiểm tra n == 0  →  1 == 0  →  SAI
-  #9  [memo.hpp dòng 80]  Gọi luyThuaNhanh(0)
-  #10  [memo.hpp dòng 81]  Kiểm tra n == 0  →  0 == 0  →  ĐÚNG
-  #11  [memo.hpp dòng 80]  Xong luyThuaNhanh(0) — quay về nơi gọi
-  #12  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  1 == 1  →  ĐÚNG
-  #13  [memo.hpp dòng 85]  Cập nhật biến   | x=1.5 n=1 nua=1 kq=1.5
-  #14  [memo.hpp dòng 80]  Xong luyThuaNhanh(1) — quay về nơi gọi
-  #15  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  1 == 1  →  ĐÚNG
-  #16  [memo.hpp dòng 85]  Cập nhật biến   | x=1.5 n=3 nua=1.5 kq=3.375
-  #17  [memo.hpp dòng 80]  Xong luyThuaNhanh(3) — quay về nơi gọi
-  #18  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  0 == 1  →  SAI
-  #19  [memo.hpp dòng 85]  Cập nhật biến   | x=1.5 n=6 nua=3.375 kq=11.390625
-  #20  [memo.hpp dòng 80]  Xong luyThuaNhanh(6) — quay về nơi gọi
-  #21  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  1 == 1  →  ĐÚNG
-  #22  [memo.hpp dòng 85]  Cập nhật biến   | x=1.5 n=13 nua=11.390625 kq=194.6195068
-  #23  [memo.hpp dòng 80]  Xong luyThuaNhanh(13) — quay về nơi gọi
-  #24  Kết thúc. Kết quả: 194.6195068
+Số lần gọi hàm: 5
 ------------------------------------------------------------------------
 Trường hợp: x = 2, n = 20  [mu_20]
 Đầu vào : x = 2 ; n = 20
 Đầu ra  : 1048576
 Đáp án  : 1048576
 Kết luận: ĐÚNG
-So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 6 ; Độ sâu lớn nhất = 6
-Từng bước:
-  #1  [memo.hpp dòng 80]  Gọi luyThuaNhanh(20)
-  #2  [memo.hpp dòng 81]  Kiểm tra n == 0  →  20 == 0  →  SAI
-  #3  [memo.hpp dòng 80]  Gọi luyThuaNhanh(10)
-  #4  [memo.hpp dòng 81]  Kiểm tra n == 0  →  10 == 0  →  SAI
-  #5  [memo.hpp dòng 80]  Gọi luyThuaNhanh(5)
-  #6  [memo.hpp dòng 81]  Kiểm tra n == 0  →  5 == 0  →  SAI
-  #7  [memo.hpp dòng 80]  Gọi luyThuaNhanh(2)
-  #8  [memo.hpp dòng 81]  Kiểm tra n == 0  →  2 == 0  →  SAI
-  #9  [memo.hpp dòng 80]  Gọi luyThuaNhanh(1)
-  #10  [memo.hpp dòng 81]  Kiểm tra n == 0  →  1 == 0  →  SAI
-  #11  [memo.hpp dòng 80]  Gọi luyThuaNhanh(0)
-  #12  [memo.hpp dòng 81]  Kiểm tra n == 0  →  0 == 0  →  ĐÚNG
-  #13  [memo.hpp dòng 80]  Xong luyThuaNhanh(0) — quay về nơi gọi
-  #14  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  1 == 1  →  ĐÚNG
-  #15  [memo.hpp dòng 85]  Cập nhật biến   | x=2 n=1 nua=1 kq=2
-  #16  [memo.hpp dòng 80]  Xong luyThuaNhanh(1) — quay về nơi gọi
-  #17  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  0 == 1  →  SAI
-  #18  [memo.hpp dòng 85]  Cập nhật biến   | x=2 n=2 nua=2 kq=4
-  #19  [memo.hpp dòng 80]  Xong luyThuaNhanh(2) — quay về nơi gọi
-  #20  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  1 == 1  →  ĐÚNG
-  #21  [memo.hpp dòng 85]  Cập nhật biến   | x=2 n=5 nua=4 kq=32
-  #22  [memo.hpp dòng 80]  Xong luyThuaNhanh(5) — quay về nơi gọi
-  #23  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  0 == 1  →  SAI
-  #24  [memo.hpp dòng 85]  Cập nhật biến   | x=2 n=10 nua=32 kq=1024
-  #25  [memo.hpp dòng 80]  Xong luyThuaNhanh(10) — quay về nơi gọi
-  #26  [memo.hpp dòng 84]  Kiểm tra n % 2 == 1  →  0 == 1  →  SAI
-  #27  [memo.hpp dòng 85]  Cập nhật biến   | x=2 n=20 nua=1024 kq=1048576
-  #28  [memo.hpp dòng 80]  Xong luyThuaNhanh(20) — quay về nơi gọi
-  #29  Kết thúc. Kết quả: 1048576
+Số lần gọi hàm: 6
 ------------------------------------------------------------------------
 Trường hợp: x = 1,0001, n = 1000  [mu_1000]
 Đầu vào : x = 1.0001 ; n = 1000
-Đầu ra  : 1.105165393
-Đáp án  : 1.105165393
+Đầu ra  : 1.1051653926
+Đáp án  : 1.1051653926
 Kết luận: ĐÚNG
-So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 11 ; Độ sâu lớn nhất = 11
-(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+Số lần gọi hàm: 11

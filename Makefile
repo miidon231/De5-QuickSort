@@ -7,8 +7,10 @@ build:
 	mkdir -p build
 
 run: build
-	$(CXX) $(FLAGS) src/run_all.cpp -o build/run_all
-	./build/run_all
+	$(CXX) $(FLAGS) src/main.cpp -o build/main
+	$(CXX) $(FLAGS) src/ghi_buoc/ghi_buoc.cpp -o build/ghi_buoc
+	./build/main
+	./build/ghi_buoc
 
 bench: build
 	$(CXX) $(FLAGS) -DMODE_TIME src/bench.cpp -o build/bench_time

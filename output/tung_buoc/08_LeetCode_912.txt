@@ -1,0 +1,2213 @@
+﻿LeetCode 912 — Sort an Array
+26 trường hợp có sẵn
+------------------------------------------------------------------------
+Trường hợp: Bộ mẫu 10 phần tử  [de_bai]
+Đầu vào : 29 10 14 37 14 3 29 18 12 16
+Đầu ra  : 3 10 12 14 14 16 18 29 29 37
+Đáp án  : 3 10 12 14 14 16 18 29 29 37
+Kết luận: ĐÚNG
+So sánh = 43 ; Ghi mảng = 36 ; Lời gọi đệ quy = 6 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 9)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 9  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=9 chot=16 trai=0 i=0 phai=9
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  29 < 16  →  SAI   | dau=0 cuoi=9 chot=16 trai=0 i=0 phai=9
+  #5  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  29 > 16  →  ĐÚNG   | dau=0 cuoi=9 chot=16 trai=0 i=0 phai=9
+  #6  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[9]  (29 ↔ 16)   | dau=0 cuoi=9 chot=16 trai=0 i=0 phai=9
+        mảng: 16 10 14 37 14 3 29 18 12 29
+  #7  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  16 < 16  →  SAI   | dau=0 cuoi=9 chot=16 trai=0 i=0 phai=8
+  #8  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  16 > 16  →  SAI   | dau=0 cuoi=9 chot=16 trai=0 i=0 phai=8
+  #9  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=9 chot=16 trai=0 i=1 phai=8
+  #10  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < 16  →  ĐÚNG   | dau=0 cuoi=9 chot=16 trai=0 i=1 phai=8
+  #11  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[1]  (16 ↔ 10)   | dau=0 cuoi=9 chot=16 trai=0 i=1 phai=8
+        mảng: 10 16 14 37 14 3 29 18 12 29
+  #12  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  14 < 16  →  ĐÚNG   | dau=0 cuoi=9 chot=16 trai=1 i=2 phai=8
+  #13  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[2]  (16 ↔ 14)   | dau=0 cuoi=9 chot=16 trai=1 i=2 phai=8
+        mảng: 10 14 16 37 14 3 29 18 12 29
+  #14  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  37 < 16  →  SAI   | dau=0 cuoi=9 chot=16 trai=2 i=3 phai=8
+  #15  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  37 > 16  →  ĐÚNG   | dau=0 cuoi=9 chot=16 trai=2 i=3 phai=8
+  #16  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[8]  (37 ↔ 12)   | dau=0 cuoi=9 chot=16 trai=2 i=3 phai=8
+        mảng: 10 14 16 12 14 3 29 18 37 29
+  #17  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  12 < 16  →  ĐÚNG   | dau=0 cuoi=9 chot=16 trai=2 i=3 phai=7
+  #18  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[3]  (16 ↔ 12)   | dau=0 cuoi=9 chot=16 trai=2 i=3 phai=7
+        mảng: 10 14 12 16 14 3 29 18 37 29
+  #19  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  14 < 16  →  ĐÚNG   | dau=0 cuoi=9 chot=16 trai=3 i=4 phai=7
+  #20  [leetcode.hpp dòng 41]  Đổi chỗ a[3] ↔ a[4]  (16 ↔ 14)   | dau=0 cuoi=9 chot=16 trai=3 i=4 phai=7
+        mảng: 10 14 12 14 16 3 29 18 37 29
+  #21  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 16  →  ĐÚNG   | dau=0 cuoi=9 chot=16 trai=4 i=5 phai=7
+  #22  [leetcode.hpp dòng 41]  Đổi chỗ a[4] ↔ a[5]  (16 ↔ 3)   | dau=0 cuoi=9 chot=16 trai=4 i=5 phai=7
+        mảng: 10 14 12 14 3 16 29 18 37 29
+  #23  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  29 < 16  →  SAI   | dau=0 cuoi=9 chot=16 trai=5 i=6 phai=7
+  #24  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  29 > 16  →  ĐÚNG   | dau=0 cuoi=9 chot=16 trai=5 i=6 phai=7
+  #25  [leetcode.hpp dòng 42]  Đổi chỗ a[6] ↔ a[7]  (29 ↔ 18)   | dau=0 cuoi=9 chot=16 trai=5 i=6 phai=7
+        mảng: 10 14 12 14 3 16 18 29 37 29
+  #26  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  18 < 16  →  SAI   | dau=0 cuoi=9 chot=16 trai=5 i=6 phai=6
+  #27  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  18 > 16  →  ĐÚNG   | dau=0 cuoi=9 chot=16 trai=5 i=6 phai=6
+  #28  [leetcode.hpp dòng 42]  Đổi chỗ a[6] ↔ a[6]  (18 ↔ 18)   | dau=0 cuoi=9 chot=16 trai=5 i=6 phai=6
+        mảng: 10 14 12 14 3 16 18 29 37 29
+  #29  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  5 < 4  →  SAI   | dau=0 cuoi=9 chot=16 trai=5 i=6 phai=5
+  #30  [leetcode.hpp dòng 36]  Gọi quickSort(6, 9)
+  #31  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  6 < 9  →  ĐÚNG
+  #32  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=6 cuoi=9 chot=18 trai=6 i=6 phai=9
+  #33  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  18 < 18  →  SAI   | dau=6 cuoi=9 chot=18 trai=6 i=6 phai=9
+  #34  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  18 > 18  →  SAI   | dau=6 cuoi=9 chot=18 trai=6 i=6 phai=9
+  #35  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=6 cuoi=9 chot=18 trai=6 i=7 phai=9
+  #36  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  29 < 18  →  SAI   | dau=6 cuoi=9 chot=18 trai=6 i=7 phai=9
+  #37  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  29 > 18  →  ĐÚNG   | dau=6 cuoi=9 chot=18 trai=6 i=7 phai=9
+  #38  [leetcode.hpp dòng 42]  Đổi chỗ a[7] ↔ a[9]  (29 ↔ 29)   | dau=6 cuoi=9 chot=18 trai=6 i=7 phai=9
+        mảng: 10 14 12 14 3 16 18 29 37 29
+  #39  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  29 < 18  →  SAI   | dau=6 cuoi=9 chot=18 trai=6 i=7 phai=8
+  #40  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  29 > 18  →  ĐÚNG   | dau=6 cuoi=9 chot=18 trai=6 i=7 phai=8
+  #41  [leetcode.hpp dòng 42]  Đổi chỗ a[7] ↔ a[8]  (29 ↔ 37)   | dau=6 cuoi=9 chot=18 trai=6 i=7 phai=8
+        mảng: 10 14 12 14 3 16 18 37 29 29
+  #42  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  37 < 18  →  SAI   | dau=6 cuoi=9 chot=18 trai=6 i=7 phai=7
+  #43  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  37 > 18  →  ĐÚNG   | dau=6 cuoi=9 chot=18 trai=6 i=7 phai=7
+  #44  [leetcode.hpp dòng 42]  Đổi chỗ a[7] ↔ a[7]  (37 ↔ 37)   | dau=6 cuoi=9 chot=18 trai=6 i=7 phai=7
+        mảng: 10 14 12 14 3 16 18 37 29 29
+  #45  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 3  →  ĐÚNG   | dau=6 cuoi=9 chot=18 trai=6 i=7 phai=6
+  #46  [leetcode.hpp dòng 36]  Gọi quickSort(6, 5)
+  #47  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  6 < 5  →  SAI
+  #48  [leetcode.hpp dòng 36]  Xong quickSort(6, 5) — quay về nơi gọi
+  #49  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=7 cuoi=9 chot=18 trai=6 i=7 phai=6
+  #50  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 9  →  ĐÚNG
+  #51  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=7 cuoi=9 chot=29 trai=7 i=7 phai=9
+  #52  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  37 < 29  →  SAI   | dau=7 cuoi=9 chot=29 trai=7 i=7 phai=9
+  #53  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  37 > 29  →  ĐÚNG   | dau=7 cuoi=9 chot=29 trai=7 i=7 phai=9
+  #54  [leetcode.hpp dòng 42]  Đổi chỗ a[7] ↔ a[9]  (37 ↔ 29)   | dau=7 cuoi=9 chot=29 trai=7 i=7 phai=9
+        mảng: 10 14 12 14 3 16 18 29 29 37
+  #55  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  29 < 29  →  SAI   | dau=7 cuoi=9 chot=29 trai=7 i=7 phai=8
+  #56  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  29 > 29  →  SAI   | dau=7 cuoi=9 chot=29 trai=7 i=7 phai=8
+  #57  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=7 cuoi=9 chot=29 trai=7 i=8 phai=8
+  #58  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  29 < 29  →  SAI   | dau=7 cuoi=9 chot=29 trai=7 i=8 phai=8
+  #59  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  29 > 29  →  SAI   | dau=7 cuoi=9 chot=29 trai=7 i=8 phai=8
+  #60  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=7 cuoi=9 chot=29 trai=7 i=9 phai=8
+  #61  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=7 cuoi=9 chot=29 trai=7 i=9 phai=8
+  #62  [leetcode.hpp dòng 36]  Gọi quickSort(7, 6)
+  #63  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 6  →  SAI
+  #64  [leetcode.hpp dòng 36]  Xong quickSort(7, 6) — quay về nơi gọi
+  #65  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=9 cuoi=9 chot=29 trai=7 i=9 phai=8
+  #66  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  9 < 9  →  SAI
+  #67  [leetcode.hpp dòng 36]  Xong quickSort(6, 9) — quay về nơi gọi
+  #68  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=4 chot=16 trai=5 i=6 phai=5
+  #69  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 4  →  ĐÚNG
+  #70  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=4 chot=10 trai=0 i=0 phai=4
+  #71  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < 10  →  SAI   | dau=0 cuoi=4 chot=10 trai=0 i=0 phai=4
+  #72  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  10 > 10  →  SAI   | dau=0 cuoi=4 chot=10 trai=0 i=0 phai=4
+  #73  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=4 chot=10 trai=0 i=1 phai=4
+  #74  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  14 < 10  →  SAI   | dau=0 cuoi=4 chot=10 trai=0 i=1 phai=4
+  #75  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  14 > 10  →  ĐÚNG   | dau=0 cuoi=4 chot=10 trai=0 i=1 phai=4
+  #76  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[4]  (14 ↔ 3)   | dau=0 cuoi=4 chot=10 trai=0 i=1 phai=4
+        mảng: 10 3 12 14 14 16 18 29 29 37
+  #77  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 10  →  ĐÚNG   | dau=0 cuoi=4 chot=10 trai=0 i=1 phai=3
+  #78  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[1]  (10 ↔ 3)   | dau=0 cuoi=4 chot=10 trai=0 i=1 phai=3
+        mảng: 3 10 12 14 14 16 18 29 29 37
+  #79  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  12 < 10  →  SAI   | dau=0 cuoi=4 chot=10 trai=1 i=2 phai=3
+  #80  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  12 > 10  →  ĐÚNG   | dau=0 cuoi=4 chot=10 trai=1 i=2 phai=3
+  #81  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[3]  (12 ↔ 14)   | dau=0 cuoi=4 chot=10 trai=1 i=2 phai=3
+        mảng: 3 10 14 12 14 16 18 29 29 37
+  #82  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  14 < 10  →  SAI   | dau=0 cuoi=4 chot=10 trai=1 i=2 phai=2
+  #83  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  14 > 10  →  ĐÚNG   | dau=0 cuoi=4 chot=10 trai=1 i=2 phai=2
+  #84  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[2]  (14 ↔ 14)   | dau=0 cuoi=4 chot=10 trai=1 i=2 phai=2
+        mảng: 3 10 14 12 14 16 18 29 29 37
+  #85  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 3  →  ĐÚNG   | dau=0 cuoi=4 chot=10 trai=1 i=2 phai=1
+  #86  [leetcode.hpp dòng 36]  Gọi quickSort(0, 0)
+  #87  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #88  [leetcode.hpp dòng 36]  Xong quickSort(0, 0) — quay về nơi gọi
+  #89  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=2 cuoi=4 chot=10 trai=1 i=2 phai=1
+  #90  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 4  →  ĐÚNG
+  #91  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=2 cuoi=4 chot=14 trai=2 i=2 phai=4
+  #92  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  14 < 14  →  SAI   | dau=2 cuoi=4 chot=14 trai=2 i=2 phai=4
+  #93  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  14 > 14  →  SAI   | dau=2 cuoi=4 chot=14 trai=2 i=2 phai=4
+  #94  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=2 cuoi=4 chot=14 trai=2 i=3 phai=4
+  #95  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  12 < 14  →  ĐÚNG   | dau=2 cuoi=4 chot=14 trai=2 i=3 phai=4
+  #96  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[3]  (14 ↔ 12)   | dau=2 cuoi=4 chot=14 trai=2 i=3 phai=4
+        mảng: 3 10 12 14 14 16 18 29 29 37
+  #97  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  14 < 14  →  SAI   | dau=2 cuoi=4 chot=14 trai=3 i=4 phai=4
+  #98  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  14 > 14  →  SAI   | dau=2 cuoi=4 chot=14 trai=3 i=4 phai=4
+  #99  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=2 cuoi=4 chot=14 trai=3 i=5 phai=4
+  #100  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 0  →  SAI   | dau=2 cuoi=4 chot=14 trai=3 i=5 phai=4
+  #101  [leetcode.hpp dòng 36]  Gọi quickSort(5, 4)
+  #102  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 4  →  SAI
+  #103  [leetcode.hpp dòng 36]  Xong quickSort(5, 4) — quay về nơi gọi
+  #104  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=2 cuoi=2 chot=14 trai=3 i=5 phai=4
+  #105  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 2  →  SAI
+  #106  [leetcode.hpp dòng 36]  Xong quickSort(0, 9) — quay về nơi gọi
+  #107  Kết thúc. Kết quả: 3 10 12 14 14 16 18 29 29 37
+------------------------------------------------------------------------
+Trường hợp: Mảng rỗng  [rong]
+Đầu vào : (rỗng)
+Đầu ra  : (rỗng)
+Đáp án  : (rỗng)
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, -1)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #3  [leetcode.hpp dòng 36]  Xong quickSort(0, -1) — quay về nơi gọi
+  #4  Kết thúc. Kết quả: (rỗng)
+------------------------------------------------------------------------
+Trường hợp: 1 phần tử  [mot]
+Đầu vào : 42
+Đầu ra  : 42
+Đáp án  : 42
+Kết luận: ĐÚNG
+So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 0)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #3  [leetcode.hpp dòng 36]  Xong quickSort(0, 0) — quay về nơi gọi
+  #4  Kết thúc. Kết quả: 42
+------------------------------------------------------------------------
+Trường hợp: 2 phần tử đã đúng thứ tự  [hai_tang]
+Đầu vào : 1 2
+Đầu ra  : 1 2
+Đáp án  : 1 2
+Kết luận: ĐÚNG
+So sánh = 3 ; Ghi mảng = 2 ; Lời gọi đệ quy = 2 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 1)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 1  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=1 chot=2 trai=0 i=0 phai=1
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 2  →  ĐÚNG   | dau=0 cuoi=1 chot=2 trai=0 i=0 phai=1
+  #5  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | dau=0 cuoi=1 chot=2 trai=0 i=0 phai=1
+        mảng: 1 2
+  #6  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 2  →  SAI   | dau=0 cuoi=1 chot=2 trai=1 i=1 phai=1
+  #7  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2 > 2  →  SAI   | dau=0 cuoi=1 chot=2 trai=1 i=1 phai=1
+  #8  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=1 chot=2 trai=1 i=2 phai=1
+  #9  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 0  →  SAI   | dau=0 cuoi=1 chot=2 trai=1 i=2 phai=1
+  #10  [leetcode.hpp dòng 36]  Gọi quickSort(2, 1)
+  #11  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 1  →  SAI
+  #12  [leetcode.hpp dòng 36]  Xong quickSort(2, 1) — quay về nơi gọi
+  #13  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=0 chot=2 trai=1 i=2 phai=1
+  #14  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #15  [leetcode.hpp dòng 36]  Xong quickSort(0, 1) — quay về nơi gọi
+  #16  Kết thúc. Kết quả: 1 2
+------------------------------------------------------------------------
+Trường hợp: 2 phần tử sai thứ tự  [hai_giam]
+Đầu vào : 2 1
+Đầu ra  : 1 2
+Đáp án  : 1 2
+Kết luận: ĐÚNG
+So sánh = 4 ; Ghi mảng = 2 ; Lời gọi đệ quy = 2 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 1)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 1  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=1
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 1  →  SAI   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=1
+  #5  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2 > 1  →  ĐÚNG   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=1
+  #6  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=1
+        mảng: 1 2
+  #7  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 1  →  SAI   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=0
+  #8  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 1  →  SAI   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=0
+  #9  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=1 chot=1 trai=0 i=1 phai=0
+  #10  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=0 cuoi=1 chot=1 trai=0 i=1 phai=0
+  #11  [leetcode.hpp dòng 36]  Gọi quickSort(0, -1)
+  #12  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #13  [leetcode.hpp dòng 36]  Xong quickSort(0, -1) — quay về nơi gọi
+  #14  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=1 cuoi=1 chot=1 trai=0 i=1 phai=0
+  #15  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  1 < 1  →  SAI
+  #16  [leetcode.hpp dòng 36]  Xong quickSort(0, 1) — quay về nơi gọi
+  #17  Kết thúc. Kết quả: 1 2
+------------------------------------------------------------------------
+Trường hợp: 3 phần tử  [ba]
+Đầu vào : 3 1 2
+Đầu ra  : 1 2 3
+Đáp án  : 1 2 3
+Kết luận: ĐÚNG
+So sánh = 10 ; Ghi mảng = 6 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 2)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 2  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=2
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 1  →  SAI   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=2
+  #5  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 1  →  ĐÚNG   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=2
+  #6  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[2]  (3 ↔ 2)   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=2
+        mảng: 2 1 3
+  #7  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 1  →  SAI   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=1
+  #8  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2 > 1  →  ĐÚNG   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=1
+  #9  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=1
+        mảng: 1 2 3
+  #10  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 1  →  SAI   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=0
+  #11  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 1  →  SAI   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=0
+  #12  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=2 chot=1 trai=0 i=1 phai=0
+  #13  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 2  →  ĐÚNG   | dau=0 cuoi=2 chot=1 trai=0 i=1 phai=0
+  #14  [leetcode.hpp dòng 36]  Gọi quickSort(0, -1)
+  #15  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #16  [leetcode.hpp dòng 36]  Xong quickSort(0, -1) — quay về nơi gọi
+  #17  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=1 cuoi=2 chot=1 trai=0 i=1 phai=0
+  #18  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  1 < 2  →  ĐÚNG
+  #19  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=1 cuoi=2 chot=2 trai=1 i=1 phai=2
+  #20  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 2  →  SAI   | dau=1 cuoi=2 chot=2 trai=1 i=1 phai=2
+  #21  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2 > 2  →  SAI   | dau=1 cuoi=2 chot=2 trai=1 i=1 phai=2
+  #22  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=1 cuoi=2 chot=2 trai=1 i=2 phai=2
+  #23  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 2  →  SAI   | dau=1 cuoi=2 chot=2 trai=1 i=2 phai=2
+  #24  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 2  →  ĐÚNG   | dau=1 cuoi=2 chot=2 trai=1 i=2 phai=2
+  #25  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | dau=1 cuoi=2 chot=2 trai=1 i=2 phai=2
+        mảng: 1 2 3
+  #26  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=1 cuoi=2 chot=2 trai=1 i=2 phai=1
+  #27  [leetcode.hpp dòng 36]  Gọi quickSort(1, 0)
+  #28  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  1 < 0  →  SAI
+  #29  [leetcode.hpp dòng 36]  Xong quickSort(1, 0) — quay về nơi gọi
+  #30  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=2 cuoi=2 chot=2 trai=1 i=2 phai=1
+  #31  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 2  →  SAI
+  #32  [leetcode.hpp dòng 36]  Xong quickSort(0, 2) — quay về nơi gọi
+  #33  Kết thúc. Kết quả: 1 2 3
+------------------------------------------------------------------------
+Trường hợp: Đã sắp xếp  [da_sap]
+Đầu vào : 1 2 3 4 5 6 7 8 9 10
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 51 ; Ghi mảng = 56 ; Lời gọi đệ quy = 8 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 9)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 9  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=9 chot=10 trai=0 i=0 phai=9
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 10  →  ĐÚNG   | dau=0 cuoi=9 chot=10 trai=0 i=0 phai=9
+  #5  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | dau=0 cuoi=9 chot=10 trai=0 i=0 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #6  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 10  →  ĐÚNG   | dau=0 cuoi=9 chot=10 trai=1 i=1 phai=9
+  #7  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | dau=0 cuoi=9 chot=10 trai=1 i=1 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #8  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 10  →  ĐÚNG   | dau=0 cuoi=9 chot=10 trai=2 i=2 phai=9
+  #9  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | dau=0 cuoi=9 chot=10 trai=2 i=2 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #10  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 10  →  ĐÚNG   | dau=0 cuoi=9 chot=10 trai=3 i=3 phai=9
+  #11  [leetcode.hpp dòng 41]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | dau=0 cuoi=9 chot=10 trai=3 i=3 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #12  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 10  →  ĐÚNG   | dau=0 cuoi=9 chot=10 trai=4 i=4 phai=9
+  #13  [leetcode.hpp dòng 41]  Đổi chỗ a[4] ↔ a[4]  (5 ↔ 5)   | dau=0 cuoi=9 chot=10 trai=4 i=4 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #14  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 10  →  ĐÚNG   | dau=0 cuoi=9 chot=10 trai=5 i=5 phai=9
+  #15  [leetcode.hpp dòng 41]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | dau=0 cuoi=9 chot=10 trai=5 i=5 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #16  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 10  →  ĐÚNG   | dau=0 cuoi=9 chot=10 trai=6 i=6 phai=9
+  #17  [leetcode.hpp dòng 41]  Đổi chỗ a[6] ↔ a[6]  (7 ↔ 7)   | dau=0 cuoi=9 chot=10 trai=6 i=6 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #18  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 10  →  ĐÚNG   | dau=0 cuoi=9 chot=10 trai=7 i=7 phai=9
+  #19  [leetcode.hpp dòng 41]  Đổi chỗ a[7] ↔ a[7]  (8 ↔ 8)   | dau=0 cuoi=9 chot=10 trai=7 i=7 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #20  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 10  →  ĐÚNG   | dau=0 cuoi=9 chot=10 trai=8 i=8 phai=9
+  #21  [leetcode.hpp dòng 41]  Đổi chỗ a[8] ↔ a[8]  (9 ↔ 9)   | dau=0 cuoi=9 chot=10 trai=8 i=8 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #22  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < 10  →  SAI   | dau=0 cuoi=9 chot=10 trai=9 i=9 phai=9
+  #23  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  10 > 10  →  SAI   | dau=0 cuoi=9 chot=10 trai=9 i=9 phai=9
+  #24  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=9 chot=10 trai=9 i=10 phai=9
+  #25  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  9 < 0  →  SAI   | dau=0 cuoi=9 chot=10 trai=9 i=10 phai=9
+  #26  [leetcode.hpp dòng 36]  Gọi quickSort(10, 9)
+  #27  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  10 < 9  →  SAI
+  #28  [leetcode.hpp dòng 36]  Xong quickSort(10, 9) — quay về nơi gọi
+  #29  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=8 chot=10 trai=9 i=10 phai=9
+  #30  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 8  →  ĐÚNG
+  #31  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=8 chot=6 trai=0 i=0 phai=8
+  #32  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 6  →  ĐÚNG   | dau=0 cuoi=8 chot=6 trai=0 i=0 phai=8
+  #33  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | dau=0 cuoi=8 chot=6 trai=0 i=0 phai=8
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #34  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 6  →  ĐÚNG   | dau=0 cuoi=8 chot=6 trai=1 i=1 phai=8
+  #35  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | dau=0 cuoi=8 chot=6 trai=1 i=1 phai=8
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #36  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 6  →  ĐÚNG   | dau=0 cuoi=8 chot=6 trai=2 i=2 phai=8
+  #37  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | dau=0 cuoi=8 chot=6 trai=2 i=2 phai=8
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #38  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 6  →  ĐÚNG   | dau=0 cuoi=8 chot=6 trai=3 i=3 phai=8
+  #39  [leetcode.hpp dòng 41]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | dau=0 cuoi=8 chot=6 trai=3 i=3 phai=8
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #40  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 6  →  ĐÚNG   | dau=0 cuoi=8 chot=6 trai=4 i=4 phai=8
+  #41  [leetcode.hpp dòng 41]  Đổi chỗ a[4] ↔ a[4]  (5 ↔ 5)   | dau=0 cuoi=8 chot=6 trai=4 i=4 phai=8
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #42  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 6  →  SAI   | dau=0 cuoi=8 chot=6 trai=5 i=5 phai=8
+  #43  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  6 > 6  →  SAI   | dau=0 cuoi=8 chot=6 trai=5 i=5 phai=8
+  #44  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=8 chot=6 trai=5 i=6 phai=8
+  #45  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 6  →  SAI   | dau=0 cuoi=8 chot=6 trai=5 i=6 phai=8
+  #46  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 6  →  ĐÚNG   | dau=0 cuoi=8 chot=6 trai=5 i=6 phai=8
+  #47  [leetcode.hpp dòng 42]  Đổi chỗ a[6] ↔ a[8]  (7 ↔ 9)   | dau=0 cuoi=8 chot=6 trai=5 i=6 phai=8
+        mảng: 1 2 3 4 5 6 9 8 7 10
+  #48  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 6  →  SAI   | dau=0 cuoi=8 chot=6 trai=5 i=6 phai=7
+  #49  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  9 > 6  →  ĐÚNG   | dau=0 cuoi=8 chot=6 trai=5 i=6 phai=7
+  #50  [leetcode.hpp dòng 42]  Đổi chỗ a[6] ↔ a[7]  (9 ↔ 8)   | dau=0 cuoi=8 chot=6 trai=5 i=6 phai=7
+        mảng: 1 2 3 4 5 6 8 9 7 10
+  #51  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 6  →  SAI   | dau=0 cuoi=8 chot=6 trai=5 i=6 phai=6
+  #52  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 6  →  ĐÚNG   | dau=0 cuoi=8 chot=6 trai=5 i=6 phai=6
+  #53  [leetcode.hpp dòng 42]  Đổi chỗ a[6] ↔ a[6]  (8 ↔ 8)   | dau=0 cuoi=8 chot=6 trai=5 i=6 phai=6
+        mảng: 1 2 3 4 5 6 8 9 7 10
+  #54  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  5 < 3  →  SAI   | dau=0 cuoi=8 chot=6 trai=5 i=6 phai=5
+  #55  [leetcode.hpp dòng 36]  Gọi quickSort(6, 8)
+  #56  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  6 < 8  →  ĐÚNG
+  #57  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=6 cuoi=8 chot=7 trai=6 i=6 phai=8
+  #58  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 7  →  SAI   | dau=6 cuoi=8 chot=7 trai=6 i=6 phai=8
+  #59  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 7  →  ĐÚNG   | dau=6 cuoi=8 chot=7 trai=6 i=6 phai=8
+  #60  [leetcode.hpp dòng 42]  Đổi chỗ a[6] ↔ a[8]  (8 ↔ 7)   | dau=6 cuoi=8 chot=7 trai=6 i=6 phai=8
+        mảng: 1 2 3 4 5 6 7 9 8 10
+  #61  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 7  →  SAI   | dau=6 cuoi=8 chot=7 trai=6 i=6 phai=7
+  #62  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 7  →  SAI   | dau=6 cuoi=8 chot=7 trai=6 i=6 phai=7
+  #63  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=6 cuoi=8 chot=7 trai=6 i=7 phai=7
+  #64  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 7  →  SAI   | dau=6 cuoi=8 chot=7 trai=6 i=7 phai=7
+  #65  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  9 > 7  →  ĐÚNG   | dau=6 cuoi=8 chot=7 trai=6 i=7 phai=7
+  #66  [leetcode.hpp dòng 42]  Đổi chỗ a[7] ↔ a[7]  (9 ↔ 9)   | dau=6 cuoi=8 chot=7 trai=6 i=7 phai=7
+        mảng: 1 2 3 4 5 6 7 9 8 10
+  #67  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 2  →  ĐÚNG   | dau=6 cuoi=8 chot=7 trai=6 i=7 phai=6
+  #68  [leetcode.hpp dòng 36]  Gọi quickSort(6, 5)
+  #69  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  6 < 5  →  SAI
+  #70  [leetcode.hpp dòng 36]  Xong quickSort(6, 5) — quay về nơi gọi
+  #71  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=7 cuoi=8 chot=7 trai=6 i=7 phai=6
+  #72  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 8  →  ĐÚNG
+  #73  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=7 cuoi=8 chot=8 trai=7 i=7 phai=8
+  #74  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 8  →  SAI   | dau=7 cuoi=8 chot=8 trai=7 i=7 phai=8
+  #75  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  9 > 8  →  ĐÚNG   | dau=7 cuoi=8 chot=8 trai=7 i=7 phai=8
+  #76  [leetcode.hpp dòng 42]  Đổi chỗ a[7] ↔ a[8]  (9 ↔ 8)   | dau=7 cuoi=8 chot=8 trai=7 i=7 phai=8
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #77  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 8  →  SAI   | dau=7 cuoi=8 chot=8 trai=7 i=7 phai=7
+  #78  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 8  →  SAI   | dau=7 cuoi=8 chot=8 trai=7 i=7 phai=7
+  #79  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=7 cuoi=8 chot=8 trai=7 i=8 phai=7
+  #80  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=7 cuoi=8 chot=8 trai=7 i=8 phai=7
+  #81  [leetcode.hpp dòng 36]  Gọi quickSort(7, 6)
+  #82  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 6  →  SAI
+  #83  [leetcode.hpp dòng 36]  Xong quickSort(7, 6) — quay về nơi gọi
+  #84  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=8 cuoi=8 chot=8 trai=7 i=8 phai=7
+  #85  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  8 < 8  →  SAI
+  #86  [leetcode.hpp dòng 36]  Xong quickSort(6, 8) — quay về nơi gọi
+  #87  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=4 chot=6 trai=5 i=6 phai=5
+  #88  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 4  →  ĐÚNG
+  #89  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=4 chot=5 trai=0 i=0 phai=4
+  #90  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 5  →  ĐÚNG   | dau=0 cuoi=4 chot=5 trai=0 i=0 phai=4
+  #91  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | dau=0 cuoi=4 chot=5 trai=0 i=0 phai=4
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #92  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 5  →  ĐÚNG   | dau=0 cuoi=4 chot=5 trai=1 i=1 phai=4
+  #93  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | dau=0 cuoi=4 chot=5 trai=1 i=1 phai=4
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #94  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 5  →  ĐÚNG   | dau=0 cuoi=4 chot=5 trai=2 i=2 phai=4
+  #95  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | dau=0 cuoi=4 chot=5 trai=2 i=2 phai=4
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #96  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 5  →  ĐÚNG   | dau=0 cuoi=4 chot=5 trai=3 i=3 phai=4
+  #97  [leetcode.hpp dòng 41]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | dau=0 cuoi=4 chot=5 trai=3 i=3 phai=4
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #98  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 5  →  SAI   | dau=0 cuoi=4 chot=5 trai=4 i=4 phai=4
+  #99  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > 5  →  SAI   | dau=0 cuoi=4 chot=5 trai=4 i=4 phai=4
+  #100  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=4 chot=5 trai=4 i=5 phai=4
+  #101  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  4 < 0  →  SAI   | dau=0 cuoi=4 chot=5 trai=4 i=5 phai=4
+  #102  [leetcode.hpp dòng 36]  Gọi quickSort(5, 4)
+  #103  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 4  →  SAI
+  #104  [leetcode.hpp dòng 36]  Xong quickSort(5, 4) — quay về nơi gọi
+  #105  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=3 chot=5 trai=4 i=5 phai=4
+  #106  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 3  →  ĐÚNG
+  #107  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=3 chot=2 trai=0 i=0 phai=3
+  #108  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 2  →  ĐÚNG   | dau=0 cuoi=3 chot=2 trai=0 i=0 phai=3
+  #109  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | dau=0 cuoi=3 chot=2 trai=0 i=0 phai=3
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #110  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 2  →  SAI   | dau=0 cuoi=3 chot=2 trai=1 i=1 phai=3
+  #111  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2 > 2  →  SAI   | dau=0 cuoi=3 chot=2 trai=1 i=1 phai=3
+  #112  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=3
+  #113  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 2  →  SAI   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=3
+  #114  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 2  →  ĐÚNG   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=3
+  #115  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[3]  (3 ↔ 4)   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=3
+        mảng: 1 2 4 3 5 6 7 8 9 10
+  #116  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 2  →  SAI   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=2
+  #117  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 2  →  ĐÚNG   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=2
+  #118  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[2]  (4 ↔ 4)   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=2
+        mảng: 1 2 4 3 5 6 7 8 9 10
+  #119  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 2  →  ĐÚNG   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=1
+  #120  [leetcode.hpp dòng 36]  Gọi quickSort(0, 0)
+  #121  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #122  [leetcode.hpp dòng 36]  Xong quickSort(0, 0) — quay về nơi gọi
+  #123  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=2 cuoi=3 chot=2 trai=1 i=2 phai=1
+  #124  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 3  →  ĐÚNG
+  #125  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=2 cuoi=3 chot=3 trai=2 i=2 phai=3
+  #126  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 3  →  SAI   | dau=2 cuoi=3 chot=3 trai=2 i=2 phai=3
+  #127  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 3  →  ĐÚNG   | dau=2 cuoi=3 chot=3 trai=2 i=2 phai=3
+  #128  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[3]  (4 ↔ 3)   | dau=2 cuoi=3 chot=3 trai=2 i=2 phai=3
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #129  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 3  →  SAI   | dau=2 cuoi=3 chot=3 trai=2 i=2 phai=2
+  #130  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 3  →  SAI   | dau=2 cuoi=3 chot=3 trai=2 i=2 phai=2
+  #131  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=2 cuoi=3 chot=3 trai=2 i=3 phai=2
+  #132  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=2 cuoi=3 chot=3 trai=2 i=3 phai=2
+  #133  [leetcode.hpp dòng 36]  Gọi quickSort(2, 1)
+  #134  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 1  →  SAI
+  #135  [leetcode.hpp dòng 36]  Xong quickSort(2, 1) — quay về nơi gọi
+  #136  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=3 cuoi=3 chot=3 trai=2 i=3 phai=2
+  #137  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 3  →  SAI
+  #138  [leetcode.hpp dòng 36]  Xong quickSort(0, 9) — quay về nơi gọi
+  #139  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Sắp xếp ngược  [sap_nguoc]
+Đầu vào : 10 9 8 7 6 5 4 3 2 1
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 68 ; Ghi mảng = 68 ; Lời gọi đệ quy = 8 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 9)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 9  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=9 chot=1 trai=0 i=0 phai=9
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < 1  →  SAI   | dau=0 cuoi=9 chot=1 trai=0 i=0 phai=9
+  #5  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  10 > 1  →  ĐÚNG   | dau=0 cuoi=9 chot=1 trai=0 i=0 phai=9
+  #6  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[9]  (10 ↔ 1)   | dau=0 cuoi=9 chot=1 trai=0 i=0 phai=9
+        mảng: 1 9 8 7 6 5 4 3 2 10
+  #7  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 1  →  SAI   | dau=0 cuoi=9 chot=1 trai=0 i=0 phai=8
+  #8  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 1  →  SAI   | dau=0 cuoi=9 chot=1 trai=0 i=0 phai=8
+  #9  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=8
+  #10  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 1  →  SAI   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=8
+  #11  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  9 > 1  →  ĐÚNG   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=8
+  #12  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[8]  (9 ↔ 2)   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=8
+        mảng: 1 2 8 7 6 5 4 3 9 10
+  #13  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 1  →  SAI   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=7
+  #14  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2 > 1  →  ĐÚNG   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=7
+  #15  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[7]  (2 ↔ 3)   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=7
+        mảng: 1 3 8 7 6 5 4 2 9 10
+  #16  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 1  →  SAI   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=6
+  #17  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 1  →  ĐÚNG   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=6
+  #18  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[6]  (3 ↔ 4)   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=6
+        mảng: 1 4 8 7 6 5 3 2 9 10
+  #19  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 1  →  SAI   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=5
+  #20  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 1  →  ĐÚNG   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=5
+  #21  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[5]  (4 ↔ 5)   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=5
+        mảng: 1 5 8 7 6 4 3 2 9 10
+  #22  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 1  →  SAI   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=4
+  #23  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > 1  →  ĐÚNG   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=4
+  #24  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[4]  (5 ↔ 6)   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=4
+        mảng: 1 6 8 7 5 4 3 2 9 10
+  #25  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 1  →  SAI   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=3
+  #26  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  6 > 1  →  ĐÚNG   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=3
+  #27  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[3]  (6 ↔ 7)   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=3
+        mảng: 1 7 8 6 5 4 3 2 9 10
+  #28  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 1  →  SAI   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=2
+  #29  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 1  →  ĐÚNG   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=2
+  #30  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[2]  (7 ↔ 8)   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=2
+        mảng: 1 8 7 6 5 4 3 2 9 10
+  #31  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 1  →  SAI   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=1
+  #32  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 1  →  ĐÚNG   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=1
+  #33  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[1]  (8 ↔ 8)   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=1
+        mảng: 1 8 7 6 5 4 3 2 9 10
+  #34  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 9  →  ĐÚNG   | dau=0 cuoi=9 chot=1 trai=0 i=1 phai=0
+  #35  [leetcode.hpp dòng 36]  Gọi quickSort(0, -1)
+  #36  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #37  [leetcode.hpp dòng 36]  Xong quickSort(0, -1) — quay về nơi gọi
+  #38  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=1 cuoi=9 chot=1 trai=0 i=1 phai=0
+  #39  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  1 < 9  →  ĐÚNG
+  #40  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=1 cuoi=9 chot=3 trai=1 i=1 phai=9
+  #41  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 3  →  SAI   | dau=1 cuoi=9 chot=3 trai=1 i=1 phai=9
+  #42  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 3  →  ĐÚNG   | dau=1 cuoi=9 chot=3 trai=1 i=1 phai=9
+  #43  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[9]  (8 ↔ 10)   | dau=1 cuoi=9 chot=3 trai=1 i=1 phai=9
+        mảng: 1 10 7 6 5 4 3 2 9 8
+  #44  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < 3  →  SAI   | dau=1 cuoi=9 chot=3 trai=1 i=1 phai=8
+  #45  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  10 > 3  →  ĐÚNG   | dau=1 cuoi=9 chot=3 trai=1 i=1 phai=8
+  #46  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[8]  (10 ↔ 9)   | dau=1 cuoi=9 chot=3 trai=1 i=1 phai=8
+        mảng: 1 9 7 6 5 4 3 2 10 8
+  #47  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 3  →  SAI   | dau=1 cuoi=9 chot=3 trai=1 i=1 phai=7
+  #48  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  9 > 3  →  ĐÚNG   | dau=1 cuoi=9 chot=3 trai=1 i=1 phai=7
+  #49  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[7]  (9 ↔ 2)   | dau=1 cuoi=9 chot=3 trai=1 i=1 phai=7
+        mảng: 1 2 7 6 5 4 3 9 10 8
+  #50  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 3  →  ĐÚNG   | dau=1 cuoi=9 chot=3 trai=1 i=1 phai=6
+  #51  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | dau=1 cuoi=9 chot=3 trai=1 i=1 phai=6
+        mảng: 1 2 7 6 5 4 3 9 10 8
+  #52  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 3  →  SAI   | dau=1 cuoi=9 chot=3 trai=2 i=2 phai=6
+  #53  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 3  →  ĐÚNG   | dau=1 cuoi=9 chot=3 trai=2 i=2 phai=6
+  #54  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[6]  (7 ↔ 3)   | dau=1 cuoi=9 chot=3 trai=2 i=2 phai=6
+        mảng: 1 2 3 6 5 4 7 9 10 8
+  #55  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 3  →  SAI   | dau=1 cuoi=9 chot=3 trai=2 i=2 phai=5
+  #56  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 3  →  SAI   | dau=1 cuoi=9 chot=3 trai=2 i=2 phai=5
+  #57  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=1 cuoi=9 chot=3 trai=2 i=3 phai=5
+  #58  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 3  →  SAI   | dau=1 cuoi=9 chot=3 trai=2 i=3 phai=5
+  #59  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  6 > 3  →  ĐÚNG   | dau=1 cuoi=9 chot=3 trai=2 i=3 phai=5
+  #60  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[5]  (6 ↔ 4)   | dau=1 cuoi=9 chot=3 trai=2 i=3 phai=5
+        mảng: 1 2 3 4 5 6 7 9 10 8
+  #61  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 3  →  SAI   | dau=1 cuoi=9 chot=3 trai=2 i=3 phai=4
+  #62  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 3  →  ĐÚNG   | dau=1 cuoi=9 chot=3 trai=2 i=3 phai=4
+  #63  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[4]  (4 ↔ 5)   | dau=1 cuoi=9 chot=3 trai=2 i=3 phai=4
+        mảng: 1 2 3 5 4 6 7 9 10 8
+  #64  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 3  →  SAI   | dau=1 cuoi=9 chot=3 trai=2 i=3 phai=3
+  #65  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > 3  →  ĐÚNG   | dau=1 cuoi=9 chot=3 trai=2 i=3 phai=3
+  #66  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[3]  (5 ↔ 5)   | dau=1 cuoi=9 chot=3 trai=2 i=3 phai=3
+        mảng: 1 2 3 5 4 6 7 9 10 8
+  #67  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 7  →  ĐÚNG   | dau=1 cuoi=9 chot=3 trai=2 i=3 phai=2
+  #68  [leetcode.hpp dòng 36]  Gọi quickSort(1, 1)
+  #69  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  1 < 1  →  SAI
+  #70  [leetcode.hpp dòng 36]  Xong quickSort(1, 1) — quay về nơi gọi
+  #71  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=3 cuoi=9 chot=3 trai=2 i=3 phai=2
+  #72  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 9  →  ĐÚNG
+  #73  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=3 cuoi=9 chot=10 trai=3 i=3 phai=9
+  #74  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 10  →  ĐÚNG   | dau=3 cuoi=9 chot=10 trai=3 i=3 phai=9
+  #75  [leetcode.hpp dòng 41]  Đổi chỗ a[3] ↔ a[3]  (5 ↔ 5)   | dau=3 cuoi=9 chot=10 trai=3 i=3 phai=9
+        mảng: 1 2 3 5 4 6 7 9 10 8
+  #76  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 10  →  ĐÚNG   | dau=3 cuoi=9 chot=10 trai=4 i=4 phai=9
+  #77  [leetcode.hpp dòng 41]  Đổi chỗ a[4] ↔ a[4]  (4 ↔ 4)   | dau=3 cuoi=9 chot=10 trai=4 i=4 phai=9
+        mảng: 1 2 3 5 4 6 7 9 10 8
+  #78  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 10  →  ĐÚNG   | dau=3 cuoi=9 chot=10 trai=5 i=5 phai=9
+  #79  [leetcode.hpp dòng 41]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | dau=3 cuoi=9 chot=10 trai=5 i=5 phai=9
+        mảng: 1 2 3 5 4 6 7 9 10 8
+  #80  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 10  →  ĐÚNG   | dau=3 cuoi=9 chot=10 trai=6 i=6 phai=9
+  #81  [leetcode.hpp dòng 41]  Đổi chỗ a[6] ↔ a[6]  (7 ↔ 7)   | dau=3 cuoi=9 chot=10 trai=6 i=6 phai=9
+        mảng: 1 2 3 5 4 6 7 9 10 8
+  #82  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 10  →  ĐÚNG   | dau=3 cuoi=9 chot=10 trai=7 i=7 phai=9
+  #83  [leetcode.hpp dòng 41]  Đổi chỗ a[7] ↔ a[7]  (9 ↔ 9)   | dau=3 cuoi=9 chot=10 trai=7 i=7 phai=9
+        mảng: 1 2 3 5 4 6 7 9 10 8
+  #84  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < 10  →  SAI   | dau=3 cuoi=9 chot=10 trai=8 i=8 phai=9
+  #85  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  10 > 10  →  SAI   | dau=3 cuoi=9 chot=10 trai=8 i=8 phai=9
+  #86  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=3 cuoi=9 chot=10 trai=8 i=9 phai=9
+  #87  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 10  →  ĐÚNG   | dau=3 cuoi=9 chot=10 trai=8 i=9 phai=9
+  #88  [leetcode.hpp dòng 41]  Đổi chỗ a[8] ↔ a[9]  (10 ↔ 8)   | dau=3 cuoi=9 chot=10 trai=8 i=9 phai=9
+        mảng: 1 2 3 5 4 6 7 9 8 10
+  #89  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  6 < 0  →  SAI   | dau=3 cuoi=9 chot=10 trai=9 i=10 phai=9
+  #90  [leetcode.hpp dòng 36]  Gọi quickSort(10, 9)
+  #91  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  10 < 9  →  SAI
+  #92  [leetcode.hpp dòng 36]  Xong quickSort(10, 9) — quay về nơi gọi
+  #93  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=3 cuoi=8 chot=10 trai=9 i=10 phai=9
+  #94  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 8  →  ĐÚNG
+  #95  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=3 cuoi=8 chot=8 trai=3 i=3 phai=8
+  #96  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 8  →  ĐÚNG   | dau=3 cuoi=8 chot=8 trai=3 i=3 phai=8
+  #97  [leetcode.hpp dòng 41]  Đổi chỗ a[3] ↔ a[3]  (5 ↔ 5)   | dau=3 cuoi=8 chot=8 trai=3 i=3 phai=8
+        mảng: 1 2 3 5 4 6 7 9 8 10
+  #98  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 8  →  ĐÚNG   | dau=3 cuoi=8 chot=8 trai=4 i=4 phai=8
+  #99  [leetcode.hpp dòng 41]  Đổi chỗ a[4] ↔ a[4]  (4 ↔ 4)   | dau=3 cuoi=8 chot=8 trai=4 i=4 phai=8
+        mảng: 1 2 3 5 4 6 7 9 8 10
+  #100  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 8  →  ĐÚNG   | dau=3 cuoi=8 chot=8 trai=5 i=5 phai=8
+  #101  [leetcode.hpp dòng 41]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | dau=3 cuoi=8 chot=8 trai=5 i=5 phai=8
+        mảng: 1 2 3 5 4 6 7 9 8 10
+  #102  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 8  →  ĐÚNG   | dau=3 cuoi=8 chot=8 trai=6 i=6 phai=8
+  #103  [leetcode.hpp dòng 41]  Đổi chỗ a[6] ↔ a[6]  (7 ↔ 7)   | dau=3 cuoi=8 chot=8 trai=6 i=6 phai=8
+        mảng: 1 2 3 5 4 6 7 9 8 10
+  #104  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 8  →  SAI   | dau=3 cuoi=8 chot=8 trai=7 i=7 phai=8
+  #105  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  9 > 8  →  ĐÚNG   | dau=3 cuoi=8 chot=8 trai=7 i=7 phai=8
+  #106  [leetcode.hpp dòng 42]  Đổi chỗ a[7] ↔ a[8]  (9 ↔ 8)   | dau=3 cuoi=8 chot=8 trai=7 i=7 phai=8
+        mảng: 1 2 3 5 4 6 7 8 9 10
+  #107  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 8  →  SAI   | dau=3 cuoi=8 chot=8 trai=7 i=7 phai=7
+  #108  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 8  →  SAI   | dau=3 cuoi=8 chot=8 trai=7 i=7 phai=7
+  #109  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=3 cuoi=8 chot=8 trai=7 i=8 phai=7
+  #110  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  4 < 1  →  SAI   | dau=3 cuoi=8 chot=8 trai=7 i=8 phai=7
+  #111  [leetcode.hpp dòng 36]  Gọi quickSort(8, 8)
+  #112  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  8 < 8  →  SAI
+  #113  [leetcode.hpp dòng 36]  Xong quickSort(8, 8) — quay về nơi gọi
+  #114  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=3 cuoi=6 chot=8 trai=7 i=8 phai=7
+  #115  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 6  →  ĐÚNG
+  #116  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=3 cuoi=6 chot=7 trai=3 i=3 phai=6
+  #117  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 7  →  ĐÚNG   | dau=3 cuoi=6 chot=7 trai=3 i=3 phai=6
+  #118  [leetcode.hpp dòng 41]  Đổi chỗ a[3] ↔ a[3]  (5 ↔ 5)   | dau=3 cuoi=6 chot=7 trai=3 i=3 phai=6
+        mảng: 1 2 3 5 4 6 7 8 9 10
+  #119  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 7  →  ĐÚNG   | dau=3 cuoi=6 chot=7 trai=4 i=4 phai=6
+  #120  [leetcode.hpp dòng 41]  Đổi chỗ a[4] ↔ a[4]  (4 ↔ 4)   | dau=3 cuoi=6 chot=7 trai=4 i=4 phai=6
+        mảng: 1 2 3 5 4 6 7 8 9 10
+  #121  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 7  →  ĐÚNG   | dau=3 cuoi=6 chot=7 trai=5 i=5 phai=6
+  #122  [leetcode.hpp dòng 41]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | dau=3 cuoi=6 chot=7 trai=5 i=5 phai=6
+        mảng: 1 2 3 5 4 6 7 8 9 10
+  #123  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 7  →  SAI   | dau=3 cuoi=6 chot=7 trai=6 i=6 phai=6
+  #124  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 7  →  SAI   | dau=3 cuoi=6 chot=7 trai=6 i=6 phai=6
+  #125  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=3 cuoi=6 chot=7 trai=6 i=7 phai=6
+  #126  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  3 < 0  →  SAI   | dau=3 cuoi=6 chot=7 trai=6 i=7 phai=6
+  #127  [leetcode.hpp dòng 36]  Gọi quickSort(7, 6)
+  #128  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 6  →  SAI
+  #129  [leetcode.hpp dòng 36]  Xong quickSort(7, 6) — quay về nơi gọi
+  #130  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=3 cuoi=5 chot=7 trai=6 i=7 phai=6
+  #131  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 5  →  ĐÚNG
+  #132  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=3 cuoi=5 chot=4 trai=3 i=3 phai=5
+  #133  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 4  →  SAI   | dau=3 cuoi=5 chot=4 trai=3 i=3 phai=5
+  #134  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > 4  →  ĐÚNG   | dau=3 cuoi=5 chot=4 trai=3 i=3 phai=5
+  #135  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[5]  (5 ↔ 6)   | dau=3 cuoi=5 chot=4 trai=3 i=3 phai=5
+        mảng: 1 2 3 6 4 5 7 8 9 10
+  #136  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 4  →  SAI   | dau=3 cuoi=5 chot=4 trai=3 i=3 phai=4
+  #137  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  6 > 4  →  ĐÚNG   | dau=3 cuoi=5 chot=4 trai=3 i=3 phai=4
+  #138  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[4]  (6 ↔ 4)   | dau=3 cuoi=5 chot=4 trai=3 i=3 phai=4
+        mảng: 1 2 3 4 6 5 7 8 9 10
+  #139  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 4  →  SAI   | dau=3 cuoi=5 chot=4 trai=3 i=3 phai=3
+  #140  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 4  →  SAI   | dau=3 cuoi=5 chot=4 trai=3 i=3 phai=3
+  #141  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=3 cuoi=5 chot=4 trai=3 i=4 phai=3
+  #142  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 2  →  ĐÚNG   | dau=3 cuoi=5 chot=4 trai=3 i=4 phai=3
+  #143  [leetcode.hpp dòng 36]  Gọi quickSort(3, 2)
+  #144  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 2  →  SAI
+  #145  [leetcode.hpp dòng 36]  Xong quickSort(3, 2) — quay về nơi gọi
+  #146  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=4 cuoi=5 chot=4 trai=3 i=4 phai=3
+  #147  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 5  →  ĐÚNG
+  #148  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=4 cuoi=5 chot=5 trai=4 i=4 phai=5
+  #149  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 5  →  SAI   | dau=4 cuoi=5 chot=5 trai=4 i=4 phai=5
+  #150  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  6 > 5  →  ĐÚNG   | dau=4 cuoi=5 chot=5 trai=4 i=4 phai=5
+  #151  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[5]  (6 ↔ 5)   | dau=4 cuoi=5 chot=5 trai=4 i=4 phai=5
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #152  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 5  →  SAI   | dau=4 cuoi=5 chot=5 trai=4 i=4 phai=4
+  #153  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > 5  →  SAI   | dau=4 cuoi=5 chot=5 trai=4 i=4 phai=4
+  #154  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=4 cuoi=5 chot=5 trai=4 i=5 phai=4
+  #155  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=4 cuoi=5 chot=5 trai=4 i=5 phai=4
+  #156  [leetcode.hpp dòng 36]  Gọi quickSort(4, 3)
+  #157  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 3  →  SAI
+  #158  [leetcode.hpp dòng 36]  Xong quickSort(4, 3) — quay về nơi gọi
+  #159  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=5 cuoi=5 chot=5 trai=4 i=5 phai=4
+  #160  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 5  →  SAI
+  #161  [leetcode.hpp dòng 36]  Xong quickSort(0, 9) — quay về nơi gọi
+  #162  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Toàn bằng nhau  [toan_bang]
+Đầu vào : 7 7 7 7 7 7 7 7
+Đầu ra  : 7 7 7 7 7 7 7 7
+Đáp án  : 7 7 7 7 7 7 7 7
+Kết luận: ĐÚNG
+So sánh = 16 ; Ghi mảng = 0 ; Lời gọi đệ quy = 2 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 7)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 7  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=7 chot=7 trai=0 i=0 phai=7
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=0 phai=7
+  #5  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=0 phai=7
+  #6  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=7 trai=0 i=1 phai=7
+  #7  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=1 phai=7
+  #8  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=1 phai=7
+  #9  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=7 trai=0 i=2 phai=7
+  #10  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=2 phai=7
+  #11  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=2 phai=7
+  #12  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=7 trai=0 i=3 phai=7
+  #13  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=3 phai=7
+  #14  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=3 phai=7
+  #15  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=7 trai=0 i=4 phai=7
+  #16  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=4 phai=7
+  #17  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=4 phai=7
+  #18  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=7 trai=0 i=5 phai=7
+  #19  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=5 phai=7
+  #20  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=5 phai=7
+  #21  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=7 trai=0 i=6 phai=7
+  #22  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=6 phai=7
+  #23  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=6 phai=7
+  #24  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=7 trai=0 i=7 phai=7
+  #25  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=7 phai=7
+  #26  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 7  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=7 phai=7
+  #27  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=7 trai=0 i=8 phai=7
+  #28  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 0  →  SAI   | dau=0 cuoi=7 chot=7 trai=0 i=8 phai=7
+  #29  [leetcode.hpp dòng 36]  Gọi quickSort(8, 7)
+  #30  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  8 < 7  →  SAI
+  #31  [leetcode.hpp dòng 36]  Xong quickSort(8, 7) — quay về nơi gọi
+  #32  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=-1 chot=7 trai=0 i=8 phai=7
+  #33  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #34  [leetcode.hpp dòng 36]  Xong quickSort(0, 7) — quay về nơi gọi
+  #35  Kết thúc. Kết quả: 7 7 7 7 7 7 7 7
+------------------------------------------------------------------------
+Trường hợp: Chỉ có 2 giá trị  [hai_gia_tri]
+Đầu vào : 1 0 1 0 1 0 1 0
+Đầu ra  : 0 0 0 0 1 1 1 1
+Đáp án  : 0 0 0 0 1 1 1 1
+Kết luận: ĐÚNG
+So sánh = 24 ; Ghi mảng = 8 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 7)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 7  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=7 chot=0 trai=0 i=0 phai=7
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 0  →  SAI   | dau=0 cuoi=7 chot=0 trai=0 i=0 phai=7
+  #5  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 0  →  ĐÚNG   | dau=0 cuoi=7 chot=0 trai=0 i=0 phai=7
+  #6  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[7]  (1 ↔ 0)   | dau=0 cuoi=7 chot=0 trai=0 i=0 phai=7
+        mảng: 0 0 1 0 1 0 1 1
+  #7  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  0 < 0  →  SAI   | dau=0 cuoi=7 chot=0 trai=0 i=0 phai=6
+  #8  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  0 > 0  →  SAI   | dau=0 cuoi=7 chot=0 trai=0 i=0 phai=6
+  #9  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=0 trai=0 i=1 phai=6
+  #10  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  0 < 0  →  SAI   | dau=0 cuoi=7 chot=0 trai=0 i=1 phai=6
+  #11  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  0 > 0  →  SAI   | dau=0 cuoi=7 chot=0 trai=0 i=1 phai=6
+  #12  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=0 trai=0 i=2 phai=6
+  #13  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 0  →  SAI   | dau=0 cuoi=7 chot=0 trai=0 i=2 phai=6
+  #14  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 0  →  ĐÚNG   | dau=0 cuoi=7 chot=0 trai=0 i=2 phai=6
+  #15  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[6]  (1 ↔ 1)   | dau=0 cuoi=7 chot=0 trai=0 i=2 phai=6
+        mảng: 0 0 1 0 1 0 1 1
+  #16  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 0  →  SAI   | dau=0 cuoi=7 chot=0 trai=0 i=2 phai=5
+  #17  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 0  →  ĐÚNG   | dau=0 cuoi=7 chot=0 trai=0 i=2 phai=5
+  #18  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[5]  (1 ↔ 0)   | dau=0 cuoi=7 chot=0 trai=0 i=2 phai=5
+        mảng: 0 0 0 0 1 1 1 1
+  #19  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  0 < 0  →  SAI   | dau=0 cuoi=7 chot=0 trai=0 i=2 phai=4
+  #20  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  0 > 0  →  SAI   | dau=0 cuoi=7 chot=0 trai=0 i=2 phai=4
+  #21  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=0 trai=0 i=3 phai=4
+  #22  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  0 < 0  →  SAI   | dau=0 cuoi=7 chot=0 trai=0 i=3 phai=4
+  #23  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  0 > 0  →  SAI   | dau=0 cuoi=7 chot=0 trai=0 i=3 phai=4
+  #24  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=0 trai=0 i=4 phai=4
+  #25  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 0  →  SAI   | dau=0 cuoi=7 chot=0 trai=0 i=4 phai=4
+  #26  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 0  →  ĐÚNG   | dau=0 cuoi=7 chot=0 trai=0 i=4 phai=4
+  #27  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[4]  (1 ↔ 1)   | dau=0 cuoi=7 chot=0 trai=0 i=4 phai=4
+        mảng: 0 0 0 0 1 1 1 1
+  #28  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 4  →  ĐÚNG   | dau=0 cuoi=7 chot=0 trai=0 i=4 phai=3
+  #29  [leetcode.hpp dòng 36]  Gọi quickSort(0, -1)
+  #30  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #31  [leetcode.hpp dòng 36]  Xong quickSort(0, -1) — quay về nơi gọi
+  #32  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=4 cuoi=7 chot=0 trai=0 i=4 phai=3
+  #33  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 7  →  ĐÚNG
+  #34  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=4 cuoi=7 chot=1 trai=4 i=4 phai=7
+  #35  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 1  →  SAI   | dau=4 cuoi=7 chot=1 trai=4 i=4 phai=7
+  #36  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 1  →  SAI   | dau=4 cuoi=7 chot=1 trai=4 i=4 phai=7
+  #37  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=4 cuoi=7 chot=1 trai=4 i=5 phai=7
+  #38  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 1  →  SAI   | dau=4 cuoi=7 chot=1 trai=4 i=5 phai=7
+  #39  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 1  →  SAI   | dau=4 cuoi=7 chot=1 trai=4 i=5 phai=7
+  #40  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=4 cuoi=7 chot=1 trai=4 i=6 phai=7
+  #41  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 1  →  SAI   | dau=4 cuoi=7 chot=1 trai=4 i=6 phai=7
+  #42  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 1  →  SAI   | dau=4 cuoi=7 chot=1 trai=4 i=6 phai=7
+  #43  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=4 cuoi=7 chot=1 trai=4 i=7 phai=7
+  #44  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 1  →  SAI   | dau=4 cuoi=7 chot=1 trai=4 i=7 phai=7
+  #45  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 1  →  SAI   | dau=4 cuoi=7 chot=1 trai=4 i=7 phai=7
+  #46  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=4 cuoi=7 chot=1 trai=4 i=8 phai=7
+  #47  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 0  →  SAI   | dau=4 cuoi=7 chot=1 trai=4 i=8 phai=7
+  #48  [leetcode.hpp dòng 36]  Gọi quickSort(8, 7)
+  #49  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  8 < 7  →  SAI
+  #50  [leetcode.hpp dòng 36]  Xong quickSort(8, 7) — quay về nơi gọi
+  #51  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=4 cuoi=3 chot=1 trai=4 i=8 phai=7
+  #52  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 3  →  SAI
+  #53  [leetcode.hpp dòng 36]  Xong quickSort(0, 7) — quay về nơi gọi
+  #54  Kết thúc. Kết quả: 0 0 0 0 1 1 1 1
+------------------------------------------------------------------------
+Trường hợp: Nhiều giá trị trùng  [nhieu_trung]
+Đầu vào : 4 2 4 1 4 3 4
+Đầu ra  : 1 2 3 4 4 4 4
+Đáp án  : 1 2 3 4 4 4 4
+Kết luận: ĐÚNG
+So sánh = 19 ; Ghi mảng = 12 ; Lời gọi đệ quy = 4 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 6)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 6  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=6 chot=4 trai=0 i=0 phai=6
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 4  →  SAI   | dau=0 cuoi=6 chot=4 trai=0 i=0 phai=6
+  #5  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 4  →  SAI   | dau=0 cuoi=6 chot=4 trai=0 i=0 phai=6
+  #6  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=6 chot=4 trai=0 i=1 phai=6
+  #7  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 4  →  ĐÚNG   | dau=0 cuoi=6 chot=4 trai=0 i=1 phai=6
+  #8  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[1]  (4 ↔ 2)   | dau=0 cuoi=6 chot=4 trai=0 i=1 phai=6
+        mảng: 2 4 4 1 4 3 4
+  #9  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 4  →  SAI   | dau=0 cuoi=6 chot=4 trai=1 i=2 phai=6
+  #10  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 4  →  SAI   | dau=0 cuoi=6 chot=4 trai=1 i=2 phai=6
+  #11  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=6 chot=4 trai=1 i=3 phai=6
+  #12  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 4  →  ĐÚNG   | dau=0 cuoi=6 chot=4 trai=1 i=3 phai=6
+  #13  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[3]  (4 ↔ 1)   | dau=0 cuoi=6 chot=4 trai=1 i=3 phai=6
+        mảng: 2 1 4 4 4 3 4
+  #14  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 4  →  SAI   | dau=0 cuoi=6 chot=4 trai=2 i=4 phai=6
+  #15  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 4  →  SAI   | dau=0 cuoi=6 chot=4 trai=2 i=4 phai=6
+  #16  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=6 chot=4 trai=2 i=5 phai=6
+  #17  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 4  →  ĐÚNG   | dau=0 cuoi=6 chot=4 trai=2 i=5 phai=6
+  #18  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[5]  (4 ↔ 3)   | dau=0 cuoi=6 chot=4 trai=2 i=5 phai=6
+        mảng: 2 1 3 4 4 4 4
+  #19  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 4  →  SAI   | dau=0 cuoi=6 chot=4 trai=3 i=6 phai=6
+  #20  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 4  →  SAI   | dau=0 cuoi=6 chot=4 trai=3 i=6 phai=6
+  #21  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=6 chot=4 trai=3 i=7 phai=6
+  #22  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  3 < 0  →  SAI   | dau=0 cuoi=6 chot=4 trai=3 i=7 phai=6
+  #23  [leetcode.hpp dòng 36]  Gọi quickSort(7, 6)
+  #24  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 6  →  SAI
+  #25  [leetcode.hpp dòng 36]  Xong quickSort(7, 6) — quay về nơi gọi
+  #26  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=2 chot=4 trai=3 i=7 phai=6
+  #27  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 2  →  ĐÚNG
+  #28  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=2 chot=3 trai=0 i=0 phai=2
+  #29  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 3  →  ĐÚNG   | dau=0 cuoi=2 chot=3 trai=0 i=0 phai=2
+  #30  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (2 ↔ 2)   | dau=0 cuoi=2 chot=3 trai=0 i=0 phai=2
+        mảng: 2 1 3 4 4 4 4
+  #31  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 3  →  ĐÚNG   | dau=0 cuoi=2 chot=3 trai=1 i=1 phai=2
+  #32  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[1]  (1 ↔ 1)   | dau=0 cuoi=2 chot=3 trai=1 i=1 phai=2
+        mảng: 2 1 3 4 4 4 4
+  #33  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 3  →  SAI   | dau=0 cuoi=2 chot=3 trai=2 i=2 phai=2
+  #34  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 3  →  SAI   | dau=0 cuoi=2 chot=3 trai=2 i=2 phai=2
+  #35  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=2 chot=3 trai=2 i=3 phai=2
+  #36  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  2 < 0  →  SAI   | dau=0 cuoi=2 chot=3 trai=2 i=3 phai=2
+  #37  [leetcode.hpp dòng 36]  Gọi quickSort(3, 2)
+  #38  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 2  →  SAI
+  #39  [leetcode.hpp dòng 36]  Xong quickSort(3, 2) — quay về nơi gọi
+  #40  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=1 chot=3 trai=2 i=3 phai=2
+  #41  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 1  →  ĐÚNG
+  #42  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=1
+  #43  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 1  →  SAI   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=1
+  #44  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2 > 1  →  ĐÚNG   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=1
+  #45  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[1]  (2 ↔ 1)   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=1
+        mảng: 1 2 3 4 4 4 4
+  #46  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 1  →  SAI   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=0
+  #47  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 1  →  SAI   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=0
+  #48  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=1 chot=1 trai=0 i=1 phai=0
+  #49  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=0 cuoi=1 chot=1 trai=0 i=1 phai=0
+  #50  [leetcode.hpp dòng 36]  Gọi quickSort(0, -1)
+  #51  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #52  [leetcode.hpp dòng 36]  Xong quickSort(0, -1) — quay về nơi gọi
+  #53  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=1 cuoi=1 chot=1 trai=0 i=1 phai=0
+  #54  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  1 < 1  →  SAI
+  #55  [leetcode.hpp dòng 36]  Xong quickSort(0, 6) — quay về nơi gọi
+  #56  Kết thúc. Kết quả: 1 2 3 4 4 4 4
+------------------------------------------------------------------------
+Trường hợp: Toàn số âm  [so_am]
+Đầu vào : -5 -1 -9 -3 -7 -2
+Đầu ra  : -9 -7 -5 -3 -2 -1
+Đáp án  : -9 -7 -5 -3 -2 -1
+Kết luận: ĐÚNG
+So sánh = 22 ; Ghi mảng = 22 ; Lời gọi đệ quy = 5 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 5)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 5  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=5 chot=-1 trai=0 i=0 phai=5
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -5 < -1  →  ĐÚNG   | dau=0 cuoi=5 chot=-1 trai=0 i=0 phai=5
+  #5  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (-5 ↔ -5)   | dau=0 cuoi=5 chot=-1 trai=0 i=0 phai=5
+        mảng: -5 -1 -9 -3 -7 -2
+  #6  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -1 < -1  →  SAI   | dau=0 cuoi=5 chot=-1 trai=1 i=1 phai=5
+  #7  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -1 > -1  →  SAI   | dau=0 cuoi=5 chot=-1 trai=1 i=1 phai=5
+  #8  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=5 chot=-1 trai=1 i=2 phai=5
+  #9  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -9 < -1  →  ĐÚNG   | dau=0 cuoi=5 chot=-1 trai=1 i=2 phai=5
+  #10  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[2]  (-1 ↔ -9)   | dau=0 cuoi=5 chot=-1 trai=1 i=2 phai=5
+        mảng: -5 -9 -1 -3 -7 -2
+  #11  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -3 < -1  →  ĐÚNG   | dau=0 cuoi=5 chot=-1 trai=2 i=3 phai=5
+  #12  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[3]  (-1 ↔ -3)   | dau=0 cuoi=5 chot=-1 trai=2 i=3 phai=5
+        mảng: -5 -9 -3 -1 -7 -2
+  #13  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -7 < -1  →  ĐÚNG   | dau=0 cuoi=5 chot=-1 trai=3 i=4 phai=5
+  #14  [leetcode.hpp dòng 41]  Đổi chỗ a[3] ↔ a[4]  (-1 ↔ -7)   | dau=0 cuoi=5 chot=-1 trai=3 i=4 phai=5
+        mảng: -5 -9 -3 -7 -1 -2
+  #15  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -2 < -1  →  ĐÚNG   | dau=0 cuoi=5 chot=-1 trai=4 i=5 phai=5
+  #16  [leetcode.hpp dòng 41]  Đổi chỗ a[4] ↔ a[5]  (-1 ↔ -2)   | dau=0 cuoi=5 chot=-1 trai=4 i=5 phai=5
+        mảng: -5 -9 -3 -7 -2 -1
+  #17  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  5 < 0  →  SAI   | dau=0 cuoi=5 chot=-1 trai=5 i=6 phai=5
+  #18  [leetcode.hpp dòng 36]  Gọi quickSort(6, 5)
+  #19  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  6 < 5  →  SAI
+  #20  [leetcode.hpp dòng 36]  Xong quickSort(6, 5) — quay về nơi gọi
+  #21  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=4 chot=-1 trai=5 i=6 phai=5
+  #22  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 4  →  ĐÚNG
+  #23  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=4 chot=-5 trai=0 i=0 phai=4
+  #24  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -5 < -5  →  SAI   | dau=0 cuoi=4 chot=-5 trai=0 i=0 phai=4
+  #25  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -5 > -5  →  SAI   | dau=0 cuoi=4 chot=-5 trai=0 i=0 phai=4
+  #26  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=4 chot=-5 trai=0 i=1 phai=4
+  #27  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -9 < -5  →  ĐÚNG   | dau=0 cuoi=4 chot=-5 trai=0 i=1 phai=4
+  #28  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[1]  (-5 ↔ -9)   | dau=0 cuoi=4 chot=-5 trai=0 i=1 phai=4
+        mảng: -9 -5 -3 -7 -2 -1
+  #29  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -3 < -5  →  SAI   | dau=0 cuoi=4 chot=-5 trai=1 i=2 phai=4
+  #30  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -3 > -5  →  ĐÚNG   | dau=0 cuoi=4 chot=-5 trai=1 i=2 phai=4
+  #31  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[4]  (-3 ↔ -2)   | dau=0 cuoi=4 chot=-5 trai=1 i=2 phai=4
+        mảng: -9 -5 -2 -7 -3 -1
+  #32  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -2 < -5  →  SAI   | dau=0 cuoi=4 chot=-5 trai=1 i=2 phai=3
+  #33  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -2 > -5  →  ĐÚNG   | dau=0 cuoi=4 chot=-5 trai=1 i=2 phai=3
+  #34  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[3]  (-2 ↔ -7)   | dau=0 cuoi=4 chot=-5 trai=1 i=2 phai=3
+        mảng: -9 -5 -7 -2 -3 -1
+  #35  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -7 < -5  →  ĐÚNG   | dau=0 cuoi=4 chot=-5 trai=1 i=2 phai=2
+  #36  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[2]  (-5 ↔ -7)   | dau=0 cuoi=4 chot=-5 trai=1 i=2 phai=2
+        mảng: -9 -7 -5 -2 -3 -1
+  #37  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  2 < 2  →  SAI   | dau=0 cuoi=4 chot=-5 trai=2 i=3 phai=2
+  #38  [leetcode.hpp dòng 36]  Gọi quickSort(3, 4)
+  #39  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 4  →  ĐÚNG
+  #40  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=3 cuoi=4 chot=-3 trai=3 i=3 phai=4
+  #41  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -2 < -3  →  SAI   | dau=3 cuoi=4 chot=-3 trai=3 i=3 phai=4
+  #42  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -2 > -3  →  ĐÚNG   | dau=3 cuoi=4 chot=-3 trai=3 i=3 phai=4
+  #43  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[4]  (-2 ↔ -3)   | dau=3 cuoi=4 chot=-3 trai=3 i=3 phai=4
+        mảng: -9 -7 -5 -3 -2 -1
+  #44  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -3 < -3  →  SAI   | dau=3 cuoi=4 chot=-3 trai=3 i=3 phai=3
+  #45  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -3 > -3  →  SAI   | dau=3 cuoi=4 chot=-3 trai=3 i=3 phai=3
+  #46  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=3 cuoi=4 chot=-3 trai=3 i=4 phai=3
+  #47  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=3 cuoi=4 chot=-3 trai=3 i=4 phai=3
+  #48  [leetcode.hpp dòng 36]  Gọi quickSort(3, 2)
+  #49  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 2  →  SAI
+  #50  [leetcode.hpp dòng 36]  Xong quickSort(3, 2) — quay về nơi gọi
+  #51  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=4 cuoi=4 chot=-3 trai=3 i=4 phai=3
+  #52  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 4  →  SAI
+  #53  [leetcode.hpp dòng 36]  Xong quickSort(3, 4) — quay về nơi gọi
+  #54  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=1 chot=-5 trai=2 i=3 phai=2
+  #55  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 1  →  ĐÚNG
+  #56  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=1 chot=-7 trai=0 i=0 phai=1
+  #57  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -9 < -7  →  ĐÚNG   | dau=0 cuoi=1 chot=-7 trai=0 i=0 phai=1
+  #58  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (-9 ↔ -9)   | dau=0 cuoi=1 chot=-7 trai=0 i=0 phai=1
+        mảng: -9 -7 -5 -3 -2 -1
+  #59  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -7 < -7  →  SAI   | dau=0 cuoi=1 chot=-7 trai=1 i=1 phai=1
+  #60  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -7 > -7  →  SAI   | dau=0 cuoi=1 chot=-7 trai=1 i=1 phai=1
+  #61  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=1 chot=-7 trai=1 i=2 phai=1
+  #62  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 0  →  SAI   | dau=0 cuoi=1 chot=-7 trai=1 i=2 phai=1
+  #63  [leetcode.hpp dòng 36]  Gọi quickSort(2, 1)
+  #64  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 1  →  SAI
+  #65  [leetcode.hpp dòng 36]  Xong quickSort(2, 1) — quay về nơi gọi
+  #66  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=0 chot=-7 trai=1 i=2 phai=1
+  #67  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #68  [leetcode.hpp dòng 36]  Xong quickSort(0, 5) — quay về nơi gọi
+  #69  Kết thúc. Kết quả: -9 -7 -5 -3 -2 -1
+------------------------------------------------------------------------
+Trường hợp: Số âm, số 0, số dương  [am_duong]
+Đầu vào : 3 -2 0 -7 5 0 -1 8
+Đầu ra  : -7 -2 -1 0 0 3 5 8
+Đáp án  : -7 -2 -1 0 0 3 5 8
+Kết luận: ĐÚNG
+So sánh = 31 ; Ghi mảng = 26 ; Lời gọi đệ quy = 4 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 7)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 7  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=7
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < -2  →  SAI   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=7
+  #5  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > -2  →  ĐÚNG   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=7
+  #6  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[7]  (3 ↔ 8)   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=7
+        mảng: 8 -2 0 -7 5 0 -1 3
+  #7  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < -2  →  SAI   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=6
+  #8  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > -2  →  ĐÚNG   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=6
+  #9  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[6]  (8 ↔ -1)   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=6
+        mảng: -1 -2 0 -7 5 0 8 3
+  #10  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -1 < -2  →  SAI   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=5
+  #11  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -1 > -2  →  ĐÚNG   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=5
+  #12  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[5]  (-1 ↔ 0)   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=5
+        mảng: 0 -2 0 -7 5 -1 8 3
+  #13  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  0 < -2  →  SAI   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=4
+  #14  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  0 > -2  →  ĐÚNG   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=4
+  #15  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[4]  (0 ↔ 5)   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=4
+        mảng: 5 -2 0 -7 0 -1 8 3
+  #16  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < -2  →  SAI   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=3
+  #17  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > -2  →  ĐÚNG   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=3
+  #18  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[3]  (5 ↔ -7)   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=3
+        mảng: -7 -2 0 5 0 -1 8 3
+  #19  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -7 < -2  →  ĐÚNG   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=2
+  #20  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (-7 ↔ -7)   | dau=0 cuoi=7 chot=-2 trai=0 i=0 phai=2
+        mảng: -7 -2 0 5 0 -1 8 3
+  #21  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -2 < -2  →  SAI   | dau=0 cuoi=7 chot=-2 trai=1 i=1 phai=2
+  #22  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -2 > -2  →  SAI   | dau=0 cuoi=7 chot=-2 trai=1 i=1 phai=2
+  #23  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=-2 trai=1 i=2 phai=2
+  #24  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  0 < -2  →  SAI   | dau=0 cuoi=7 chot=-2 trai=1 i=2 phai=2
+  #25  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  0 > -2  →  ĐÚNG   | dau=0 cuoi=7 chot=-2 trai=1 i=2 phai=2
+  #26  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[2]  (0 ↔ 0)   | dau=0 cuoi=7 chot=-2 trai=1 i=2 phai=2
+        mảng: -7 -2 0 5 0 -1 8 3
+  #27  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 6  →  ĐÚNG   | dau=0 cuoi=7 chot=-2 trai=1 i=2 phai=1
+  #28  [leetcode.hpp dòng 36]  Gọi quickSort(0, 0)
+  #29  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #30  [leetcode.hpp dòng 36]  Xong quickSort(0, 0) — quay về nơi gọi
+  #31  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=2 cuoi=7 chot=-2 trai=1 i=2 phai=1
+  #32  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 7  →  ĐÚNG
+  #33  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=2 cuoi=7 chot=0 trai=2 i=2 phai=7
+  #34  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  0 < 0  →  SAI   | dau=2 cuoi=7 chot=0 trai=2 i=2 phai=7
+  #35  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  0 > 0  →  SAI   | dau=2 cuoi=7 chot=0 trai=2 i=2 phai=7
+  #36  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=2 cuoi=7 chot=0 trai=2 i=3 phai=7
+  #37  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 0  →  SAI   | dau=2 cuoi=7 chot=0 trai=2 i=3 phai=7
+  #38  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > 0  →  ĐÚNG   | dau=2 cuoi=7 chot=0 trai=2 i=3 phai=7
+  #39  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[7]  (5 ↔ 3)   | dau=2 cuoi=7 chot=0 trai=2 i=3 phai=7
+        mảng: -7 -2 0 3 0 -1 8 5
+  #40  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 0  →  SAI   | dau=2 cuoi=7 chot=0 trai=2 i=3 phai=6
+  #41  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 0  →  ĐÚNG   | dau=2 cuoi=7 chot=0 trai=2 i=3 phai=6
+  #42  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[6]  (3 ↔ 8)   | dau=2 cuoi=7 chot=0 trai=2 i=3 phai=6
+        mảng: -7 -2 0 8 0 -1 3 5
+  #43  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 0  →  SAI   | dau=2 cuoi=7 chot=0 trai=2 i=3 phai=5
+  #44  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 0  →  ĐÚNG   | dau=2 cuoi=7 chot=0 trai=2 i=3 phai=5
+  #45  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[5]  (8 ↔ -1)   | dau=2 cuoi=7 chot=0 trai=2 i=3 phai=5
+        mảng: -7 -2 0 -1 0 8 3 5
+  #46  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -1 < 0  →  ĐÚNG   | dau=2 cuoi=7 chot=0 trai=2 i=3 phai=4
+  #47  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[3]  (0 ↔ -1)   | dau=2 cuoi=7 chot=0 trai=2 i=3 phai=4
+        mảng: -7 -2 -1 0 0 8 3 5
+  #48  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  0 < 0  →  SAI   | dau=2 cuoi=7 chot=0 trai=3 i=4 phai=4
+  #49  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  0 > 0  →  SAI   | dau=2 cuoi=7 chot=0 trai=3 i=4 phai=4
+  #50  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=2 cuoi=7 chot=0 trai=3 i=5 phai=4
+  #51  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 3  →  ĐÚNG   | dau=2 cuoi=7 chot=0 trai=3 i=5 phai=4
+  #52  [leetcode.hpp dòng 36]  Gọi quickSort(2, 2)
+  #53  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 2  →  SAI
+  #54  [leetcode.hpp dòng 36]  Xong quickSort(2, 2) — quay về nơi gọi
+  #55  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=5 cuoi=7 chot=0 trai=3 i=5 phai=4
+  #56  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 7  →  ĐÚNG
+  #57  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=5 cuoi=7 chot=5 trai=5 i=5 phai=7
+  #58  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 5  →  SAI   | dau=5 cuoi=7 chot=5 trai=5 i=5 phai=7
+  #59  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 5  →  ĐÚNG   | dau=5 cuoi=7 chot=5 trai=5 i=5 phai=7
+  #60  [leetcode.hpp dòng 42]  Đổi chỗ a[5] ↔ a[7]  (8 ↔ 5)   | dau=5 cuoi=7 chot=5 trai=5 i=5 phai=7
+        mảng: -7 -2 -1 0 0 5 3 8
+  #61  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 5  →  SAI   | dau=5 cuoi=7 chot=5 trai=5 i=5 phai=6
+  #62  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > 5  →  SAI   | dau=5 cuoi=7 chot=5 trai=5 i=5 phai=6
+  #63  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=5 cuoi=7 chot=5 trai=5 i=6 phai=6
+  #64  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 5  →  ĐÚNG   | dau=5 cuoi=7 chot=5 trai=5 i=6 phai=6
+  #65  [leetcode.hpp dòng 41]  Đổi chỗ a[5] ↔ a[6]  (5 ↔ 3)   | dau=5 cuoi=7 chot=5 trai=5 i=6 phai=6
+        mảng: -7 -2 -1 0 0 3 5 8
+  #66  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 1  →  SAI   | dau=5 cuoi=7 chot=5 trai=6 i=7 phai=6
+  #67  [leetcode.hpp dòng 36]  Gọi quickSort(7, 7)
+  #68  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 7  →  SAI
+  #69  [leetcode.hpp dòng 36]  Xong quickSort(7, 7) — quay về nơi gọi
+  #70  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=5 cuoi=5 chot=5 trai=6 i=7 phai=6
+  #71  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 5  →  SAI
+  #72  [leetcode.hpp dòng 36]  Xong quickSort(0, 7) — quay về nơi gọi
+  #73  Kết thúc. Kết quả: -7 -2 -1 0 0 3 5 8
+------------------------------------------------------------------------
+Trường hợp: Giá trị biên của kiểu int  [bien_int]
+Đầu vào : 2147483647 -2147483648 0 -1 1 2147483647 -2147483648
+Đầu ra  : -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+Đáp án  : -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+Kết luận: ĐÚNG
+So sánh = 24 ; Ghi mảng = 18 ; Lời gọi đệ quy = 5 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 6)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 6  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=6 chot=0 trai=0 i=0 phai=6
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2147483647 < 0  →  SAI   | dau=0 cuoi=6 chot=0 trai=0 i=0 phai=6
+  #5  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2147483647 > 0  →  ĐÚNG   | dau=0 cuoi=6 chot=0 trai=0 i=0 phai=6
+  #6  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[6]  (2147483647 ↔ -2147483648)   | dau=0 cuoi=6 chot=0 trai=0 i=0 phai=6
+        mảng: -2147483648 -2147483648 0 -1 1 2147483647 2147483647
+  #7  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -2147483648 < 0  →  ĐÚNG   | dau=0 cuoi=6 chot=0 trai=0 i=0 phai=5
+  #8  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (-2147483648 ↔ -2147483648)   | dau=0 cuoi=6 chot=0 trai=0 i=0 phai=5
+        mảng: -2147483648 -2147483648 0 -1 1 2147483647 2147483647
+  #9  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -2147483648 < 0  →  ĐÚNG   | dau=0 cuoi=6 chot=0 trai=1 i=1 phai=5
+  #10  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[1]  (-2147483648 ↔ -2147483648)   | dau=0 cuoi=6 chot=0 trai=1 i=1 phai=5
+        mảng: -2147483648 -2147483648 0 -1 1 2147483647 2147483647
+  #11  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  0 < 0  →  SAI   | dau=0 cuoi=6 chot=0 trai=2 i=2 phai=5
+  #12  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  0 > 0  →  SAI   | dau=0 cuoi=6 chot=0 trai=2 i=2 phai=5
+  #13  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=6 chot=0 trai=2 i=3 phai=5
+  #14  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -1 < 0  →  ĐÚNG   | dau=0 cuoi=6 chot=0 trai=2 i=3 phai=5
+  #15  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[3]  (0 ↔ -1)   | dau=0 cuoi=6 chot=0 trai=2 i=3 phai=5
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #16  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 0  →  SAI   | dau=0 cuoi=6 chot=0 trai=3 i=4 phai=5
+  #17  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 0  →  ĐÚNG   | dau=0 cuoi=6 chot=0 trai=3 i=4 phai=5
+  #18  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[5]  (1 ↔ 2147483647)   | dau=0 cuoi=6 chot=0 trai=3 i=4 phai=5
+        mảng: -2147483648 -2147483648 -1 0 2147483647 1 2147483647
+  #19  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2147483647 < 0  →  SAI   | dau=0 cuoi=6 chot=0 trai=3 i=4 phai=4
+  #20  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2147483647 > 0  →  ĐÚNG   | dau=0 cuoi=6 chot=0 trai=3 i=4 phai=4
+  #21  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[4]  (2147483647 ↔ 2147483647)   | dau=0 cuoi=6 chot=0 trai=3 i=4 phai=4
+        mảng: -2147483648 -2147483648 -1 0 2147483647 1 2147483647
+  #22  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  3 < 3  →  SAI   | dau=0 cuoi=6 chot=0 trai=3 i=4 phai=3
+  #23  [leetcode.hpp dòng 36]  Gọi quickSort(4, 6)
+  #24  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 6  →  ĐÚNG
+  #25  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=4 cuoi=6 chot=2147483647 trai=4 i=4 phai=6
+  #26  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2147483647 < 2147483647  →  SAI   | dau=4 cuoi=6 chot=2147483647 trai=4 i=4 phai=6
+  #27  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2147483647 > 2147483647  →  SAI   | dau=4 cuoi=6 chot=2147483647 trai=4 i=4 phai=6
+  #28  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=4 cuoi=6 chot=2147483647 trai=4 i=5 phai=6
+  #29  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 2147483647  →  ĐÚNG   | dau=4 cuoi=6 chot=2147483647 trai=4 i=5 phai=6
+  #30  [leetcode.hpp dòng 41]  Đổi chỗ a[4] ↔ a[5]  (2147483647 ↔ 1)   | dau=4 cuoi=6 chot=2147483647 trai=4 i=5 phai=6
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #31  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2147483647 < 2147483647  →  SAI   | dau=4 cuoi=6 chot=2147483647 trai=5 i=6 phai=6
+  #32  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2147483647 > 2147483647  →  SAI   | dau=4 cuoi=6 chot=2147483647 trai=5 i=6 phai=6
+  #33  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=4 cuoi=6 chot=2147483647 trai=5 i=7 phai=6
+  #34  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 0  →  SAI   | dau=4 cuoi=6 chot=2147483647 trai=5 i=7 phai=6
+  #35  [leetcode.hpp dòng 36]  Gọi quickSort(7, 6)
+  #36  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 6  →  SAI
+  #37  [leetcode.hpp dòng 36]  Xong quickSort(7, 6) — quay về nơi gọi
+  #38  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=4 cuoi=4 chot=2147483647 trai=5 i=7 phai=6
+  #39  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 4  →  SAI
+  #40  [leetcode.hpp dòng 36]  Xong quickSort(4, 6) — quay về nơi gọi
+  #41  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=2 chot=0 trai=3 i=4 phai=3
+  #42  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 2  →  ĐÚNG
+  #43  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=2 chot=-1 trai=0 i=0 phai=2
+  #44  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -2147483648 < -1  →  ĐÚNG   | dau=0 cuoi=2 chot=-1 trai=0 i=0 phai=2
+  #45  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (-2147483648 ↔ -2147483648)   | dau=0 cuoi=2 chot=-1 trai=0 i=0 phai=2
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #46  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -2147483648 < -1  →  ĐÚNG   | dau=0 cuoi=2 chot=-1 trai=1 i=1 phai=2
+  #47  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[1]  (-2147483648 ↔ -2147483648)   | dau=0 cuoi=2 chot=-1 trai=1 i=1 phai=2
+        mảng: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+  #48  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -1 < -1  →  SAI   | dau=0 cuoi=2 chot=-1 trai=2 i=2 phai=2
+  #49  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -1 > -1  →  SAI   | dau=0 cuoi=2 chot=-1 trai=2 i=2 phai=2
+  #50  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=2 chot=-1 trai=2 i=3 phai=2
+  #51  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  2 < 0  →  SAI   | dau=0 cuoi=2 chot=-1 trai=2 i=3 phai=2
+  #52  [leetcode.hpp dòng 36]  Gọi quickSort(3, 2)
+  #53  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 2  →  SAI
+  #54  [leetcode.hpp dòng 36]  Xong quickSort(3, 2) — quay về nơi gọi
+  #55  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=1 chot=-1 trai=2 i=3 phai=2
+  #56  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 1  →  ĐÚNG
+  #57  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=1 chot=-2147483648 trai=0 i=0 phai=1
+  #58  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -2147483648 < -2147483648  →  SAI   | dau=0 cuoi=1 chot=-2147483648 trai=0 i=0 phai=1
+  #59  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -2147483648 > -2147483648  →  SAI   | dau=0 cuoi=1 chot=-2147483648 trai=0 i=0 phai=1
+  #60  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=1 chot=-2147483648 trai=0 i=1 phai=1
+  #61  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -2147483648 < -2147483648  →  SAI   | dau=0 cuoi=1 chot=-2147483648 trai=0 i=1 phai=1
+  #62  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -2147483648 > -2147483648  →  SAI   | dau=0 cuoi=1 chot=-2147483648 trai=0 i=1 phai=1
+  #63  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=1 chot=-2147483648 trai=0 i=2 phai=1
+  #64  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 0  →  SAI   | dau=0 cuoi=1 chot=-2147483648 trai=0 i=2 phai=1
+  #65  [leetcode.hpp dòng 36]  Gọi quickSort(2, 1)
+  #66  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 1  →  SAI
+  #67  [leetcode.hpp dòng 36]  Xong quickSort(2, 1) — quay về nơi gọi
+  #68  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=-1 chot=-2147483648 trai=0 i=2 phai=1
+  #69  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #70  [leetcode.hpp dòng 36]  Xong quickSort(0, 6) — quay về nơi gọi
+  #71  Kết thúc. Kết quả: -2147483648 -2147483648 -1 0 1 2147483647 2147483647
+------------------------------------------------------------------------
+Trường hợp: Gần như đã sắp xếp  [gan_sap]
+Đầu vào : 1 2 3 4 10 6 7 8 9 5
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10
+Đáp án  : 1 2 3 4 5 6 7 8 9 10
+Kết luận: ĐÚNG
+So sánh = 50 ; Ghi mảng = 46 ; Lời gọi đệ quy = 8 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 9)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 9  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=9 chot=5 trai=0 i=0 phai=9
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 5  →  ĐÚNG   | dau=0 cuoi=9 chot=5 trai=0 i=0 phai=9
+  #5  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | dau=0 cuoi=9 chot=5 trai=0 i=0 phai=9
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #6  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 5  →  ĐÚNG   | dau=0 cuoi=9 chot=5 trai=1 i=1 phai=9
+  #7  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | dau=0 cuoi=9 chot=5 trai=1 i=1 phai=9
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #8  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 5  →  ĐÚNG   | dau=0 cuoi=9 chot=5 trai=2 i=2 phai=9
+  #9  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | dau=0 cuoi=9 chot=5 trai=2 i=2 phai=9
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #10  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 5  →  ĐÚNG   | dau=0 cuoi=9 chot=5 trai=3 i=3 phai=9
+  #11  [leetcode.hpp dòng 41]  Đổi chỗ a[3] ↔ a[3]  (4 ↔ 4)   | dau=0 cuoi=9 chot=5 trai=3 i=3 phai=9
+        mảng: 1 2 3 4 10 6 7 8 9 5
+  #12  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < 5  →  SAI   | dau=0 cuoi=9 chot=5 trai=4 i=4 phai=9
+  #13  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  10 > 5  →  ĐÚNG   | dau=0 cuoi=9 chot=5 trai=4 i=4 phai=9
+  #14  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[9]  (10 ↔ 5)   | dau=0 cuoi=9 chot=5 trai=4 i=4 phai=9
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #15  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 5  →  SAI   | dau=0 cuoi=9 chot=5 trai=4 i=4 phai=8
+  #16  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > 5  →  SAI   | dau=0 cuoi=9 chot=5 trai=4 i=4 phai=8
+  #17  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=9 chot=5 trai=4 i=5 phai=8
+  #18  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 5  →  SAI   | dau=0 cuoi=9 chot=5 trai=4 i=5 phai=8
+  #19  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  6 > 5  →  ĐÚNG   | dau=0 cuoi=9 chot=5 trai=4 i=5 phai=8
+  #20  [leetcode.hpp dòng 42]  Đổi chỗ a[5] ↔ a[8]  (6 ↔ 9)   | dau=0 cuoi=9 chot=5 trai=4 i=5 phai=8
+        mảng: 1 2 3 4 5 9 7 8 6 10
+  #21  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 5  →  SAI   | dau=0 cuoi=9 chot=5 trai=4 i=5 phai=7
+  #22  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  9 > 5  →  ĐÚNG   | dau=0 cuoi=9 chot=5 trai=4 i=5 phai=7
+  #23  [leetcode.hpp dòng 42]  Đổi chỗ a[5] ↔ a[7]  (9 ↔ 8)   | dau=0 cuoi=9 chot=5 trai=4 i=5 phai=7
+        mảng: 1 2 3 4 5 8 7 9 6 10
+  #24  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 5  →  SAI   | dau=0 cuoi=9 chot=5 trai=4 i=5 phai=6
+  #25  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 5  →  ĐÚNG   | dau=0 cuoi=9 chot=5 trai=4 i=5 phai=6
+  #26  [leetcode.hpp dòng 42]  Đổi chỗ a[5] ↔ a[6]  (8 ↔ 7)   | dau=0 cuoi=9 chot=5 trai=4 i=5 phai=6
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #27  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 5  →  SAI   | dau=0 cuoi=9 chot=5 trai=4 i=5 phai=5
+  #28  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 5  →  ĐÚNG   | dau=0 cuoi=9 chot=5 trai=4 i=5 phai=5
+  #29  [leetcode.hpp dòng 42]  Đổi chỗ a[5] ↔ a[5]  (7 ↔ 7)   | dau=0 cuoi=9 chot=5 trai=4 i=5 phai=5
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #30  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  4 < 5  →  ĐÚNG   | dau=0 cuoi=9 chot=5 trai=4 i=5 phai=4
+  #31  [leetcode.hpp dòng 36]  Gọi quickSort(0, 3)
+  #32  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 3  →  ĐÚNG
+  #33  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=3 chot=1 trai=0 i=0 phai=3
+  #34  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 1  →  SAI   | dau=0 cuoi=3 chot=1 trai=0 i=0 phai=3
+  #35  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 1  →  SAI   | dau=0 cuoi=3 chot=1 trai=0 i=0 phai=3
+  #36  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=3 chot=1 trai=0 i=1 phai=3
+  #37  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 1  →  SAI   | dau=0 cuoi=3 chot=1 trai=0 i=1 phai=3
+  #38  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2 > 1  →  ĐÚNG   | dau=0 cuoi=3 chot=1 trai=0 i=1 phai=3
+  #39  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[3]  (2 ↔ 4)   | dau=0 cuoi=3 chot=1 trai=0 i=1 phai=3
+        mảng: 1 4 3 2 5 7 8 9 6 10
+  #40  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 1  →  SAI   | dau=0 cuoi=3 chot=1 trai=0 i=1 phai=2
+  #41  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 1  →  ĐÚNG   | dau=0 cuoi=3 chot=1 trai=0 i=1 phai=2
+  #42  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[2]  (4 ↔ 3)   | dau=0 cuoi=3 chot=1 trai=0 i=1 phai=2
+        mảng: 1 3 4 2 5 7 8 9 6 10
+  #43  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 1  →  SAI   | dau=0 cuoi=3 chot=1 trai=0 i=1 phai=1
+  #44  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 1  →  ĐÚNG   | dau=0 cuoi=3 chot=1 trai=0 i=1 phai=1
+  #45  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[1]  (3 ↔ 3)   | dau=0 cuoi=3 chot=1 trai=0 i=1 phai=1
+        mảng: 1 3 4 2 5 7 8 9 6 10
+  #46  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 3  →  ĐÚNG   | dau=0 cuoi=3 chot=1 trai=0 i=1 phai=0
+  #47  [leetcode.hpp dòng 36]  Gọi quickSort(0, -1)
+  #48  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #49  [leetcode.hpp dòng 36]  Xong quickSort(0, -1) — quay về nơi gọi
+  #50  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=1 cuoi=3 chot=1 trai=0 i=1 phai=0
+  #51  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  1 < 3  →  ĐÚNG
+  #52  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=1 cuoi=3 chot=2 trai=1 i=1 phai=3
+  #53  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 2  →  SAI   | dau=1 cuoi=3 chot=2 trai=1 i=1 phai=3
+  #54  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 2  →  ĐÚNG   | dau=1 cuoi=3 chot=2 trai=1 i=1 phai=3
+  #55  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[3]  (3 ↔ 2)   | dau=1 cuoi=3 chot=2 trai=1 i=1 phai=3
+        mảng: 1 2 4 3 5 7 8 9 6 10
+  #56  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 2  →  SAI   | dau=1 cuoi=3 chot=2 trai=1 i=1 phai=2
+  #57  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2 > 2  →  SAI   | dau=1 cuoi=3 chot=2 trai=1 i=1 phai=2
+  #58  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=1 cuoi=3 chot=2 trai=1 i=2 phai=2
+  #59  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 2  →  SAI   | dau=1 cuoi=3 chot=2 trai=1 i=2 phai=2
+  #60  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 2  →  ĐÚNG   | dau=1 cuoi=3 chot=2 trai=1 i=2 phai=2
+  #61  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[2]  (4 ↔ 4)   | dau=1 cuoi=3 chot=2 trai=1 i=2 phai=2
+        mảng: 1 2 4 3 5 7 8 9 6 10
+  #62  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 2  →  ĐÚNG   | dau=1 cuoi=3 chot=2 trai=1 i=2 phai=1
+  #63  [leetcode.hpp dòng 36]  Gọi quickSort(1, 0)
+  #64  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  1 < 0  →  SAI
+  #65  [leetcode.hpp dòng 36]  Xong quickSort(1, 0) — quay về nơi gọi
+  #66  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=2 cuoi=3 chot=2 trai=1 i=2 phai=1
+  #67  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 3  →  ĐÚNG
+  #68  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=2 cuoi=3 chot=3 trai=2 i=2 phai=3
+  #69  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 3  →  SAI   | dau=2 cuoi=3 chot=3 trai=2 i=2 phai=3
+  #70  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 3  →  ĐÚNG   | dau=2 cuoi=3 chot=3 trai=2 i=2 phai=3
+  #71  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[3]  (4 ↔ 3)   | dau=2 cuoi=3 chot=3 trai=2 i=2 phai=3
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #72  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 3  →  SAI   | dau=2 cuoi=3 chot=3 trai=2 i=2 phai=2
+  #73  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 3  →  SAI   | dau=2 cuoi=3 chot=3 trai=2 i=2 phai=2
+  #74  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=2 cuoi=3 chot=3 trai=2 i=3 phai=2
+  #75  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=2 cuoi=3 chot=3 trai=2 i=3 phai=2
+  #76  [leetcode.hpp dòng 36]  Gọi quickSort(2, 1)
+  #77  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 1  →  SAI
+  #78  [leetcode.hpp dòng 36]  Xong quickSort(2, 1) — quay về nơi gọi
+  #79  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=3 cuoi=3 chot=3 trai=2 i=3 phai=2
+  #80  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 3  →  SAI
+  #81  [leetcode.hpp dòng 36]  Xong quickSort(0, 3) — quay về nơi gọi
+  #82  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=5 cuoi=9 chot=5 trai=4 i=5 phai=4
+  #83  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 9  →  ĐÚNG
+  #84  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=5 cuoi=9 chot=10 trai=5 i=5 phai=9
+  #85  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 10  →  ĐÚNG   | dau=5 cuoi=9 chot=10 trai=5 i=5 phai=9
+  #86  [leetcode.hpp dòng 41]  Đổi chỗ a[5] ↔ a[5]  (7 ↔ 7)   | dau=5 cuoi=9 chot=10 trai=5 i=5 phai=9
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #87  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 10  →  ĐÚNG   | dau=5 cuoi=9 chot=10 trai=6 i=6 phai=9
+  #88  [leetcode.hpp dòng 41]  Đổi chỗ a[6] ↔ a[6]  (8 ↔ 8)   | dau=5 cuoi=9 chot=10 trai=6 i=6 phai=9
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #89  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 10  →  ĐÚNG   | dau=5 cuoi=9 chot=10 trai=7 i=7 phai=9
+  #90  [leetcode.hpp dòng 41]  Đổi chỗ a[7] ↔ a[7]  (9 ↔ 9)   | dau=5 cuoi=9 chot=10 trai=7 i=7 phai=9
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #91  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 10  →  ĐÚNG   | dau=5 cuoi=9 chot=10 trai=8 i=8 phai=9
+  #92  [leetcode.hpp dòng 41]  Đổi chỗ a[8] ↔ a[8]  (6 ↔ 6)   | dau=5 cuoi=9 chot=10 trai=8 i=8 phai=9
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #93  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < 10  →  SAI   | dau=5 cuoi=9 chot=10 trai=9 i=9 phai=9
+  #94  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  10 > 10  →  SAI   | dau=5 cuoi=9 chot=10 trai=9 i=9 phai=9
+  #95  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=5 cuoi=9 chot=10 trai=9 i=10 phai=9
+  #96  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  4 < 0  →  SAI   | dau=5 cuoi=9 chot=10 trai=9 i=10 phai=9
+  #97  [leetcode.hpp dòng 36]  Gọi quickSort(10, 9)
+  #98  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  10 < 9  →  SAI
+  #99  [leetcode.hpp dòng 36]  Xong quickSort(10, 9) — quay về nơi gọi
+  #100  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=5 cuoi=8 chot=10 trai=9 i=10 phai=9
+  #101  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 8  →  ĐÚNG
+  #102  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=5 cuoi=8 chot=8 trai=5 i=5 phai=8
+  #103  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 8  →  ĐÚNG   | dau=5 cuoi=8 chot=8 trai=5 i=5 phai=8
+  #104  [leetcode.hpp dòng 41]  Đổi chỗ a[5] ↔ a[5]  (7 ↔ 7)   | dau=5 cuoi=8 chot=8 trai=5 i=5 phai=8
+        mảng: 1 2 3 4 5 7 8 9 6 10
+  #105  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 8  →  SAI   | dau=5 cuoi=8 chot=8 trai=6 i=6 phai=8
+  #106  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 8  →  SAI   | dau=5 cuoi=8 chot=8 trai=6 i=6 phai=8
+  #107  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=5 cuoi=8 chot=8 trai=6 i=7 phai=8
+  #108  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 8  →  SAI   | dau=5 cuoi=8 chot=8 trai=6 i=7 phai=8
+  #109  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  9 > 8  →  ĐÚNG   | dau=5 cuoi=8 chot=8 trai=6 i=7 phai=8
+  #110  [leetcode.hpp dòng 42]  Đổi chỗ a[7] ↔ a[8]  (9 ↔ 6)   | dau=5 cuoi=8 chot=8 trai=6 i=7 phai=8
+        mảng: 1 2 3 4 5 7 8 6 9 10
+  #111  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 8  →  ĐÚNG   | dau=5 cuoi=8 chot=8 trai=6 i=7 phai=7
+  #112  [leetcode.hpp dòng 41]  Đổi chỗ a[6] ↔ a[7]  (8 ↔ 6)   | dau=5 cuoi=8 chot=8 trai=6 i=7 phai=7
+        mảng: 1 2 3 4 5 7 6 8 9 10
+  #113  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  2 < 1  →  SAI   | dau=5 cuoi=8 chot=8 trai=7 i=8 phai=7
+  #114  [leetcode.hpp dòng 36]  Gọi quickSort(8, 8)
+  #115  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  8 < 8  →  SAI
+  #116  [leetcode.hpp dòng 36]  Xong quickSort(8, 8) — quay về nơi gọi
+  #117  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=5 cuoi=6 chot=8 trai=7 i=8 phai=7
+  #118  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 6  →  ĐÚNG
+  #119  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=5 cuoi=6 chot=6 trai=5 i=5 phai=6
+  #120  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 6  →  SAI   | dau=5 cuoi=6 chot=6 trai=5 i=5 phai=6
+  #121  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 6  →  ĐÚNG   | dau=5 cuoi=6 chot=6 trai=5 i=5 phai=6
+  #122  [leetcode.hpp dòng 42]  Đổi chỗ a[5] ↔ a[6]  (7 ↔ 6)   | dau=5 cuoi=6 chot=6 trai=5 i=5 phai=6
+        mảng: 1 2 3 4 5 6 7 8 9 10
+  #123  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 6  →  SAI   | dau=5 cuoi=6 chot=6 trai=5 i=5 phai=5
+  #124  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  6 > 6  →  SAI   | dau=5 cuoi=6 chot=6 trai=5 i=5 phai=5
+  #125  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=5 cuoi=6 chot=6 trai=5 i=6 phai=5
+  #126  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=5 cuoi=6 chot=6 trai=5 i=6 phai=5
+  #127  [leetcode.hpp dòng 36]  Gọi quickSort(5, 4)
+  #128  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 4  →  SAI
+  #129  [leetcode.hpp dòng 36]  Xong quickSort(5, 4) — quay về nơi gọi
+  #130  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=6 cuoi=6 chot=6 trai=5 i=6 phai=5
+  #131  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  6 < 6  →  SAI
+  #132  [leetcode.hpp dòng 36]  Xong quickSort(0, 9) — quay về nơi gọi
+  #133  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9 10
+------------------------------------------------------------------------
+Trường hợp: Tăng rồi giảm  [hinh_nui]
+Đầu vào : 1 3 5 7 9 8 6 4 2
+Đầu ra  : 1 2 3 4 5 6 7 8 9
+Đáp án  : 1 2 3 4 5 6 7 8 9
+Kết luận: ĐÚNG
+So sánh = 42 ; Ghi mảng = 36 ; Lời gọi đệ quy = 6 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 8)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 8  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=8 chot=3 trai=0 i=0 phai=8
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 3  →  ĐÚNG   | dau=0 cuoi=8 chot=3 trai=0 i=0 phai=8
+  #5  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | dau=0 cuoi=8 chot=3 trai=0 i=0 phai=8
+        mảng: 1 3 5 7 9 8 6 4 2
+  #6  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 3  →  SAI   | dau=0 cuoi=8 chot=3 trai=1 i=1 phai=8
+  #7  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 3  →  SAI   | dau=0 cuoi=8 chot=3 trai=1 i=1 phai=8
+  #8  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=8 chot=3 trai=1 i=2 phai=8
+  #9  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 3  →  SAI   | dau=0 cuoi=8 chot=3 trai=1 i=2 phai=8
+  #10  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > 3  →  ĐÚNG   | dau=0 cuoi=8 chot=3 trai=1 i=2 phai=8
+  #11  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[8]  (5 ↔ 2)   | dau=0 cuoi=8 chot=3 trai=1 i=2 phai=8
+        mảng: 1 3 2 7 9 8 6 4 5
+  #12  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 3  →  ĐÚNG   | dau=0 cuoi=8 chot=3 trai=1 i=2 phai=7
+  #13  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[2]  (3 ↔ 2)   | dau=0 cuoi=8 chot=3 trai=1 i=2 phai=7
+        mảng: 1 2 3 7 9 8 6 4 5
+  #14  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 3  →  SAI   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=7
+  #15  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 3  →  ĐÚNG   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=7
+  #16  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[7]  (7 ↔ 4)   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=7
+        mảng: 1 2 3 4 9 8 6 7 5
+  #17  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 3  →  SAI   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=6
+  #18  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 3  →  ĐÚNG   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=6
+  #19  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[6]  (4 ↔ 6)   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=6
+        mảng: 1 2 3 6 9 8 4 7 5
+  #20  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 3  →  SAI   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=5
+  #21  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  6 > 3  →  ĐÚNG   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=5
+  #22  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[5]  (6 ↔ 8)   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=5
+        mảng: 1 2 3 8 9 6 4 7 5
+  #23  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 3  →  SAI   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=4
+  #24  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 3  →  ĐÚNG   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=4
+  #25  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[4]  (8 ↔ 9)   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=4
+        mảng: 1 2 3 9 8 6 4 7 5
+  #26  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 3  →  SAI   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=3
+  #27  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  9 > 3  →  ĐÚNG   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=3
+  #28  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[3]  (9 ↔ 9)   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=3
+        mảng: 1 2 3 9 8 6 4 7 5
+  #29  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  2 < 6  →  ĐÚNG   | dau=0 cuoi=8 chot=3 trai=2 i=3 phai=2
+  #30  [leetcode.hpp dòng 36]  Gọi quickSort(0, 1)
+  #31  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 1  →  ĐÚNG
+  #32  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=1
+  #33  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 1  →  SAI   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=1
+  #34  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 1  →  SAI   | dau=0 cuoi=1 chot=1 trai=0 i=0 phai=1
+  #35  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=1 chot=1 trai=0 i=1 phai=1
+  #36  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 1  →  SAI   | dau=0 cuoi=1 chot=1 trai=0 i=1 phai=1
+  #37  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2 > 1  →  ĐÚNG   | dau=0 cuoi=1 chot=1 trai=0 i=1 phai=1
+  #38  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[1]  (2 ↔ 2)   | dau=0 cuoi=1 chot=1 trai=0 i=1 phai=1
+        mảng: 1 2 3 9 8 6 4 7 5
+  #39  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=0 cuoi=1 chot=1 trai=0 i=1 phai=0
+  #40  [leetcode.hpp dòng 36]  Gọi quickSort(0, -1)
+  #41  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #42  [leetcode.hpp dòng 36]  Xong quickSort(0, -1) — quay về nơi gọi
+  #43  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=1 cuoi=1 chot=1 trai=0 i=1 phai=0
+  #44  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  1 < 1  →  SAI
+  #45  [leetcode.hpp dòng 36]  Xong quickSort(0, 1) — quay về nơi gọi
+  #46  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=3 cuoi=8 chot=3 trai=2 i=3 phai=2
+  #47  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 8  →  ĐÚNG
+  #48  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=3 cuoi=8 chot=5 trai=3 i=3 phai=8
+  #49  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 5  →  SAI   | dau=3 cuoi=8 chot=5 trai=3 i=3 phai=8
+  #50  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  9 > 5  →  ĐÚNG   | dau=3 cuoi=8 chot=5 trai=3 i=3 phai=8
+  #51  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[8]  (9 ↔ 5)   | dau=3 cuoi=8 chot=5 trai=3 i=3 phai=8
+        mảng: 1 2 3 5 8 6 4 7 9
+  #52  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 5  →  SAI   | dau=3 cuoi=8 chot=5 trai=3 i=3 phai=7
+  #53  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > 5  →  SAI   | dau=3 cuoi=8 chot=5 trai=3 i=3 phai=7
+  #54  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=3 cuoi=8 chot=5 trai=3 i=4 phai=7
+  #55  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 5  →  SAI   | dau=3 cuoi=8 chot=5 trai=3 i=4 phai=7
+  #56  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 5  →  ĐÚNG   | dau=3 cuoi=8 chot=5 trai=3 i=4 phai=7
+  #57  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[7]  (8 ↔ 7)   | dau=3 cuoi=8 chot=5 trai=3 i=4 phai=7
+        mảng: 1 2 3 5 7 6 4 8 9
+  #58  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 5  →  SAI   | dau=3 cuoi=8 chot=5 trai=3 i=4 phai=6
+  #59  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 5  →  ĐÚNG   | dau=3 cuoi=8 chot=5 trai=3 i=4 phai=6
+  #60  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[6]  (7 ↔ 4)   | dau=3 cuoi=8 chot=5 trai=3 i=4 phai=6
+        mảng: 1 2 3 5 4 6 7 8 9
+  #61  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 5  →  ĐÚNG   | dau=3 cuoi=8 chot=5 trai=3 i=4 phai=5
+  #62  [leetcode.hpp dòng 41]  Đổi chỗ a[3] ↔ a[4]  (5 ↔ 4)   | dau=3 cuoi=8 chot=5 trai=3 i=4 phai=5
+        mảng: 1 2 3 4 5 6 7 8 9
+  #63  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 5  →  SAI   | dau=3 cuoi=8 chot=5 trai=4 i=5 phai=5
+  #64  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  6 > 5  →  ĐÚNG   | dau=3 cuoi=8 chot=5 trai=4 i=5 phai=5
+  #65  [leetcode.hpp dòng 42]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | dau=3 cuoi=8 chot=5 trai=4 i=5 phai=5
+        mảng: 1 2 3 4 5 6 7 8 9
+  #66  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 4  →  ĐÚNG   | dau=3 cuoi=8 chot=5 trai=4 i=5 phai=4
+  #67  [leetcode.hpp dòng 36]  Gọi quickSort(3, 3)
+  #68  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 3  →  SAI
+  #69  [leetcode.hpp dòng 36]  Xong quickSort(3, 3) — quay về nơi gọi
+  #70  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=5 cuoi=8 chot=5 trai=4 i=5 phai=4
+  #71  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 8  →  ĐÚNG
+  #72  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=5 cuoi=8 chot=7 trai=5 i=5 phai=8
+  #73  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 7  →  ĐÚNG   | dau=5 cuoi=8 chot=7 trai=5 i=5 phai=8
+  #74  [leetcode.hpp dòng 41]  Đổi chỗ a[5] ↔ a[5]  (6 ↔ 6)   | dau=5 cuoi=8 chot=7 trai=5 i=5 phai=8
+        mảng: 1 2 3 4 5 6 7 8 9
+  #75  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 7  →  SAI   | dau=5 cuoi=8 chot=7 trai=6 i=6 phai=8
+  #76  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 7  →  SAI   | dau=5 cuoi=8 chot=7 trai=6 i=6 phai=8
+  #77  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=5 cuoi=8 chot=7 trai=6 i=7 phai=8
+  #78  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 7  →  SAI   | dau=5 cuoi=8 chot=7 trai=6 i=7 phai=8
+  #79  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 7  →  ĐÚNG   | dau=5 cuoi=8 chot=7 trai=6 i=7 phai=8
+  #80  [leetcode.hpp dòng 42]  Đổi chỗ a[7] ↔ a[8]  (8 ↔ 9)   | dau=5 cuoi=8 chot=7 trai=6 i=7 phai=8
+        mảng: 1 2 3 4 5 6 7 9 8
+  #81  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 7  →  SAI   | dau=5 cuoi=8 chot=7 trai=6 i=7 phai=7
+  #82  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  9 > 7  →  ĐÚNG   | dau=5 cuoi=8 chot=7 trai=6 i=7 phai=7
+  #83  [leetcode.hpp dòng 42]  Đổi chỗ a[7] ↔ a[7]  (9 ↔ 9)   | dau=5 cuoi=8 chot=7 trai=6 i=7 phai=7
+        mảng: 1 2 3 4 5 6 7 9 8
+  #84  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 2  →  ĐÚNG   | dau=5 cuoi=8 chot=7 trai=6 i=7 phai=6
+  #85  [leetcode.hpp dòng 36]  Gọi quickSort(5, 5)
+  #86  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 5  →  SAI
+  #87  [leetcode.hpp dòng 36]  Xong quickSort(5, 5) — quay về nơi gọi
+  #88  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=7 cuoi=8 chot=7 trai=6 i=7 phai=6
+  #89  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 8  →  ĐÚNG
+  #90  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=7 cuoi=8 chot=8 trai=7 i=7 phai=8
+  #91  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 8  →  SAI   | dau=7 cuoi=8 chot=8 trai=7 i=7 phai=8
+  #92  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  9 > 8  →  ĐÚNG   | dau=7 cuoi=8 chot=8 trai=7 i=7 phai=8
+  #93  [leetcode.hpp dòng 42]  Đổi chỗ a[7] ↔ a[8]  (9 ↔ 8)   | dau=7 cuoi=8 chot=8 trai=7 i=7 phai=8
+        mảng: 1 2 3 4 5 6 7 8 9
+  #94  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 8  →  SAI   | dau=7 cuoi=8 chot=8 trai=7 i=7 phai=7
+  #95  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 8  →  SAI   | dau=7 cuoi=8 chot=8 trai=7 i=7 phai=7
+  #96  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=7 cuoi=8 chot=8 trai=7 i=8 phai=7
+  #97  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=7 cuoi=8 chot=8 trai=7 i=8 phai=7
+  #98  [leetcode.hpp dòng 36]  Gọi quickSort(7, 6)
+  #99  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 6  →  SAI
+  #100  [leetcode.hpp dòng 36]  Xong quickSort(7, 6) — quay về nơi gọi
+  #101  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=8 cuoi=8 chot=8 trai=7 i=8 phai=7
+  #102  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  8 < 8  →  SAI
+  #103  [leetcode.hpp dòng 36]  Xong quickSort(0, 8) — quay về nơi gọi
+  #104  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8 9
+------------------------------------------------------------------------
+Trường hợp: Răng cưa  [rang_cua]
+Đầu vào : 1 5 2 6 3 7 4 8
+Đầu ra  : 1 2 3 4 5 6 7 8
+Đáp án  : 1 2 3 4 5 6 7 8
+Kết luận: ĐÚNG
+So sánh = 32 ; Ghi mảng = 28 ; Lời gọi đệ quy = 6 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 7)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 7  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=7 chot=5 trai=0 i=0 phai=7
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 5  →  ĐÚNG   | dau=0 cuoi=7 chot=5 trai=0 i=0 phai=7
+  #5  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | dau=0 cuoi=7 chot=5 trai=0 i=0 phai=7
+        mảng: 1 5 2 6 3 7 4 8
+  #6  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 5  →  SAI   | dau=0 cuoi=7 chot=5 trai=1 i=1 phai=7
+  #7  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > 5  →  SAI   | dau=0 cuoi=7 chot=5 trai=1 i=1 phai=7
+  #8  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=5 trai=1 i=2 phai=7
+  #9  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 5  →  ĐÚNG   | dau=0 cuoi=7 chot=5 trai=1 i=2 phai=7
+  #10  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[2]  (5 ↔ 2)   | dau=0 cuoi=7 chot=5 trai=1 i=2 phai=7
+        mảng: 1 2 5 6 3 7 4 8
+  #11  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 5  →  SAI   | dau=0 cuoi=7 chot=5 trai=2 i=3 phai=7
+  #12  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  6 > 5  →  ĐÚNG   | dau=0 cuoi=7 chot=5 trai=2 i=3 phai=7
+  #13  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[7]  (6 ↔ 8)   | dau=0 cuoi=7 chot=5 trai=2 i=3 phai=7
+        mảng: 1 2 5 8 3 7 4 6
+  #14  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 5  →  SAI   | dau=0 cuoi=7 chot=5 trai=2 i=3 phai=6
+  #15  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 5  →  ĐÚNG   | dau=0 cuoi=7 chot=5 trai=2 i=3 phai=6
+  #16  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[6]  (8 ↔ 4)   | dau=0 cuoi=7 chot=5 trai=2 i=3 phai=6
+        mảng: 1 2 5 4 3 7 8 6
+  #17  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 5  →  ĐÚNG   | dau=0 cuoi=7 chot=5 trai=2 i=3 phai=5
+  #18  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[3]  (5 ↔ 4)   | dau=0 cuoi=7 chot=5 trai=2 i=3 phai=5
+        mảng: 1 2 4 5 3 7 8 6
+  #19  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 5  →  ĐÚNG   | dau=0 cuoi=7 chot=5 trai=3 i=4 phai=5
+  #20  [leetcode.hpp dòng 41]  Đổi chỗ a[3] ↔ a[4]  (5 ↔ 3)   | dau=0 cuoi=7 chot=5 trai=3 i=4 phai=5
+        mảng: 1 2 4 3 5 7 8 6
+  #21  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 5  →  SAI   | dau=0 cuoi=7 chot=5 trai=4 i=5 phai=5
+  #22  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 5  →  ĐÚNG   | dau=0 cuoi=7 chot=5 trai=4 i=5 phai=5
+  #23  [leetcode.hpp dòng 42]  Đổi chỗ a[5] ↔ a[5]  (7 ↔ 7)   | dau=0 cuoi=7 chot=5 trai=4 i=5 phai=5
+        mảng: 1 2 4 3 5 7 8 6
+  #24  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  4 < 3  →  SAI   | dau=0 cuoi=7 chot=5 trai=4 i=5 phai=4
+  #25  [leetcode.hpp dòng 36]  Gọi quickSort(5, 7)
+  #26  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 7  →  ĐÚNG
+  #27  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=5 cuoi=7 chot=6 trai=5 i=5 phai=7
+  #28  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 6  →  SAI   | dau=5 cuoi=7 chot=6 trai=5 i=5 phai=7
+  #29  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 6  →  ĐÚNG   | dau=5 cuoi=7 chot=6 trai=5 i=5 phai=7
+  #30  [leetcode.hpp dòng 42]  Đổi chỗ a[5] ↔ a[7]  (7 ↔ 6)   | dau=5 cuoi=7 chot=6 trai=5 i=5 phai=7
+        mảng: 1 2 4 3 5 6 8 7
+  #31  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  6 < 6  →  SAI   | dau=5 cuoi=7 chot=6 trai=5 i=5 phai=6
+  #32  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  6 > 6  →  SAI   | dau=5 cuoi=7 chot=6 trai=5 i=5 phai=6
+  #33  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=5 cuoi=7 chot=6 trai=5 i=6 phai=6
+  #34  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 6  →  SAI   | dau=5 cuoi=7 chot=6 trai=5 i=6 phai=6
+  #35  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 6  →  ĐÚNG   | dau=5 cuoi=7 chot=6 trai=5 i=6 phai=6
+  #36  [leetcode.hpp dòng 42]  Đổi chỗ a[6] ↔ a[6]  (8 ↔ 8)   | dau=5 cuoi=7 chot=6 trai=5 i=6 phai=6
+        mảng: 1 2 4 3 5 6 8 7
+  #37  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 2  →  ĐÚNG   | dau=5 cuoi=7 chot=6 trai=5 i=6 phai=5
+  #38  [leetcode.hpp dòng 36]  Gọi quickSort(5, 4)
+  #39  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 4  →  SAI
+  #40  [leetcode.hpp dòng 36]  Xong quickSort(5, 4) — quay về nơi gọi
+  #41  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=6 cuoi=7 chot=6 trai=5 i=6 phai=5
+  #42  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  6 < 7  →  ĐÚNG
+  #43  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=6 cuoi=7 chot=7 trai=6 i=6 phai=7
+  #44  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 7  →  SAI   | dau=6 cuoi=7 chot=7 trai=6 i=6 phai=7
+  #45  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 7  →  ĐÚNG   | dau=6 cuoi=7 chot=7 trai=6 i=6 phai=7
+  #46  [leetcode.hpp dòng 42]  Đổi chỗ a[6] ↔ a[7]  (8 ↔ 7)   | dau=6 cuoi=7 chot=7 trai=6 i=6 phai=7
+        mảng: 1 2 4 3 5 6 7 8
+  #47  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 7  →  SAI   | dau=6 cuoi=7 chot=7 trai=6 i=6 phai=6
+  #48  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 7  →  SAI   | dau=6 cuoi=7 chot=7 trai=6 i=6 phai=6
+  #49  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=6 cuoi=7 chot=7 trai=6 i=7 phai=6
+  #50  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=6 cuoi=7 chot=7 trai=6 i=7 phai=6
+  #51  [leetcode.hpp dòng 36]  Gọi quickSort(6, 5)
+  #52  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  6 < 5  →  SAI
+  #53  [leetcode.hpp dòng 36]  Xong quickSort(6, 5) — quay về nơi gọi
+  #54  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=7 cuoi=7 chot=7 trai=6 i=7 phai=6
+  #55  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 7  →  SAI
+  #56  [leetcode.hpp dòng 36]  Xong quickSort(5, 7) — quay về nơi gọi
+  #57  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=3 chot=5 trai=4 i=5 phai=4
+  #58  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 3  →  ĐÚNG
+  #59  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=3 chot=2 trai=0 i=0 phai=3
+  #60  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 2  →  ĐÚNG   | dau=0 cuoi=3 chot=2 trai=0 i=0 phai=3
+  #61  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | dau=0 cuoi=3 chot=2 trai=0 i=0 phai=3
+        mảng: 1 2 4 3 5 6 7 8
+  #62  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 2  →  SAI   | dau=0 cuoi=3 chot=2 trai=1 i=1 phai=3
+  #63  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2 > 2  →  SAI   | dau=0 cuoi=3 chot=2 trai=1 i=1 phai=3
+  #64  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=3
+  #65  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 2  →  SAI   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=3
+  #66  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 2  →  ĐÚNG   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=3
+  #67  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[3]  (4 ↔ 3)   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=3
+        mảng: 1 2 3 4 5 6 7 8
+  #68  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 2  →  SAI   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=2
+  #69  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 2  →  ĐÚNG   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=2
+  #70  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=2
+        mảng: 1 2 3 4 5 6 7 8
+  #71  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 2  →  ĐÚNG   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=1
+  #72  [leetcode.hpp dòng 36]  Gọi quickSort(0, 0)
+  #73  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #74  [leetcode.hpp dòng 36]  Xong quickSort(0, 0) — quay về nơi gọi
+  #75  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=2 cuoi=3 chot=2 trai=1 i=2 phai=1
+  #76  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 3  →  ĐÚNG
+  #77  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=2 cuoi=3 chot=4 trai=2 i=2 phai=3
+  #78  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 4  →  ĐÚNG   | dau=2 cuoi=3 chot=4 trai=2 i=2 phai=3
+  #79  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[2]  (3 ↔ 3)   | dau=2 cuoi=3 chot=4 trai=2 i=2 phai=3
+        mảng: 1 2 3 4 5 6 7 8
+  #80  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 4  →  SAI   | dau=2 cuoi=3 chot=4 trai=3 i=3 phai=3
+  #81  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 4  →  SAI   | dau=2 cuoi=3 chot=4 trai=3 i=3 phai=3
+  #82  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=2 cuoi=3 chot=4 trai=3 i=4 phai=3
+  #83  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 0  →  SAI   | dau=2 cuoi=3 chot=4 trai=3 i=4 phai=3
+  #84  [leetcode.hpp dòng 36]  Gọi quickSort(4, 3)
+  #85  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 3  →  SAI
+  #86  [leetcode.hpp dòng 36]  Xong quickSort(4, 3) — quay về nơi gọi
+  #87  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=2 cuoi=2 chot=4 trai=3 i=4 phai=3
+  #88  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 2  →  SAI
+  #89  [leetcode.hpp dòng 36]  Xong quickSort(0, 7) — quay về nơi gọi
+  #90  Kết thúc. Kết quả: 1 2 3 4 5 6 7 8
+------------------------------------------------------------------------
+Trường hợp: Ví dụ Hoare trong báo cáo  [hoare_mau]
+Đầu vào : 8 3 5 1 9 2 7
+Đầu ra  : 1 2 3 5 7 8 9
+Đáp án  : 1 2 3 5 7 8 9
+Kết luận: ĐÚNG
+So sánh = 26 ; Ghi mảng = 22 ; Lời gọi đệ quy = 5 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 6)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 6  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=6 chot=5 trai=0 i=0 phai=6
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 5  →  SAI   | dau=0 cuoi=6 chot=5 trai=0 i=0 phai=6
+  #5  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 5  →  ĐÚNG   | dau=0 cuoi=6 chot=5 trai=0 i=0 phai=6
+  #6  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[6]  (8 ↔ 7)   | dau=0 cuoi=6 chot=5 trai=0 i=0 phai=6
+        mảng: 7 3 5 1 9 2 8
+  #7  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 5  →  SAI   | dau=0 cuoi=6 chot=5 trai=0 i=0 phai=5
+  #8  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  7 > 5  →  ĐÚNG   | dau=0 cuoi=6 chot=5 trai=0 i=0 phai=5
+  #9  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[5]  (7 ↔ 2)   | dau=0 cuoi=6 chot=5 trai=0 i=0 phai=5
+        mảng: 2 3 5 1 9 7 8
+  #10  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 5  →  ĐÚNG   | dau=0 cuoi=6 chot=5 trai=0 i=0 phai=4
+  #11  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (2 ↔ 2)   | dau=0 cuoi=6 chot=5 trai=0 i=0 phai=4
+        mảng: 2 3 5 1 9 7 8
+  #12  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 5  →  ĐÚNG   | dau=0 cuoi=6 chot=5 trai=1 i=1 phai=4
+  #13  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[1]  (3 ↔ 3)   | dau=0 cuoi=6 chot=5 trai=1 i=1 phai=4
+        mảng: 2 3 5 1 9 7 8
+  #14  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 5  →  SAI   | dau=0 cuoi=6 chot=5 trai=2 i=2 phai=4
+  #15  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > 5  →  SAI   | dau=0 cuoi=6 chot=5 trai=2 i=2 phai=4
+  #16  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=6 chot=5 trai=2 i=3 phai=4
+  #17  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 5  →  ĐÚNG   | dau=0 cuoi=6 chot=5 trai=2 i=3 phai=4
+  #18  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[3]  (5 ↔ 1)   | dau=0 cuoi=6 chot=5 trai=2 i=3 phai=4
+        mảng: 2 3 1 5 9 7 8
+  #19  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 5  →  SAI   | dau=0 cuoi=6 chot=5 trai=3 i=4 phai=4
+  #20  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  9 > 5  →  ĐÚNG   | dau=0 cuoi=6 chot=5 trai=3 i=4 phai=4
+  #21  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[4]  (9 ↔ 9)   | dau=0 cuoi=6 chot=5 trai=3 i=4 phai=4
+        mảng: 2 3 1 5 9 7 8
+  #22  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  3 < 3  →  SAI   | dau=0 cuoi=6 chot=5 trai=3 i=4 phai=3
+  #23  [leetcode.hpp dòng 36]  Gọi quickSort(4, 6)
+  #24  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 6  →  ĐÚNG
+  #25  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=4 cuoi=6 chot=8 trai=4 i=4 phai=6
+  #26  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  9 < 8  →  SAI   | dau=4 cuoi=6 chot=8 trai=4 i=4 phai=6
+  #27  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  9 > 8  →  ĐÚNG   | dau=4 cuoi=6 chot=8 trai=4 i=4 phai=6
+  #28  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[6]  (9 ↔ 8)   | dau=4 cuoi=6 chot=8 trai=4 i=4 phai=6
+        mảng: 2 3 1 5 8 7 9
+  #29  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  8 < 8  →  SAI   | dau=4 cuoi=6 chot=8 trai=4 i=4 phai=5
+  #30  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  8 > 8  →  SAI   | dau=4 cuoi=6 chot=8 trai=4 i=4 phai=5
+  #31  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=4 cuoi=6 chot=8 trai=4 i=5 phai=5
+  #32  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  7 < 8  →  ĐÚNG   | dau=4 cuoi=6 chot=8 trai=4 i=5 phai=5
+  #33  [leetcode.hpp dòng 41]  Đổi chỗ a[4] ↔ a[5]  (8 ↔ 7)   | dau=4 cuoi=6 chot=8 trai=4 i=5 phai=5
+        mảng: 2 3 1 5 7 8 9
+  #34  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 1  →  SAI   | dau=4 cuoi=6 chot=8 trai=5 i=6 phai=5
+  #35  [leetcode.hpp dòng 36]  Gọi quickSort(6, 6)
+  #36  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  6 < 6  →  SAI
+  #37  [leetcode.hpp dòng 36]  Xong quickSort(6, 6) — quay về nơi gọi
+  #38  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=4 cuoi=4 chot=8 trai=5 i=6 phai=5
+  #39  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 4  →  SAI
+  #40  [leetcode.hpp dòng 36]  Xong quickSort(4, 6) — quay về nơi gọi
+  #41  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=2 chot=5 trai=3 i=4 phai=3
+  #42  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 2  →  ĐÚNG
+  #43  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=2
+  #44  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 1  →  SAI   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=2
+  #45  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2 > 1  →  ĐÚNG   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=2
+  #46  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[2]  (2 ↔ 1)   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=2
+        mảng: 1 3 2 5 7 8 9
+  #47  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 1  →  SAI   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=1
+  #48  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  1 > 1  →  SAI   | dau=0 cuoi=2 chot=1 trai=0 i=0 phai=1
+  #49  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=2 chot=1 trai=0 i=1 phai=1
+  #50  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 1  →  SAI   | dau=0 cuoi=2 chot=1 trai=0 i=1 phai=1
+  #51  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 1  →  ĐÚNG   | dau=0 cuoi=2 chot=1 trai=0 i=1 phai=1
+  #52  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[1]  (3 ↔ 3)   | dau=0 cuoi=2 chot=1 trai=0 i=1 phai=1
+        mảng: 1 3 2 5 7 8 9
+  #53  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 2  →  ĐÚNG   | dau=0 cuoi=2 chot=1 trai=0 i=1 phai=0
+  #54  [leetcode.hpp dòng 36]  Gọi quickSort(0, -1)
+  #55  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #56  [leetcode.hpp dòng 36]  Xong quickSort(0, -1) — quay về nơi gọi
+  #57  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=1 cuoi=2 chot=1 trai=0 i=1 phai=0
+  #58  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  1 < 2  →  ĐÚNG
+  #59  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=1 cuoi=2 chot=2 trai=1 i=1 phai=2
+  #60  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  3 < 2  →  SAI   | dau=1 cuoi=2 chot=2 trai=1 i=1 phai=2
+  #61  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  3 > 2  →  ĐÚNG   | dau=1 cuoi=2 chot=2 trai=1 i=1 phai=2
+  #62  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[2]  (3 ↔ 2)   | dau=1 cuoi=2 chot=2 trai=1 i=1 phai=2
+        mảng: 1 2 3 5 7 8 9
+  #63  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 2  →  SAI   | dau=1 cuoi=2 chot=2 trai=1 i=1 phai=1
+  #64  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2 > 2  →  SAI   | dau=1 cuoi=2 chot=2 trai=1 i=1 phai=1
+  #65  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=1 cuoi=2 chot=2 trai=1 i=2 phai=1
+  #66  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=1 cuoi=2 chot=2 trai=1 i=2 phai=1
+  #67  [leetcode.hpp dòng 36]  Gọi quickSort(1, 0)
+  #68  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  1 < 0  →  SAI
+  #69  [leetcode.hpp dòng 36]  Xong quickSort(1, 0) — quay về nơi gọi
+  #70  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=2 cuoi=2 chot=2 trai=1 i=2 phai=1
+  #71  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 2  →  SAI
+  #72  [leetcode.hpp dòng 36]  Xong quickSort(0, 6) — quay về nơi gọi
+  #73  Kết thúc. Kết quả: 1 2 3 5 7 8 9
+------------------------------------------------------------------------
+Trường hợp: Ví dụ MergeSort / HeapSort  [mau_4]
+Đầu vào : 5 2 4 1
+Đầu ra  : 1 2 4 5
+Đáp án  : 1 2 4 5
+Kết luận: ĐÚNG
+So sánh = 11 ; Ghi mảng = 8 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 3)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 3  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=3 chot=2 trai=0 i=0 phai=3
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 2  →  SAI   | dau=0 cuoi=3 chot=2 trai=0 i=0 phai=3
+  #5  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > 2  →  ĐÚNG   | dau=0 cuoi=3 chot=2 trai=0 i=0 phai=3
+  #6  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[3]  (5 ↔ 1)   | dau=0 cuoi=3 chot=2 trai=0 i=0 phai=3
+        mảng: 1 2 4 5
+  #7  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  1 < 2  →  ĐÚNG   | dau=0 cuoi=3 chot=2 trai=0 i=0 phai=2
+  #8  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (1 ↔ 1)   | dau=0 cuoi=3 chot=2 trai=0 i=0 phai=2
+        mảng: 1 2 4 5
+  #9  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  2 < 2  →  SAI   | dau=0 cuoi=3 chot=2 trai=1 i=1 phai=2
+  #10  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  2 > 2  →  SAI   | dau=0 cuoi=3 chot=2 trai=1 i=1 phai=2
+  #11  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=2
+  #12  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 2  →  SAI   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=2
+  #13  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 2  →  ĐÚNG   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=2
+  #14  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[2]  (4 ↔ 4)   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=2
+        mảng: 1 2 4 5
+  #15  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 2  →  ĐÚNG   | dau=0 cuoi=3 chot=2 trai=1 i=2 phai=1
+  #16  [leetcode.hpp dòng 36]  Gọi quickSort(0, 0)
+  #17  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #18  [leetcode.hpp dòng 36]  Xong quickSort(0, 0) — quay về nơi gọi
+  #19  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=2 cuoi=3 chot=2 trai=1 i=2 phai=1
+  #20  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 3  →  ĐÚNG
+  #21  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=2 cuoi=3 chot=4 trai=2 i=2 phai=3
+  #22  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 4  →  SAI   | dau=2 cuoi=3 chot=4 trai=2 i=2 phai=3
+  #23  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 4  →  SAI   | dau=2 cuoi=3 chot=4 trai=2 i=2 phai=3
+  #24  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=2 cuoi=3 chot=4 trai=2 i=3 phai=3
+  #25  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  5 < 4  →  SAI   | dau=2 cuoi=3 chot=4 trai=2 i=3 phai=3
+  #26  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  5 > 4  →  ĐÚNG   | dau=2 cuoi=3 chot=4 trai=2 i=3 phai=3
+  #27  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[3]  (5 ↔ 5)   | dau=2 cuoi=3 chot=4 trai=2 i=3 phai=3
+        mảng: 1 2 4 5
+  #28  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=2 cuoi=3 chot=4 trai=2 i=3 phai=2
+  #29  [leetcode.hpp dòng 36]  Gọi quickSort(2, 1)
+  #30  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 1  →  SAI
+  #31  [leetcode.hpp dòng 36]  Xong quickSort(2, 1) — quay về nơi gọi
+  #32  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=3 cuoi=3 chot=4 trai=2 i=3 phai=2
+  #33  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 3  →  SAI
+  #34  [leetcode.hpp dòng 36]  Xong quickSort(0, 3) — quay về nơi gọi
+  #35  Kết thúc. Kết quả: 1 2 4 5
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 1  [ngau_nhien_1]
+Đầu vào : 69 89 61 95 33 4 82 10 29 32 99 43
+Đầu ra  : 4 10 29 32 33 43 61 69 82 89 95 99
+Đáp án  : 4 10 29 32 33 43 61 69 82 89 95 99
+Kết luận: ĐÚNG
+So sánh = 57 ; Ghi mảng = 58 ; Lời gọi đệ quy = 9 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 11)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 11  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=11 chot=89 trai=0 i=0 phai=11
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  69 < 89  →  ĐÚNG   | dau=0 cuoi=11 chot=89 trai=0 i=0 phai=11
+  #5  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (69 ↔ 69)   | dau=0 cuoi=11 chot=89 trai=0 i=0 phai=11
+        mảng: 69 89 61 95 33 4 82 10 29 32 99 43
+  #6  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  89 < 89  →  SAI   | dau=0 cuoi=11 chot=89 trai=1 i=1 phai=11
+  #7  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  89 > 89  →  SAI   | dau=0 cuoi=11 chot=89 trai=1 i=1 phai=11
+  #8  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=11 chot=89 trai=1 i=2 phai=11
+  #9  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  61 < 89  →  ĐÚNG   | dau=0 cuoi=11 chot=89 trai=1 i=2 phai=11
+  #10  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[2]  (89 ↔ 61)   | dau=0 cuoi=11 chot=89 trai=1 i=2 phai=11
+        mảng: 69 61 89 95 33 4 82 10 29 32 99 43
+  #11  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  95 < 89  →  SAI   | dau=0 cuoi=11 chot=89 trai=2 i=3 phai=11
+  #12  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  95 > 89  →  ĐÚNG   | dau=0 cuoi=11 chot=89 trai=2 i=3 phai=11
+  #13  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[11]  (95 ↔ 43)   | dau=0 cuoi=11 chot=89 trai=2 i=3 phai=11
+        mảng: 69 61 89 43 33 4 82 10 29 32 99 95
+  #14  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  43 < 89  →  ĐÚNG   | dau=0 cuoi=11 chot=89 trai=2 i=3 phai=10
+  #15  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[3]  (89 ↔ 43)   | dau=0 cuoi=11 chot=89 trai=2 i=3 phai=10
+        mảng: 69 61 43 89 33 4 82 10 29 32 99 95
+  #16  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  33 < 89  →  ĐÚNG   | dau=0 cuoi=11 chot=89 trai=3 i=4 phai=10
+  #17  [leetcode.hpp dòng 41]  Đổi chỗ a[3] ↔ a[4]  (89 ↔ 33)   | dau=0 cuoi=11 chot=89 trai=3 i=4 phai=10
+        mảng: 69 61 43 33 89 4 82 10 29 32 99 95
+  #18  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 89  →  ĐÚNG   | dau=0 cuoi=11 chot=89 trai=4 i=5 phai=10
+  #19  [leetcode.hpp dòng 41]  Đổi chỗ a[4] ↔ a[5]  (89 ↔ 4)   | dau=0 cuoi=11 chot=89 trai=4 i=5 phai=10
+        mảng: 69 61 43 33 4 89 82 10 29 32 99 95
+  #20  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  82 < 89  →  ĐÚNG   | dau=0 cuoi=11 chot=89 trai=5 i=6 phai=10
+  #21  [leetcode.hpp dòng 41]  Đổi chỗ a[5] ↔ a[6]  (89 ↔ 82)   | dau=0 cuoi=11 chot=89 trai=5 i=6 phai=10
+        mảng: 69 61 43 33 4 82 89 10 29 32 99 95
+  #22  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < 89  →  ĐÚNG   | dau=0 cuoi=11 chot=89 trai=6 i=7 phai=10
+  #23  [leetcode.hpp dòng 41]  Đổi chỗ a[6] ↔ a[7]  (89 ↔ 10)   | dau=0 cuoi=11 chot=89 trai=6 i=7 phai=10
+        mảng: 69 61 43 33 4 82 10 89 29 32 99 95
+  #24  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  29 < 89  →  ĐÚNG   | dau=0 cuoi=11 chot=89 trai=7 i=8 phai=10
+  #25  [leetcode.hpp dòng 41]  Đổi chỗ a[7] ↔ a[8]  (89 ↔ 29)   | dau=0 cuoi=11 chot=89 trai=7 i=8 phai=10
+        mảng: 69 61 43 33 4 82 10 29 89 32 99 95
+  #26  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  32 < 89  →  ĐÚNG   | dau=0 cuoi=11 chot=89 trai=8 i=9 phai=10
+  #27  [leetcode.hpp dòng 41]  Đổi chỗ a[8] ↔ a[9]  (89 ↔ 32)   | dau=0 cuoi=11 chot=89 trai=8 i=9 phai=10
+        mảng: 69 61 43 33 4 82 10 29 32 89 99 95
+  #28  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  99 < 89  →  SAI   | dau=0 cuoi=11 chot=89 trai=9 i=10 phai=10
+  #29  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  99 > 89  →  ĐÚNG   | dau=0 cuoi=11 chot=89 trai=9 i=10 phai=10
+  #30  [leetcode.hpp dòng 42]  Đổi chỗ a[10] ↔ a[10]  (99 ↔ 99)   | dau=0 cuoi=11 chot=89 trai=9 i=10 phai=10
+        mảng: 69 61 43 33 4 82 10 29 32 89 99 95
+  #31  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  9 < 2  →  SAI   | dau=0 cuoi=11 chot=89 trai=9 i=10 phai=9
+  #32  [leetcode.hpp dòng 36]  Gọi quickSort(10, 11)
+  #33  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  10 < 11  →  ĐÚNG
+  #34  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=10 cuoi=11 chot=99 trai=10 i=10 phai=11
+  #35  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  99 < 99  →  SAI   | dau=10 cuoi=11 chot=99 trai=10 i=10 phai=11
+  #36  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  99 > 99  →  SAI   | dau=10 cuoi=11 chot=99 trai=10 i=10 phai=11
+  #37  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=10 cuoi=11 chot=99 trai=10 i=11 phai=11
+  #38  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  95 < 99  →  ĐÚNG   | dau=10 cuoi=11 chot=99 trai=10 i=11 phai=11
+  #39  [leetcode.hpp dòng 41]  Đổi chỗ a[10] ↔ a[11]  (99 ↔ 95)   | dau=10 cuoi=11 chot=99 trai=10 i=11 phai=11
+        mảng: 69 61 43 33 4 82 10 29 32 89 95 99
+  #40  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 0  →  SAI   | dau=10 cuoi=11 chot=99 trai=11 i=12 phai=11
+  #41  [leetcode.hpp dòng 36]  Gọi quickSort(12, 11)
+  #42  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  12 < 11  →  SAI
+  #43  [leetcode.hpp dòng 36]  Xong quickSort(12, 11) — quay về nơi gọi
+  #44  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=10 cuoi=10 chot=99 trai=11 i=12 phai=11
+  #45  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  10 < 10  →  SAI
+  #46  [leetcode.hpp dòng 36]  Xong quickSort(10, 11) — quay về nơi gọi
+  #47  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=8 chot=89 trai=9 i=10 phai=9
+  #48  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 8  →  ĐÚNG
+  #49  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=8 chot=32 trai=0 i=0 phai=8
+  #50  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  69 < 32  →  SAI   | dau=0 cuoi=8 chot=32 trai=0 i=0 phai=8
+  #51  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  69 > 32  →  ĐÚNG   | dau=0 cuoi=8 chot=32 trai=0 i=0 phai=8
+  #52  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[8]  (69 ↔ 32)   | dau=0 cuoi=8 chot=32 trai=0 i=0 phai=8
+        mảng: 32 61 43 33 4 82 10 29 69 89 95 99
+  #53  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  32 < 32  →  SAI   | dau=0 cuoi=8 chot=32 trai=0 i=0 phai=7
+  #54  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  32 > 32  →  SAI   | dau=0 cuoi=8 chot=32 trai=0 i=0 phai=7
+  #55  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=8 chot=32 trai=0 i=1 phai=7
+  #56  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  61 < 32  →  SAI   | dau=0 cuoi=8 chot=32 trai=0 i=1 phai=7
+  #57  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  61 > 32  →  ĐÚNG   | dau=0 cuoi=8 chot=32 trai=0 i=1 phai=7
+  #58  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[7]  (61 ↔ 29)   | dau=0 cuoi=8 chot=32 trai=0 i=1 phai=7
+        mảng: 32 29 43 33 4 82 10 61 69 89 95 99
+  #59  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  29 < 32  →  ĐÚNG   | dau=0 cuoi=8 chot=32 trai=0 i=1 phai=6
+  #60  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[1]  (32 ↔ 29)   | dau=0 cuoi=8 chot=32 trai=0 i=1 phai=6
+        mảng: 29 32 43 33 4 82 10 61 69 89 95 99
+  #61  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  43 < 32  →  SAI   | dau=0 cuoi=8 chot=32 trai=1 i=2 phai=6
+  #62  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  43 > 32  →  ĐÚNG   | dau=0 cuoi=8 chot=32 trai=1 i=2 phai=6
+  #63  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[6]  (43 ↔ 10)   | dau=0 cuoi=8 chot=32 trai=1 i=2 phai=6
+        mảng: 29 32 10 33 4 82 43 61 69 89 95 99
+  #64  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < 32  →  ĐÚNG   | dau=0 cuoi=8 chot=32 trai=1 i=2 phai=5
+  #65  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[2]  (32 ↔ 10)   | dau=0 cuoi=8 chot=32 trai=1 i=2 phai=5
+        mảng: 29 10 32 33 4 82 43 61 69 89 95 99
+  #66  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  33 < 32  →  SAI   | dau=0 cuoi=8 chot=32 trai=2 i=3 phai=5
+  #67  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  33 > 32  →  ĐÚNG   | dau=0 cuoi=8 chot=32 trai=2 i=3 phai=5
+  #68  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[5]  (33 ↔ 82)   | dau=0 cuoi=8 chot=32 trai=2 i=3 phai=5
+        mảng: 29 10 32 82 4 33 43 61 69 89 95 99
+  #69  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  82 < 32  →  SAI   | dau=0 cuoi=8 chot=32 trai=2 i=3 phai=4
+  #70  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  82 > 32  →  ĐÚNG   | dau=0 cuoi=8 chot=32 trai=2 i=3 phai=4
+  #71  [leetcode.hpp dòng 42]  Đổi chỗ a[3] ↔ a[4]  (82 ↔ 4)   | dau=0 cuoi=8 chot=32 trai=2 i=3 phai=4
+        mảng: 29 10 32 4 82 33 43 61 69 89 95 99
+  #72  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 32  →  ĐÚNG   | dau=0 cuoi=8 chot=32 trai=2 i=3 phai=3
+  #73  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[3]  (32 ↔ 4)   | dau=0 cuoi=8 chot=32 trai=2 i=3 phai=3
+        mảng: 29 10 4 32 82 33 43 61 69 89 95 99
+  #74  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  3 < 5  →  ĐÚNG   | dau=0 cuoi=8 chot=32 trai=3 i=4 phai=3
+  #75  [leetcode.hpp dòng 36]  Gọi quickSort(0, 2)
+  #76  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 2  →  ĐÚNG
+  #77  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=2 chot=4 trai=0 i=0 phai=2
+  #78  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  29 < 4  →  SAI   | dau=0 cuoi=2 chot=4 trai=0 i=0 phai=2
+  #79  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  29 > 4  →  ĐÚNG   | dau=0 cuoi=2 chot=4 trai=0 i=0 phai=2
+  #80  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[2]  (29 ↔ 4)   | dau=0 cuoi=2 chot=4 trai=0 i=0 phai=2
+        mảng: 4 10 29 32 82 33 43 61 69 89 95 99
+  #81  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 4  →  SAI   | dau=0 cuoi=2 chot=4 trai=0 i=0 phai=1
+  #82  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 4  →  SAI   | dau=0 cuoi=2 chot=4 trai=0 i=0 phai=1
+  #83  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=2 chot=4 trai=0 i=1 phai=1
+  #84  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < 4  →  SAI   | dau=0 cuoi=2 chot=4 trai=0 i=1 phai=1
+  #85  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  10 > 4  →  ĐÚNG   | dau=0 cuoi=2 chot=4 trai=0 i=1 phai=1
+  #86  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[1]  (10 ↔ 10)   | dau=0 cuoi=2 chot=4 trai=0 i=1 phai=1
+        mảng: 4 10 29 32 82 33 43 61 69 89 95 99
+  #87  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 2  →  ĐÚNG   | dau=0 cuoi=2 chot=4 trai=0 i=1 phai=0
+  #88  [leetcode.hpp dòng 36]  Gọi quickSort(0, -1)
+  #89  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < -1  →  SAI
+  #90  [leetcode.hpp dòng 36]  Xong quickSort(0, -1) — quay về nơi gọi
+  #91  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=1 cuoi=2 chot=4 trai=0 i=1 phai=0
+  #92  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  1 < 2  →  ĐÚNG
+  #93  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=1 cuoi=2 chot=29 trai=1 i=1 phai=2
+  #94  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < 29  →  ĐÚNG   | dau=1 cuoi=2 chot=29 trai=1 i=1 phai=2
+  #95  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[1]  (10 ↔ 10)   | dau=1 cuoi=2 chot=29 trai=1 i=1 phai=2
+        mảng: 4 10 29 32 82 33 43 61 69 89 95 99
+  #96  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  29 < 29  →  SAI   | dau=1 cuoi=2 chot=29 trai=2 i=2 phai=2
+  #97  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  29 > 29  →  SAI   | dau=1 cuoi=2 chot=29 trai=2 i=2 phai=2
+  #98  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=1 cuoi=2 chot=29 trai=2 i=3 phai=2
+  #99  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 0  →  SAI   | dau=1 cuoi=2 chot=29 trai=2 i=3 phai=2
+  #100  [leetcode.hpp dòng 36]  Gọi quickSort(3, 2)
+  #101  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  3 < 2  →  SAI
+  #102  [leetcode.hpp dòng 36]  Xong quickSort(3, 2) — quay về nơi gọi
+  #103  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=1 cuoi=1 chot=29 trai=2 i=3 phai=2
+  #104  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  1 < 1  →  SAI
+  #105  [leetcode.hpp dòng 36]  Xong quickSort(0, 2) — quay về nơi gọi
+  #106  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=4 cuoi=8 chot=32 trai=3 i=4 phai=3
+  #107  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 8  →  ĐÚNG
+  #108  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=4 cuoi=8 chot=61 trai=4 i=4 phai=8
+  #109  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  82 < 61  →  SAI   | dau=4 cuoi=8 chot=61 trai=4 i=4 phai=8
+  #110  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  82 > 61  →  ĐÚNG   | dau=4 cuoi=8 chot=61 trai=4 i=4 phai=8
+  #111  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[8]  (82 ↔ 69)   | dau=4 cuoi=8 chot=61 trai=4 i=4 phai=8
+        mảng: 4 10 29 32 69 33 43 61 82 89 95 99
+  #112  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  69 < 61  →  SAI   | dau=4 cuoi=8 chot=61 trai=4 i=4 phai=7
+  #113  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  69 > 61  →  ĐÚNG   | dau=4 cuoi=8 chot=61 trai=4 i=4 phai=7
+  #114  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[7]  (69 ↔ 61)   | dau=4 cuoi=8 chot=61 trai=4 i=4 phai=7
+        mảng: 4 10 29 32 61 33 43 69 82 89 95 99
+  #115  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  61 < 61  →  SAI   | dau=4 cuoi=8 chot=61 trai=4 i=4 phai=6
+  #116  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  61 > 61  →  SAI   | dau=4 cuoi=8 chot=61 trai=4 i=4 phai=6
+  #117  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=4 cuoi=8 chot=61 trai=4 i=5 phai=6
+  #118  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  33 < 61  →  ĐÚNG   | dau=4 cuoi=8 chot=61 trai=4 i=5 phai=6
+  #119  [leetcode.hpp dòng 41]  Đổi chỗ a[4] ↔ a[5]  (61 ↔ 33)   | dau=4 cuoi=8 chot=61 trai=4 i=5 phai=6
+        mảng: 4 10 29 32 33 61 43 69 82 89 95 99
+  #120  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  43 < 61  →  ĐÚNG   | dau=4 cuoi=8 chot=61 trai=5 i=6 phai=6
+  #121  [leetcode.hpp dòng 41]  Đổi chỗ a[5] ↔ a[6]  (61 ↔ 43)   | dau=4 cuoi=8 chot=61 trai=5 i=6 phai=6
+        mảng: 4 10 29 32 33 43 61 69 82 89 95 99
+  #122  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  2 < 2  →  SAI   | dau=4 cuoi=8 chot=61 trai=6 i=7 phai=6
+  #123  [leetcode.hpp dòng 36]  Gọi quickSort(7, 8)
+  #124  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 8  →  ĐÚNG
+  #125  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=7 cuoi=8 chot=82 trai=7 i=7 phai=8
+  #126  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  69 < 82  →  ĐÚNG   | dau=7 cuoi=8 chot=82 trai=7 i=7 phai=8
+  #127  [leetcode.hpp dòng 41]  Đổi chỗ a[7] ↔ a[7]  (69 ↔ 69)   | dau=7 cuoi=8 chot=82 trai=7 i=7 phai=8
+        mảng: 4 10 29 32 33 43 61 69 82 89 95 99
+  #128  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  82 < 82  →  SAI   | dau=7 cuoi=8 chot=82 trai=8 i=8 phai=8
+  #129  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  82 > 82  →  SAI   | dau=7 cuoi=8 chot=82 trai=8 i=8 phai=8
+  #130  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=7 cuoi=8 chot=82 trai=8 i=9 phai=8
+  #131  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 0  →  SAI   | dau=7 cuoi=8 chot=82 trai=8 i=9 phai=8
+  #132  [leetcode.hpp dòng 36]  Gọi quickSort(9, 8)
+  #133  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  9 < 8  →  SAI
+  #134  [leetcode.hpp dòng 36]  Xong quickSort(9, 8) — quay về nơi gọi
+  #135  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=7 cuoi=7 chot=82 trai=8 i=9 phai=8
+  #136  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 7  →  SAI
+  #137  [leetcode.hpp dòng 36]  Xong quickSort(7, 8) — quay về nơi gọi
+  #138  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=4 cuoi=5 chot=61 trai=6 i=7 phai=6
+  #139  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 5  →  ĐÚNG
+  #140  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=4 cuoi=5 chot=33 trai=4 i=4 phai=5
+  #141  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  33 < 33  →  SAI   | dau=4 cuoi=5 chot=33 trai=4 i=4 phai=5
+  #142  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  33 > 33  →  SAI   | dau=4 cuoi=5 chot=33 trai=4 i=4 phai=5
+  #143  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=4 cuoi=5 chot=33 trai=4 i=5 phai=5
+  #144  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  43 < 33  →  SAI   | dau=4 cuoi=5 chot=33 trai=4 i=5 phai=5
+  #145  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  43 > 33  →  ĐÚNG   | dau=4 cuoi=5 chot=33 trai=4 i=5 phai=5
+  #146  [leetcode.hpp dòng 42]  Đổi chỗ a[5] ↔ a[5]  (43 ↔ 43)   | dau=4 cuoi=5 chot=33 trai=4 i=5 phai=5
+        mảng: 4 10 29 32 33 43 61 69 82 89 95 99
+  #147  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=4 cuoi=5 chot=33 trai=4 i=5 phai=4
+  #148  [leetcode.hpp dòng 36]  Gọi quickSort(4, 3)
+  #149  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 3  →  SAI
+  #150  [leetcode.hpp dòng 36]  Xong quickSort(4, 3) — quay về nơi gọi
+  #151  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=5 cuoi=5 chot=33 trai=4 i=5 phai=4
+  #152  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 5  →  SAI
+  #153  [leetcode.hpp dòng 36]  Xong quickSort(0, 11) — quay về nơi gọi
+  #154  Kết thúc. Kết quả: 4 10 29 32 33 43 61 69 82 89 95 99
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 2  [ngau_nhien_2]
+Đầu vào : 38 70 54 22 34 31 45 90 74 55 18 85
+Đầu ra  : 18 22 31 34 38 45 54 55 70 74 85 90
+Đáp án  : 18 22 31 34 38 45 54 55 70 74 85 90
+Kết luận: ĐÚNG
+So sánh = 50 ; Ghi mảng = 56 ; Lời gọi đệ quy = 8 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 11)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 11  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=11 chot=70 trai=0 i=0 phai=11
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  38 < 70  →  ĐÚNG   | dau=0 cuoi=11 chot=70 trai=0 i=0 phai=11
+  #5  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (38 ↔ 38)   | dau=0 cuoi=11 chot=70 trai=0 i=0 phai=11
+        mảng: 38 70 54 22 34 31 45 90 74 55 18 85
+  #6  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  70 < 70  →  SAI   | dau=0 cuoi=11 chot=70 trai=1 i=1 phai=11
+  #7  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  70 > 70  →  SAI   | dau=0 cuoi=11 chot=70 trai=1 i=1 phai=11
+  #8  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=11 chot=70 trai=1 i=2 phai=11
+  #9  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  54 < 70  →  ĐÚNG   | dau=0 cuoi=11 chot=70 trai=1 i=2 phai=11
+  #10  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[2]  (70 ↔ 54)   | dau=0 cuoi=11 chot=70 trai=1 i=2 phai=11
+        mảng: 38 54 70 22 34 31 45 90 74 55 18 85
+  #11  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  22 < 70  →  ĐÚNG   | dau=0 cuoi=11 chot=70 trai=2 i=3 phai=11
+  #12  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[3]  (70 ↔ 22)   | dau=0 cuoi=11 chot=70 trai=2 i=3 phai=11
+        mảng: 38 54 22 70 34 31 45 90 74 55 18 85
+  #13  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  34 < 70  →  ĐÚNG   | dau=0 cuoi=11 chot=70 trai=3 i=4 phai=11
+  #14  [leetcode.hpp dòng 41]  Đổi chỗ a[3] ↔ a[4]  (70 ↔ 34)   | dau=0 cuoi=11 chot=70 trai=3 i=4 phai=11
+        mảng: 38 54 22 34 70 31 45 90 74 55 18 85
+  #15  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  31 < 70  →  ĐÚNG   | dau=0 cuoi=11 chot=70 trai=4 i=5 phai=11
+  #16  [leetcode.hpp dòng 41]  Đổi chỗ a[4] ↔ a[5]  (70 ↔ 31)   | dau=0 cuoi=11 chot=70 trai=4 i=5 phai=11
+        mảng: 38 54 22 34 31 70 45 90 74 55 18 85
+  #17  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  45 < 70  →  ĐÚNG   | dau=0 cuoi=11 chot=70 trai=5 i=6 phai=11
+  #18  [leetcode.hpp dòng 41]  Đổi chỗ a[5] ↔ a[6]  (70 ↔ 45)   | dau=0 cuoi=11 chot=70 trai=5 i=6 phai=11
+        mảng: 38 54 22 34 31 45 70 90 74 55 18 85
+  #19  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  90 < 70  →  SAI   | dau=0 cuoi=11 chot=70 trai=6 i=7 phai=11
+  #20  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  90 > 70  →  ĐÚNG   | dau=0 cuoi=11 chot=70 trai=6 i=7 phai=11
+  #21  [leetcode.hpp dòng 42]  Đổi chỗ a[7] ↔ a[11]  (90 ↔ 85)   | dau=0 cuoi=11 chot=70 trai=6 i=7 phai=11
+        mảng: 38 54 22 34 31 45 70 85 74 55 18 90
+  #22  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  85 < 70  →  SAI   | dau=0 cuoi=11 chot=70 trai=6 i=7 phai=10
+  #23  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  85 > 70  →  ĐÚNG   | dau=0 cuoi=11 chot=70 trai=6 i=7 phai=10
+  #24  [leetcode.hpp dòng 42]  Đổi chỗ a[7] ↔ a[10]  (85 ↔ 18)   | dau=0 cuoi=11 chot=70 trai=6 i=7 phai=10
+        mảng: 38 54 22 34 31 45 70 18 74 55 85 90
+  #25  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  18 < 70  →  ĐÚNG   | dau=0 cuoi=11 chot=70 trai=6 i=7 phai=9
+  #26  [leetcode.hpp dòng 41]  Đổi chỗ a[6] ↔ a[7]  (70 ↔ 18)   | dau=0 cuoi=11 chot=70 trai=6 i=7 phai=9
+        mảng: 38 54 22 34 31 45 18 70 74 55 85 90
+  #27  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  74 < 70  →  SAI   | dau=0 cuoi=11 chot=70 trai=7 i=8 phai=9
+  #28  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  74 > 70  →  ĐÚNG   | dau=0 cuoi=11 chot=70 trai=7 i=8 phai=9
+  #29  [leetcode.hpp dòng 42]  Đổi chỗ a[8] ↔ a[9]  (74 ↔ 55)   | dau=0 cuoi=11 chot=70 trai=7 i=8 phai=9
+        mảng: 38 54 22 34 31 45 18 70 55 74 85 90
+  #30  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  55 < 70  →  ĐÚNG   | dau=0 cuoi=11 chot=70 trai=7 i=8 phai=8
+  #31  [leetcode.hpp dòng 41]  Đổi chỗ a[7] ↔ a[8]  (70 ↔ 55)   | dau=0 cuoi=11 chot=70 trai=7 i=8 phai=8
+        mảng: 38 54 22 34 31 45 18 55 70 74 85 90
+  #32  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  8 < 3  →  SAI   | dau=0 cuoi=11 chot=70 trai=8 i=9 phai=8
+  #33  [leetcode.hpp dòng 36]  Gọi quickSort(9, 11)
+  #34  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  9 < 11  →  ĐÚNG
+  #35  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=9 cuoi=11 chot=90 trai=9 i=9 phai=11
+  #36  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  74 < 90  →  ĐÚNG   | dau=9 cuoi=11 chot=90 trai=9 i=9 phai=11
+  #37  [leetcode.hpp dòng 41]  Đổi chỗ a[9] ↔ a[9]  (74 ↔ 74)   | dau=9 cuoi=11 chot=90 trai=9 i=9 phai=11
+        mảng: 38 54 22 34 31 45 18 55 70 74 85 90
+  #38  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  85 < 90  →  ĐÚNG   | dau=9 cuoi=11 chot=90 trai=10 i=10 phai=11
+  #39  [leetcode.hpp dòng 41]  Đổi chỗ a[10] ↔ a[10]  (85 ↔ 85)   | dau=9 cuoi=11 chot=90 trai=10 i=10 phai=11
+        mảng: 38 54 22 34 31 45 18 55 70 74 85 90
+  #40  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  90 < 90  →  SAI   | dau=9 cuoi=11 chot=90 trai=11 i=11 phai=11
+  #41  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  90 > 90  →  SAI   | dau=9 cuoi=11 chot=90 trai=11 i=11 phai=11
+  #42  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=9 cuoi=11 chot=90 trai=11 i=12 phai=11
+  #43  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  2 < 0  →  SAI   | dau=9 cuoi=11 chot=90 trai=11 i=12 phai=11
+  #44  [leetcode.hpp dòng 36]  Gọi quickSort(12, 11)
+  #45  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  12 < 11  →  SAI
+  #46  [leetcode.hpp dòng 36]  Xong quickSort(12, 11) — quay về nơi gọi
+  #47  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=9 cuoi=10 chot=90 trai=11 i=12 phai=11
+  #48  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  9 < 10  →  ĐÚNG
+  #49  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=9 cuoi=10 chot=85 trai=9 i=9 phai=10
+  #50  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  74 < 85  →  ĐÚNG   | dau=9 cuoi=10 chot=85 trai=9 i=9 phai=10
+  #51  [leetcode.hpp dòng 41]  Đổi chỗ a[9] ↔ a[9]  (74 ↔ 74)   | dau=9 cuoi=10 chot=85 trai=9 i=9 phai=10
+        mảng: 38 54 22 34 31 45 18 55 70 74 85 90
+  #52  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  85 < 85  →  SAI   | dau=9 cuoi=10 chot=85 trai=10 i=10 phai=10
+  #53  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  85 > 85  →  SAI   | dau=9 cuoi=10 chot=85 trai=10 i=10 phai=10
+  #54  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=9 cuoi=10 chot=85 trai=10 i=11 phai=10
+  #55  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 0  →  SAI   | dau=9 cuoi=10 chot=85 trai=10 i=11 phai=10
+  #56  [leetcode.hpp dòng 36]  Gọi quickSort(11, 10)
+  #57  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  11 < 10  →  SAI
+  #58  [leetcode.hpp dòng 36]  Xong quickSort(11, 10) — quay về nơi gọi
+  #59  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=9 cuoi=9 chot=85 trai=10 i=11 phai=10
+  #60  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  9 < 9  →  SAI
+  #61  [leetcode.hpp dòng 36]  Xong quickSort(9, 11) — quay về nơi gọi
+  #62  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=7 chot=70 trai=8 i=9 phai=8
+  #63  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 7  →  ĐÚNG
+  #64  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=7 chot=45 trai=0 i=0 phai=7
+  #65  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  38 < 45  →  ĐÚNG   | dau=0 cuoi=7 chot=45 trai=0 i=0 phai=7
+  #66  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (38 ↔ 38)   | dau=0 cuoi=7 chot=45 trai=0 i=0 phai=7
+        mảng: 38 54 22 34 31 45 18 55 70 74 85 90
+  #67  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  54 < 45  →  SAI   | dau=0 cuoi=7 chot=45 trai=1 i=1 phai=7
+  #68  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  54 > 45  →  ĐÚNG   | dau=0 cuoi=7 chot=45 trai=1 i=1 phai=7
+  #69  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[7]  (54 ↔ 55)   | dau=0 cuoi=7 chot=45 trai=1 i=1 phai=7
+        mảng: 38 55 22 34 31 45 18 54 70 74 85 90
+  #70  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  55 < 45  →  SAI   | dau=0 cuoi=7 chot=45 trai=1 i=1 phai=6
+  #71  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  55 > 45  →  ĐÚNG   | dau=0 cuoi=7 chot=45 trai=1 i=1 phai=6
+  #72  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[6]  (55 ↔ 18)   | dau=0 cuoi=7 chot=45 trai=1 i=1 phai=6
+        mảng: 38 18 22 34 31 45 55 54 70 74 85 90
+  #73  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  18 < 45  →  ĐÚNG   | dau=0 cuoi=7 chot=45 trai=1 i=1 phai=5
+  #74  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[1]  (18 ↔ 18)   | dau=0 cuoi=7 chot=45 trai=1 i=1 phai=5
+        mảng: 38 18 22 34 31 45 55 54 70 74 85 90
+  #75  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  22 < 45  →  ĐÚNG   | dau=0 cuoi=7 chot=45 trai=2 i=2 phai=5
+  #76  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[2]  (22 ↔ 22)   | dau=0 cuoi=7 chot=45 trai=2 i=2 phai=5
+        mảng: 38 18 22 34 31 45 55 54 70 74 85 90
+  #77  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  34 < 45  →  ĐÚNG   | dau=0 cuoi=7 chot=45 trai=3 i=3 phai=5
+  #78  [leetcode.hpp dòng 41]  Đổi chỗ a[3] ↔ a[3]  (34 ↔ 34)   | dau=0 cuoi=7 chot=45 trai=3 i=3 phai=5
+        mảng: 38 18 22 34 31 45 55 54 70 74 85 90
+  #79  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  31 < 45  →  ĐÚNG   | dau=0 cuoi=7 chot=45 trai=4 i=4 phai=5
+  #80  [leetcode.hpp dòng 41]  Đổi chỗ a[4] ↔ a[4]  (31 ↔ 31)   | dau=0 cuoi=7 chot=45 trai=4 i=4 phai=5
+        mảng: 38 18 22 34 31 45 55 54 70 74 85 90
+  #81  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  45 < 45  →  SAI   | dau=0 cuoi=7 chot=45 trai=5 i=5 phai=5
+  #82  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  45 > 45  →  SAI   | dau=0 cuoi=7 chot=45 trai=5 i=5 phai=5
+  #83  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=7 chot=45 trai=5 i=6 phai=5
+  #84  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  5 < 2  →  SAI   | dau=0 cuoi=7 chot=45 trai=5 i=6 phai=5
+  #85  [leetcode.hpp dòng 36]  Gọi quickSort(6, 7)
+  #86  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  6 < 7  →  ĐÚNG
+  #87  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=6 cuoi=7 chot=54 trai=6 i=6 phai=7
+  #88  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  55 < 54  →  SAI   | dau=6 cuoi=7 chot=54 trai=6 i=6 phai=7
+  #89  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  55 > 54  →  ĐÚNG   | dau=6 cuoi=7 chot=54 trai=6 i=6 phai=7
+  #90  [leetcode.hpp dòng 42]  Đổi chỗ a[6] ↔ a[7]  (55 ↔ 54)   | dau=6 cuoi=7 chot=54 trai=6 i=6 phai=7
+        mảng: 38 18 22 34 31 45 54 55 70 74 85 90
+  #91  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  54 < 54  →  SAI   | dau=6 cuoi=7 chot=54 trai=6 i=6 phai=6
+  #92  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  54 > 54  →  SAI   | dau=6 cuoi=7 chot=54 trai=6 i=6 phai=6
+  #93  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=6 cuoi=7 chot=54 trai=6 i=7 phai=6
+  #94  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=6 cuoi=7 chot=54 trai=6 i=7 phai=6
+  #95  [leetcode.hpp dòng 36]  Gọi quickSort(6, 5)
+  #96  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  6 < 5  →  SAI
+  #97  [leetcode.hpp dòng 36]  Xong quickSort(6, 5) — quay về nơi gọi
+  #98  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=7 cuoi=7 chot=54 trai=6 i=7 phai=6
+  #99  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 7  →  SAI
+  #100  [leetcode.hpp dòng 36]  Xong quickSort(6, 7) — quay về nơi gọi
+  #101  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=4 chot=45 trai=5 i=6 phai=5
+  #102  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 4  →  ĐÚNG
+  #103  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=4 chot=34 trai=0 i=0 phai=4
+  #104  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  38 < 34  →  SAI   | dau=0 cuoi=4 chot=34 trai=0 i=0 phai=4
+  #105  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  38 > 34  →  ĐÚNG   | dau=0 cuoi=4 chot=34 trai=0 i=0 phai=4
+  #106  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[4]  (38 ↔ 31)   | dau=0 cuoi=4 chot=34 trai=0 i=0 phai=4
+        mảng: 31 18 22 34 38 45 54 55 70 74 85 90
+  #107  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  31 < 34  →  ĐÚNG   | dau=0 cuoi=4 chot=34 trai=0 i=0 phai=3
+  #108  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (31 ↔ 31)   | dau=0 cuoi=4 chot=34 trai=0 i=0 phai=3
+        mảng: 31 18 22 34 38 45 54 55 70 74 85 90
+  #109  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  18 < 34  →  ĐÚNG   | dau=0 cuoi=4 chot=34 trai=1 i=1 phai=3
+  #110  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[1]  (18 ↔ 18)   | dau=0 cuoi=4 chot=34 trai=1 i=1 phai=3
+        mảng: 31 18 22 34 38 45 54 55 70 74 85 90
+  #111  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  22 < 34  →  ĐÚNG   | dau=0 cuoi=4 chot=34 trai=2 i=2 phai=3
+  #112  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[2]  (22 ↔ 22)   | dau=0 cuoi=4 chot=34 trai=2 i=2 phai=3
+        mảng: 31 18 22 34 38 45 54 55 70 74 85 90
+  #113  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  34 < 34  →  SAI   | dau=0 cuoi=4 chot=34 trai=3 i=3 phai=3
+  #114  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  34 > 34  →  SAI   | dau=0 cuoi=4 chot=34 trai=3 i=3 phai=3
+  #115  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=4 chot=34 trai=3 i=4 phai=3
+  #116  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  3 < 1  →  SAI   | dau=0 cuoi=4 chot=34 trai=3 i=4 phai=3
+  #117  [leetcode.hpp dòng 36]  Gọi quickSort(4, 4)
+  #118  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 4  →  SAI
+  #119  [leetcode.hpp dòng 36]  Xong quickSort(4, 4) — quay về nơi gọi
+  #120  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=2 chot=34 trai=3 i=4 phai=3
+  #121  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 2  →  ĐÚNG
+  #122  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=2 chot=22 trai=0 i=0 phai=2
+  #123  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  31 < 22  →  SAI   | dau=0 cuoi=2 chot=22 trai=0 i=0 phai=2
+  #124  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  31 > 22  →  ĐÚNG   | dau=0 cuoi=2 chot=22 trai=0 i=0 phai=2
+  #125  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[2]  (31 ↔ 22)   | dau=0 cuoi=2 chot=22 trai=0 i=0 phai=2
+        mảng: 22 18 31 34 38 45 54 55 70 74 85 90
+  #126  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  22 < 22  →  SAI   | dau=0 cuoi=2 chot=22 trai=0 i=0 phai=1
+  #127  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  22 > 22  →  SAI   | dau=0 cuoi=2 chot=22 trai=0 i=0 phai=1
+  #128  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=2 chot=22 trai=0 i=1 phai=1
+  #129  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  18 < 22  →  ĐÚNG   | dau=0 cuoi=2 chot=22 trai=0 i=1 phai=1
+  #130  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[1]  (22 ↔ 18)   | dau=0 cuoi=2 chot=22 trai=0 i=1 phai=1
+        mảng: 18 22 31 34 38 45 54 55 70 74 85 90
+  #131  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 1  →  SAI   | dau=0 cuoi=2 chot=22 trai=1 i=2 phai=1
+  #132  [leetcode.hpp dòng 36]  Gọi quickSort(2, 2)
+  #133  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 2  →  SAI
+  #134  [leetcode.hpp dòng 36]  Xong quickSort(2, 2) — quay về nơi gọi
+  #135  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=0 chot=22 trai=1 i=2 phai=1
+  #136  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #137  [leetcode.hpp dòng 36]  Xong quickSort(0, 11) — quay về nơi gọi
+  #138  Kết thúc. Kết quả: 18 22 31 34 38 45 54 55 70 74 85 90
+------------------------------------------------------------------------
+Trường hợp: Ngẫu nhiên, hạt giống 3  [ngau_nhien_3]
+Đầu vào : 27 -12 19 -46 20 10 4 -15 -7 38 0 -49
+Đầu ra  : -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+Đáp án  : -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+Kết luận: ĐÚNG
+So sánh = 63 ; Ghi mảng = 58 ; Lời gọi đệ quy = 8 ; Độ sâu lớn nhất = 3
+Từng bước:
+  #1  [leetcode.hpp dòng 36]  Gọi quickSort(0, 11)
+  #2  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 11  →  ĐÚNG
+  #3  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=11 chot=-12 trai=0 i=0 phai=11
+  #4  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  27 < -12  →  SAI   | dau=0 cuoi=11 chot=-12 trai=0 i=0 phai=11
+  #5  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  27 > -12  →  ĐÚNG   | dau=0 cuoi=11 chot=-12 trai=0 i=0 phai=11
+  #6  [leetcode.hpp dòng 42]  Đổi chỗ a[0] ↔ a[11]  (27 ↔ -49)   | dau=0 cuoi=11 chot=-12 trai=0 i=0 phai=11
+        mảng: -49 -12 19 -46 20 10 4 -15 -7 38 0 27
+  #7  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -49 < -12  →  ĐÚNG   | dau=0 cuoi=11 chot=-12 trai=0 i=0 phai=10
+  #8  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (-49 ↔ -49)   | dau=0 cuoi=11 chot=-12 trai=0 i=0 phai=10
+        mảng: -49 -12 19 -46 20 10 4 -15 -7 38 0 27
+  #9  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -12 < -12  →  SAI   | dau=0 cuoi=11 chot=-12 trai=1 i=1 phai=10
+  #10  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -12 > -12  →  SAI   | dau=0 cuoi=11 chot=-12 trai=1 i=1 phai=10
+  #11  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=10
+  #12  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  19 < -12  →  SAI   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=10
+  #13  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  19 > -12  →  ĐÚNG   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=10
+  #14  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[10]  (19 ↔ 0)   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=10
+        mảng: -49 -12 0 -46 20 10 4 -15 -7 38 19 27
+  #15  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  0 < -12  →  SAI   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=9
+  #16  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  0 > -12  →  ĐÚNG   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=9
+  #17  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[9]  (0 ↔ 38)   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=9
+        mảng: -49 -12 38 -46 20 10 4 -15 -7 0 19 27
+  #18  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  38 < -12  →  SAI   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=8
+  #19  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  38 > -12  →  ĐÚNG   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=8
+  #20  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[8]  (38 ↔ -7)   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=8
+        mảng: -49 -12 -7 -46 20 10 4 -15 38 0 19 27
+  #21  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -7 < -12  →  SAI   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=7
+  #22  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -7 > -12  →  ĐÚNG   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=7
+  #23  [leetcode.hpp dòng 42]  Đổi chỗ a[2] ↔ a[7]  (-7 ↔ -15)   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=7
+        mảng: -49 -12 -15 -46 20 10 4 -7 38 0 19 27
+  #24  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -15 < -12  →  ĐÚNG   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=6
+  #25  [leetcode.hpp dòng 41]  Đổi chỗ a[1] ↔ a[2]  (-12 ↔ -15)   | dau=0 cuoi=11 chot=-12 trai=1 i=2 phai=6
+        mảng: -49 -15 -12 -46 20 10 4 -7 38 0 19 27
+  #26  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -46 < -12  →  ĐÚNG   | dau=0 cuoi=11 chot=-12 trai=2 i=3 phai=6
+  #27  [leetcode.hpp dòng 41]  Đổi chỗ a[2] ↔ a[3]  (-12 ↔ -46)   | dau=0 cuoi=11 chot=-12 trai=2 i=3 phai=6
+        mảng: -49 -15 -46 -12 20 10 4 -7 38 0 19 27
+  #28  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  20 < -12  →  SAI   | dau=0 cuoi=11 chot=-12 trai=3 i=4 phai=6
+  #29  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  20 > -12  →  ĐÚNG   | dau=0 cuoi=11 chot=-12 trai=3 i=4 phai=6
+  #30  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[6]  (20 ↔ 4)   | dau=0 cuoi=11 chot=-12 trai=3 i=4 phai=6
+        mảng: -49 -15 -46 -12 4 10 20 -7 38 0 19 27
+  #31  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < -12  →  SAI   | dau=0 cuoi=11 chot=-12 trai=3 i=4 phai=5
+  #32  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > -12  →  ĐÚNG   | dau=0 cuoi=11 chot=-12 trai=3 i=4 phai=5
+  #33  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[5]  (4 ↔ 10)   | dau=0 cuoi=11 chot=-12 trai=3 i=4 phai=5
+        mảng: -49 -15 -46 -12 10 4 20 -7 38 0 19 27
+  #34  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < -12  →  SAI   | dau=0 cuoi=11 chot=-12 trai=3 i=4 phai=4
+  #35  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  10 > -12  →  ĐÚNG   | dau=0 cuoi=11 chot=-12 trai=3 i=4 phai=4
+  #36  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[4]  (10 ↔ 10)   | dau=0 cuoi=11 chot=-12 trai=3 i=4 phai=4
+        mảng: -49 -15 -46 -12 10 4 20 -7 38 0 19 27
+  #37  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  3 < 8  →  ĐÚNG   | dau=0 cuoi=11 chot=-12 trai=3 i=4 phai=3
+  #38  [leetcode.hpp dòng 36]  Gọi quickSort(0, 2)
+  #39  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 2  →  ĐÚNG
+  #40  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=0 cuoi=2 chot=-46 trai=0 i=0 phai=2
+  #41  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -49 < -46  →  ĐÚNG   | dau=0 cuoi=2 chot=-46 trai=0 i=0 phai=2
+  #42  [leetcode.hpp dòng 41]  Đổi chỗ a[0] ↔ a[0]  (-49 ↔ -49)   | dau=0 cuoi=2 chot=-46 trai=0 i=0 phai=2
+        mảng: -49 -15 -46 -12 10 4 20 -7 38 0 19 27
+  #43  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -15 < -46  →  SAI   | dau=0 cuoi=2 chot=-46 trai=1 i=1 phai=2
+  #44  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -15 > -46  →  ĐÚNG   | dau=0 cuoi=2 chot=-46 trai=1 i=1 phai=2
+  #45  [leetcode.hpp dòng 42]  Đổi chỗ a[1] ↔ a[2]  (-15 ↔ -46)   | dau=0 cuoi=2 chot=-46 trai=1 i=1 phai=2
+        mảng: -49 -46 -15 -12 10 4 20 -7 38 0 19 27
+  #46  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -46 < -46  →  SAI   | dau=0 cuoi=2 chot=-46 trai=1 i=1 phai=1
+  #47  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -46 > -46  →  SAI   | dau=0 cuoi=2 chot=-46 trai=1 i=1 phai=1
+  #48  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=0 cuoi=2 chot=-46 trai=1 i=2 phai=1
+  #49  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 1  →  SAI   | dau=0 cuoi=2 chot=-46 trai=1 i=2 phai=1
+  #50  [leetcode.hpp dòng 36]  Gọi quickSort(2, 2)
+  #51  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  2 < 2  →  SAI
+  #52  [leetcode.hpp dòng 36]  Xong quickSort(2, 2) — quay về nơi gọi
+  #53  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=0 cuoi=0 chot=-46 trai=1 i=2 phai=1
+  #54  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  0 < 0  →  SAI
+  #55  [leetcode.hpp dòng 36]  Xong quickSort(0, 2) — quay về nơi gọi
+  #56  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=4 cuoi=11 chot=-12 trai=3 i=4 phai=3
+  #57  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 11  →  ĐÚNG
+  #58  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=4 cuoi=11 chot=4 trai=4 i=4 phai=11
+  #59  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < 4  →  SAI   | dau=4 cuoi=11 chot=4 trai=4 i=4 phai=11
+  #60  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  10 > 4  →  ĐÚNG   | dau=4 cuoi=11 chot=4 trai=4 i=4 phai=11
+  #61  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[11]  (10 ↔ 27)   | dau=4 cuoi=11 chot=4 trai=4 i=4 phai=11
+        mảng: -49 -46 -15 -12 27 4 20 -7 38 0 19 10
+  #62  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  27 < 4  →  SAI   | dau=4 cuoi=11 chot=4 trai=4 i=4 phai=10
+  #63  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  27 > 4  →  ĐÚNG   | dau=4 cuoi=11 chot=4 trai=4 i=4 phai=10
+  #64  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[10]  (27 ↔ 19)   | dau=4 cuoi=11 chot=4 trai=4 i=4 phai=10
+        mảng: -49 -46 -15 -12 19 4 20 -7 38 0 27 10
+  #65  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  19 < 4  →  SAI   | dau=4 cuoi=11 chot=4 trai=4 i=4 phai=9
+  #66  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  19 > 4  →  ĐÚNG   | dau=4 cuoi=11 chot=4 trai=4 i=4 phai=9
+  #67  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[9]  (19 ↔ 0)   | dau=4 cuoi=11 chot=4 trai=4 i=4 phai=9
+        mảng: -49 -46 -15 -12 0 4 20 -7 38 19 27 10
+  #68  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  0 < 4  →  ĐÚNG   | dau=4 cuoi=11 chot=4 trai=4 i=4 phai=8
+  #69  [leetcode.hpp dòng 41]  Đổi chỗ a[4] ↔ a[4]  (0 ↔ 0)   | dau=4 cuoi=11 chot=4 trai=4 i=4 phai=8
+        mảng: -49 -46 -15 -12 0 4 20 -7 38 19 27 10
+  #70  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  4 < 4  →  SAI   | dau=4 cuoi=11 chot=4 trai=5 i=5 phai=8
+  #71  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  4 > 4  →  SAI   | dau=4 cuoi=11 chot=4 trai=5 i=5 phai=8
+  #72  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=4 cuoi=11 chot=4 trai=5 i=6 phai=8
+  #73  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  20 < 4  →  SAI   | dau=4 cuoi=11 chot=4 trai=5 i=6 phai=8
+  #74  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  20 > 4  →  ĐÚNG   | dau=4 cuoi=11 chot=4 trai=5 i=6 phai=8
+  #75  [leetcode.hpp dòng 42]  Đổi chỗ a[6] ↔ a[8]  (20 ↔ 38)   | dau=4 cuoi=11 chot=4 trai=5 i=6 phai=8
+        mảng: -49 -46 -15 -12 0 4 38 -7 20 19 27 10
+  #76  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  38 < 4  →  SAI   | dau=4 cuoi=11 chot=4 trai=5 i=6 phai=7
+  #77  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  38 > 4  →  ĐÚNG   | dau=4 cuoi=11 chot=4 trai=5 i=6 phai=7
+  #78  [leetcode.hpp dòng 42]  Đổi chỗ a[6] ↔ a[7]  (38 ↔ -7)   | dau=4 cuoi=11 chot=4 trai=5 i=6 phai=7
+        mảng: -49 -46 -15 -12 0 4 -7 38 20 19 27 10
+  #79  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -7 < 4  →  ĐÚNG   | dau=4 cuoi=11 chot=4 trai=5 i=6 phai=6
+  #80  [leetcode.hpp dòng 41]  Đổi chỗ a[5] ↔ a[6]  (4 ↔ -7)   | dau=4 cuoi=11 chot=4 trai=5 i=6 phai=6
+        mảng: -49 -46 -15 -12 0 -7 4 38 20 19 27 10
+  #81  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  2 < 5  →  ĐÚNG   | dau=4 cuoi=11 chot=4 trai=6 i=7 phai=6
+  #82  [leetcode.hpp dòng 36]  Gọi quickSort(4, 5)
+  #83  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 5  →  ĐÚNG
+  #84  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=4 cuoi=5 chot=-7 trai=4 i=4 phai=5
+  #85  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  0 < -7  →  SAI   | dau=4 cuoi=5 chot=-7 trai=4 i=4 phai=5
+  #86  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  0 > -7  →  ĐÚNG   | dau=4 cuoi=5 chot=-7 trai=4 i=4 phai=5
+  #87  [leetcode.hpp dòng 42]  Đổi chỗ a[4] ↔ a[5]  (0 ↔ -7)   | dau=4 cuoi=5 chot=-7 trai=4 i=4 phai=5
+        mảng: -49 -46 -15 -12 -7 0 4 38 20 19 27 10
+  #88  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  -7 < -7  →  SAI   | dau=4 cuoi=5 chot=-7 trai=4 i=4 phai=4
+  #89  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  -7 > -7  →  SAI   | dau=4 cuoi=5 chot=-7 trai=4 i=4 phai=4
+  #90  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=4 cuoi=5 chot=-7 trai=4 i=5 phai=4
+  #91  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 1  →  ĐÚNG   | dau=4 cuoi=5 chot=-7 trai=4 i=5 phai=4
+  #92  [leetcode.hpp dòng 36]  Gọi quickSort(4, 3)
+  #93  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  4 < 3  →  SAI
+  #94  [leetcode.hpp dòng 36]  Xong quickSort(4, 3) — quay về nơi gọi
+  #95  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=5 cuoi=5 chot=-7 trai=4 i=5 phai=4
+  #96  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  5 < 5  →  SAI
+  #97  [leetcode.hpp dòng 36]  Xong quickSort(4, 5) — quay về nơi gọi
+  #98  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=7 cuoi=11 chot=4 trai=6 i=7 phai=6
+  #99  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 11  →  ĐÚNG
+  #100  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=7 cuoi=11 chot=10 trai=7 i=7 phai=11
+  #101  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  38 < 10  →  SAI   | dau=7 cuoi=11 chot=10 trai=7 i=7 phai=11
+  #102  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  38 > 10  →  ĐÚNG   | dau=7 cuoi=11 chot=10 trai=7 i=7 phai=11
+  #103  [leetcode.hpp dòng 42]  Đổi chỗ a[7] ↔ a[11]  (38 ↔ 10)   | dau=7 cuoi=11 chot=10 trai=7 i=7 phai=11
+        mảng: -49 -46 -15 -12 -7 0 4 10 20 19 27 38
+  #104  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  10 < 10  →  SAI   | dau=7 cuoi=11 chot=10 trai=7 i=7 phai=10
+  #105  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  10 > 10  →  SAI   | dau=7 cuoi=11 chot=10 trai=7 i=7 phai=10
+  #106  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=7 cuoi=11 chot=10 trai=7 i=8 phai=10
+  #107  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  20 < 10  →  SAI   | dau=7 cuoi=11 chot=10 trai=7 i=8 phai=10
+  #108  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  20 > 10  →  ĐÚNG   | dau=7 cuoi=11 chot=10 trai=7 i=8 phai=10
+  #109  [leetcode.hpp dòng 42]  Đổi chỗ a[8] ↔ a[10]  (20 ↔ 27)   | dau=7 cuoi=11 chot=10 trai=7 i=8 phai=10
+        mảng: -49 -46 -15 -12 -7 0 4 10 27 19 20 38
+  #110  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  27 < 10  →  SAI   | dau=7 cuoi=11 chot=10 trai=7 i=8 phai=9
+  #111  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  27 > 10  →  ĐÚNG   | dau=7 cuoi=11 chot=10 trai=7 i=8 phai=9
+  #112  [leetcode.hpp dòng 42]  Đổi chỗ a[8] ↔ a[9]  (27 ↔ 19)   | dau=7 cuoi=11 chot=10 trai=7 i=8 phai=9
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 27 20 38
+  #113  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  19 < 10  →  SAI   | dau=7 cuoi=11 chot=10 trai=7 i=8 phai=8
+  #114  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  19 > 10  →  ĐÚNG   | dau=7 cuoi=11 chot=10 trai=7 i=8 phai=8
+  #115  [leetcode.hpp dòng 42]  Đổi chỗ a[8] ↔ a[8]  (19 ↔ 19)   | dau=7 cuoi=11 chot=10 trai=7 i=8 phai=8
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 27 20 38
+  #116  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  0 < 4  →  ĐÚNG   | dau=7 cuoi=11 chot=10 trai=7 i=8 phai=7
+  #117  [leetcode.hpp dòng 36]  Gọi quickSort(7, 6)
+  #118  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  7 < 6  →  SAI
+  #119  [leetcode.hpp dòng 36]  Xong quickSort(7, 6) — quay về nơi gọi
+  #120  [leetcode.hpp dòng 45]  Cập nhật biến   | dau=8 cuoi=11 chot=10 trai=7 i=8 phai=7
+  #121  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  8 < 11  →  ĐÚNG
+  #122  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=8 cuoi=11 chot=27 trai=8 i=8 phai=11
+  #123  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  19 < 27  →  ĐÚNG   | dau=8 cuoi=11 chot=27 trai=8 i=8 phai=11
+  #124  [leetcode.hpp dòng 41]  Đổi chỗ a[8] ↔ a[8]  (19 ↔ 19)   | dau=8 cuoi=11 chot=27 trai=8 i=8 phai=11
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 27 20 38
+  #125  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  27 < 27  →  SAI   | dau=8 cuoi=11 chot=27 trai=9 i=9 phai=11
+  #126  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  27 > 27  →  SAI   | dau=8 cuoi=11 chot=27 trai=9 i=9 phai=11
+  #127  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=8 cuoi=11 chot=27 trai=9 i=10 phai=11
+  #128  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  20 < 27  →  ĐÚNG   | dau=8 cuoi=11 chot=27 trai=9 i=10 phai=11
+  #129  [leetcode.hpp dòng 41]  Đổi chỗ a[9] ↔ a[10]  (27 ↔ 20)   | dau=8 cuoi=11 chot=27 trai=9 i=10 phai=11
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+  #130  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  38 < 27  →  SAI   | dau=8 cuoi=11 chot=27 trai=10 i=11 phai=11
+  #131  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  38 > 27  →  ĐÚNG   | dau=8 cuoi=11 chot=27 trai=10 i=11 phai=11
+  #132  [leetcode.hpp dòng 42]  Đổi chỗ a[11] ↔ a[11]  (38 ↔ 38)   | dau=8 cuoi=11 chot=27 trai=10 i=11 phai=11
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+  #133  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  2 < 1  →  SAI   | dau=8 cuoi=11 chot=27 trai=10 i=11 phai=10
+  #134  [leetcode.hpp dòng 36]  Gọi quickSort(11, 11)
+  #135  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  11 < 11  →  SAI
+  #136  [leetcode.hpp dòng 36]  Xong quickSort(11, 11) — quay về nơi gọi
+  #137  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=8 cuoi=9 chot=27 trai=10 i=11 phai=10
+  #138  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  8 < 9  →  ĐÚNG
+  #139  [leetcode.hpp dòng 39]  Cập nhật biến   | dau=8 cuoi=9 chot=20 trai=8 i=8 phai=9
+  #140  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  19 < 20  →  ĐÚNG   | dau=8 cuoi=9 chot=20 trai=8 i=8 phai=9
+  #141  [leetcode.hpp dòng 41]  Đổi chỗ a[8] ↔ a[8]  (19 ↔ 19)   | dau=8 cuoi=9 chot=20 trai=8 i=8 phai=9
+        mảng: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+  #142  [leetcode.hpp dòng 41]  So sánh a[i] < chot  →  20 < 20  →  SAI   | dau=8 cuoi=9 chot=20 trai=9 i=9 phai=9
+  #143  [leetcode.hpp dòng 42]  So sánh a[i] > chot  →  20 > 20  →  SAI   | dau=8 cuoi=9 chot=20 trai=9 i=9 phai=9
+  #144  [leetcode.hpp dòng 43]  Cập nhật biến   | dau=8 cuoi=9 chot=20 trai=9 i=10 phai=9
+  #145  [leetcode.hpp dòng 45]  Kiểm tra trai - dau < cuoi - phai  →  1 < 0  →  SAI   | dau=8 cuoi=9 chot=20 trai=9 i=10 phai=9
+  #146  [leetcode.hpp dòng 36]  Gọi quickSort(10, 9)
+  #147  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  10 < 9  →  SAI
+  #148  [leetcode.hpp dòng 36]  Xong quickSort(10, 9) — quay về nơi gọi
+  #149  [leetcode.hpp dòng 46]  Cập nhật biến   | dau=8 cuoi=8 chot=20 trai=9 i=10 phai=9
+  #150  [leetcode.hpp dòng 37]  Kiểm tra dau < cuoi  →  8 < 8  →  SAI
+  #151  [leetcode.hpp dòng 36]  Xong quickSort(0, 11) — quay về nơi gọi
+  #152  Kết thúc. Kết quả: -49 -46 -15 -12 -7 0 4 10 19 20 27 38
+------------------------------------------------------------------------
+Trường hợp: Lớn: 1000 số ngẫu nhiên  [lon_ngau_nhien]
+Đầu vào : 81476 507140 765508 906444 977972 950503 159353 498707 412512 981061 ... 466308 444368 469101 412266 537439 487572 479451 564807 900611 470175   (n = 1000)
+Đầu ra  : 367 974 1168 1414 4263 4559 5518 5812 6718 7192 ... 983439 984845 985133 985520 989363 994472 995032 996122 998853 999859   (n = 1000)
+Đáp án  : 367 974 1168 1414 4263 4559 5518 5812 6718 7192 ... 983439 984845 985133 985520 989363 994472 995032 996122 998853 999859   (n = 1000)
+Kết luận: ĐÚNG
+So sánh = 18229 ; Ghi mảng = 22502 ; Lời gọi đệ quy = 665 ; Độ sâu lớn nhất = 6
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số đã sắp xếp  [lon_da_sap]
+Đầu vào : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đáp án  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 110734 ; Ghi mảng = 141050 ; Lời gọi đệ quy = 3337 ; Độ sâu lớn nhất = 9
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số sắp ngược  [lon_sap_nguoc]
+Đầu vào : 5000 4999 4998 4997 4996 4995 4994 4993 4992 4991 ... 10 9 8 7 6 5 4 3 2 1   (n = 5000)
+Đầu ra  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Đáp án  : 1 2 3 4 5 6 7 8 9 10 ... 4991 4992 4993 4994 4995 4996 4997 4998 4999 5000   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 111391 ; Ghi mảng = 136474 ; Lời gọi đệ quy = 3360 ; Độ sâu lớn nhất = 10
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
+------------------------------------------------------------------------
+Trường hợp: Lớn: 5000 số, chỉ 10 giá trị  [lon_trung]
+Đầu vào : 5 9 7 5 1 9 3 9 1 7 ... 9 3 6 0 1 3 8 2 0 7   (n = 5000)
+Đầu ra  : 0 0 0 0 0 0 0 0 0 0 ... 9 9 9 9 9 9 9 9 9 9   (n = 5000)
+Đáp án  : 0 0 0 0 0 0 0 0 0 0 ... 9 9 9 9 9 9 9 9 9 9   (n = 5000)
+Kết luận: ĐÚNG
+So sánh = 25978 ; Ghi mảng = 21024 ; Lời gọi đệ quy = 11 ; Độ sâu lớn nhất = 3
+(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)

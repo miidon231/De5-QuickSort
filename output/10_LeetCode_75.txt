@@ -1,259 +1,73 @@
 ﻿LeetCode 75 — Sort Colors
-12 trường hợp có sẵn
 ------------------------------------------------------------------------
 Trường hợp: Ví dụ 1 của LeetCode  [mau_1]
-Đầu vào : 2 0 2 1 1 0
-Đầu ra  : 0 0 1 1 2 2
-Đáp án  : 0 0 1 1 2 2
+Đầu vào : 2 0 2 1 1 0 
+Đầu ra  : 0 0 1 1 2 2 
+Đáp án  : 0 0 1 1 2 2 
 Kết luận: ĐÚNG
-So sánh = 10 ; Ghi mảng = 8 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
-Từng bước:
-  #1  [leetcode.hpp dòng 86]  Gọi sortColors(0, 5)
-  #2  [leetcode.hpp dòng 88]  Cập nhật biến   | low=0 i=0 gt=5
-  #3  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  2 == 0  →  SAI   | low=0 i=0 gt=5
-  #4  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  2 == 2  →  ĐÚNG   | low=0 i=0 gt=5
-  #5  [leetcode.hpp dòng 91]  Đổi chỗ nums[0] ↔ nums[5]  (2 ↔ 0)   | low=0 i=0 gt=5
-        mảng: 0 0 2 1 1 2
-  #6  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  0 == 0  →  ĐÚNG   | low=0 i=0 gt=4
-  #7  [leetcode.hpp dòng 90]  Đổi chỗ nums[0] ↔ nums[0]  (0 ↔ 0)   | low=0 i=0 gt=4
-        mảng: 0 0 2 1 1 2
-  #8  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  0 == 0  →  ĐÚNG   | low=1 i=1 gt=4
-  #9  [leetcode.hpp dòng 90]  Đổi chỗ nums[1] ↔ nums[1]  (0 ↔ 0)   | low=1 i=1 gt=4
-        mảng: 0 0 2 1 1 2
-  #10  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  2 == 0  →  SAI   | low=2 i=2 gt=4
-  #11  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  2 == 2  →  ĐÚNG   | low=2 i=2 gt=4
-  #12  [leetcode.hpp dòng 91]  Đổi chỗ nums[2] ↔ nums[4]  (2 ↔ 1)   | low=2 i=2 gt=4
-        mảng: 0 0 1 1 2 2
-  #13  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  1 == 0  →  SAI   | low=2 i=2 gt=3
-  #14  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  1 == 2  →  SAI   | low=2 i=2 gt=3
-  #15  [leetcode.hpp dòng 92]  Cập nhật biến   | low=2 i=3 gt=3
-  #16  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  1 == 0  →  SAI   | low=2 i=3 gt=3
-  #17  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  1 == 2  →  SAI   | low=2 i=3 gt=3
-  #18  [leetcode.hpp dòng 92]  Cập nhật biến   | low=2 i=4 gt=3
-  #19  [leetcode.hpp dòng 86]  Xong sortColors(0, 5) — quay về nơi gọi
-  #20  Kết thúc. Kết quả: 0 0 1 1 2 2
 ------------------------------------------------------------------------
 Trường hợp: Ví dụ 2 của LeetCode  [mau_2]
-Đầu vào : 2 0 1
-Đầu ra  : 0 1 2
-Đáp án  : 0 1 2
+Đầu vào : 2 0 1 
+Đầu ra  : 0 1 2 
+Đáp án  : 0 1 2 
 Kết luận: ĐÚNG
-So sánh = 5 ; Ghi mảng = 4 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
-Từng bước:
-  #1  [leetcode.hpp dòng 86]  Gọi sortColors(0, 2)
-  #2  [leetcode.hpp dòng 88]  Cập nhật biến   | low=0 i=0 gt=2
-  #3  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  2 == 0  →  SAI   | low=0 i=0 gt=2
-  #4  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  2 == 2  →  ĐÚNG   | low=0 i=0 gt=2
-  #5  [leetcode.hpp dòng 91]  Đổi chỗ nums[0] ↔ nums[2]  (2 ↔ 1)   | low=0 i=0 gt=2
-        mảng: 1 0 2
-  #6  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  1 == 0  →  SAI   | low=0 i=0 gt=1
-  #7  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  1 == 2  →  SAI   | low=0 i=0 gt=1
-  #8  [leetcode.hpp dòng 92]  Cập nhật biến   | low=0 i=1 gt=1
-  #9  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  0 == 0  →  ĐÚNG   | low=0 i=1 gt=1
-  #10  [leetcode.hpp dòng 90]  Đổi chỗ nums[0] ↔ nums[1]  (1 ↔ 0)   | low=0 i=1 gt=1
-        mảng: 0 1 2
-  #11  [leetcode.hpp dòng 86]  Xong sortColors(0, 2) — quay về nơi gọi
-  #12  Kết thúc. Kết quả: 0 1 2
 ------------------------------------------------------------------------
 Trường hợp: Chỉ một số 0  [mot_0]
-Đầu vào : 0
-Đầu ra  : 0
-Đáp án  : 0
+Đầu vào : 0 
+Đầu ra  : 0 
+Đáp án  : 0 
 Kết luận: ĐÚNG
-So sánh = 1 ; Ghi mảng = 2 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
-Từng bước:
-  #1  [leetcode.hpp dòng 86]  Gọi sortColors(0, 0)
-  #2  [leetcode.hpp dòng 88]  Cập nhật biến   | low=0 i=0 gt=0
-  #3  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  0 == 0  →  ĐÚNG   | low=0 i=0 gt=0
-  #4  [leetcode.hpp dòng 90]  Đổi chỗ nums[0] ↔ nums[0]  (0 ↔ 0)   | low=0 i=0 gt=0
-        mảng: 0
-  #5  [leetcode.hpp dòng 86]  Xong sortColors(0, 0) — quay về nơi gọi
-  #6  Kết thúc. Kết quả: 0
 ------------------------------------------------------------------------
 Trường hợp: Chỉ một số 1  [mot_1]
-Đầu vào : 1
-Đầu ra  : 1
-Đáp án  : 1
+Đầu vào : 1 
+Đầu ra  : 1 
+Đáp án  : 1 
 Kết luận: ĐÚNG
-So sánh = 2 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
-Từng bước:
-  #1  [leetcode.hpp dòng 86]  Gọi sortColors(0, 0)
-  #2  [leetcode.hpp dòng 88]  Cập nhật biến   | low=0 i=0 gt=0
-  #3  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  1 == 0  →  SAI   | low=0 i=0 gt=0
-  #4  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  1 == 2  →  SAI   | low=0 i=0 gt=0
-  #5  [leetcode.hpp dòng 92]  Cập nhật biến   | low=0 i=1 gt=0
-  #6  [leetcode.hpp dòng 86]  Xong sortColors(0, 0) — quay về nơi gọi
-  #7  Kết thúc. Kết quả: 1
 ------------------------------------------------------------------------
 Trường hợp: Chỉ một số 2  [mot_2]
-Đầu vào : 2
-Đầu ra  : 2
-Đáp án  : 2
+Đầu vào : 2 
+Đầu ra  : 2 
+Đáp án  : 2 
 Kết luận: ĐÚNG
-So sánh = 2 ; Ghi mảng = 2 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
-Từng bước:
-  #1  [leetcode.hpp dòng 86]  Gọi sortColors(0, 0)
-  #2  [leetcode.hpp dòng 88]  Cập nhật biến   | low=0 i=0 gt=0
-  #3  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  2 == 0  →  SAI   | low=0 i=0 gt=0
-  #4  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  2 == 2  →  ĐÚNG   | low=0 i=0 gt=0
-  #5  [leetcode.hpp dòng 91]  Đổi chỗ nums[0] ↔ nums[0]  (2 ↔ 2)   | low=0 i=0 gt=0
-        mảng: 2
-  #6  [leetcode.hpp dòng 86]  Xong sortColors(0, 0) — quay về nơi gọi
-  #7  Kết thúc. Kết quả: 2
 ------------------------------------------------------------------------
 Trường hợp: Toàn số 0  [toan_0]
-Đầu vào : 0 0 0
-Đầu ra  : 0 0 0
-Đáp án  : 0 0 0
+Đầu vào : 0 0 0 
+Đầu ra  : 0 0 0 
+Đáp án  : 0 0 0 
 Kết luận: ĐÚNG
-So sánh = 3 ; Ghi mảng = 6 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
-Từng bước:
-  #1  [leetcode.hpp dòng 86]  Gọi sortColors(0, 2)
-  #2  [leetcode.hpp dòng 88]  Cập nhật biến   | low=0 i=0 gt=2
-  #3  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  0 == 0  →  ĐÚNG   | low=0 i=0 gt=2
-  #4  [leetcode.hpp dòng 90]  Đổi chỗ nums[0] ↔ nums[0]  (0 ↔ 0)   | low=0 i=0 gt=2
-        mảng: 0 0 0
-  #5  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  0 == 0  →  ĐÚNG   | low=1 i=1 gt=2
-  #6  [leetcode.hpp dòng 90]  Đổi chỗ nums[1] ↔ nums[1]  (0 ↔ 0)   | low=1 i=1 gt=2
-        mảng: 0 0 0
-  #7  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  0 == 0  →  ĐÚNG   | low=2 i=2 gt=2
-  #8  [leetcode.hpp dòng 90]  Đổi chỗ nums[2] ↔ nums[2]  (0 ↔ 0)   | low=2 i=2 gt=2
-        mảng: 0 0 0
-  #9  [leetcode.hpp dòng 86]  Xong sortColors(0, 2) — quay về nơi gọi
-  #10  Kết thúc. Kết quả: 0 0 0
 ------------------------------------------------------------------------
 Trường hợp: Toàn số 1  [toan_1]
-Đầu vào : 1 1 1
-Đầu ra  : 1 1 1
-Đáp án  : 1 1 1
+Đầu vào : 1 1 1 
+Đầu ra  : 1 1 1 
+Đáp án  : 1 1 1 
 Kết luận: ĐÚNG
-So sánh = 6 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
-Từng bước:
-  #1  [leetcode.hpp dòng 86]  Gọi sortColors(0, 2)
-  #2  [leetcode.hpp dòng 88]  Cập nhật biến   | low=0 i=0 gt=2
-  #3  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  1 == 0  →  SAI   | low=0 i=0 gt=2
-  #4  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  1 == 2  →  SAI   | low=0 i=0 gt=2
-  #5  [leetcode.hpp dòng 92]  Cập nhật biến   | low=0 i=1 gt=2
-  #6  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  1 == 0  →  SAI   | low=0 i=1 gt=2
-  #7  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  1 == 2  →  SAI   | low=0 i=1 gt=2
-  #8  [leetcode.hpp dòng 92]  Cập nhật biến   | low=0 i=2 gt=2
-  #9  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  1 == 0  →  SAI   | low=0 i=2 gt=2
-  #10  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  1 == 2  →  SAI   | low=0 i=2 gt=2
-  #11  [leetcode.hpp dòng 92]  Cập nhật biến   | low=0 i=3 gt=2
-  #12  [leetcode.hpp dòng 86]  Xong sortColors(0, 2) — quay về nơi gọi
-  #13  Kết thúc. Kết quả: 1 1 1
 ------------------------------------------------------------------------
 Trường hợp: Toàn số 2  [toan_2]
-Đầu vào : 2 2 2
-Đầu ra  : 2 2 2
-Đáp án  : 2 2 2
+Đầu vào : 2 2 2 
+Đầu ra  : 2 2 2 
+Đáp án  : 2 2 2 
 Kết luận: ĐÚNG
-So sánh = 6 ; Ghi mảng = 6 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
-Từng bước:
-  #1  [leetcode.hpp dòng 86]  Gọi sortColors(0, 2)
-  #2  [leetcode.hpp dòng 88]  Cập nhật biến   | low=0 i=0 gt=2
-  #3  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  2 == 0  →  SAI   | low=0 i=0 gt=2
-  #4  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  2 == 2  →  ĐÚNG   | low=0 i=0 gt=2
-  #5  [leetcode.hpp dòng 91]  Đổi chỗ nums[0] ↔ nums[2]  (2 ↔ 2)   | low=0 i=0 gt=2
-        mảng: 2 2 2
-  #6  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  2 == 0  →  SAI   | low=0 i=0 gt=1
-  #7  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  2 == 2  →  ĐÚNG   | low=0 i=0 gt=1
-  #8  [leetcode.hpp dòng 91]  Đổi chỗ nums[0] ↔ nums[1]  (2 ↔ 2)   | low=0 i=0 gt=1
-        mảng: 2 2 2
-  #9  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  2 == 0  →  SAI   | low=0 i=0 gt=0
-  #10  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  2 == 2  →  ĐÚNG   | low=0 i=0 gt=0
-  #11  [leetcode.hpp dòng 91]  Đổi chỗ nums[0] ↔ nums[0]  (2 ↔ 2)   | low=0 i=0 gt=0
-        mảng: 2 2 2
-  #12  [leetcode.hpp dòng 86]  Xong sortColors(0, 2) — quay về nơi gọi
-  #13  Kết thúc. Kết quả: 2 2 2
 ------------------------------------------------------------------------
 Trường hợp: Sắp ngược  [nguoc]
-Đầu vào : 2 1 0
-Đầu ra  : 0 1 2
-Đáp án  : 0 1 2
+Đầu vào : 2 1 0 
+Đầu ra  : 0 1 2 
+Đáp án  : 0 1 2 
 Kết luận: ĐÚNG
-So sánh = 5 ; Ghi mảng = 4 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
-Từng bước:
-  #1  [leetcode.hpp dòng 86]  Gọi sortColors(0, 2)
-  #2  [leetcode.hpp dòng 88]  Cập nhật biến   | low=0 i=0 gt=2
-  #3  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  2 == 0  →  SAI   | low=0 i=0 gt=2
-  #4  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  2 == 2  →  ĐÚNG   | low=0 i=0 gt=2
-  #5  [leetcode.hpp dòng 91]  Đổi chỗ nums[0] ↔ nums[2]  (2 ↔ 0)   | low=0 i=0 gt=2
-        mảng: 0 1 2
-  #6  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  0 == 0  →  ĐÚNG   | low=0 i=0 gt=1
-  #7  [leetcode.hpp dòng 90]  Đổi chỗ nums[0] ↔ nums[0]  (0 ↔ 0)   | low=0 i=0 gt=1
-        mảng: 0 1 2
-  #8  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  1 == 0  →  SAI   | low=1 i=1 gt=1
-  #9  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  1 == 2  →  SAI   | low=1 i=1 gt=1
-  #10  [leetcode.hpp dòng 92]  Cập nhật biến   | low=1 i=2 gt=1
-  #11  [leetcode.hpp dòng 86]  Xong sortColors(0, 2) — quay về nơi gọi
-  #12  Kết thúc. Kết quả: 0 1 2
 ------------------------------------------------------------------------
 Trường hợp: Đã sắp xếp  [da_sap]
-Đầu vào : 0 1 2
-Đầu ra  : 0 1 2
-Đáp án  : 0 1 2
+Đầu vào : 0 1 2 
+Đầu ra  : 0 1 2 
+Đáp án  : 0 1 2 
 Kết luận: ĐÚNG
-So sánh = 5 ; Ghi mảng = 4 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
-Từng bước:
-  #1  [leetcode.hpp dòng 86]  Gọi sortColors(0, 2)
-  #2  [leetcode.hpp dòng 88]  Cập nhật biến   | low=0 i=0 gt=2
-  #3  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  0 == 0  →  ĐÚNG   | low=0 i=0 gt=2
-  #4  [leetcode.hpp dòng 90]  Đổi chỗ nums[0] ↔ nums[0]  (0 ↔ 0)   | low=0 i=0 gt=2
-        mảng: 0 1 2
-  #5  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  1 == 0  →  SAI   | low=1 i=1 gt=2
-  #6  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  1 == 2  →  SAI   | low=1 i=1 gt=2
-  #7  [leetcode.hpp dòng 92]  Cập nhật biến   | low=1 i=2 gt=2
-  #8  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  2 == 0  →  SAI   | low=1 i=2 gt=2
-  #9  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  2 == 2  →  ĐÚNG   | low=1 i=2 gt=2
-  #10  [leetcode.hpp dòng 91]  Đổi chỗ nums[2] ↔ nums[2]  (2 ↔ 2)   | low=1 i=2 gt=2
-        mảng: 0 1 2
-  #11  [leetcode.hpp dòng 86]  Xong sortColors(0, 2) — quay về nơi gọi
-  #12  Kết thúc. Kết quả: 0 1 2
 ------------------------------------------------------------------------
 Trường hợp: Trộn lẫn  [hon_hop]
-Đầu vào : 2 2 0 0 1 1 2 0
-Đầu ra  : 0 0 0 1 1 2 2 2
-Đáp án  : 0 0 0 1 1 2 2 2
+Đầu vào : 2 2 0 0 1 1 2 0 
+Đầu ra  : 0 0 0 1 1 2 2 2 
+Đáp án  : 0 0 0 1 1 2 2 2 
 Kết luận: ĐÚNG
-So sánh = 13 ; Ghi mảng = 12 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
-Từng bước:
-  #1  [leetcode.hpp dòng 86]  Gọi sortColors(0, 7)
-  #2  [leetcode.hpp dòng 88]  Cập nhật biến   | low=0 i=0 gt=7
-  #3  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  2 == 0  →  SAI   | low=0 i=0 gt=7
-  #4  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  2 == 2  →  ĐÚNG   | low=0 i=0 gt=7
-  #5  [leetcode.hpp dòng 91]  Đổi chỗ nums[0] ↔ nums[7]  (2 ↔ 0)   | low=0 i=0 gt=7
-        mảng: 0 2 0 0 1 1 2 2
-  #6  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  0 == 0  →  ĐÚNG   | low=0 i=0 gt=6
-  #7  [leetcode.hpp dòng 90]  Đổi chỗ nums[0] ↔ nums[0]  (0 ↔ 0)   | low=0 i=0 gt=6
-        mảng: 0 2 0 0 1 1 2 2
-  #8  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  2 == 0  →  SAI   | low=1 i=1 gt=6
-  #9  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  2 == 2  →  ĐÚNG   | low=1 i=1 gt=6
-  #10  [leetcode.hpp dòng 91]  Đổi chỗ nums[1] ↔ nums[6]  (2 ↔ 2)   | low=1 i=1 gt=6
-        mảng: 0 2 0 0 1 1 2 2
-  #11  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  2 == 0  →  SAI   | low=1 i=1 gt=5
-  #12  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  2 == 2  →  ĐÚNG   | low=1 i=1 gt=5
-  #13  [leetcode.hpp dòng 91]  Đổi chỗ nums[1] ↔ nums[5]  (2 ↔ 1)   | low=1 i=1 gt=5
-        mảng: 0 1 0 0 1 2 2 2
-  #14  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  1 == 0  →  SAI   | low=1 i=1 gt=4
-  #15  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  1 == 2  →  SAI   | low=1 i=1 gt=4
-  #16  [leetcode.hpp dòng 92]  Cập nhật biến   | low=1 i=2 gt=4
-  #17  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  0 == 0  →  ĐÚNG   | low=1 i=2 gt=4
-  #18  [leetcode.hpp dòng 90]  Đổi chỗ nums[1] ↔ nums[2]  (1 ↔ 0)   | low=1 i=2 gt=4
-        mảng: 0 0 1 0 1 2 2 2
-  #19  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  0 == 0  →  ĐÚNG   | low=2 i=3 gt=4
-  #20  [leetcode.hpp dòng 90]  Đổi chỗ nums[2] ↔ nums[3]  (1 ↔ 0)   | low=2 i=3 gt=4
-        mảng: 0 0 0 1 1 2 2 2
-  #21  [leetcode.hpp dòng 90]  So sánh nums[i] == 0  →  1 == 0  →  SAI   | low=3 i=4 gt=4
-  #22  [leetcode.hpp dòng 91]  So sánh nums[i] == 2  →  1 == 2  →  SAI   | low=3 i=4 gt=4
-  #23  [leetcode.hpp dòng 92]  Cập nhật biến   | low=3 i=5 gt=4
-  #24  [leetcode.hpp dòng 86]  Xong sortColors(0, 7) — quay về nơi gọi
-  #25  Kết thúc. Kết quả: 0 0 0 1 1 2 2 2
 ------------------------------------------------------------------------
 Trường hợp: Lớn: 10000 phần tử  [lon]
 Đầu vào : 0 1 1 0 1 0 1 1 2 2 ... 0 0 1 1 0 1 1 0 0 2   (n = 10000)
 Đầu ra  : 0 0 0 0 0 0 0 0 0 0 ... 2 2 2 2 2 2 2 2 2 2   (n = 10000)
 Đáp án  : 0 0 0 0 0 0 0 0 0 0 ... 2 2 2 2 2 2 2 2 2 2   (n = 10000)
 Kết luận: ĐÚNG
-So sánh = 16637 ; Ghi mảng = 13362 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
-(Mảng lớn hơn 16 phần tử: chỉ kiểm tra kết quả, không in từng bước.)
