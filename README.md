@@ -1,17 +1,19 @@
 # Đề 5 — Giải thuật đệ quy và phân tích QuickSort
 
+## 👉 [BẤM VÀO ĐÂY ĐỂ MỞ WEB CHẠY TỪNG BƯỚC](https://miidon231.github.io/De5-QuickSort/)
+
 Học phần **Phân tích và Thiết kế Thuật toán** — Trường Đại học Mở TP. Hồ Chí Minh.
 Nhóm 17 — Lớp TH118-CS2501 — Giảng viên hướng dẫn: ThS. Dương Thái Bảo.
 Thành viên: Bành Quốc Hiếu, Nguyễn Trịnh Long, Hoàng Ngọc Quân.
 
 | | |
 |---|---|
-| 🌐 **Xem giao diện chạy từng bước** | https://miidon231.github.io/De5-QuickSort/ |
+| 🌐 **Web chạy từng bước** | [https://miidon231.github.io/De5-QuickSort/](https://miidon231.github.io/De5-QuickSort/) |
 | 📄 **Báo cáo** | [docs/BaoCao-De5.pdf](docs/BaoCao-De5.pdf) (bản Word: [docs/BaoCao-De5.docx](docs/BaoCao-De5.docx)) |
 | 🎞️ **Slide thuyết trình** | [docs/Slide-De5-Nhom17.pdf](docs/Slide-De5-Nhom17.pdf) |
 | 💾 **Tải mã nguồn** | Nút **Code → Download ZIP** ở trên, giải nén rồi nhấp đúp `build.bat` |
 
-![Giao diện trình bày thuật toán](charts/ui/ui1.png)
+[![Bấm vào ảnh để mở web](charts/ui/ui1.png)](https://miidon231.github.io/De5-QuickSort/)
 
 ## Có gì trong dự án
 - 7 thuật toán sắp xếp bằng C++17: QuickSort (chốt cố định, ngẫu nhiên, median-of-three; phân hoạch Lomuto, Hoare, 3 nhánh), MergeSort, HeapSort.
