@@ -19,7 +19,7 @@ Cần g++ (ví dụ [WinLibs](https://winlibs.com)).
 
 | Lệnh | Tác dụng |
 |---|---|
-| `build.bat` | Biên dịch, chạy mọi trường hợp → `output/*.txt` và dữ liệu web |
+| `build.bat` | Biên dịch, đọc `input/*.txt`, chạy mọi trường hợp → ghi `output/*.txt` và dữ liệu web |
 | `build.bat hoare da_sap` | In từng bước một trường hợp |
 | `build\run_all.exe --list` | Liệt kê mã thuật toán và trường hợp |
 | `bench.bat` | Đo lại và vẽ đồ thị (cần Python + matplotlib) |
@@ -30,7 +30,8 @@ Mở giao diện: nhấp đúp `web/index.html` (chạy được khi không có 
 ## Cấu trúc
 | Thư mục | Nội dung |
 |---|---|
-| `src/` | `sorts.hpp`, `leetcode.hpp`, `memo.hpp`, `cases.hpp`, `trace.hpp`, `run_all.cpp`, `bench.cpp` |
+| `input/` | **Các trường hợp có sẵn** (mỗi dòng một trường hợp) — chương trình đọc từ đây |
+| `src/` | `sorts.hpp`, `leetcode.hpp`, `memo.hpp`, `cases.hpp` (đọc input), `trace.hpp`, `run_all.cpp`, `bench.cpp` |
 | `output/` | Kết quả từng trường hợp (.txt), `00_TONG_HOP.txt` |
 | `web/` | Giao diện trình bày (triển khai Vercel: Root Directory = `web`) |
 | `tests/` | 32 bộ dữ liệu, `gen_data.cpp`, `MANIFEST.sha256` |

@@ -1,141 +1,158 @@
 // ============================================================================
-// cases.hpp — Danh mục trường hợp kiểm thử CÓ SẴN (không phải nhập tay)
-// Muốn thêm một trường hợp: thêm một dòng vào danh sách tương ứng rồi chạy lại.
+// cases.hpp — Đọc các trường hợp kiểm thử CÓ SẴN từ thư mục input/
+//
+//   input/sap_xep.txt    7 thuật toán sắp xếp và LeetCode 912
+//   input/lc215.txt      LeetCode 215 (phần tử lớn thứ k)
+//   input/lc75.txt       LeetCode 75  (sắp xếp ba màu)
+//   input/lc50.txt       LeetCode 50  (x mũ n)
+//   input/fibonacci.txt  Fibonacci: đệ quy thuần, có nhớ, quy hoạch động
+//   input/luy_thua.txt   Lũy thừa: gọi bài con 2 lần và nhớ bài con
+//
+// Mỗi dòng là một trường hợp, các cột cách nhau bằng dấu |
+// Dòng trống hoặc bắt đầu bằng # được bỏ qua.
+// Thêm trường hợp: thêm một dòng vào file rồi chạy lại build.bat
+// (không cần sửa code, không phải nhập gì khi chương trình chạy).
 // ============================================================================
 #pragma once
 
-#include <climits>
+#include <cstdio>
+#include <cstdlib>
+#include <fstream>
+#include <sstream>
 #include <string>
 #include <vector>
-#include "trace.hpp"
 
 struct SortCase { std::string id, name; std::vector<int> data; };
 struct KthCase  { std::string id, name; std::vector<int> data; int k; };
 struct PowCase  { std::string id, name; double x; int n; double expected; };
+struct FibCase  { std::string id, name; int n; int expected; };
+struct PowNCase { std::string id, name; double x; int n; double expected; };
 
-// Sinh mảng ngẫu nhiên với hạt giống cố định (máy nào cũng ra giống nhau)
-inline std::vector<int> randomArray(int n, unsigned seed, int lo, int hi) {
-    tr::XorShift g(seed);
-    std::vector<int> v(n);
-    for (int& x : v) x = lo + (int)(g.next() % (unsigned)(hi - lo + 1));
-    return v;
+namespace input {
+
+inline std::string trim(const std::string& s) {
+    size_t a = 0, b = s.size();
+    while (a < b && (s[a] == ' ' || s[a] == '\t' || s[a] == '\r')) ++a;
+    while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\t' || s[b - 1] == '\r')) --b;
+    return s.substr(a, b - a);
 }
 
-inline std::vector<int> rangeArray(int from, int to) {   // from..to (tăng hoặc giảm)
+[[noreturn]] inline void fail(const std::string& file, int line, const std::string& why) {
+    std::fprintf(stderr, "Lỗi ở %s dòng %d: %s\n", file.c_str(), line, why.c_str());
+    std::exit(2);
+}
+
+// Đọc file, trả về các dòng đã tách theo dấu |, kèm số dòng để báo lỗi
+struct Row { int line; std::vector<std::string> cols; };
+inline std::vector<Row> readRows(const std::string& file, size_t columns) {
+    std::ifstream f(file);
+    if (!f) fail(file, 0, "không mở được file (hãy chạy từ thư mục gốc dự án)");
+    std::vector<Row> rows;
+    std::string text;
+    for (int no = 1; std::getline(f, text); ++no) {
+        if (no == 1 && text.rfind("\xEF\xBB\xBF", 0) == 0) text = text.substr(3);   // bỏ BOM
+        std::string t = trim(text);
+        if (t.empty() || t[0] == '#') continue;
+        Row r{no, {}};
+        size_t from = 0;                       // n dấu | chia dòng thành n + 1 cột
+        for (size_t bar; (bar = text.find('|', from)) != std::string::npos; from = bar + 1)
+            r.cols.push_back(trim(text.substr(from, bar - from)));
+        r.cols.push_back(trim(text.substr(from)));
+        if (r.cols.size() != columns)
+            fail(file, no, "cần " + std::to_string(columns) + " cột, đang có " + std::to_string(r.cols.size()));
+        rows.push_back(r);
+    }
+    return rows;
+}
+
+inline std::vector<int> numbers(const std::string& s, const std::string& file, int line) {
     std::vector<int> v;
-    int step = from <= to ? 1 : -1;
-    for (int x = from; x != to + step; x += step) v.push_back(x);
+    std::istringstream ss(s);
+    long long x;
+    while (ss >> x) {
+        if (x < -2147483648LL || x > 2147483647LL) fail(file, line, "số vượt quá kiểu int");
+        v.push_back((int)x);
+    }
+    if (!ss.eof()) fail(file, line, "có ký tự không phải số: " + s);
     return v;
 }
+
+inline int integer(const std::string& s, const std::string& file, int line) {
+    std::vector<int> v = numbers(s, file, line);
+    if (v.size() != 1) fail(file, line, "cần đúng một số nguyên: " + s);
+    return v[0];
+}
+
+inline double real(const std::string& s, const std::string& file, int line) {
+    std::istringstream ss(s);
+    double x;
+    if (!(ss >> x) || !(ss >> std::ws).eof()) fail(file, line, "cần một số thực: " + s);
+    return x;
+}
+
+}  // namespace input
 
 // ---- Dùng cho 7 giải thuật sắp xếp và LeetCode 912 --------------------------
-inline std::vector<SortCase> sortCases() {
-    return {
-        {"de_bai",        "Bộ mẫu 10 phần tử",            {29, 10, 14, 37, 14, 3, 29, 18, 9, 14}},
-        {"rong",          "Mảng rỗng",                    {}},
-        {"mot",           "1 phần tử",                    {42}},
-        {"hai_tang",      "2 phần tử đã đúng thứ tự",     {1, 2}},
-        {"hai_giam",      "2 phần tử sai thứ tự",         {2, 1}},
-        {"ba",            "3 phần tử",                    {3, 1, 2}},
-        {"da_sap",        "Đã sắp xếp",                   rangeArray(1, 10)},
-        {"sap_nguoc",     "Sắp xếp ngược",                rangeArray(10, 1)},
-        {"toan_bang",     "Toàn bằng nhau",               {7, 7, 7, 7, 7, 7, 7, 7}},
-        {"hai_gia_tri",   "Chỉ có 2 giá trị",             {1, 0, 1, 0, 1, 0, 1, 0}},
-        {"nhieu_trung",   "Nhiều giá trị trùng",          {4, 2, 4, 1, 4, 3, 4}},
-        {"so_am",         "Toàn số âm",                   {-5, -1, -9, -3, -7, -2}},
-        {"am_duong",      "Số âm, số 0, số dương",        {3, -2, 0, -7, 5, 0, -1, 8}},
-        {"bien_int",      "Giá trị biên của kiểu int",    {INT_MAX, INT_MIN, 0, -1, 1, INT_MAX, INT_MIN}},
-        {"gan_sap",       "Gần như đã sắp xếp",           {1, 2, 3, 4, 10, 6, 7, 8, 9, 5}},
-        {"hinh_nui",      "Tăng rồi giảm",                {1, 3, 5, 7, 9, 8, 6, 4, 2}},
-        {"rang_cua",      "Răng cưa",                     {1, 5, 2, 6, 3, 7, 4, 8}},
-        {"hoare_mau",     "Ví dụ Hoare trong báo cáo",    {8, 3, 5, 1, 9, 2, 7}},
-        {"mau_4",         "Ví dụ MergeSort / HeapSort",   {5, 2, 4, 1}},
-        {"ngau_nhien_1",  "Ngẫu nhiên, hạt giống 1",      randomArray(12, 1, 0, 99)},
-        {"ngau_nhien_2",  "Ngẫu nhiên, hạt giống 2",      randomArray(12, 2, 0, 99)},
-        {"ngau_nhien_3",  "Ngẫu nhiên, hạt giống 3",      randomArray(12, 3, -50, 50)},
-        {"lon_ngau_nhien","Lớn: 1000 số ngẫu nhiên",      randomArray(1000, 4, 0, 999999)},
-        {"lon_da_sap",    "Lớn: 5000 số đã sắp xếp",      rangeArray(1, 5000)},
-        {"lon_sap_nguoc", "Lớn: 5000 số sắp ngược",       rangeArray(5000, 1)},
-        {"lon_trung",     "Lớn: 5000 số, chỉ 10 giá trị", randomArray(5000, 5, 0, 9)},
-    };
+inline std::vector<SortCase> sortCases(const std::string& file = "input/sap_xep.txt") {
+    std::vector<SortCase> v;
+    for (const auto& r : input::readRows(file, 3))
+        v.push_back({r.cols[0], r.cols[1], input::numbers(r.cols[2], file, r.line)});
+    return v;
 }
 
 // ---- LeetCode 215: phần tử lớn thứ k ----------------------------------------
-inline std::vector<KthCase> kthCases() {
-    return {
-        {"mau_1",      "Ví dụ 1 của LeetCode",     {3, 2, 1, 5, 6, 4}, 2},
-        {"mau_2",      "Ví dụ 2 của LeetCode",     {3, 2, 3, 1, 2, 4, 5, 5, 6}, 4},
-        {"mot",        "1 phần tử",                {1}, 1},
-        {"toan_bang",  "Toàn bằng nhau",           {7, 7, 7, 7}, 2},
-        {"so_am",      "Toàn số âm",               {-1, -5, -3}, 1},
-        {"k_bang_n",   "k = n (phần tử nhỏ nhất)", rangeArray(9, 1), 9},
-        {"k_bang_1",   "k = 1 (phần tử lớn nhất)", rangeArray(1, 10), 1},
-        {"de_bai",     "Bộ mẫu 10 phần tử, k = 3", {29, 10, 14, 37, 14, 3, 29, 18, 9, 14}, 3},
-        {"lon",        "Lớn: 10000 số ngẫu nhiên", randomArray(10000, 6, -100000, 100000), 500},
-        {"lon_bang",   "Lớn: 10000 số toàn bằng",  std::vector<int>(10000, 5), 5000},
-    };
+inline std::vector<KthCase> kthCases(const std::string& file = "input/lc215.txt") {
+    std::vector<KthCase> v;
+    for (const auto& r : input::readRows(file, 4)) {
+        KthCase c{r.cols[0], r.cols[1], input::numbers(r.cols[3], file, r.line),
+                  input::integer(r.cols[2], file, r.line)};
+        if (c.k < 1 || c.k > (int)c.data.size()) input::fail(file, r.line, "k phải nằm trong 1..n");
+        v.push_back(c);
+    }
+    return v;
 }
 
 // ---- LeetCode 75: chỉ gồm 0, 1, 2 -------------------------------------------
-inline std::vector<SortCase> colorCases() {
-    return {
-        {"mau_1",   "Ví dụ 1 của LeetCode", {2, 0, 2, 1, 1, 0}},
-        {"mau_2",   "Ví dụ 2 của LeetCode", {2, 0, 1}},
-        {"mot_0",   "Chỉ một số 0",         {0}},
-        {"mot_1",   "Chỉ một số 1",         {1}},
-        {"mot_2",   "Chỉ một số 2",         {2}},
-        {"toan_0",  "Toàn số 0",            {0, 0, 0}},
-        {"toan_1",  "Toàn số 1",            {1, 1, 1}},
-        {"toan_2",  "Toàn số 2",            {2, 2, 2}},
-        {"nguoc",   "Sắp ngược",            {2, 1, 0}},
-        {"da_sap",  "Đã sắp xếp",           {0, 1, 2}},
-        {"hon_hop", "Trộn lẫn",             {2, 2, 0, 0, 1, 1, 2, 0}},
-        {"lon",     "Lớn: 10000 phần tử",   randomArray(10000, 7, 0, 2)},
-    };
+inline std::vector<SortCase> colorCases(const std::string& file = "input/lc75.txt") {
+    std::vector<SortCase> v;
+    for (const auto& r : input::readRows(file, 3)) {
+        SortCase c{r.cols[0], r.cols[1], input::numbers(r.cols[2], file, r.line)};
+        for (int x : c.data)
+            if (x < 0 || x > 2) input::fail(file, r.line, "LeetCode 75 chỉ nhận số 0, 1, 2");
+        v.push_back(c);
+    }
+    return v;
 }
 
-// ---- LeetCode 50: tính x^n (đáp án tính sẵn, không dùng hàm pow) ------------
-inline std::vector<PowCase> powCases() {
-    return {
-        {"mau_1",      "Ví dụ 1 của LeetCode",      2.0, 10, 1024.0},
-        {"mau_2",      "Ví dụ 2 của LeetCode",      2.1, 3, 9.261000000000001},
-        {"mau_3",      "Số mũ âm",                  2.0, -2, 0.25},
-        {"mu_0",       "Số mũ bằng 0",              5.0, 0, 1.0},
-        {"co_so_0",    "Cơ số bằng 0",              0.0, 5, 0.0},
-        {"mot_min",    "x = 1, n = INT_MIN",        1.0, INT_MIN, 1.0},
-        {"am1_min",    "x = -1, n = INT_MIN",       -1.0, INT_MIN, 1.0},
-        {"am1_max",    "x = -1, n = INT_MAX",       -1.0, INT_MAX, -1.0},
-        {"hai_min",    "x = 2, n = INT_MIN",        2.0, INT_MIN, 0.0},
-        {"phan_so",    "Cơ số nhỏ hơn 1",           0.5, 4, 0.0625},
-        {"am_le",      "Cơ số âm, mũ lẻ",           -2.0, 3, -8.0},
-        {"am_chan",    "Cơ số âm, mũ chẵn",         -2.0, 4, 16.0},
-        {"mu_lon",     "Số mũ lớn",                 1.00001, 123456, 3.4368447520907104},
-    };
+// ---- LeetCode 50: tính x^n --------------------------------------------------
+inline std::vector<PowCase> powCases(const std::string& file = "input/lc50.txt") {
+    std::vector<PowCase> v;
+    for (const auto& r : input::readRows(file, 5))
+        v.push_back({r.cols[0], r.cols[1], input::real(r.cols[2], file, r.line),
+                     input::integer(r.cols[3], file, r.line), input::real(r.cols[4], file, r.line)});
+    return v;
 }
 
-// ---- Đệ quy có nhớ / quy hoạch động ----------------------------------------
-struct FibCase { std::string id, name; int n; int expected; };
-struct PowNCase { std::string id, name; double x; int n; double expected; };
-
-inline std::vector<FibCase> fibCases() {          // giá trị F(n) theo định nghĩa
-    return {
-        {"f0",  "F(0)",  0,  0},          {"f1",  "F(1)",  1,  1},
-        {"f2",  "F(2)",  2,  1},          {"f5",  "F(5)",  5,  5},
-        {"f6",  "F(6)",  6,  8},          {"f10", "F(10)", 10, 55},
-        {"f20", "F(20)", 20, 6765},       {"f25", "F(25)", 25, 75025},
-        {"f30", "F(30)", 30, 832040},     {"f40", "F(40)", 40, 102334155},
-        {"f45", "F(45)", 45, 1134903170},
-    };
+// ---- Fibonacci ----------------------------------------------------------------
+inline std::vector<FibCase> fibCases(const std::string& file = "input/fibonacci.txt") {
+    std::vector<FibCase> v;
+    for (const auto& r : input::readRows(file, 4)) {
+        FibCase c{r.cols[0], r.cols[1], input::integer(r.cols[2], file, r.line),
+                  input::integer(r.cols[3], file, r.line)};
+        if (c.n < 0 || c.n > 46) input::fail(file, r.line, "n phải nằm trong 0..46 (F(47) vượt kiểu int)");
+        v.push_back(c);
+    }
+    return v;
 }
 
-inline std::vector<PowNCase> powNCases() {
-    return {
-        {"mu_0",   "x = 2, n = 0",        2.0, 0,    1.0},
-        {"mu_1",   "x = 7, n = 1",        7.0, 1,    7.0},
-        {"mu_5",   "x = 3, n = 5",        3.0, 5,    243.0},
-        {"mu_10",  "x = 2, n = 10",       2.0, 10,   1024.0},
-        {"mu_13",  "x = 1,5, n = 13",     1.5, 13,   194.6195068359375},
-        {"mu_20",  "x = 2, n = 20",       2.0, 20,   1048576.0},
-        {"mu_1000","x = 1,0001, n = 1000",1.0001, 1000, 1.1051653926032206},
-    };
+// ---- Lũy thừa x^n với n >= 0 ------------------------------------------------
+inline std::vector<PowNCase> powNCases(const std::string& file = "input/luy_thua.txt") {
+    std::vector<PowNCase> v;
+    for (const auto& r : input::readRows(file, 5)) {
+        PowNCase c{r.cols[0], r.cols[1], input::real(r.cols[2], file, r.line),
+                   input::integer(r.cols[3], file, r.line), input::real(r.cols[4], file, r.line)};
+        if (c.n < 0) input::fail(file, r.line, "n phải >= 0");
+        v.push_back(c);
+    }
+    return v;
 }

@@ -1,0 +1,15 @@
+﻿# LeetCode 50 — tính x^n
+# Mỗi dòng:  mã | tên | x | n | đáp án đúng
+mau_1 | Ví dụ 1 của LeetCode | 2 | 10 | 1024
+mau_2 | Ví dụ 2 của LeetCode | 2.1 | 3 | 9.261000000000001
+mau_3 | Số mũ âm | 2 | -2 | 0.25
+mu_0 | Số mũ bằng 0 | 5 | 0 | 1
+co_so_0 | Cơ số bằng 0 | 0 | 5 | 0
+mot_min | x = 1, n = INT_MIN | 1 | -2147483648 | 1
+am1_min | x = -1, n = INT_MIN | -1 | -2147483648 | 1
+am1_max | x = -1, n = INT_MAX | -1 | 2147483647 | -1
+hai_min | x = 2, n = INT_MIN | 2 | -2147483648 | 0
+phan_so | Cơ số nhỏ hơn 1 | 0.5 | 4 | 0.0625
+am_le | Cơ số âm, mũ lẻ | -2 | 3 | -8
+am_chan | Cơ số âm, mũ chẵn | -2 | 4 | 16
+mu_lon | Số mũ lớn | 1.00001 | 123456 | 3.4368447520907104

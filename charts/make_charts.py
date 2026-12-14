@@ -4,6 +4,7 @@ Chạy từ thư mục gốc dự án:  python charts/make_charts.py
 Đầu ra: charts/*.png và 3 bảng tổng hợp trong results/.
 Cần: pip install matplotlib
 """
+import sys
 import csv
 import math
 import statistics as st
@@ -14,6 +15,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # in tiếng Việt được trên mọi cửa sổ lệnh
 
 ROOT = Path(__file__).resolve().parent.parent
 RES, OUT = ROOT / "results", ROOT / "charts"

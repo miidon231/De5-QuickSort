@@ -5,6 +5,7 @@
 //   run_all <thuat_toan> <ca>    in từng bước một trường hợp ra màn hình
 //   run_all --list               liệt kê mã thuật toán và mã trường hợp
 //
+// Đọc các trường hợp từ input/*.txt, ghi kết quả ra output/*.txt.
 // Phải chạy từ thư mục gốc của dự án (build.bat tự làm việc này).
 // ============================================================================
 #include <cstdio>
@@ -154,12 +155,13 @@ static vector<Algo> buildAlgos() {
 
     // ---- Đệ quy có nhớ / quy hoạch động: Fibonacci và lũy thừa -------------
     auto addFib = [&](const string& id, const string& file, const string& title, const string& fn,
-                      int traceMax, const string& table,
+                      int traceMax, int maxN, const string& table,
                       std::function<int(int, vector<int>&)> run) {
         Algo al{id, file, title, "memo", {fn}, {}};
         al.arrayName = table.empty() ? "a" : table;
         al.noArray = table.empty();
         for (const FibCase& c : fibCases()) {
+            if (c.n > maxN) continue;   // đệ quy thuần quá chậm với n lớn
             int n = c.n, want = c.expected;
             vector<int> data = table.empty() ? vector<int>{} : vector<int>(n + 1, -1);
             al.cases.push_back({c.id, c.name, "n = " + std::to_string(n), std::to_string(want), data,
@@ -172,15 +174,12 @@ static vector<Algo> buildAlgos() {
         algos.push_back(std::move(al));
     };
     // F(30) trở lên với đệ quy thuần mất hàng triệu lời gọi: chỉ chạy tới F(30)
-    addFib("fib_de_quy", "12_Fibonacci_de_quy_thuan", "Fibonacci — đệ quy thuần (không nhớ)", "fibDeQuy", 7, "",
-           [](int n, vector<int>&) { return n <= 30 ? fibDeQuy(n) : -2; });
-    addFib("fib_co_nho", "13_Fibonacci_de_quy_co_nho", "Fibonacci — đệ quy có nhớ", "fibCoNho", 12, "nho",
+    addFib("fib_de_quy", "12_Fibonacci_de_quy_thuan", "Fibonacci — đệ quy thuần (không nhớ)", "fibDeQuy", 7, 30, "",
+           [](int n, vector<int>&) { return fibDeQuy(n); });
+    addFib("fib_co_nho", "13_Fibonacci_de_quy_co_nho", "Fibonacci — đệ quy có nhớ", "fibCoNho", 12, 46, "nho",
            [](int n, vector<int>& nho) { return fibCoNho(n, nho); });
-    addFib("fib_quy_hoach", "14_Fibonacci_quy_hoach_dong", "Fibonacci — quy hoạch động", "fibQuyHoach", 12, "bang",
+    addFib("fib_quy_hoach", "14_Fibonacci_quy_hoach_dong", "Fibonacci — quy hoạch động", "fibQuyHoach", 12, 46, "bang",
            [](int n, vector<int>& bang) { return fibQuyHoach(n, bang); });
-    algos[algos.size() - 3].cases.erase(algos[algos.size() - 3].cases.end() - 2,
-                                        algos[algos.size() - 3].cases.end());   // bỏ F(40), F(45)
-
     auto addPow = [&](const string& id, const string& file, const string& title, const string& fn,
                       double (*run)(double, int)) {
         Algo al{id, file, title, "memo", {fn}, {}};
