@@ -6,7 +6,9 @@ build/
 .vscode/
 .claude/
 KE_HOACH.md
-docs/
+docs/*
+!docs/BaoCao-De5.pdf
+!docs/BaoCao-De5.docx
 out/
 .vs/
 CMakeSettings.json
