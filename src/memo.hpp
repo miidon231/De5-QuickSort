@@ -5,6 +5,10 @@
 // ghi nhớ kết quả bài con lần đầu, các lần sau lấy ra dùng lại.
 //   * Đệ quy có nhớ: vẫn viết đệ quy (từ trên xuống), thêm bảng nhớ.
 //   * Quy hoạch động: bỏ đệ quy, tính bảng từ bài nhỏ nhất lên (từ dưới lên).
+//
+// Lưu ý C++: trong "f(a) + f(b)" thứ tự gọi f(a), f(b) KHÔNG được quy định
+// (g++ gọi trái trước, Visual Studio gọi phải trước). Vì vậy mỗi lời gọi đệ
+// quy được tách ra một dòng riêng để thứ tự chạy giống nhau trên mọi máy.
 // ============================================================================
 #pragma once
 
@@ -20,7 +24,9 @@
 inline int fibDeQuy(int n) {
     CALL1(n);
     if (IF(n <= 1)) return n;                    // F(0) = 0, F(1) = 1
-    int kq = fibDeQuy(n - 1) + fibDeQuy(n - 2);
+    int a = fibDeQuy(n - 1);                     // tính F(n-1) trước
+    int b = fibDeQuy(n - 2);                     // rồi tới F(n-2)
+    int kq = a + b;
     WATCH(n, kq); STEP;
     return kq;
 }
@@ -31,7 +37,9 @@ inline int fibCoNho(int n, std::vector<int>& nho) {
     CALL1(n);
     if (IF(n <= 1)) return n;
     if (IF(nho[n] != -1)) return nho[n];         // đã tính rồi: lấy ra dùng lại
-    int kq = fibCoNho(n - 1, nho) + fibCoNho(n - 2, nho);
+    int a = fibCoNho(n - 1, nho);
+    int b = fibCoNho(n - 2, nho);
+    int kq = a + b;
     PUT(nho, n, kq);                             // ghi nhớ kết quả
     return kq;
 }
@@ -58,7 +66,9 @@ inline int fibQuyHoach(int n, std::vector<int>& bang) {
 inline double luyThuaCham(double x, int n) {
     CALL1(n);
     if (IF(n == 0)) return 1.0;
-    double kq = luyThuaCham(x, n / 2) * luyThuaCham(x, n / 2);
+    double trai = luyThuaCham(x, n / 2);         // tính x^(n/2) lần 1
+    double phai = luyThuaCham(x, n / 2);         // tính lại x^(n/2) lần 2
+    double kq = trai * phai;
     if (IF(n % 2 == 1)) kq *= x;
     WATCH(x, n, kq); STEP;
     return kq;

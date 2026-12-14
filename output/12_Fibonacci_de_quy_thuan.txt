@@ -8,9 +8,9 @@ Trường hợp: F(0)  [f0]
 Kết luận: ĐÚNG
 So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
 Từng bước:
-  #1  [memo.hpp dòng 21]  Gọi fibDeQuy(0)
-  #2  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
-  #3  [memo.hpp dòng 21]  Xong fibDeQuy(0) — quay về nơi gọi
+  #1  [memo.hpp dòng 25]  Gọi fibDeQuy(0)
+  #2  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #3  [memo.hpp dòng 25]  Xong fibDeQuy(0) — quay về nơi gọi
   #4  Kết thúc. Kết quả: 0
 ------------------------------------------------------------------------
 Trường hợp: F(1)  [f1]
@@ -20,9 +20,9 @@ Trường hợp: F(1)  [f1]
 Kết luận: ĐÚNG
 So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 1 ; Độ sâu lớn nhất = 1
 Từng bước:
-  #1  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #2  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #3  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
+  #1  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #2  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #3  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
   #4  Kết thúc. Kết quả: 1
 ------------------------------------------------------------------------
 Trường hợp: F(2)  [f2]
@@ -32,16 +32,16 @@ Trường hợp: F(2)  [f2]
 Kết luận: ĐÚNG
 So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 3 ; Độ sâu lớn nhất = 2
 Từng bước:
-  #1  [memo.hpp dòng 21]  Gọi fibDeQuy(2)
-  #2  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
-  #3  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #4  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #5  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
-  #6  [memo.hpp dòng 21]  Gọi fibDeQuy(0)
-  #7  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
-  #8  [memo.hpp dòng 21]  Xong fibDeQuy(0) — quay về nơi gọi
-  #9  [memo.hpp dòng 24]  Cập nhật biến   | n=2 kq=1
-  #10  [memo.hpp dòng 21]  Xong fibDeQuy(2) — quay về nơi gọi
+  #1  [memo.hpp dòng 25]  Gọi fibDeQuy(2)
+  #2  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #3  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #4  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #5  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
+  #6  [memo.hpp dòng 25]  Gọi fibDeQuy(0)
+  #7  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #8  [memo.hpp dòng 25]  Xong fibDeQuy(0) — quay về nơi gọi
+  #9  [memo.hpp dòng 30]  Cập nhật biến   | n=2 kq=1
+  #10  [memo.hpp dòng 25]  Xong fibDeQuy(2) — quay về nơi gọi
   #11  Kết thúc. Kết quả: 1
 ------------------------------------------------------------------------
 Trường hợp: F(5)  [f5]
@@ -51,58 +51,58 @@ Trường hợp: F(5)  [f5]
 Kết luận: ĐÚNG
 So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 15 ; Độ sâu lớn nhất = 5
 Từng bước:
-  #1  [memo.hpp dòng 21]  Gọi fibDeQuy(5)
-  #2  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  5 <= 1  →  SAI
-  #3  [memo.hpp dòng 21]  Gọi fibDeQuy(4)
-  #4  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  4 <= 1  →  SAI
-  #5  [memo.hpp dòng 21]  Gọi fibDeQuy(3)
-  #6  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
-  #7  [memo.hpp dòng 21]  Gọi fibDeQuy(2)
-  #8  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
-  #9  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #10  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #11  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
-  #12  [memo.hpp dòng 21]  Gọi fibDeQuy(0)
-  #13  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
-  #14  [memo.hpp dòng 21]  Xong fibDeQuy(0) — quay về nơi gọi
-  #15  [memo.hpp dòng 24]  Cập nhật biến   | n=2 kq=1
-  #16  [memo.hpp dòng 21]  Xong fibDeQuy(2) — quay về nơi gọi
-  #17  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #18  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #19  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
-  #20  [memo.hpp dòng 24]  Cập nhật biến   | n=3 kq=2
-  #21  [memo.hpp dòng 21]  Xong fibDeQuy(3) — quay về nơi gọi
-  #22  [memo.hpp dòng 21]  Gọi fibDeQuy(2)
-  #23  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
-  #24  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #25  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #26  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
-  #27  [memo.hpp dòng 21]  Gọi fibDeQuy(0)
-  #28  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
-  #29  [memo.hpp dòng 21]  Xong fibDeQuy(0) — quay về nơi gọi
-  #30  [memo.hpp dòng 24]  Cập nhật biến   | n=2 kq=1
-  #31  [memo.hpp dòng 21]  Xong fibDeQuy(2) — quay về nơi gọi
-  #32  [memo.hpp dòng 24]  Cập nhật biến   | n=4 kq=3
-  #33  [memo.hpp dòng 21]  Xong fibDeQuy(4) — quay về nơi gọi
-  #34  [memo.hpp dòng 21]  Gọi fibDeQuy(3)
-  #35  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
-  #36  [memo.hpp dòng 21]  Gọi fibDeQuy(2)
-  #37  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
-  #38  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #39  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #40  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
-  #41  [memo.hpp dòng 21]  Gọi fibDeQuy(0)
-  #42  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
-  #43  [memo.hpp dòng 21]  Xong fibDeQuy(0) — quay về nơi gọi
-  #44  [memo.hpp dòng 24]  Cập nhật biến   | n=2 kq=1
-  #45  [memo.hpp dòng 21]  Xong fibDeQuy(2) — quay về nơi gọi
-  #46  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #47  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #48  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
-  #49  [memo.hpp dòng 24]  Cập nhật biến   | n=3 kq=2
-  #50  [memo.hpp dòng 21]  Xong fibDeQuy(3) — quay về nơi gọi
-  #51  [memo.hpp dòng 24]  Cập nhật biến   | n=5 kq=5
-  #52  [memo.hpp dòng 21]  Xong fibDeQuy(5) — quay về nơi gọi
+  #1  [memo.hpp dòng 25]  Gọi fibDeQuy(5)
+  #2  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  5 <= 1  →  SAI
+  #3  [memo.hpp dòng 25]  Gọi fibDeQuy(4)
+  #4  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  4 <= 1  →  SAI
+  #5  [memo.hpp dòng 25]  Gọi fibDeQuy(3)
+  #6  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
+  #7  [memo.hpp dòng 25]  Gọi fibDeQuy(2)
+  #8  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #9  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #10  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #11  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
+  #12  [memo.hpp dòng 25]  Gọi fibDeQuy(0)
+  #13  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #14  [memo.hpp dòng 25]  Xong fibDeQuy(0) — quay về nơi gọi
+  #15  [memo.hpp dòng 30]  Cập nhật biến   | n=2 kq=1
+  #16  [memo.hpp dòng 25]  Xong fibDeQuy(2) — quay về nơi gọi
+  #17  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #18  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #19  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
+  #20  [memo.hpp dòng 30]  Cập nhật biến   | n=3 kq=2
+  #21  [memo.hpp dòng 25]  Xong fibDeQuy(3) — quay về nơi gọi
+  #22  [memo.hpp dòng 25]  Gọi fibDeQuy(2)
+  #23  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #24  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #25  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #26  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
+  #27  [memo.hpp dòng 25]  Gọi fibDeQuy(0)
+  #28  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #29  [memo.hpp dòng 25]  Xong fibDeQuy(0) — quay về nơi gọi
+  #30  [memo.hpp dòng 30]  Cập nhật biến   | n=2 kq=1
+  #31  [memo.hpp dòng 25]  Xong fibDeQuy(2) — quay về nơi gọi
+  #32  [memo.hpp dòng 30]  Cập nhật biến   | n=4 kq=3
+  #33  [memo.hpp dòng 25]  Xong fibDeQuy(4) — quay về nơi gọi
+  #34  [memo.hpp dòng 25]  Gọi fibDeQuy(3)
+  #35  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
+  #36  [memo.hpp dòng 25]  Gọi fibDeQuy(2)
+  #37  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #38  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #39  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #40  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
+  #41  [memo.hpp dòng 25]  Gọi fibDeQuy(0)
+  #42  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #43  [memo.hpp dòng 25]  Xong fibDeQuy(0) — quay về nơi gọi
+  #44  [memo.hpp dòng 30]  Cập nhật biến   | n=2 kq=1
+  #45  [memo.hpp dòng 25]  Xong fibDeQuy(2) — quay về nơi gọi
+  #46  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #47  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #48  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
+  #49  [memo.hpp dòng 30]  Cập nhật biến   | n=3 kq=2
+  #50  [memo.hpp dòng 25]  Xong fibDeQuy(3) — quay về nơi gọi
+  #51  [memo.hpp dòng 30]  Cập nhật biến   | n=5 kq=5
+  #52  [memo.hpp dòng 25]  Xong fibDeQuy(5) — quay về nơi gọi
   #53  Kết thúc. Kết quả: 5
 ------------------------------------------------------------------------
 Trường hợp: F(6)  [f6]
@@ -112,93 +112,93 @@ Trường hợp: F(6)  [f6]
 Kết luận: ĐÚNG
 So sánh = 0 ; Ghi mảng = 0 ; Lời gọi đệ quy = 25 ; Độ sâu lớn nhất = 6
 Từng bước:
-  #1  [memo.hpp dòng 21]  Gọi fibDeQuy(6)
-  #2  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  6 <= 1  →  SAI
-  #3  [memo.hpp dòng 21]  Gọi fibDeQuy(5)
-  #4  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  5 <= 1  →  SAI
-  #5  [memo.hpp dòng 21]  Gọi fibDeQuy(4)
-  #6  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  4 <= 1  →  SAI
-  #7  [memo.hpp dòng 21]  Gọi fibDeQuy(3)
-  #8  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
-  #9  [memo.hpp dòng 21]  Gọi fibDeQuy(2)
-  #10  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
-  #11  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #12  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #13  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
-  #14  [memo.hpp dòng 21]  Gọi fibDeQuy(0)
-  #15  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
-  #16  [memo.hpp dòng 21]  Xong fibDeQuy(0) — quay về nơi gọi
-  #17  [memo.hpp dòng 24]  Cập nhật biến   | n=2 kq=1
-  #18  [memo.hpp dòng 21]  Xong fibDeQuy(2) — quay về nơi gọi
-  #19  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #20  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #21  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
-  #22  [memo.hpp dòng 24]  Cập nhật biến   | n=3 kq=2
-  #23  [memo.hpp dòng 21]  Xong fibDeQuy(3) — quay về nơi gọi
-  #24  [memo.hpp dòng 21]  Gọi fibDeQuy(2)
-  #25  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
-  #26  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #27  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #28  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
-  #29  [memo.hpp dòng 21]  Gọi fibDeQuy(0)
-  #30  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
-  #31  [memo.hpp dòng 21]  Xong fibDeQuy(0) — quay về nơi gọi
-  #32  [memo.hpp dòng 24]  Cập nhật biến   | n=2 kq=1
-  #33  [memo.hpp dòng 21]  Xong fibDeQuy(2) — quay về nơi gọi
-  #34  [memo.hpp dòng 24]  Cập nhật biến   | n=4 kq=3
-  #35  [memo.hpp dòng 21]  Xong fibDeQuy(4) — quay về nơi gọi
-  #36  [memo.hpp dòng 21]  Gọi fibDeQuy(3)
-  #37  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
-  #38  [memo.hpp dòng 21]  Gọi fibDeQuy(2)
-  #39  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
-  #40  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #41  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #42  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
-  #43  [memo.hpp dòng 21]  Gọi fibDeQuy(0)
-  #44  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
-  #45  [memo.hpp dòng 21]  Xong fibDeQuy(0) — quay về nơi gọi
-  #46  [memo.hpp dòng 24]  Cập nhật biến   | n=2 kq=1
-  #47  [memo.hpp dòng 21]  Xong fibDeQuy(2) — quay về nơi gọi
-  #48  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #49  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #50  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
-  #51  [memo.hpp dòng 24]  Cập nhật biến   | n=3 kq=2
-  #52  [memo.hpp dòng 21]  Xong fibDeQuy(3) — quay về nơi gọi
-  #53  [memo.hpp dòng 24]  Cập nhật biến   | n=5 kq=5
-  #54  [memo.hpp dòng 21]  Xong fibDeQuy(5) — quay về nơi gọi
-  #55  [memo.hpp dòng 21]  Gọi fibDeQuy(4)
-  #56  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  4 <= 1  →  SAI
-  #57  [memo.hpp dòng 21]  Gọi fibDeQuy(3)
-  #58  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
-  #59  [memo.hpp dòng 21]  Gọi fibDeQuy(2)
-  #60  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
-  #61  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #62  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #63  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
-  #64  [memo.hpp dòng 21]  Gọi fibDeQuy(0)
-  #65  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
-  #66  [memo.hpp dòng 21]  Xong fibDeQuy(0) — quay về nơi gọi
-  #67  [memo.hpp dòng 24]  Cập nhật biến   | n=2 kq=1
-  #68  [memo.hpp dòng 21]  Xong fibDeQuy(2) — quay về nơi gọi
-  #69  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #70  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #71  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
-  #72  [memo.hpp dòng 24]  Cập nhật biến   | n=3 kq=2
-  #73  [memo.hpp dòng 21]  Xong fibDeQuy(3) — quay về nơi gọi
-  #74  [memo.hpp dòng 21]  Gọi fibDeQuy(2)
-  #75  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
-  #76  [memo.hpp dòng 21]  Gọi fibDeQuy(1)
-  #77  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
-  #78  [memo.hpp dòng 21]  Xong fibDeQuy(1) — quay về nơi gọi
-  #79  [memo.hpp dòng 21]  Gọi fibDeQuy(0)
-  #80  [memo.hpp dòng 22]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
-  #81  [memo.hpp dòng 21]  Xong fibDeQuy(0) — quay về nơi gọi
-  #82  [memo.hpp dòng 24]  Cập nhật biến   | n=2 kq=1
-  #83  [memo.hpp dòng 21]  Xong fibDeQuy(2) — quay về nơi gọi
-  #84  [memo.hpp dòng 24]  Cập nhật biến   | n=4 kq=3
-  #85  [memo.hpp dòng 21]  Xong fibDeQuy(4) — quay về nơi gọi
-  #86  [memo.hpp dòng 24]  Cập nhật biến   | n=6 kq=8
-  #87  [memo.hpp dòng 21]  Xong fibDeQuy(6) — quay về nơi gọi
+  #1  [memo.hpp dòng 25]  Gọi fibDeQuy(6)
+  #2  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  6 <= 1  →  SAI
+  #3  [memo.hpp dòng 25]  Gọi fibDeQuy(5)
+  #4  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  5 <= 1  →  SAI
+  #5  [memo.hpp dòng 25]  Gọi fibDeQuy(4)
+  #6  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  4 <= 1  →  SAI
+  #7  [memo.hpp dòng 25]  Gọi fibDeQuy(3)
+  #8  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
+  #9  [memo.hpp dòng 25]  Gọi fibDeQuy(2)
+  #10  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #11  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #12  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #13  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
+  #14  [memo.hpp dòng 25]  Gọi fibDeQuy(0)
+  #15  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #16  [memo.hpp dòng 25]  Xong fibDeQuy(0) — quay về nơi gọi
+  #17  [memo.hpp dòng 30]  Cập nhật biến   | n=2 kq=1
+  #18  [memo.hpp dòng 25]  Xong fibDeQuy(2) — quay về nơi gọi
+  #19  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #20  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #21  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
+  #22  [memo.hpp dòng 30]  Cập nhật biến   | n=3 kq=2
+  #23  [memo.hpp dòng 25]  Xong fibDeQuy(3) — quay về nơi gọi
+  #24  [memo.hpp dòng 25]  Gọi fibDeQuy(2)
+  #25  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #26  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #27  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #28  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
+  #29  [memo.hpp dòng 25]  Gọi fibDeQuy(0)
+  #30  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #31  [memo.hpp dòng 25]  Xong fibDeQuy(0) — quay về nơi gọi
+  #32  [memo.hpp dòng 30]  Cập nhật biến   | n=2 kq=1
+  #33  [memo.hpp dòng 25]  Xong fibDeQuy(2) — quay về nơi gọi
+  #34  [memo.hpp dòng 30]  Cập nhật biến   | n=4 kq=3
+  #35  [memo.hpp dòng 25]  Xong fibDeQuy(4) — quay về nơi gọi
+  #36  [memo.hpp dòng 25]  Gọi fibDeQuy(3)
+  #37  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
+  #38  [memo.hpp dòng 25]  Gọi fibDeQuy(2)
+  #39  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #40  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #41  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #42  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
+  #43  [memo.hpp dòng 25]  Gọi fibDeQuy(0)
+  #44  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #45  [memo.hpp dòng 25]  Xong fibDeQuy(0) — quay về nơi gọi
+  #46  [memo.hpp dòng 30]  Cập nhật biến   | n=2 kq=1
+  #47  [memo.hpp dòng 25]  Xong fibDeQuy(2) — quay về nơi gọi
+  #48  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #49  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #50  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
+  #51  [memo.hpp dòng 30]  Cập nhật biến   | n=3 kq=2
+  #52  [memo.hpp dòng 25]  Xong fibDeQuy(3) — quay về nơi gọi
+  #53  [memo.hpp dòng 30]  Cập nhật biến   | n=5 kq=5
+  #54  [memo.hpp dòng 25]  Xong fibDeQuy(5) — quay về nơi gọi
+  #55  [memo.hpp dòng 25]  Gọi fibDeQuy(4)
+  #56  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  4 <= 1  →  SAI
+  #57  [memo.hpp dòng 25]  Gọi fibDeQuy(3)
+  #58  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  3 <= 1  →  SAI
+  #59  [memo.hpp dòng 25]  Gọi fibDeQuy(2)
+  #60  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #61  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #62  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #63  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
+  #64  [memo.hpp dòng 25]  Gọi fibDeQuy(0)
+  #65  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #66  [memo.hpp dòng 25]  Xong fibDeQuy(0) — quay về nơi gọi
+  #67  [memo.hpp dòng 30]  Cập nhật biến   | n=2 kq=1
+  #68  [memo.hpp dòng 25]  Xong fibDeQuy(2) — quay về nơi gọi
+  #69  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #70  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #71  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
+  #72  [memo.hpp dòng 30]  Cập nhật biến   | n=3 kq=2
+  #73  [memo.hpp dòng 25]  Xong fibDeQuy(3) — quay về nơi gọi
+  #74  [memo.hpp dòng 25]  Gọi fibDeQuy(2)
+  #75  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  2 <= 1  →  SAI
+  #76  [memo.hpp dòng 25]  Gọi fibDeQuy(1)
+  #77  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  1 <= 1  →  ĐÚNG
+  #78  [memo.hpp dòng 25]  Xong fibDeQuy(1) — quay về nơi gọi
+  #79  [memo.hpp dòng 25]  Gọi fibDeQuy(0)
+  #80  [memo.hpp dòng 26]  Kiểm tra n <= 1  →  0 <= 1  →  ĐÚNG
+  #81  [memo.hpp dòng 25]  Xong fibDeQuy(0) — quay về nơi gọi
+  #82  [memo.hpp dòng 30]  Cập nhật biến   | n=2 kq=1
+  #83  [memo.hpp dòng 25]  Xong fibDeQuy(2) — quay về nơi gọi
+  #84  [memo.hpp dòng 30]  Cập nhật biến   | n=4 kq=3
+  #85  [memo.hpp dòng 25]  Xong fibDeQuy(4) — quay về nơi gọi
+  #86  [memo.hpp dòng 30]  Cập nhật biến   | n=6 kq=8
+  #87  [memo.hpp dòng 25]  Xong fibDeQuy(6) — quay về nơi gọi
   #88  Kết thúc. Kết quả: 8
 ------------------------------------------------------------------------
 Trường hợp: F(10)  [f10]

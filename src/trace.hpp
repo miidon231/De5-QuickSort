@@ -102,7 +102,9 @@ struct CountCall {
 
 #include <cstdio>
 #include <cstring>
+#ifdef __GNUC__
 #pragma GCC diagnostic ignored "-Wparentheses"
+#endif
 
 namespace tr {
 

@@ -6,7 +6,8 @@
 //   run_all --list               liệt kê mã thuật toán và mã trường hợp
 //
 // Đọc các trường hợp từ input/*.txt, ghi kết quả ra output/*.txt.
-// Phải chạy từ thư mục gốc của dự án (build.bat tự làm việc này).
+// Chạy từ đâu cũng được (build.bat, Visual Studio, VS Code...): chương trình tự
+// tìm thư mục dự án (nơi có input/ và src/) ở thư mục hiện tại hoặc các thư mục cha.
 // ============================================================================
 #include <cstdio>
 #include <cstdlib>
@@ -314,10 +315,31 @@ static void writeFile(const fs::path& p, const string& text) {
     f << text;
 }
 
+// Tìm thư mục gốc dự án (có input/ và src/) từ thư mục hiện tại hoặc nơi đặt file .exe
+static bool goToProjectRoot(const char* exe) {
+    std::error_code ec;
+    vector<fs::path> starts = {fs::current_path(ec)};
+    fs::path p = fs::absolute(fs::path(exe), ec);
+    if (!ec) starts.push_back(p.parent_path());
+    for (fs::path d : starts)
+        for (; !d.empty(); d = d.parent_path()) {
+            if (fs::exists(d / "input" / "sap_xep.txt", ec) && fs::exists(d / "src" / "sorts.hpp", ec)) {
+                fs::current_path(d, ec);
+                return !ec;
+            }
+            if (d == d.parent_path()) break;
+        }
+    return false;
+}
+
 int main(int argc, char** argv) {
 #ifdef _WIN32
     SetConsoleOutputCP(65001);
 #endif
+    if (!goToProjectRoot(argv[0])) {
+        std::fprintf(stderr, "Không tìm thấy thư mục dự án (cần có input/ và src/).\n");
+        return 2;
+    }
     vector<Algo> algos = buildAlgos();
 
     if (argc == 2 && string(argv[1]) == "--list") {

@@ -25,6 +25,8 @@ Cần g++ (ví dụ [WinLibs](https://winlibs.com)).
 | `bench.bat` | Đo lại và vẽ đồ thị (cần Python + matplotlib) |
 
 Linux/macOS: `make` và `make bench`.
+
+**Visual Studio 2022:** *File → Open → Folder…* chọn thư mục dự án (có `CMakeLists.txt`), đợi CMake cấu hình xong, chọn mục khởi chạy **run_all.exe** rồi bấm ▶. Chương trình tự tìm thư mục `input/` nên chạy từ đâu cũng được.
 Mở giao diện: nhấp đúp `web/index.html` (chạy được khi không có mạng).
 
 ## Cấu trúc
