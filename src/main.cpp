@@ -4,6 +4,7 @@
 // ghi kết quả ra thư mục output/. Không nhập gì từ bàn phím.
 // Chạy: nhấp đúp build.bat, hoặc mở bằng Visual Studio rồi bấm Run.
 // ============================================================================
+#include <cstdlib>
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -200,6 +201,7 @@ void chaySapXep(int so, vector<int>& a) {
 }
 
 int main() {
+    system("chcp 65001 > nul");                   // để cửa sổ đen hiện đúng tiếng Việt (Windows)
     if (!timThuMucDuAn()) {
         cout << "Không tìm thấy thư mục input/. Hãy chạy bằng build.bat trong thư mục dự án." << endl;
         return 1;

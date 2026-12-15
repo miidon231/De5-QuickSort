@@ -18,6 +18,7 @@ endif()
 
 # Chương trình chính: đọc input/*.txt, chạy mọi trường hợp, ghi output/*.txt
 add_executable(main src/main.cpp)
+target_link_options(main PRIVATE ${BIG_STACK})   # dãy 5000 số đã sắp: đệ quy sâu 5000 tầng
 
 # Công cụ phụ: ghi từng bước cho giao diện web (web/data) và output/tung_buoc/
 add_executable(ghi_buoc src/ghi_buoc/ghi_buoc.cpp)

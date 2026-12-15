@@ -29,6 +29,7 @@ Cần g++ (ví dụ [WinLibs](https://winlibs.com)).
 
 | Lệnh | Tác dụng |
 |---|---|
+| `De5-QuickSort.sln` | Mở bằng Visual Studio 2022, bấm Ctrl+F5 để chạy `src/main.cpp` |
 | `build.bat` | Biên dịch `src/main.cpp`, đọc `input/*.txt`, chạy mọi trường hợp → ghi `output/*.txt` (và cập nhật dữ liệu web) |
 | `build.bat hoare da_sap` | In từng bước một trường hợp (có số phép so sánh, ghi mảng, lời gọi) |
 | `build\ghi_buoc.exe --list` | Liệt kê mã thuật toán và trường hợp |
@@ -36,7 +37,8 @@ Cần g++ (ví dụ [WinLibs](https://winlibs.com)).
 
 Linux/macOS: `make` và `make bench`.
 
-**Visual Studio 2022:** *File → Open → Folder…* chọn thư mục dự án (có `CMakeLists.txt`), đợi CMake cấu hình xong, chọn mục khởi chạy **main.exe** rồi bấm ▶. Chương trình tự tìm thư mục `input/` nên chạy từ đâu cũng được.
+**Visual Studio 2022:** nhấp đúp **`De5-QuickSort.sln`**. Trong *Solution Explorer* (cột bên phải) mở thư mục **Source Files** để xem `main.cpp`, thư mục **Header Files** để xem `sap_xep.hpp`, `leetcode.hpp`, `de_quy_co_nho.hpp`. Bấm **Ctrl+F5** (hoặc nút ▶ *Local Windows Debugger*) để chạy; không dùng nút *Attach*. Chương trình tự tìm thư mục `input/` nên chạy từ đâu cũng được; kết quả ghi vào `output/`.
+(Cách khác: *File → Open → Folder…* chọn thư mục dự án, dùng `CMakeLists.txt`, chọn mục khởi chạy **main.exe**.)
 Mở giao diện: vào link GitHub Pages ở đầu trang, hoặc nhấp đúp `web/index.html` (chạy được khi không có mạng).
 
 ## Cấu trúc

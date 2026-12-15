@@ -13,3 +13,5 @@ docs/*
 out/
 .vs/
 CMakeSettings.json
+.vs/
+*.vcxproj.user
